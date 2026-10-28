@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Her Secret Garden</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- MAGICAL SOUND CONTROL -->
+  <button id="soundToggle" class="sound-toggle"
+          type="button" aria-pressed="false">
+    <span id="soundIcon">🔇</span>
+    <span id="soundLabel">Magic Sounds: OFF</span>
+  </button>
+
+  <main class="garden">
+
+    <!-- ENTRANCE GATE -->
+    <section id="entrance" class="entrance">
+      <div class="sparkles" aria-hidden="true">✧ · ˚ ✿ ˚ · ✧</div>
+
+      <p class="eyebrow">A little world, just for you</p>
+      <h1>Her Secret Garden</h1>
+      <p class="subtitle">
+        Somewhere between dreams and magic,<br>
+        there's a garden waiting for you.
+      </p>
+
+      <div class="gate-scene">
+        <div class="vine vine-left">🌿</div>
+        <div class="gate">
+          <div class="arch"></div>
+          <div class="gate-door left-door">
+            <span>✿</span><span>❀</span><span>✿</span>
+          </div>
+          <div class="gate-door right-door">
+            <span>❀</span><span>✿</span><span>❀</span>
+          </div>
+          <div class="gate-handle">✧</div>
+          <span class="rose rose-one">🌹</span>
+          <span class="rose rose-two">🌸</span>
+          <span class="rose rose-three">🌷</span>
+        </div>
+        <div class="vine vine-right">🌿</div>
+      </div>
+
+      <button id="openGate" type="button">Open the gate ✨</button>
+      <p class="hint">Take your time. This little world is yours to explore.</p>
+    </section>
+
+    <!-- MAGICAL LOADING SCREEN -->
+    <section id="gardenLoading" class="garden-loading" hidden>
+      <div class="loading-moon">☾</div>
+      <h2>Opening a little world of magic...</h2>
+      <p>Follow the fireflies. Your garden is waiting. ✨</p>
+      <div class="loading-stars">✦ · ˚ ✧ · ˚ ✦</div>
+    </section>
+
+    <!-- MAIN GARDEN -->
+    <section id="welcome" class="welcome" hidden>
+      <p class="welcome-flower">✧･ﾟ: *✧･ﾟ:*</p>
+      <h2>Welcome to Her Secret Garden</h2>
+      <p>A little magic is waiting around every corner. Where would you like to wander?</p>
+
+      <div class="map-heading">
+        <span>✦</span> THE ENCHANTED MAP <span>✦</span>
+      </div>
+
+      <!-- GARDEN DESTINATIONS -->
+      <div class="garden-destinations">
+
+        <button class="destination-card" data-destination="flowerMeadow">
+          <span class="destination-icon">🌷</span>
+          <span class="destination-title">The Flower Meadow</span>
+          <span class="destination-description">Little blooms, little messages</span>
+        </button>
+
+        <button class="destination-card" data-destination="lettersCottage">
+          <span class="destination-icon">💌</span>
+          <span class="destination-title">The Letters Cottage</span>
+          <span class="destination-description">Sealed letters waiting for you</span>
+        </button>
+
+      </div>
+
+      <!-- EXISTING MAP DETAILS -->
+      <p class="map-hint">✧ Or discover a secret along the way ✧</p>
+
+      <div id="placeDetails" class="place-details" hidden aria-live="polite">
+        <button id="closePlace" class="close-place" type="button">✕ Close</button>
+        <p id="detailIcon" class="detail-icon"></p>
+        <h2 id="detailTitle"></h2>
+        <p id="detailText"></p>
+        <p id="detailSecret" class="detail-secret"></p>
+      </div>
+    </section>
+
+    <!-- FLOWER MEADOW: ITS OWN SCREEN -->
+    <section class="flower-meadow destination-screen" id="flowerMeadow" hidden>
+      <button class="back-to-garden" type="button">← Back to Garden</button>
+
+      <p class="meadow-eyebrow">✧ A little patch of magic ✧</p>
+      <h2>The Flower Meadow</h2>
+      <p class="meadow-intro">
+        Every flower holds a little something for you.
+        Choose one and see what blooms. ♡
+      </p>
+
+      <div class="flower-bed">
+        <button class="flower" data-flower="rose" type="button">
+          <span class="flower-art">🌹</span>
+          <span class="flower-label">The Rose</span>
+        </button>
+
+        <button class="flower" data-flower="tulip" type="button">
+          <span class="flower-art">🌷</span>
+          <span class="flower-label">The Tulip</span>
+        </button>
+
+        <button class="flower" data-flower="sunflower" type="button">
+          <span class="flower-art">🌻</span>
+          <span class="flower-label">The Sunflower</span>
+        </button>
+
+        <button class="flower" data-flower="lavender" type="button">
+          <span class="flower-art">🪻</span>
+          <span class="flower-label">The Lavender</span>
+        </button>
+
+        <button class="flower" data-flower="cherry" type="button">
+          <span class="flower-art">🌸</span>
+          <span class="flower-label">The Blossom</span>
+        </button>
+      </div>
+
+      <div id="flowerMessage" class="flower-message" hidden aria-live="polite">
+        <span id="flowerMessageIcon" class="message-flower">🌷</span>
+        <p id="flowerMessageTitle" class="message-title"></p>
+        <p id="flowerMessageText" class="message-text"></p>
+        <button id="closeFlowerMessage" class="close-flower" type="button">
+          Tuck this note away ♡
+        </button>
+      </div>
+    </section>
+
+    <!-- LETTERS COTTAGE: ITS OWN SCREEN -->
+    <section class="letters-cottage destination-screen" id="lettersCottage" hidden>
+      <button class="back-to-garden" type="button">← Back to Garden</button>
+
+      <p class="letter-eyebrow">✧ A little magic, sealed with love ✧</p>
+      <h2>The Letters Cottage</h2>
+      <p class="letter-intro">
+        Some words are meant to find you at just the right moment.
+        Choose an envelope to open your letter. ♡
+      </p>
+
+      <div class="letter-shelf">
+        <button class="letter-envelope" data-letter="comfort" type="button">
+          <span class="envelope-icon">💌</span>
+          <span class="envelope-title">When You Need Comfort</span>
+          <span class="wax-seal">✦</span>
+        </button>
+
+        <button class="letter-envelope" data-letter="special" type="button">
+          <span class="envelope-icon">✉️</span>
+          <span class="envelope-title">A Little Reminder</span>
+          <span class="wax-seal">♡</span>
+        </button>
+
+        <button class="letter-envelope" data-letter="secret" type="button">
+          <span class="envelope-icon">💌</span>
+          <span class="envelope-title">A Secret Letter</span>
+          <span class="wax-seal">☾</span>
+        </button>
+
+        <button class="letter-envelope" data-letter="happy" type="button">
+          <span class="envelope-icon">✉️</span>
+          <span class="envelope-title">For Your Happy Days</span>
+          <span class="wax-seal">✿</span>
+        </button>
+
+        <button class="letter-envelope" data-letter="tired" type="button">
+          <span class="envelope-icon">💌</span>
+          <span class="envelope-title">When Everything Feels Too Much</span>
+          <span class="wax-seal">☽</span>
+        </button>
+
+        <button class="letter-envelope" data-letter="wizard" type="button">
+          <span class="envelope-icon">✉️</span>
+          <span class="envelope-title">A Wizarding Letter</span>
+          <span class="wax-seal">⚡</span>
+        </button>
+      </div>
+
+      <article id="letterPaper" class="letter-paper" hidden aria-live="polite">
+        <div class="paper-decoration">✧ ───── ♡ ───── ✧</div>
+        <p id="letterGreeting" class="letter-greeting"></p>
+        <h3 id="letterHeading"></h3>
+        <div id="letterBody" class="letter-body"></div>
+        <p id="letterSignoff" class="letter-signoff"></p>
+        <div class="paper-decoration">☾ ✦ ❀ ✦ ☽</div>
+        <button id="closeLetter" class="close-letter" type="button">
+          Fold this letter away ♡
+        </button>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- MUSIC PLAYER -->
+  <section class="garden-music" id="gardenMusic">
+    <p class="music-label">✧ A song for you ✧</p>
+    <h2>Our Little Soundtrack ♡</h2>
+    <p class="music-description">
+      A little melody to accompany your visit to the garden.
+    </p>
+
+    <iframe
+      class="spotify-player"
+      src="https://open.spotify.com/embed/track/5pek4R29HVwMaWgzpV64f3?utm_source=generator&theme=0"
+      title="Aphrodite by The Ridleys on Spotify"
+      width="100%"
+      height="152"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+
+    <p class="music-note">Best enjoyed with headphones ♡</p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
