@@ -1,7 +1,7 @@
 
 export async function onRequest(context) {
   const request = context.request;
-  const password = context.env.GARDEN_PASSWORD;
+  const password = context.env.GardenHaven_Password;
   const authorization = request.headers.get("Authorization");
 
   if (!password) {
