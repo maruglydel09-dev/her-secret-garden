@@ -1,7 +1,8 @@
 
 export async function onRequest(context) {
   const request = context.request;
-  const password = context.env.Haven_Password;
+  const env = context.env || {};
+const password = env["Haven_Password"];
   const authorization = request.headers.get("Authorization");
 
   if (!password) {
