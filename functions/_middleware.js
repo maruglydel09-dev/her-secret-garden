@@ -176,6 +176,7 @@ function jsonResponse(data, status) {
   });
 }
 
+
 function portalResponse() {
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -221,6 +222,103 @@ function portalResponse() {
         radial-gradient(1px 1px at 43% 35%, #C7A45D 99%, transparent);
     }
 
+    /* WELCOME INTRO */
+
+    .welcome-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(86, 52, 119, .32), transparent 55%),
+        linear-gradient(145deg, #101B35, #21152E 55%, #171226);
+      animation: introDisappear 1s ease forwards;
+      animation-delay: 3.5s;
+    }
+
+    .welcome-small {
+      margin: 0 0 22px;
+      color: #D8CBE3;
+      font-size: clamp(13px, 3vw, 15px);
+      font-style: italic;
+      letter-spacing: 2px;
+      opacity: 0;
+      animation: textAppear 1s ease forwards;
+      animation-delay: .3s;
+    }
+
+    .welcome-title {
+      margin: 0;
+      color: #E9DFC6;
+      font-size: clamp(25px, 7vw, 39px);
+      font-weight: normal;
+      line-height: 1.4;
+      letter-spacing: 3px;
+      text-shadow: 0 0 24px rgba(199, 164, 93, .3);
+      opacity: 0;
+      animation: textAppear 1.2s ease forwards;
+      animation-delay: 1s;
+    }
+
+    .welcome-last {
+      margin: 20px 0 0;
+      color: #D85B9B;
+      font-size: clamp(13px, 3vw, 16px);
+      font-style: italic;
+      letter-spacing: 1px;
+      opacity: 0;
+      animation: textAppear 1s ease forwards;
+      animation-delay: 2s;
+    }
+
+    .welcome-star {
+      margin-top: 32px;
+      color: #C7A45D;
+      font-size: 22px;
+      opacity: 0;
+      animation: starAppear 1s ease forwards;
+      animation-delay: 2.7s;
+    }
+
+    @keyframes textAppear {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes starAppear {
+      from {
+        opacity: 0;
+        transform: scale(.6);
+      }
+      to {
+        opacity: .9;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes introDisappear {
+      to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+    }
+
+    /* DATE PORTAL */
+
     .portal {
       position: relative;
       width: 100%;
@@ -237,6 +335,17 @@ function portalResponse() {
       box-shadow:
         0 24px 80px rgba(0, 0, 0, .38),
         inset 0 0 35px rgba(232, 221, 245, .035);
+      opacity: 0;
+      transform: translateY(18px);
+      animation: portalAppear 1s ease forwards;
+      animation-delay: 3.7s;
+    }
+
+    @keyframes portalAppear {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .moon {
@@ -355,11 +464,47 @@ function portalResponse() {
         padding: 40px 24px 32px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-intro {
+        animation: none;
+        display: none;
+      }
+
+      .welcome-small,
+      .welcome-title,
+      .welcome-last,
+      .welcome-star {
+        animation: none;
+        opacity: 1;
+      }
+
+      .portal {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
   </style>
 </head>
 
 <body>
   <div class="stars"></div>
+
+  <section class="welcome-intro" aria-label="Welcome to your garden">
+    <p class="welcome-small">A little world, made with love</p>
+
+    <h1 class="welcome-title">
+      WELCOME TO YOUR<br>
+      GARDEN OF LOVE
+    </h1>
+
+    <p class="welcome-last">
+      A magical little place awaits you...
+    </p>
+
+    <div class="welcome-star" aria-hidden="true">✧ ♡ ✧</div>
+  </section>
 
   <main class="portal">
     <div class="moon" aria-hidden="true">☾</div>
