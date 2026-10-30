@@ -3,76 +3,92 @@
 
 const openButton = document.getElementById("openGate");
 const gate = document.querySelector(".gate");
+const gateScene = document.querySelector(".gate-scene");
 const entrance = document.getElementById("entrance");
+const welcomeIntro = document.getElementById("welcomeIntro");
+const gateContent = document.getElementById("gateContent");
 const gardenLoading = document.getElementById("gardenLoading");
 const welcome = document.getElementById("welcome");
 const flowerMeadow = document.getElementById("flowerMeadow");
 const lettersCottage = document.getElementById("lettersCottage");
+const fireflyWishes = document.getElementById("fireflyWishes");
+const soundtrack = document.getElementById("soundtrack");
 
 function hideDestinationScreens() {
   if (flowerMeadow) flowerMeadow.hidden = true;
   if (lettersCottage) lettersCottage.hidden = true;
+  if (fireflyWishes) fireflyWishes.hidden = true;
+  if (soundtrack) soundtrack.hidden = true;
 }
 
 function showWelcome() {
   hideDestinationScreens();
-
   if (gardenLoading) gardenLoading.hidden = true;
   if (entrance) entrance.hidden = true;
   if (welcome) welcome.hidden = false;
-
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Show the gate only after the opening welcome message has appeared.
+if (entrance && welcomeIntro && gateContent) {
+  window.setTimeout(() => {
+    entrance.classList.add("intro-finished");
+    gateContent.setAttribute("aria-hidden", "false");
+  }, 3200);
 }
 
 if (openButton) {
   openButton.addEventListener("click", () => {
+    // Swing the doors open and move the camera forward through the entrance.
+    if (entrance) entrance.classList.add("gate-zooming");
+    if (gateScene) gateScene.classList.add("zoom-through");
     if (gate) gate.classList.add("open");
 
     openButton.textContent = "The garden is opening ♡";
     openButton.disabled = true;
 
-    // Let the gate animation play before showing the loading screen.
+    // Wait for the door swing and forward zoom before showing the loading screen.
     window.setTimeout(() => {
       if (entrance) entrance.hidden = true;
       if (gardenLoading) gardenLoading.hidden = false;
 
-      // Short loading animation before entering the garden.
+      // Preserve the existing loading-to-garden transition.
       window.setTimeout(() => {
         if (gardenLoading) gardenLoading.hidden = true;
         if (welcome) welcome.hidden = false;
-
         window.scrollTo({ top: 0, behavior: "smooth" });
       }, 1500);
-    }, 850);
+    }, 2400);
   });
 }
 
-// Open each destination separately from the welcome screen.
-document
-  .querySelectorAll(".destination-card[data-destination]")
-  .forEach((card) => {
-    card.addEventListener("click", () => {
-      const destination = card.dataset.destination;
+// The welcome screen's destination cards open their own separate sections.
+document.querySelectorAll(".destination-card[data-destination]").forEach((card) => {
+  card.addEventListener("click", () => {
+    const destination = card.dataset.destination;
+    hideDestinationScreens();
+    if (welcome) welcome.hidden = true;
 
-      hideDestinationScreens();
+    if (destination === "flowerMeadow" && flowerMeadow) {
+      flowerMeadow.hidden = false;
+    } else if (destination === "lettersCottage" && lettersCottage) {
+      lettersCottage.hidden = false;
+    }
+    else if (destination === "fireflyWishes" && fireflyWishes) {
+      fireflyWishes.hidden = false;
+    }
+    else if (destination === "soundtrack" && soundtrack) {
+  soundtrack.hidden = false;
+}
 
-      if (welcome) welcome.hidden = true;
-
-      if (destination === "flowerMeadow" && flowerMeadow) {
-        flowerMeadow.hidden = false;
-      } else if (destination === "lettersCottage" && lettersCottage) {
-        lettersCottage.hidden = false;
-      }
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
+});
 
-// Back buttons return to the welcome screen.
+// Back buttons return to the welcome screen without reopening the gate.
 document.querySelectorAll(".back-to-garden").forEach((button) => {
   button.addEventListener("click", showWelcome);
 });
-
 
 /* OPTIONAL INTERACTIVE MAP */
 
@@ -80,11 +96,7 @@ const placeDetails = document.getElementById("placeDetails");
 
 document.querySelectorAll(".map-place").forEach((place) => {
   place.addEventListener("click", () => {
-    const title =
-      place.dataset.title ||
-      place.dataset.place ||
-      place.textContent.trim();
-
+    const title = place.dataset.title || place.dataset.place || place.textContent.trim();
     const description = place.dataset.description;
 
     if (placeDetails && description) {
@@ -95,44 +107,45 @@ document.querySelectorAll(".map-place").forEach((place) => {
   });
 });
 
-
 /* FLOWER MEADOW INTERACTIONS */
 
 const flowerMessages = {
   rose: {
     icon: "🌹",
     title: "A Rose for You",
-    message:
-      "Some things are beautiful without even trying.\nAnd sometimes, someone makes an ordinary day feel a little more special just by being part of it."
+    message: "Some things are beautiful without even trying.\nAnd sometimes, someone makes an ordinary day feel a little more special just by being part of it."
   },
 
   tulip: {
     icon: "🌷",
     title: "A Little Reminder",
-    message:
-      "You don't have to have everything figured out.\nYou can take your time, make mistakes, rest when you need to, and begin again whenever you're ready."
+    message: "You don't have to have everything figured out.\nYou can take your time, make mistakes, rest when you need to, and begin again whenever you're ready."
   },
 
   sunflower: {
     icon: "🌻",
     title: "A Little Sunshine",
-    message:
-      "May the world be a little kinder to you today.\nAnd if today feels a little heavy, I hope something small finds its way to make you smile."
+    message: "May the world be a little kinder to you today.\nAnd if today feels a little heavy, I hope something small finds its way to make you smile."
   },
 
   lavender: {
     icon: "🪻",
     title: "For a Quiet Day",
-    message:
-      "You deserve moments when nothing is expected of you.\nNo pressure to explain, no need to pretend, just a little peace and room to breathe."
+    message: "You deserve moments when nothing is expected of you.\nNo pressure to explain, no need to pretend, just a little peace and room to breathe."
   },
 
   cherry: {
     icon: "🌸",
     title: "A Tiny Secret",
-    message:
-      "Some little things are worth keeping close.\nSo here's one for you: I hope you never forget that your existence can make someone's world brighter in ways you might not even notice."
+    message: "Some little things are worth keeping close.\nSo here's one for you: I hope you never forget that your existence can make someone's world brighter in ways you might not even notice."
+  },
+
+   forgetme: {
+    icon: "💠",
+    title: "Forget-Me-Not",
+    message: "Some connections don't need constant reminders to remain meaningful.\nEven in the quiet moments, even when life gets busy, some people leave little pieces of themselves in our days.\n\nThis flower is a tiny reminder that being remembered is its own kind of magic. And no matter how many days pass, I hope you never forget that you are someone worth remembering."
   }
+
 };
 
 const flowerMessage = document.getElementById("flowerMessage");
@@ -147,28 +160,17 @@ document.querySelectorAll(".flower").forEach((flower) => {
 
     if (!message) return;
 
-    if (flowerMessageIcon) {
-      flowerMessageIcon.textContent = message.icon;
-    }
+    flowerMessageIcon.textContent = message.icon;
+    flowerMessageTitle.textContent = message.title;
+    flowerMessageText.textContent = message.message;
 
-    if (flowerMessageTitle) {
-      flowerMessageTitle.textContent = message.title;
-    }
-
-    if (flowerMessageText) {
-      flowerMessageText.textContent = message.message;
-    }
-
-    if (flowerMessage) {
-      flowerMessage.hidden = false;
-
-      flowerMessage.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-      });
-    }
-
+    flowerMessage.hidden = false;
     playMagicChime("flower");
+
+    flowerMessage.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
   });
 });
 
@@ -178,7 +180,6 @@ if (closeFlowerMessage) {
     playMagicChime("close");
   });
 }
-
 
 /* THE LETTERS COTTAGE INTERACTIONS */
 
@@ -291,47 +292,44 @@ document.querySelectorAll(".letter-envelope").forEach((envelope) => {
 
     if (!letter) return;
 
-    if (letterGreeting) letterGreeting.textContent = letter.greeting;
-    if (letterHeading) letterHeading.textContent = letter.heading;
-    if (letterBody) letterBody.textContent = letter.body;
-    if (letterSignoff) letterSignoff.textContent = letter.signoff;
+    letterGreeting.textContent = letter.greeting;
+    letterHeading.textContent = letter.heading;
+    letterBody.textContent = letter.body;
+    letterSignoff.textContent = letter.signoff;
 
-    if (letterPaper) {
-      letterPaper.hidden = false;
+    letterPaper.hidden = false;
+    playMagicChime("letter");
 
-      // Restart the opening animation each time.
-      letterPaper.classList.remove("letter-opening");
-      void letterPaper.offsetWidth;
-      letterPaper.classList.add("letter-opening");
+    // Restart the opening animation each time
+    letterPaper.classList.remove("letter-opening");
+    void letterPaper.offsetWidth;
+    letterPaper.classList.add("letter-opening");
 
-      // Create floating sparkles around the letter.
-      const sparkleSymbols = ["✧", "✦", "⋆", "✧", "♡"];
+    // Create floating sparkles around the letter
+    const sparkleSymbols = ["✧", "✦", "⋆", "✧", "♡"];
 
-      for (let i = 0; i < 9; i++) {
-        const sparkle = document.createElement("span");
+    for (let i = 0; i < 9; i++) {
+      const sparkle = document.createElement("span");
 
-        sparkle.className = "magic-sparkle";
-        sparkle.textContent =
-          sparkleSymbols[Math.floor(Math.random() * sparkleSymbols.length)];
+      sparkle.className = "magic-sparkle";
+      sparkle.textContent =
+        sparkleSymbols[Math.floor(Math.random() * sparkleSymbols.length)];
 
-        sparkle.style.left = `${8 + Math.random() * 84}%`;
-        sparkle.style.top = `${15 + Math.random() * 70}%`;
-        sparkle.style.animationDelay = `${Math.random() * 0.35}s`;
+      sparkle.style.left = `${8 + Math.random() * 84}%`;
+      sparkle.style.top = `${15 + Math.random() * 70}%`;
+      sparkle.style.animationDelay = `${Math.random() * 0.35}s`;
 
-        letterPaper.appendChild(sparkle);
+      letterPaper.appendChild(sparkle);
 
-        sparkle.addEventListener("animationend", () => {
-          sparkle.remove();
-        });
-      }
-
-      letterPaper.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
+      sparkle.addEventListener("animationend", () => {
+        sparkle.remove();
       });
     }
 
-    playMagicChime("letter");
+    letterPaper.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
   });
 });
 
@@ -341,7 +339,7 @@ if (closeLetter) {
       letterPaper.hidden = true;
       letterPaper.classList.remove("letter-opening");
 
-      // Remove any sparkles left behind.
+      // Remove any sparkles left behind
       letterPaper.querySelectorAll(".magic-sparkle").forEach((sparkle) => {
         sparkle.remove();
       });
@@ -350,7 +348,6 @@ if (closeLetter) {
     playMagicChime("close");
   });
 }
-
 
 /* HER SECRET GARDEN: MAGICAL SOUND ENGINE */
 
@@ -361,7 +358,7 @@ const soundLabel = document.getElementById("soundLabel");
 let magicSoundsEnabled = false;
 let magicAudioContext = null;
 
-// Create the audio engine only when the visitor enables sound.
+// Create the audio engine only when the visitor enables sound
 function getMagicAudio() {
   const AudioContextClass =
     window.AudioContext || window.webkitAudioContext;
@@ -377,7 +374,7 @@ function getMagicAudio() {
   return magicAudioContext;
 }
 
-// Play a gentle, original chime using the browser's audio engine.
+// Play a gentle, original chime using the browser's audio engine
 function playMagicChime(kind = "letter") {
   if (!magicSoundsEnabled) return;
 
@@ -403,22 +400,16 @@ function playMagicChime(kind = "letter") {
     const volume = audio.createGain();
 
     oscillator.type = "sine";
-
     oscillator.frequency.setValueAtTime(
       frequency,
       startTime + index * 0.13
     );
 
-    volume.gain.setValueAtTime(
-      0.0001,
-      startTime + index * 0.13
-    );
-
+    volume.gain.setValueAtTime(0.0001, startTime + index * 0.13);
     volume.gain.exponentialRampToValueAtTime(
       0.08,
       startTime + index * 0.13 + 0.025
     );
-
     volume.gain.exponentialRampToValueAtTime(
       0.0001,
       startTime + index * 0.13 + 0.65
@@ -433,9 +424,7 @@ function playMagicChime(kind = "letter") {
 }
 
 function updateSoundButton() {
-  if (soundIcon) {
-    soundIcon.textContent = magicSoundsEnabled ? "🔔" : "🔇";
-  }
+  if (soundIcon) soundIcon.textContent = magicSoundsEnabled ? "🔔" : "🔇";
 
   if (soundLabel) {
     soundLabel.textContent = magicSoundsEnabled
@@ -444,10 +433,7 @@ function updateSoundButton() {
   }
 
   if (soundToggle) {
-    soundToggle.setAttribute(
-      "aria-pressed",
-      String(magicSoundsEnabled)
-    );
+    soundToggle.setAttribute("aria-pressed", String(magicSoundsEnabled));
   }
 }
 
@@ -461,7 +447,6 @@ if (soundToggle) {
       if (!audio) {
         magicSoundsEnabled = false;
         updateSoundButton();
-
         alert("Sorry, this browser does not support the magical sounds.");
         return;
       }
@@ -473,7 +458,6 @@ if (soundToggle) {
       } catch (error) {
         magicSoundsEnabled = false;
         updateSoundButton();
-
         alert("The sound could not start. Please try again.");
       }
     } else {
@@ -483,3 +467,116 @@ if (soundToggle) {
 }
 
 updateSoundButton();
+/* THE FIREFLY WISHES */
+
+const fireflyWishesMessages = [
+  {
+    title: "A Wish for Happiness",
+    message: "I hope life gives you more reasons to smile, even on the most ordinary days. May you find happiness in little things and never feel guilty for enjoying them. ♡"
+  },
+  {
+    title: "A Wish for Courage",
+    message: "May you always find the courage to choose yourself, speak your mind, and take the chances that make your heart feel alive. You are allowed to be brave and uncertain at the same time."
+  },
+  {
+    title: "A Wish for Peace",
+    message: "I hope you find a quiet corner of the world whenever everything becomes too loud. Somewhere you can breathe, collect your thoughts, and simply exist without having to explain yourself."
+  },
+  {
+    title: "A Wish for Adventure",
+    message: "May you never run out of things to discover, places to explore, stories to collect, and little adventures that remind you how wonderful it is to be alive."
+  },
+  {
+    title: "A Little Wish from Me",
+    message: "And for my own little wish... I hope the world is gentle with you. I hope you receive the same kindness you give, and that even when days get difficult, you never forget how much you deserve good things. ♡"
+  }
+];
+
+const fireflyMessage = document.getElementById("fireflyMessage");
+const fireflyMessageIcon = document.getElementById("fireflyMessageIcon");
+const fireflyMessageTitle = document.getElementById("fireflyMessageTitle");
+const fireflyMessageText = document.getElementById("fireflyMessageText");
+const closeFireflyMessage = document.getElementById("closeFireflyMessage");
+
+document.querySelectorAll(".firefly").forEach((firefly) => {
+  firefly.addEventListener("click", () => {
+    const wish = fireflyWishesMessages[Number(firefly.dataset.wish)];
+
+    if (!wish) return;
+
+    if (fireflyMessageIcon) {
+      fireflyMessageIcon.textContent = "✨";
+    }
+
+    if (fireflyMessageTitle) {
+      fireflyMessageTitle.textContent = wish.title;
+    }
+
+    if (fireflyMessageText) {
+      fireflyMessageText.textContent = wish.message;
+    }
+
+    if (fireflyMessage) {
+  fireflyMessage.hidden = false;
+
+  fireflyMessage.classList.remove("letter-opening");
+  void fireflyMessage.offsetWidth;
+  fireflyMessage.classList.add("letter-opening");
+}
+
+    playMagicChime("flower");
+  });
+});
+
+if (closeFireflyMessage) {
+  closeFireflyMessage.addEventListener("click", () => {
+    if (fireflyMessage) {
+      fireflyMessage.hidden = true;
+    }
+
+    playMagicChime("close");
+  });
+}
+
+/* =================================
+   HER SECRET GARDEN - OUTRO ACTIONS
+   ================================= */
+
+const leaveGardenButton = document.getElementById("leaveGarden");
+const gardenOutro = document.getElementById("gardenOutro");
+const gardenGoodnight = document.getElementById("gardenGoodnight");
+const stayInGardenButton = document.getElementById("stayInGarden");
+const closeGardenButton = document.getElementById("closeGarden");
+
+// Open the final goodbye scene
+if (leaveGardenButton) {
+  leaveGardenButton.addEventListener("click", () => {
+    hideDestinationScreens();
+
+    if (welcome) welcome.hidden = true;
+    if (gardenOutro) gardenOutro.hidden = false;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    playMagicChime("close");
+  });
+}
+
+// Return to the garden map
+if (stayInGardenButton) {
+  stayInGardenButton.addEventListener("click", () => {
+    if (gardenOutro) gardenOutro.hidden = true;
+    if (gardenGoodnight) gardenGoodnight.hidden = true;
+
+    showWelcome();
+  });
+}
+
+// End with a final glowing star
+if (closeGardenButton) {
+  closeGardenButton.addEventListener("click", () => {
+    if (gardenOutro) gardenOutro.hidden = true;
+    if (gardenGoodnight) gardenGoodnight.hidden = false;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}

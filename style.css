@@ -1343,8 +1343,997 @@ body {
     letter-spacing: 4px;
   }
 }
+/* Bigger gate */
+.gate-scene {
+  transform: scale(1.25);
+  transform-origin: center center;
+  margin: 35px auto 45px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Smooth zoom toward the gate */
+.gate-scene.zoom-in {
+  animation: gateZoomIn 2s ease-in-out forwards;
+}
+
+@keyframes gateZoomIn {
+  0% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(2.2);
+  }
+}
+
+/* Keep the gate centered while zooming */
+.gate {
+  transform-origin: center center;
+}
+
+/* Optional: fade the entrance text as the gate opens */
+.entrance.zooming .eyebrow,
+.entrance.zooming h1,
+.entrance.zooming .subtitle,
+.entrance.zooming .sparkles,
+.entrance.zooming .hint,
+.entrance.zooming #openGate {
+  animation: fadeAway 1s ease forwards;
+}
+
+@keyframes fadeAway {
+  to {
+    opacity: 0;
+  }
+}
+#entrance {
+  position: relative;
+  width: 100%;
+  min-height: min(760px, 100svh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* First screen: welcome message */
+.welcome-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  text-align: center;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.intro-sparkles {
+  margin-bottom: 28px;
+  color: var(--antique-gold);
+  font-size: 23px;
+  letter-spacing: 9px;
+  animation: introSparkle 2.5s ease-in-out infinite;
+}
+
+.intro-eyebrow {
+  margin: 0 0 18px;
+  color: var(--antique-gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.welcome-intro h1 {
+  margin: 0;
+  color: var(--old-parchment);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(34px, 8vw, 68px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 2px;
+  text-shadow: 0 0 22px #C7A45D55, 0 0 45px #56347780;
+  animation: introTitleGlow 3s ease-in-out infinite alternate;
+}
+
+.intro-subtitle {
+  margin: 22px 0 0;
+  color: var(--moonlit-lavender);
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+@keyframes introSparkle {
+  0%, 100% { opacity: .65; transform: translateY(0) scale(.96); }
+  50% { opacity: 1; transform: translateY(-7px) scale(1.06); }
+}
+
+@keyframes introTitleGlow {
+  from { text-shadow: 0 0 14px #C7A45D35, 0 0 28px #56347755; }
+  to { text-shadow: 0 0 24px #C7A45D80, 0 0 52px #563477A0; }
+}
+
+/* Gate content is held back until the welcome screen fades. */
+.gate-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px) scale(.92);
+}
+
+#entrance.intro-finished .welcome-intro {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#entrance.intro-finished .gate-content {
+  visibility: visible;
+  animation: gateReveal 1.15s cubic-bezier(.18,.82,.25,1) forwards;
+}
+
+@keyframes gateReveal {
+  0% { opacity: 0; transform: translateY(45px) scale(.78); }
+  72% { opacity: 1; transform: translateY(-5px) scale(1.035); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Make the gate more prominent without scaling its surrounding text. */
+.gate-scene {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: 28px 0 38px;
+  transform: scale(1.28);
+  transform-origin: center center;
+  transition: filter .5s ease;
+}
+
+.gate {
+  transform-origin: center bottom;
+}
+
+/* Camera moves through the gate at the same time the doors swing open. */
+.gate-scene.zoom-through {
+  animation: cameraThroughGate 1.9s cubic-bezier(.62,0,.34,1) forwards;
+  will-change: transform;
+}
+
+@keyframes cameraThroughGate {
+  0% { transform: scale(1.28) translateY(0); }
+  35% { transform: scale(1.85) translateY(2px); }
+  100% { transform: scale(3.65) translateY(12px); }
+}
+
+#entrance.gate-zooming .gate-content > :not(.gate-scene) {
+  animation: entranceWordsFade .55s ease forwards;
+}
+
+#entrance.gate-zooming .gate-scene {
+  filter: drop-shadow(0 0 22px #C7A45D80);
+}
+
+@keyframes entranceWordsFade {
+  to { opacity: 0; }
+}
+
+/* Keep the original door rotation, with a slightly more cinematic swing. */
+.gate-door {
+  transition: transform 1.35s cubic-bezier(.2,.75,.2,1);
+  backface-visibility: hidden;
+}
+
+.gate.open .left-door {
+  transform: perspective(650px) rotateY(-78deg);
+}
+
+.gate.open .right-door {
+  transform: perspective(650px) rotateY(78deg);
+}
+
+@media (max-width: 480px) {
+  #entrance { min-height: 85svh; }
+  .gate-scene { transform: scale(1.12); margin: 24px 0 34px; }
+  @keyframes cameraThroughGate {
+    0% { transform: scale(1.12) translateY(0); }
+    35% { transform: scale(1.7) translateY(2px); }
+    100% { transform: scale(3.15) translateY(10px); }
+  }
+  .intro-eyebrow { letter-spacing: 2.5px; }
+  .intro-subtitle { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-intro, .gate-content, .gate-scene, .gate-door,
+  .intro-sparkles, .welcome-intro h1 {
+    animation: none !important;
+    transition: none !important;
+  }
+  #entrance.intro-finished .gate-content { opacity: 1; transform: none; }
+  #entrance.intro-finished .welcome-intro { display: none; }
+}
+
+/* =================================
+   HER SECRET GARDEN - BIGGER GATE
+   ================================= */
+
+/* Make the entrance gate larger */
+.gate-scene {
+  transform: scale(1.45);
+  transform-origin: center center;
+  margin: 45px auto 55px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Keep the entrance contained while zooming */
+#entrance {
+  overflow: hidden;
+  position: relative;
+}
+
+/* Zoom forward through the open gate */
+.gate-scene.zoom-through {
+  animation: gateZoomThrough 2.4s cubic-bezier(0.45, 0, 0.85, 0.35) forwards;
+  transform-origin: center center;
+  z-index: 20;
+}
+
+@keyframes gateZoomThrough {
+  0% {
+    transform: scale(1.45);
+    opacity: 1;
+  }
+
+  35% {
+    transform: scale(2.5);
+    opacity: 1;
+  }
+
+  70% {
+    transform: scale(4.5);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(7);
+    opacity: 1;
+  }
+}
+
+/* Fade away the remaining entrance text and button */
+#entrance.gate-zooming .gate-content > *:not(.gate-scene) {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+/* Keep the entrance hidden outside the screen during zoom */
+#entrance.gate-zooming {
+  overflow: hidden;
+}
+
+/* Slightly adjust the gate on smaller screens */
+@media (max-width: 600px) {
+  .gate-scene {
+    transform: scale(1.15);
+    margin: 35px auto 45px;
+  }
+
+  .gate-scene.zoom-through {
+    animation-name: gateZoomThroughMobile;
+  }
+
+  @keyframes gateZoomThroughMobile {
+    0% {
+      transform: scale(1.15);
+      opacity: 1;
+    }
+
+    40% {
+      transform: scale(2.5);
+      opacity: 1;
+    }
+
+    75% {
+      transform: scale(4.5);
+      opacity: 1;
+    }
+
+    100% {
+      transform: scale(7);
+      opacity: 1;
+    }
+  }
+}
+
+/* =================================
+   HER SECRET GARDEN - FINAL OUTRO
+   ================================= */
+
+.garden-outro {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  text-align: center;
+  color: #f4e5f2;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(119, 83, 151, 0.35), transparent 55%),
+    linear-gradient(160deg, #171329, #29203d 55%, #17251f);
+  animation: outroFadeIn 1.5s ease both;
+}
+
+.garden-outro[hidden],
+.garden-goodnight[hidden] {
+  display: none;
+}
+
+.outro-content {
+  width: min(100%, 620px);
+  margin: auto;
+  animation: outroContentIn 1.8s ease both;
+}
+
+.outro-stars {
+  position: absolute;
+  top: 9%;
+  left: 0;
+  width: 100%;
+  color: #f4c9e8;
+  font-size: 1.5rem;
+  letter-spacing: 1rem;
+  animation: outroTwinkle 3s ease-in-out infinite alternate;
+}
+
+.outro-eyebrow {
+  color: #d8b7e7;
+  font-size: 0.8rem;
+  letter-spacing: 0.25rem;
+  text-transform: uppercase;
+}
+
+.outro-content h1 {
+  margin: 15px 0 5px;
+  color: #f8d9ed;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.2rem, 7vw, 3.7rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.outro-moon {
+  margin: 18px auto;
+  color: #f5d6a4;
+  font-size: 4rem;
+  text-shadow: 0 0 25px rgba(245, 214, 164, 0.55);
+  animation: moonFloat 4s ease-in-out infinite;
+}
+
+.outro-content p {
+  max-width: 540px;
+  margin: 17px auto;
+  color: #e6d9ed;
+  font-family: "Lora", serif;
+  font-size: 0.96rem;
+  line-height: 1.9;
+}
+
+.outro-content .outro-message {
+  color: #f8d9ed;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.45rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.outro-content .outro-signoff {
+  margin-top: 28px;
+  color: #f5c9e2;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.6rem;
+  font-style: italic;
+}
+
+.outro-content .outro-small {
+  color: #bdaacb;
+  font-size: 0.75rem;
+  letter-spacing: 0.04rem;
+}
+
+.outro-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.outro-actions button,
+.leave-garden-wrap button {
+  padding: 12px 20px;
+  border: 1px solid rgba(235, 199, 230, 0.55);
+  border-radius: 30px;
+  background: rgba(77, 57, 102, 0.65);
+  color: #fff0fa;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.outro-actions button:hover,
+.leave-garden-wrap button:hover {
+  transform: translateY(-3px);
+  background: rgba(119, 83, 151, 0.85);
+}
+
+.leave-garden-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 35px auto 15px;
+}
+
+.garden-goodnight {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 25px;
+  background: #100d1c;
+  color: #d9c8e8;
+  text-align: center;
+  animation: goodnightFadeIn 2s ease both;
+}
+
+.goodnight-star {
+  color: #f5d6a4;
+  font-size: 3rem;
+  text-shadow: 0 0 30px #d9b7ef;
+  animation: finalStar 2.5s ease-in-out infinite;
+}
+
+.garden-goodnight p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+@keyframes outroFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes outroContentIn {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes outroTwinkle {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+@keyframes moonFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes goodnightFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes finalStar {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@media (max-width: 600px) {
+  .garden-outro {
+    padding: 45px 20px 30px;
+  }
+
+  .outro-content p {
+    font-size: 0.88rem;
+  }
+
+  .outro-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* FORGET-ME-NOT FLOWER */
+.forget-me-not-art {
+  color: #8bbce9;
+  font-size: 2.8rem;
+  text-shadow:
+    0 0 8px rgba(139, 188, 233, 0.55),
+    0 0 18px rgba(139, 188, 233, 0.3);
+  display: inline-block;
+  animation: forgetMeNotFloat 3s ease-in-out infinite;
+}
+
+@keyframes forgetMeNotFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(5deg);
+  }
+}
+/* CENTER AND ENLARGE FLOWER MESSAGES */
+.flower-message {
+  width: min(90%, 650px);
+  min-height: 250px;
+  margin: 35px auto;
+  padding: 35px 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.flower-message .message-flower {
+  font-size: 3.5rem;
+  margin-bottom: 12px;
+}
+
+.flower-message .message-title {
+  font-size: 1.8rem;
+  margin-bottom: 18px;
+}
+
+.flower-message .message-text {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  max-width: 540px;
+  white-space: pre-line;
+}
 
 
+/* =================================
+   FOREGROUND FLOWER MESSAGES
+   ================================= */
 
+.flower-message {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 10001;
 
+  width: min(90vw, 680px);
+  max-height: 82vh;
+  overflow-y: auto;
 
+  margin: 0;
+  padding: 40px 45px;
+  box-sizing: border-box;
+
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid #C7A45D;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at top, #563477, transparent 75%),
+    linear-gradient(145deg, #21152E, #101B35);
+
+  box-shadow:
+    0 0 0 100vmax rgba(9, 7, 18, 0.72),
+    0 0 45px #C7A45D35;
+
+  transform: translate(-50%, -50%);
+  animation: messageModalReveal 0.45s ease both;
+}
+
+.flower-message[hidden] {
+  display: none !important;
+}
+
+.message-flower {
+  font-size: 4rem;
+  margin-bottom: 12px;
+}
+
+.message-title {
+  font-size: 2rem;
+  margin: 10px 0 20px;
+}
+
+.message-text {
+  max-width: 550px;
+  font-size: 1.15rem;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.close-flower {
+  margin-top: 25px;
+}
+
+/* =================================
+   FOREGROUND LETTERS
+   ================================= */
+
+.letter-paper {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 10001;
+
+  width: min(90vw, 760px);
+  max-height: 85vh;
+  overflow-y: auto;
+
+  margin: 0;
+  padding: 38px 45px;
+  box-sizing: border-box;
+
+  box-shadow:
+    0 0 0 100vmax rgba(9, 7, 18, 0.72),
+    0 15px 45px #00000070;
+
+  transform: translate(-50%, -50%);
+  animation: letterModalReveal 0.6s ease both;
+}
+
+.letter-paper[hidden] {
+  display: none !important;
+}
+
+.letter-paper.letter-opening {
+  animation: letterModalReveal 0.6s ease both;
+}
+
+@keyframes messageModalReveal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes letterModalReveal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 600px) {
+  .flower-message {
+    width: 92vw;
+    max-height: 80vh;
+    padding: 30px 22px;
+  }
+
+  .message-flower {
+    font-size: 3.3rem;
+  }
+
+  .message-title {
+    font-size: 1.65rem;
+  }
+
+  .message-text {
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .letter-paper {
+    width: 92vw;
+    max-height: 82vh;
+    padding: 28px 22px;
+  }
+
+  .letter-paper h3 {
+    font-size: 26px;
+  }
+
+  .letter-body {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+}
+/* =================================
+   THE FIREFLY WISHES
+   ================================= */
+
+.firefly-wishes {
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 35px 18px 55px;
+}
+
+.firefly-eyebrow {
+  color: #C7A45D;
+  letter-spacing: 3px;
+  margin-top: 25px;
+}
+
+.firefly-intro {
+  max-width: 550px;
+  margin: 15px auto 35px;
+  line-height: 1.9;
+}
+
+.firefly-jar {
+  position: relative;
+  width: 260px;
+  height: 330px;
+  margin: 20px auto 45px;
+}
+
+.jar-lid {
+  position: absolute;
+  top: 12px;
+  left: 88px;
+  width: 84px;
+  height: 22px;
+  border: 2px solid #C7A45D;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #C7A45D, #75552F);
+  z-index: 3;
+}
+
+.jar-neck {
+  position: absolute;
+  top: 32px;
+  left: 91px;
+  width: 78px;
+  height: 42px;
+  border-left: 3px solid #C7A45D;
+  border-right: 3px solid #C7A45D;
+  background: #A8B7C526;
+}
+
+.jar-body {
+  position: absolute;
+  top: 65px;
+  left: 30px;
+  width: 200px;
+  height: 220px;
+  border: 3px solid #A8C6D5A0;
+  border-radius: 35px 35px 55px 55px;
+  background: linear-gradient(145deg, #A8C6D51A, #A8C6D538);
+  box-shadow:
+    inset 0 0 25px #A8C6D52B,
+    0 0 35px #A8C6D526;
+}
+
+.jar-glow {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  top: 45px;
+  left: 42px;
+  border-radius: 50%;
+  background: #EBD98B20;
+  box-shadow: 0 0 45px 20px #EBD98B25;
+}
+
+.jar-heart {
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  right: 0;
+  color: #E8C8D8;
+  font-size: 30px;
+  text-shadow: 0 0 15px #E8C8D8;
+}
+
+.firefly-lights {
+  position: absolute;
+  inset: 65px 30px 45px;
+  z-index: 4;
+}
+
+.firefly {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  color: #F8E9A6;
+  font-size: 30px;
+  cursor: pointer;
+  text-shadow: 0 0 8px #F8E9A6, 0 0 22px #F8E9A6;
+  animation: fireflyFloat 2.5s ease-in-out infinite;
+}
+
+.firefly:nth-child(1) { top: 20%; left: 20%; }
+.firefly:nth-child(2) { top: 48%; left: 65%; animation-delay: .5s; }
+.firefly:nth-child(3) { top: 70%; left: 28%; animation-delay: 1s; }
+.firefly:nth-child(4) { top: 12%; left: 70%; animation-delay: .8s; }
+.firefly:nth-child(5) { top: 78%; left: 72%; animation-delay: 1.3s; }
+
+.firefly:hover {
+  transform: scale(1.4);
+  filter: brightness(1.5);
+}
+
+@keyframes fireflyFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: .65;
+  }
+  50% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+
+.jar-caption {
+  position: absolute;
+  top: 295px;
+  left: 0;
+  right: 0;
+  color: #C7A45D;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.firefly-message {
+  width: min(90%, 580px);
+  margin: 25px auto;
+  padding: 30px;
+  box-sizing: border-box;
+  text-align: center;
+  border: 1px solid #C7A45D;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #563477, #21152E);
+  box-shadow: 0 0 30px #C7A45D30;
+  animation: appear .4s ease both;
+}
+
+.firefly-message[hidden] {
+  display: none !important;
+}
+
+.firefly-message-icon {
+  font-size: 38px;
+}
+
+.firefly-message h3 {
+  color: #EBD9A5;
+  margin: 15px 0;
+}
+
+.firefly-message p {
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+#closeFireflyMessage {
+  margin-top: 18px;
+}
+
+.firefly-footnote {
+  font-size: 13px;
+  opacity: .8;
+  margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+  .firefly-jar {
+    transform: scale(.9);
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+
+  .firefly-message {
+    padding: 25px 20px;
+  }
+}
+/* FIREFLY WISH: CENTERED POP-UP */
+
+#fireflyMessage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+
+  width: min(90%, 580px);
+  max-height: 85vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+
+  margin: 0;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+#fireflyMessage h3,
+#fireflyMessage p,
+#fireflyMessage .letter-body,
+#fireflyMessage .letter-decoration,
+#fireflyMessage .paper-decoration {
+  color: #FFFFFF;
+}
+
+#fireflyMessage[hidden] {
+  display: none !important;
+}
+/* THE SOUNDTRACK */
+
+.soundtrack {
+  text-align: center;
+  padding: 35px 18px 55px;
+}
+
+.soundtrack-eyebrow {
+  color: #C7A45D;
+  letter-spacing: 3px;
+  margin-top: 25px;
+}
+
+.soundtrack-intro {
+  max-width: 550px;
+  margin: 15px auto 35px;
+  line-height: 1.9;
+}
+
+.soundtrack-player {
+  width: min(90%, 500px);
+  margin: 30px auto;
+  padding: 25px;
+  box-sizing: border-box;
+  border: 1px solid #C7A45D;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #563477, #21152E);
+}
+
+.soundtrack-player .music-label,
+.soundtrack-player .music-note,
+.soundtrack-controls p {
+  color: #FFFFFF;
+}
+
+.soundtrack-controls {
+  margin: 35px auto 0;
+}
+
+.soundtrack-controls .sound-toggle {
+  position: static;
+  margin: 15px auto;
+}

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,16 +19,26 @@
 
     <!-- ENTRANCE GATE -->
     <section id="entrance" class="entrance">
-      <div class="sparkles" aria-hidden="true">✧ · ˚ ✿ ˚ · ✧</div>
+      <!-- Opening welcome introduction -->
+      <div class="welcome-intro" id="welcomeIntro">
+        <div class="intro-sparkles" aria-hidden="true">✧ · ˚ ✿ ˚ · ✧</div>
+        <p class="intro-eyebrow">A little world, made with love</p>
+        <h1>WELCOME TO YOUR<br>GARDEN OF LOVE</h1>
+        <p class="intro-subtitle">A magical little place awaits you...</p>
+      </div>
 
-      <p class="eyebrow">A little world, just for you</p>
-      <h1>Her Secret Garden</h1>
-      <p class="subtitle">
-        Somewhere between dreams and magic,<br>
-        there's a garden waiting for you.
-      </p>
+      <!-- Existing gate and entrance content -->
+      <div class="gate-content" id="gateContent" aria-hidden="true">
+        <div class="sparkles" aria-hidden="true">✧ · ˚ ✿ ˚ · ✧</div>
 
-      <div class="gate-scene">
+        <p class="eyebrow">A little world, just for you</p>
+        <h1>Her Secret Garden</h1>
+        <p class="subtitle">
+          Somewhere between dreams and magic,<br>
+          there's a garden waiting for you.
+        </p>
+
+        <div class="gate-scene">
         <div class="vine vine-left">🌿</div>
         <div class="gate">
           <div class="arch"></div>
@@ -45,10 +54,11 @@
           <span class="rose rose-three">🌷</span>
         </div>
         <div class="vine vine-right">🌿</div>
-      </div>
+        </div>
 
-      <button id="openGate" type="button">Open the gate ✨</button>
-      <p class="hint">Take your time. This little world is yours to explore.</p>
+        <button id="openGate" type="button">Open the gate ✨</button>
+        <p class="hint">Take your time. This little world is yours to explore.</p>
+      </div>
     </section>
 
     <!-- MAGICAL LOADING SCREEN -->
@@ -78,15 +88,119 @@
           <span class="destination-description">Little blooms, little messages</span>
         </button>
 
+        <button class="destination-card" data-destination="fireflyWishes" type="button">
+          <span class="destination-icon">🪄</span>
+          <span class="destination-title">The Firefly Wishes</span>
+          <span class="destination-description">Little lights, little wishes</span>
+       </button>
+
         <button class="destination-card" data-destination="lettersCottage">
           <span class="destination-icon">💌</span>
           <span class="destination-title">The Letters Cottage</span>
           <span class="destination-description">Sealed letters waiting for you</span>
         </button>
 
+        <button class="destination-card" data-destination="soundtrack" type="button">
+          <span class="destination-icon">🎵</span>
+          <span class="destination-title">The Soundtrack</span>
+          <span class="destination-description">A little melody for your garden</span>
+       </button>
+        </section>
+
+      <!-- FINAL OUTRO SCREEN -->
+      <!-- FIREFLY WISHES: ITS OWN SCREEN -->
+<section class="firefly-wishes destination-screen" id="fireflyWishes" hidden>
+
+  <button class="back-to-garden" type="button">← Back to Garden</button>
+
+  <p class="firefly-eyebrow">✧ A little light in the dark ✧</p>
+  <h2>The Firefly Wishes</h2>
+
+  <p class="firefly-intro">
+    Some wishes are too lovely to keep hidden.
+    Catch a little firefly and see what it has to tell you. ♡
+  </p>
+
+  <div class="firefly-jar">
+    <div class="jar-lid"></div>
+
+    <div class="firefly-lights">
+      <button class="firefly" data-wish="0" type="button" aria-label="Catch the first firefly">✦</button>
+      <button class="firefly" data-wish="1" type="button" aria-label="Catch the second firefly">✧</button>
+      <button class="firefly" data-wish="2" type="button" aria-label="Catch the third firefly">✦</button>
+      <button class="firefly" data-wish="3" type="button" aria-label="Catch the fourth firefly">✧</button>
+      <button class="firefly" data-wish="4" type="button" aria-label="Catch the fifth firefly">✦</button>
+    </div>
+
+    <div class="jar-neck"></div>
+    <div class="jar-body">
+      <span class="jar-glow"></span>
+      <span class="jar-heart">♡</span>
+    </div>
+    <p class="jar-caption">A jar full of little wishes</p>
+  </div>
+
+  <div id="fireflyMessage" class="letter-paper firefly-message" hidden aria-live="polite">
+  <div class="paper-decoration">✧ ───── ♡ ───── ✧</div>
+  <span id="fireflyMessageIcon" class="letter-decoration">✨</span>
+  <h3 id="fireflyMessageTitle"></h3>
+  <div id="fireflyMessageText" class="letter-body"></div>
+  <div class="paper-decoration">☾ ✦ ❀ ✦ ☽</div>
+  <button id="closeFireflyMessage" class="close-letter" type="button">
+    Fold this wish away ♡
+  </button>
+  </div>
+
+  <p class="firefly-footnote">
+    There are no wrong wishes here. Just little reminders to keep. ♡
+  </p>
+
+</section>
+<!-- THE SOUNDTRACK: ITS OWN SCREEN -->
+<section class="soundtrack destination-screen" id="soundtrack" hidden>
+
+  <button class="back-to-garden" type="button">← Back to Garden</button>
+
+  <p class="soundtrack-eyebrow">✧ A melody just for you ✧</p>
+  <h2>Our Little Soundtrack ♡</h2>
+
+  <p class="soundtrack-intro">
+    Some songs hold little pieces of memories.
+    Here's one I'd like you to keep. ♡
+  </p>
+
+  <div class="soundtrack-player">
+    <p class="music-label">✧ A song for you ✧</p>
+
+    <iframe
+      class="spotify-player"
+      src="https://open.spotify.com/embed/track/5pek4R29HVwMaWgzpV64f3?utm_source=generator&theme=0"
+      title="Aphrodite by The Ridleys on Spotify"
+      width="100%"
+      height="152"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+
+    <p class="music-note">Best enjoyed with headphones ♡</p>
+  </div>
+
+  <div class="soundtrack-controls">
+    <p>✧ A little magic for the journey ✧</p>
+
+    <button id="soundToggle" class="sound-toggle"
+            type="button" aria-pressed="false">
+      <span id="soundIcon">🔇</span>
+      <span id="soundLabel">Magic Sounds: OFF</span>
+    </button>
+  </div>
+
+</section>
+
       </div>
 
-      <!-- EXISTING MAP DETAILS -->
+            <!-- EXISTING MAP DETAILS -->
       <p class="map-hint">✧ Or discover a secret along the way ✧</p>
 
       <div id="placeDetails" class="place-details" hidden aria-live="polite">
@@ -96,6 +210,15 @@
         <p id="detailText"></p>
         <p id="detailSecret" class="detail-secret"></p>
       </div>
+
+      <!-- LEAVE THE GARDEN BUTTON -->
+      <div class="leave-garden-wrap">
+        <button id="leaveGarden" type="button">
+          Leave the Garden 🌙
+        </button>
+      </div>
+
+    </section>
     </section>
 
     <!-- FLOWER MEADOW: ITS OWN SCREEN -->
@@ -134,6 +257,13 @@
           <span class="flower-art">🌸</span>
           <span class="flower-label">The Blossom</span>
         </button>
+
+         <button class="flower" data-flower="forgetme" type="button" aria-label="Forget-me-not flower">
+           <span class="flower-icon">💠</span>
+           <span class="flower-name">Forget-Me-Not</span>
+        </button>
+
+
       </div>
 
       <div id="flowerMessage" class="flower-message" hidden aria-live="polite">
@@ -208,29 +338,56 @@
       </article>
     </section>
 
-  </main>
+<!-- FINAL OUTRO SCREEN -->
+<section id="gardenOutro" class="garden-outro" hidden>
+  <div class="outro-stars" aria-hidden="true">✧ · ˚ ✦ ˚ · ✧</div>
 
-  <!-- MUSIC PLAYER -->
-  <section class="garden-music" id="gardenMusic">
-    <p class="music-label">✧ A song for you ✧</p>
-    <h2>Our Little Soundtrack ♡</h2>
-    <p class="music-description">
-      A little melody to accompany your visit to the garden.
+  <div class="outro-content">
+    <p class="outro-eyebrow">A little goodbye, for now</p>
+
+    <h1>Until the Garden Blooms Again</h1>
+
+    <div class="outro-moon" aria-hidden="true">☾</div>
+
+    <p class="outro-message">
+      Every little world has its ending, but not every goodbye has to feel like one.
     </p>
 
-    <iframe
-      class="spotify-player"
-      src="https://open.spotify.com/embed/track/5pek4R29HVwMaWgzpV64f3?utm_source=generator&theme=0"
-      title="Aphrodite by The Ridleys on Spotify"
-      width="100%"
-      height="152"
-      frameborder="0"
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-      loading="lazy">
-    </iframe>
+    <p>
+      Thank you for wandering through this little garden.
+      I hope you found a little comfort, a little magic, and perhaps a reason to smile along the way.
+    </p>
 
-    <p class="music-note">Best enjoyed with headphones ♡</p>
-  </section>
+    <p>
+      The flowers will keep blooming, the stars will keep shining,
+      and this little place will always be here whenever you feel like visiting again.
+    </p>
+
+    <p class="outro-signoff">Until next time, my little star. ♡</p>
+
+    <p class="outro-small">
+      The garden is never really gone. It's only waiting for you.
+    </p>
+
+    <div class="outro-actions">
+      <button id="stayInGarden" type="button">
+        Stay a Little Longer ✨
+      </button>
+
+      <button id="closeGarden" type="button">
+        Close the Garden 🌙
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL FADE SCREEN -->
+<section id="gardenGoodnight" class="garden-goodnight" hidden>
+  <div class="goodnight-star">✦</div>
+  <p>Somewhere, a little garden is waiting for you.</p>
+</section>
+
+  </main>
 
   <script src="script.js"></script>
 </body>
