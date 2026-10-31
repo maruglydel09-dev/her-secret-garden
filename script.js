@@ -21,6 +21,7 @@ function hideDestinationScreens() {
   if (fireflyWishes) fireflyWishes.hidden = true;
   if (soundtrack) soundtrack.hidden = true;
   if (birthdayRoom) birthdayRoom.hidden = true;
+  if (solacewoodRoom) solacewoodRoom.hidden = true;
 }
 
 function showWelcome() {
@@ -86,10 +87,13 @@ else if (destination === "birthdaySurprise" && birthdayRoom) {
   birthdayRoom.hidden = false;
   checkBirthdayAccess();
 }
-
+else if (destination === "solacewood" && solacewoodRoom) {
+  solacewoodRoom.hidden = false;
+}
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
+
 
 // Back buttons return to the welcome screen without reopening the gate.
 document.querySelectorAll(".back-to-garden").forEach((button) => {
@@ -498,7 +502,7 @@ const fireflyWishesMessages = [
   }
 ];
 
-const fireflyMessage = document.getElementById("fireflyMessage");
+const fireflyMessage = document.getElementById("solacewoodFireflyMessage");
 const fireflyMessageIcon = document.getElementById("fireflyMessageIcon");
 const fireflyMessageTitle = document.getElementById("fireflyMessageTitle");
 const fireflyMessageText = document.getElementById("fireflyMessageText");
@@ -592,6 +596,7 @@ if (closeGardenButton) {
    ================================= */
 
 const birthdayRoom = document.getElementById("birthdaySurprise");
+const solacewoodRoom = document.getElementById("solacewood");
 const birthdayLocked = document.getElementById("birthdayLocked");
 const birthdayUnlocked = document.getElementById("birthdayUnlocked");
 const birthdayCardDescription = document.getElementById("birthdayCardDescription");
@@ -604,6 +609,15 @@ const birthdaySeconds = document.getElementById("birthdaySeconds");
 const blowCandlesButton = document.getElementById("blowCandlesButton");
 const cakeCandles = document.getElementById("cakeCandles");
 const birthdayLetter = document.getElementById("birthdayLetter");
+const closeBirthdayLetter = document.querySelector(
+  '[data-close-target="birthdayLetter"]'
+);
+
+if (closeBirthdayLetter && birthdayLetter) {
+  closeBirthdayLetter.addEventListener("click", () => {
+    birthdayLetter.hidden = true;
+  });
+}
 const birthdayFinalMessage = document.getElementById("birthdayFinalMessage");
 const birthdayCakeHint = document.getElementById("birthdayCakeHint");
 const birthdayConfetti = document.getElementById("birthdayConfetti");
@@ -694,8 +708,11 @@ function updateBirthdayCountdown() {
   if (birthdaySeconds) birthdaySeconds.textContent = String(seconds).padStart(2, "0");
 }
 
+
 function checkBirthdayAccess() {
-  if (getPhilippineTime() >= birthdayTarget.getTime()) {
+  const PREVIEW_BIRTHDAY = false; // TEMPORARY PREVIEW
+
+  if (PREVIEW_BIRTHDAY || getPhilippineTime() >= birthdayTarget.getTime()) {
     unlockBirthdayRoom();
   } else {
     if (birthdayLocked) birthdayLocked.hidden = false;
@@ -729,6 +746,119 @@ if (blowCandlesButton) {
     playMagicChime("flower");
 
     birthdayLetter?.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  });
+}
+// BIRTHDAY WISH JAR
+const openWishJar = document.getElementById("openWishJar");
+const birthdayWishNote = document.getElementById("birthdayWishNote");
+const birthdayWishText = document.getElementById("birthdayWishText");
+const closeWishNote = document.querySelector(
+  '[data-close-target="birthdayWishNote"]'
+);
+
+if (closeWishNote && birthdayWishNote) {
+  closeWishNote.addEventListener("click", () => {
+    birthdayWishNote.hidden = true;
+  });
+}
+
+const birthdayWishes = [
+  "May you always find little reasons to smile, even on the most ordinary days. ♡",
+  "May life surprise you with beautiful things you never knew you needed. ✨",
+  "May you have the courage to chase the things that make your heart happy.",
+  "May the people around you remind you that you are appreciated and loved.",
+  "May your days be filled with laughter, peaceful moments, and unexpected adventures.",
+  "May you never feel like you have to shrink yourself to fit into someone else's world.",
+  "May every little dream you keep close to your heart find its way to you.",
+  "And may you always have someone willing to bother you just enough. HAHAHA. ♡"
+];
+
+let lastBirthdayWishIndex = -1;
+
+if (openWishJar && birthdayWishNote && birthdayWishText) {
+  openWishJar.addEventListener("click", () => {
+    let nextWishIndex;
+
+    do {
+      nextWishIndex = Math.floor(Math.random() * birthdayWishes.length);
+    } while (
+      birthdayWishes.length > 1 &&
+      nextWishIndex === lastBirthdayWishIndex
+    );
+
+    lastBirthdayWishIndex = nextWishIndex;
+
+    birthdayWishText.textContent = birthdayWishes[nextWishIndex];
+    birthdayWishNote.hidden = false;
+
+    playMagicChime("flower");
+
+    birthdayWishNote.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  });
+}
+// PERSONAL BIRTHDAY CONSTELLATION
+const birthdayConstellation = document.getElementById("birthdayConstellation");
+const constellationMessage = document.getElementById("constellationMessage");
+const constellationMessageText = document.getElementById("constellationMessageText");
+const closeConstellationMessage = document.querySelector(
+  '[data-close-target="constellationMessage"]'
+);
+
+if (closeConstellationMessage && constellationMessage) {
+  closeConstellationMessage.addEventListener("click", () => {
+    constellationMessage.hidden = true;
+  });
+}
+
+if (birthdayConstellation && constellationMessage && constellationMessageText) {
+  const constellationStars = birthdayConstellation.querySelectorAll(".constellation-star");
+
+  constellationStars.forEach((star) => {
+    star.addEventListener("click", () => {
+      constellationMessageText.textContent = star.dataset.message;
+      constellationMessage.hidden = false;
+
+      playMagicChime("flower");
+
+      constellationMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    });
+  });
+}
+// MYSTERY BIRTHDAY GIFT
+const openMysteryGift = document.getElementById("openMysteryGift");
+const mysteryGiftMessage = document.getElementById("mysteryGiftMessage");
+const mysteryGiftMessageText = document.getElementById("mysteryGiftMessageText");
+const closeMysteryGift = document.querySelector(
+  '[data-close-target="mysteryGiftMessage"]'
+);
+
+if (closeMysteryGift && mysteryGiftMessage) {
+  closeMysteryGift.addEventListener("click", () => {
+    mysteryGiftMessage.hidden = true;
+  });
+}
+
+if (openMysteryGift && mysteryGiftMessage && mysteryGiftMessageText) {
+  openMysteryGift.addEventListener("click", () => {
+    const giftMessage = `I hope you never feel the need to make yourself smaller just to fit into a world that doesn't always understand you. Keep exploring, questioning, dreaming, and being wonderfully yourself. You have your own way of seeing the world, and that's something worth celebrating. And even if I remain your resident rage baiter, I'll always be cheering for you and all the little adventures ahead. HAHAHA. ♡`;
+
+    mysteryGiftMessageText.textContent = giftMessage;
+    mysteryGiftMessage.hidden = false;
+    openMysteryGift.classList.add("is-open");
+    openMysteryGift.disabled = true;
+
+    playMagicChime("flower");
+
+    mysteryGiftMessage.scrollIntoView({
       behavior: "smooth",
       block: "center"
     });
@@ -813,3 +943,356 @@ updateBirthdayCountdown();
 window.setInterval(() => {
   updateBirthdayCountdown();
 }, 1000);
+// THE SOLACEWOOD - MAGICAL AMBIENT SOUND
+
+const solacewoodSoundToggle = document.getElementById("solacewoodSoundToggle");
+
+let solacewoodAudioContext = null;
+let solacewoodMasterGain = null;
+let solacewoodOscillators = [];
+let solacewoodChimeInterval = null;
+let solacewoodSoundOn = false;
+
+function playSolacewoodChime() {
+  if (!solacewoodAudioContext || !solacewoodMasterGain) return;
+
+  const frequencies = [659.25, 783.99, 987.77, 1174.66];
+  const frequency = frequencies[
+    Math.floor(Math.random() * frequencies.length)
+  ];
+
+  const chime = solacewoodAudioContext.createOscillator();
+  const chimeGain = solacewoodAudioContext.createGain();
+
+  chime.type = "sine";
+  chime.frequency.value = frequency;
+
+  const now = solacewoodAudioContext.currentTime;
+
+  chimeGain.gain.setValueAtTime(0, now);
+  chimeGain.gain.linearRampToValueAtTime(0.035, now + 0.15);
+  chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 3);
+
+  chime.connect(chimeGain);
+  chimeGain.connect(solacewoodMasterGain);
+
+  chime.start(now);
+  chime.stop(now + 3.1);
+}
+
+async function startSolacewoodSound() {
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) return;
+
+  if (!solacewoodAudioContext) {
+    solacewoodAudioContext = new AudioContextClass();
+
+    solacewoodMasterGain = solacewoodAudioContext.createGain();
+    solacewoodMasterGain.gain.value = 0.045;
+    solacewoodMasterGain.connect(solacewoodAudioContext.destination);
+
+    const ambientNotes = [130.81, 164.81, 196.00];
+
+    ambientNotes.forEach((frequency, index) => {
+      const oscillator = solacewoodAudioContext.createOscillator();
+      const gain = solacewoodAudioContext.createGain();
+
+      oscillator.type = index === 0 ? "sine" : "triangle";
+      oscillator.frequency.value = frequency;
+
+      gain.gain.value = index === 0 ? 0.35 : 0.12;
+
+      oscillator.connect(gain);
+      gain.connect(solacewoodMasterGain);
+
+      oscillator.start();
+      solacewoodOscillators.push(oscillator);
+    });
+  }
+
+  await solacewoodAudioContext.resume();
+
+  playSolacewoodChime();
+
+  solacewoodChimeInterval = setInterval(() => {
+    if (solacewoodSoundOn) {
+      playSolacewoodChime();
+    }
+  }, 8500);
+
+  solacewoodSoundOn = true;
+
+  if (solacewoodSoundToggle) {
+    solacewoodSoundToggle.textContent = "♫ Sound On";
+    solacewoodSoundToggle.setAttribute("aria-pressed", "true");
+  }
+}
+
+function stopSolacewoodSound() {
+  if (solacewoodChimeInterval) {
+    clearInterval(solacewoodChimeInterval);
+    solacewoodChimeInterval = null;
+  }
+
+  solacewoodSoundOn = false;
+
+  if (solacewoodAudioContext && solacewoodMasterGain) {
+    solacewoodMasterGain.gain.setTargetAtTime(
+      0,
+      solacewoodAudioContext.currentTime,
+      0.3
+    );
+
+    setTimeout(() => {
+      if (!solacewoodSoundOn && solacewoodAudioContext) {
+        solacewoodAudioContext.suspend();
+      }
+    }, 1200);
+  }
+
+  if (solacewoodSoundToggle) {
+    solacewoodSoundToggle.textContent = "♫ Sound Off";
+    solacewoodSoundToggle.setAttribute("aria-pressed", "false");
+  }
+}
+
+if (solacewoodSoundToggle) {
+  solacewoodSoundToggle.addEventListener("click", async () => {
+    if (solacewoodSoundOn) {
+      stopSolacewoodSound();
+    } else {
+      if (solacewoodMasterGain && solacewoodAudioContext) {
+        solacewoodMasterGain.gain.setTargetAtTime(
+          0.045,
+          solacewoodAudioContext.currentTime,
+          0.5
+        );
+      }
+
+      await startSolacewoodSound();
+    }
+  });
+  // SOLACEWOOD - DISCOVER FIREFLIES
+
+const discoverFireflies = document.getElementById("discoverFireflies");
+const changeSky = document.getElementById("changeSky");
+// SOLACEWOOD - CHANGE THE SKY
+
+const solacewoodWorld = document.querySelector(".solacewood-world");
+
+const skyThemes = ["moonlit", "twilight", "enchanted"];
+let currentSkyIndex = 0;
+
+if (changeSky && solacewoodWorld) {
+  changeSky.addEventListener("click", () => {
+    currentSkyIndex = (currentSkyIndex + 1) % skyThemes.length;
+
+    solacewoodWorld.classList.remove(
+      "sky-twilight",
+      "sky-enchanted"
+    );
+
+    if (skyThemes[currentSkyIndex] !== "moonlit") {
+      solacewoodWorld.classList.add(
+        `sky-${skyThemes[currentSkyIndex]}`
+      );
+    }
+
+    if (typeof playMagicChime === "function") {
+      playMagicChime("flower");
+    }
+  });
+}
+const fireflyDiscovery = document.getElementById("fireflyDiscovery");
+const closeFirefly = document.getElementById("closeFirefly");
+const fireflyMessage = document.getElementById("solacewoodFireflyMessage");
+
+
+const solacewoodMessages = [
+  "You don't have to have everything figured out. It's okay to take your time. ♡",
+  "Even the smallest light can make the darkest night feel a little less lonely.",
+  "You deserve days that feel gentle, peaceful, and kind.",
+  "Rest is not something you have to earn. You are allowed to pause.",
+  "May you never lose the little things that make you wonderfully yourself.",
+  "Not every day needs to be extraordinary. Sometimes simply being here is enough.",
+  "Wherever life takes you, I hope you always find your way back to yourself. ♡",
+  "A little reminder from your resident garden nuisance: you're doing just fine. HAHAHA."
+];
+
+let fireflyMessageIndex = -1;
+
+if (discoverFireflies && fireflyDiscovery && fireflyMessage) {
+  discoverFireflies.addEventListener("click", () => {
+    fireflyMessageIndex =
+  (fireflyMessageIndex + 1) % solacewoodMessages.length;
+
+const nextIndex = fireflyMessageIndex;
+fireflyMessage.replaceChildren(
+  document.createTextNode(solacewoodMessages[nextIndex])
+);
+
+fireflyDiscovery.hidden = true;
+
+requestAnimationFrame(() => {
+  fireflyDiscovery.hidden = false;
+});
+    if (typeof playMagicChime === "function") {
+      playMagicChime("flower");
+    }
+  });
+}
+
+if (closeFirefly && fireflyDiscovery) {
+  closeFirefly.addEventListener("click", () => {
+    fireflyDiscovery.hidden = true;
+  });
+}
+}
+// SOLACEWOOD - RELEASE A WISH PANEL
+
+const releaseWishButton = document.getElementById("releaseWish");
+const solacewoodWishPanel = document.getElementById("solacewoodWishPanel");
+const closeWishPanel = document.getElementById("closeWishPanel");
+
+if (releaseWishButton && solacewoodWishPanel) {
+  releaseWishButton.addEventListener("click", () => {
+    solacewoodWishPanel.hidden = false;
+  });
+}
+
+if (closeWishPanel && solacewoodWishPanel) {
+  closeWishPanel.addEventListener("click", () => {
+    solacewoodWishPanel.hidden = true;
+  });
+}
+// SOLACEWOOD - RELEASE THE WISH
+// SOLACEWOOD - SAVE WISH STARS
+
+const SOLACEWOOD_WISH_STARS_KEY = "solacewoodWishStars";
+
+function addSolacewoodWishStar(left, top, wish = "") {
+  const wishStars = document.getElementById("solacewoodWishStars");
+  if (!wishStars) return;
+
+  const star = document.createElement("button");
+  star.type = "button";
+  star.className = "solacewood-wish-star";
+  star.textContent = "✦";
+  star.style.left = `${left}%`;
+  star.style.top = `${top}%`;
+  star.setAttribute("aria-label", "Open a saved wish");
+
+  star.addEventListener("click", () => {
+    const savedWish = document.getElementById("solacewoodSavedWish");
+    const savedWishText = document.getElementById("solacewoodSavedWishText");
+
+    if (savedWish && savedWishText) {
+      savedWishText.textContent = wish || "A wish once released into the night. ♡";
+      savedWish.hidden = false;
+    }
+
+    if (typeof playMagicChime === "function") {
+      playMagicChime("flower");
+    }
+  });
+
+  wishStars.appendChild(star);
+}
+function restoreSolacewoodWishStars() {
+  const wishStars = document.getElementById("solacewoodWishStars");
+  if (!wishStars) return;
+
+  try {
+    const savedStars = JSON.parse(
+      localStorage.getItem(SOLACEWOOD_WISH_STARS_KEY) || "[]"
+    );
+
+    savedStars.forEach((star) => {
+      addSolacewoodWishStar(star.left, star.top, star.wish || "");
+    });
+  } catch (error) {
+    console.warn("Could not restore Solacewood wish stars:", error);
+  }
+}
+
+restoreSolacewoodWishStars();
+// SOLACEWOOD - CLOSE SAVED WISH
+
+const closeSavedWish = document.getElementById("closeSavedWish");
+const savedWishPanel = document.getElementById("solacewoodSavedWish");
+
+if (closeSavedWish && savedWishPanel) {
+  closeSavedWish.addEventListener("click", () => {
+    savedWishPanel.hidden = true;
+  });
+}
+const releaseWishSubmit = document.getElementById("releaseWishSubmit");
+const solacewoodWishInput = document.getElementById("solacewoodWishInput");
+const releasedWish = document.getElementById("releasedWish");
+const releasedWishText = document.getElementById("releasedWishText");
+
+if (
+  releaseWishSubmit &&
+  solacewoodWishInput &&
+  releasedWish &&
+  releasedWishText
+) {
+  releaseWishSubmit.addEventListener("click", () => {
+    const wish = solacewoodWishInput.value.trim();
+
+    if (!wish) {
+      solacewoodWishInput.focus();
+      solacewoodWishInput.placeholder = "Write a little wish first, dear ♡";
+      return;
+    }
+
+    releasedWishText.textContent = wish;
+    releasedWish.hidden = false;
+    solacewoodWishPanel.hidden = true;
+    const solacewoodReleasedLantern = document.getElementById("solacewoodReleasedLantern");
+
+if (solacewoodReleasedLantern) {
+  solacewoodReleasedLantern.hidden = false;
+  solacewoodReleasedLantern.classList.remove("lantern-takeoff");
+
+  void solacewoodReleasedLantern.offsetWidth;
+
+  solacewoodReleasedLantern.classList.add("lantern-takeoff");
+
+  solacewoodReleasedLantern.onanimationend = () => {
+    const left = 15 + Math.random() * 70;
+const top = 12 + Math.random() * 55;
+const wish = solacewoodWishInput.value.trim();
+
+addSolacewoodWishStar(left, top, wish);
+
+try {
+  const savedStars = JSON.parse(
+    localStorage.getItem(SOLACEWOOD_WISH_STARS_KEY) || "[]"
+  );
+
+  savedStars.push({ left, top, wish });
+
+  localStorage.setItem(
+    SOLACEWOOD_WISH_STARS_KEY,
+    JSON.stringify(savedStars)
+  );
+} catch (error) {
+  console.warn("Could not save Solacewood wish:", error);
+}
+    };
+  }
+
+    solacewoodWishInput.hidden = true;
+    releaseWishSubmit.hidden = true;
+
+    playMagicChime("flower");
+
+    releasedWish.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  });
+}

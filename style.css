@@ -2657,3 +2657,2107 @@ body {
     padding: 20px 15px;
   }
 }
+
+/* =================================
+   BIRTHDAY SURPRISE ENHANCEMENTS
+   ================================= */
+
+.birthday-room {
+  position: relative;
+  margin: 30px auto;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 50% 15%, #70458D55, transparent 45%),
+    radial-gradient(circle at 10% 90%, #D85B9B20, transparent 35%),
+    linear-gradient(160deg, #10101D, #21152E 75%);
+}
+
+.birthday-room::before,
+.birthday-room::after {
+  content: "✦";
+  position: absolute;
+  z-index: -1;
+  color: #C7A45D;
+  opacity: 0.55;
+  animation: birthdayTwinkle 3s ease-in-out infinite alternate;
+}
+
+.birthday-room::before {
+  top: 12%;
+  left: 8%;
+  font-size: 25px;
+}
+
+.birthday-room::after {
+  top: 30%;
+  right: 8%;
+  font-size: 18px;
+  animation-delay: 1.2s;
+}
+
+.birthday-moon {
+  text-shadow: 0 0 18px #C7A45D90;
+}
+
+.birthday-countdown div {
+  box-shadow: 0 5px 18px #00000035;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.birthday-countdown div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px #D85B9B35;
+}
+
+.birthday-cake-wrap {
+  filter: drop-shadow(0 8px 18px #D85B9B25);
+}
+
+.cake-layer-top {
+  box-shadow:
+    inset 0 -8px 0 #00000015,
+    0 0 18px #D85B9B30;
+}
+
+.cake-layer-bottom {
+  box-shadow:
+    inset 0 -8px 0 #00000025,
+    0 0 15px #56347770;
+}
+
+.candle i {
+  filter: drop-shadow(0 0 5px #FFD66B);
+}
+
+.birthday-letter {
+  position: relative;
+  z-index: 2;
+}
+
+.birthday-music button,
+#blowCandlesButton {
+  border: 1px solid #D85B9B;
+  border-radius: 30px;
+  padding: 12px 24px;
+  color: #FFF3F8;
+  background: linear-gradient(135deg, #70458D, #563477);
+  box-shadow: 0 5px 18px #D85B9B30;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.birthday-music button:hover,
+#blowCandlesButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px #D85B9B55;
+}
+
+@keyframes birthdayTwinkle {
+  from {
+    opacity: 0.25;
+    transform: scale(0.8) rotate(0deg);
+  }
+  to {
+    opacity: 0.9;
+    transform: scale(1.2) rotate(25deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-room::before,
+  .birthday-room::after,
+  .candle i {
+    animation: none;
+  }
+}
+/* BIRTHDAY INVITATION */
+.birthday-invitation {
+  width: min(440px, 90%);
+  margin: 28px auto;
+  text-align: left;
+  border: 1px solid rgba(224, 184, 255, 0.35);
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(48, 32, 68, 0.94), rgba(25, 20, 42, 0.96));
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22),
+              0 0 22px rgba(194, 145, 255, 0.10);
+}
+
+.birthday-invitation summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 18px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.birthday-invitation summary::-webkit-details-marker {
+  display: none;
+}
+
+.invitation-envelope {
+  font-size: 30px;
+  filter: drop-shadow(0 0 8px rgba(255, 190, 235, 0.35));
+}
+
+.invitation-summary-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.invitation-summary-text strong {
+  color: #f8eaff;
+  font-size: 0.95rem;
+}
+
+.invitation-summary-text small {
+  color: #c9b7dc;
+  font-size: 0.76rem;
+}
+
+.invitation-open-hint {
+  color: #f2c8ed;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.birthday-invitation[open] summary {
+  border-bottom: 1px solid rgba(224, 184, 255, 0.2);
+}
+
+.invitation-letter {
+  padding: 25px 23px;
+  text-align: center;
+  color: #eee2f5;
+  animation: invitationReveal 0.45s ease both;
+}
+
+.invitation-eyebrow {
+  color: #e8b9e8;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+}
+
+.invitation-divider {
+  margin: 17px 0;
+  color: #d9a9e8;
+  letter-spacing: 3px;
+}
+
+.invitation-letter h3 {
+  margin: 12px 0 18px;
+  color: #ffe1f4;
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: normal;
+}
+
+.invitation-letter p {
+  line-height: 1.8;
+  font-size: 0.9rem;
+}
+
+.invitation-details {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 22px auto;
+  padding: 17px 12px;
+  border-top: 1px solid rgba(224, 184, 255, 0.2);
+  border-bottom: 1px solid rgba(224, 184, 255, 0.2);
+  color: #f7d7ef;
+  text-align: center;
+}
+
+.invitation-details span {
+  font-size: 1.3rem;
+}
+
+.invitation-details strong {
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+}
+
+.invitation-details small {
+  color: #c9b7dc;
+  font-size: 0.75rem;
+}
+
+.invitation-signoff {
+  margin-top: 22px;
+  color: #f4c8e9;
+  font-style: italic;
+}
+
+@keyframes invitationReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .birthday-invitation summary {
+    gap: 10px;
+    padding: 15px 13px;
+  }
+
+  .invitation-summary-text strong {
+    font-size: 0.84rem;
+  }
+
+  .invitation-letter {
+    padding: 22px 17px;
+  }
+}
+/* BIRTHDAY WISH JAR */
+.birthday-wish-jar {
+  width: min(440px, 90%);
+  margin: 42px auto;
+  padding: 25px 20px;
+  text-align: center;
+  border: 1px solid rgba(224, 184, 255, 0.28);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(48, 32, 68, 0.72), rgba(25, 20, 42, 0.82));
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.birthday-wish-eyebrow {
+  color: #e8b9e8;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+}
+
+.birthday-wish-jar h3 {
+  color: #ffe1f4;
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: normal;
+}
+
+.birthday-wish-intro {
+  color: #d7c5e4;
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.wish-jar-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  margin: 22px auto 12px;
+  padding: 15px 28px;
+  border: 1px solid rgba(242, 200, 237, 0.45);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #5b3b76, #302342);
+  color: #fff0fa;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wish-jar-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(194, 145, 255, 0.2);
+}
+
+.wish-jar-sparkles {
+  color: #f7d7ef;
+  font-size: 0.8rem;
+  letter-spacing: 5px;
+}
+
+.wish-jar-icon {
+  font-size: 58px;
+  filter: drop-shadow(0 0 12px rgba(232, 185, 232, 0.3));
+  animation: wishJarFloat 3s ease-in-out infinite;
+}
+
+.wish-jar-label {
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.birthday-wish-note {
+  margin: 22px auto 5px;
+  padding: 23px 18px;
+  border: 1px solid rgba(242, 200, 237, 0.35);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255, 231, 247, 0.12), rgba(194, 145, 255, 0.08));
+  animation: invitationReveal 0.4s ease both;
+}
+
+.birthday-wish-note[hidden] {
+  display: none;
+}
+
+.wish-note-heart {
+  color: #ffc8e8;
+  font-size: 1.5rem;
+}
+
+.birthday-wish-note p {
+  color: #fff0fa;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.wish-note-footer {
+  color: #d9b9e8;
+  font-size: 0.75rem;
+  font-style: italic;
+}
+
+@keyframes wishJarFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wish-jar-icon {
+    animation: none;
+  }
+}
+/* PERSONAL BIRTHDAY CONSTELLATION */
+.birthday-constellation {
+  width: min(480px, 92%);
+  margin: 45px auto;
+  padding: 28px 20px;
+  text-align: center;
+  border: 1px solid rgba(224, 184, 255, 0.28);
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(35, 27, 58, 0.9), rgba(18, 20, 42, 0.96));
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.constellation-eyebrow {
+  color: #e8b9e8;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+}
+
+.birthday-constellation h3 {
+  color: #ffe1f4;
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: normal;
+}
+
+.constellation-intro {
+  max-width: 350px;
+  margin: 12px auto 20px;
+  color: #d7c5e4;
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.constellation-sky {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  height: 260px;
+  margin: 20px auto;
+  overflow: hidden;
+  border: 1px solid rgba(224, 184, 255, 0.15);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(189, 145, 255, 0.15), transparent 35%),
+    radial-gradient(circle at 80% 75%, rgba(255, 173, 222, 0.12), transparent 35%),
+    #17162f;
+}
+
+.constellation-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 80% 15%, #fff, transparent),
+    radial-gradient(1px 1px at 65% 45%, #fff, transparent),
+    radial-gradient(1px 1px at 30% 75%, #fff, transparent),
+    radial-gradient(1px 1px at 90% 85%, #fff, transparent),
+    radial-gradient(1px 1px at 45% 35%, #fff, transparent);
+  background-size: 100% 100%;
+}
+
+.constellation-star {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #ffe5fa;
+  font-size: 27px;
+  cursor: pointer;
+  text-shadow: 0 0 8px #e8b9ff, 0 0 18px #c88bff;
+  animation: constellationGlow 2.5s ease-in-out infinite alternate;
+  transition: transform 0.2s ease;
+}
+
+.constellation-star:hover {
+  transform: scale(1.3);
+}
+
+.constellation-star:focus-visible {
+  outline: 2px solid #f7d7ef;
+  outline-offset: 3px;
+}
+
+.star-one {
+  top: 12%;
+  left: 15%;
+}
+
+.star-two {
+  top: 28%;
+  left: 43%;
+}
+
+.star-three {
+  top: 13%;
+  right: 12%;
+}
+
+.star-four {
+  bottom: 22%;
+  left: 22%;
+}
+
+.star-five {
+  right: 23%;
+  bottom: 18%;
+}
+
+.star-six {
+  top: 57%;
+  left: 49%;
+}
+
+.constellation-message {
+  margin: 22px auto 8px;
+  padding: 20px 16px;
+  border: 1px solid rgba(242, 200, 237, 0.3);
+  border-radius: 15px;
+  background: rgba(255, 231, 247, 0.08);
+  animation: invitationReveal 0.4s ease both;
+}
+
+.constellation-message[hidden] {
+  display: none;
+}
+
+.constellation-message span {
+  color: #ffc8e8;
+  font-size: 1.4rem;
+}
+
+.constellation-message p {
+  color: #fff0fa;
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.constellation-footer {
+  margin-top: 20px;
+  color: #d9b9e8;
+  font-size: 0.76rem;
+  font-style: italic;
+}
+
+@keyframes constellationGlow {
+  from {
+    opacity: 0.7;
+    filter: brightness(0.9);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .constellation-star {
+    animation: none;
+  }
+}
+/* MYSTERY BIRTHDAY GIFT */
+.birthday-mystery-gift {
+  position: relative;
+  width: min(440px, 90%);
+  margin: 35px auto;
+  padding: 30px 22px;
+  text-align: center;
+  border: 1px solid rgba(226, 190, 255, 0.28);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at top, rgba(153, 105, 190, 0.2), transparent 65%),
+    linear-gradient(145deg, #21172f, #171426);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.mystery-gift-eyebrow {
+  color: #e8c8f4;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.birthday-mystery-gift h3 {
+  color: #f8e8ff;
+  margin: 10px 0;
+}
+
+.mystery-gift-intro {
+  max-width: 330px;
+  margin: 0 auto 22px;
+  color: #d6c5df;
+  line-height: 1.7;
+  font-size: 0.9rem;
+}
+
+.mystery-gift-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto;
+  padding: 18px 25px;
+  color: #fff0ff;
+  border: 1px solid rgba(231, 190, 255, 0.35);
+  border-radius: 18px;
+  background: rgba(105, 68, 130, 0.28);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mystery-gift-button:hover:not(:disabled) {
+  transform: translateY(-5px);
+  box-shadow: 0 0 24px rgba(211, 158, 255, 0.25);
+}
+
+.mystery-gift-sparkles {
+  color: #f5d9ff;
+  font-size: 0.85rem;
+  animation: mysteryGiftTwinkle 2s ease-in-out infinite alternate;
+}
+
+.mystery-gift-box {
+  display: block;
+  font-size: 4rem;
+  filter: drop-shadow(0 5px 12px rgba(220, 160, 255, 0.3));
+  animation: mysteryGiftFloat 2.5s ease-in-out infinite;
+}
+
+.mystery-gift-label {
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.mystery-gift-button:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.mystery-gift-message {
+  margin: 25px auto 0;
+  padding: 24px 20px;
+  border: 1px solid rgba(231, 190, 255, 0.3);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  animation: mysteryGiftReveal 0.8s ease both;
+}
+
+.mystery-gift-message[hidden] {
+  display: none;
+}
+
+.mystery-gift-heart {
+  color: #f4c6ed;
+  font-size: 1.7rem;
+}
+
+.mystery-gift-message h4 {
+  color: #f7e4ff;
+  margin: 12px 0;
+}
+
+.mystery-gift-message p {
+  color: #eee0f3;
+  line-height: 1.9;
+  font-size: 0.95rem;
+}
+
+.mystery-gift-footer {
+  display: block;
+  margin-top: 18px;
+  color: #d9b7e8;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+@keyframes mysteryGiftFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes mysteryGiftTwinkle {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@keyframes mysteryGiftReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .birthday-mystery-gift {
+    padding: 25px 16px;
+  }
+
+  .mystery-gift-message {
+    padding: 20px 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mystery-gift-box,
+  .mystery-gift-sparkles {
+    animation: none;
+  }
+
+  .mystery-gift-message {
+    animation: none;
+  }
+}
+/* CLOSE BUTTONS FOR BIRTHDAY REVEALS */
+.close-reveal-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgba(231, 190, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8e8ff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+}
+
+.close-reveal-button:hover {
+  background: rgba(231, 190, 255, 0.2);
+  transform: scale(1.08);
+}
+
+/* Give each reveal a positioning context */
+.constellation-message,
+.mystery-gift-message,
+.birthday-letter {
+  position: relative;
+}
+
+/* Keep message text clear of the close button */
+.birthday-wish-note,
+.constellation-message,
+.mystery-gift-message,
+.birthday-letter {
+  padding-top: 38px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .close-reveal-button {
+    transition: none;
+  }
+}
+/* =========================================
+   THE SOLACEWOOD - FULL SCREEN ENCHANTED WORLD
+========================================= */
+
+.solacewood-room {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  isolation: isolate;
+  padding: 0;
+  color: #f5eadb;
+  background: #101827;
+}
+
+.solacewood-world {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(105, 91, 151, 0.38), transparent 48%),
+    linear-gradient(
+      180deg,
+      #10152f 0%,
+      #252342 38%,
+      #34304d 65%,
+      #172b31 100%
+    );
+}
+
+/* NIGHT SKY */
+
+.solacewood-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 12%, rgba(190, 168, 220, 0.2), transparent 25%),
+    radial-gradient(ellipse at 20% 35%, rgba(112, 94, 151, 0.2), transparent 35%);
+}
+
+.solacewood-moon {
+  position: absolute;
+  top: 9%;
+  right: 17%;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #f5e9c9;
+  box-shadow:
+    0 0 25px rgba(255, 231, 183, 0.55),
+    0 0 90px rgba(255, 224, 168, 0.25);
+}
+
+.solacewood-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.8;
+  background-image:
+    radial-gradient(2px 2px at 10% 15%, #fff2d4 50%, transparent 100%),
+    radial-gradient(2px 2px at 22% 30%, #fff2d4 50%, transparent 100%),
+    radial-gradient(2px 2px at 38% 12%, #fff2d4 50%, transparent 100%),
+    radial-gradient(2px 2px at 55% 22%, #fff2d4 50%, transparent 100%),
+    radial-gradient(2px 2px at 73% 14%, #fff2d4 50%, transparent 100%),
+    radial-gradient(2px 2px at 88% 34%, #fff2d4 50%, transparent 100%),
+    radial-gradient(1px 1px at 64% 40%, #fff2d4 50%, transparent 100%);
+  animation: solacewoodStars 6s ease-in-out infinite alternate;
+}
+
+.solacewood-clouds {
+  position: absolute;
+  inset: 25% -10% 0;
+  background:
+    radial-gradient(ellipse at 20% 40%, rgba(207, 211, 191, 0.12), transparent 40%),
+    radial-gradient(ellipse at 70% 50%, rgba(207, 211, 191, 0.1), transparent 45%);
+  filter: blur(25px);
+}
+/* DISTANT FOREST */
+
+.solacewood-distant-forest {
+  position: absolute;
+  z-index: 2;
+  top: 30%;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  pointer-events: none;
+}
+
+.solacewood-distant-forest span {
+  position: absolute;
+  bottom: 0;
+  width: 18%;
+  height: 75%;
+  background: linear-gradient(90deg, #101d27, #26313b 48%, #111d27);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  opacity: 0.8;
+}
+
+.solacewood-distant-forest span:nth-child(1) { left: -4%; height: 85%; }
+.solacewood-distant-forest span:nth-child(2) { left: 8%; height: 65%; }
+.solacewood-distant-forest span:nth-child(3) { left: 20%; height: 78%; }
+.solacewood-distant-forest span:nth-child(4) { left: 34%; height: 58%; }
+.solacewood-distant-forest span:nth-child(5) { left: 47%; height: 72%; }
+.solacewood-distant-forest span:nth-child(6) { left: 60%; height: 60%; }
+.solacewood-distant-forest span:nth-child(7) { left: 72%; height: 82%; }
+.solacewood-distant-forest span:nth-child(8) { left: 84%; height: 68%; }
+.solacewood-distant-forest span:nth-child(9) { left: 94%; height: 90%; }
+
+/* FLOATING TITLE */
+
+.solacewood-title {
+  position: absolute;
+  z-index: 8;
+  top: 12%;
+  left: 50%;
+  width: min(720px, 90%);
+  transform: translateX(-50%);
+  text-align: center;
+  text-shadow: 0 2px 15px rgba(0, 0, 0, 0.8);
+}
+
+.solacewood-title > p:first-child {
+  color: #e8d1a5;
+  letter-spacing: 3px;
+  font-size: 0.78rem;
+}
+
+.solacewood-title h1 {
+  margin: 12px 0;
+  color: #f6e6c7;
+  font-family: Georgia, serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: normal;
+  text-shadow:
+    0 0 15px rgba(245, 218, 169, 0.4),
+    0 4px 20px rgba(0, 0, 0, 0.65);
+}
+
+.solacewood-title-divider {
+  color: #e6c995;
+  letter-spacing: 4px;
+}
+
+.solacewood-tagline {
+  color: #f0e7d6;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  line-height: 1.8;
+}
+
+/* FOREGROUND TREES */
+
+.solacewood-foreground {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.solacewood-old-tree {
+  position: absolute;
+  bottom: 14%;
+  width: 20%;
+  height: 85%;
+  background:
+    linear-gradient(90deg, #101d19, #394436 45%, #15241e);
+  clip-path: polygon(
+    35% 0, 62% 0, 70% 15%, 60% 28%,
+    75% 40%, 64% 57%, 82% 100%,
+    12% 100%, 30% 57%, 18% 40%,
+    38% 25%
+  );
+}
+
+.tree-left { left: -5%; }
+.tree-right { right: -5%; transform: scaleX(-1); }
+
+.solacewood-hanging-branches {
+  position: absolute;
+  top: -3%;
+  left: -5%;
+  width: 110%;
+  height: 27%;
+  background:
+    radial-gradient(ellipse at 8% 75%, #15291f 0 15%, transparent 16%),
+    radial-gradient(ellipse at 25% 30%, #263d2c 0 20%, transparent 21%),
+    radial-gradient(ellipse at 80% 25%, #20392a 0 20%, transparent 21%),
+    radial-gradient(ellipse at 96% 70%, #15291f 0 17%, transparent 18%);
+}
+
+/* MEADOW */
+
+.solacewood-meadow {
+  position: absolute;
+  z-index: 5;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 38%;
+  background:
+    radial-gradient(ellipse at 50% 0%, #62724b, transparent 65%),
+    linear-gradient(180deg, #354b32, #14271d);
+  overflow: hidden;
+}
+
+.solacewood-path {
+  position: absolute;
+  top: -8%;
+  left: 39%;
+  width: 22%;
+  height: 120%;
+  border-radius: 50% 50% 0 0;
+  transform: perspective(220px) rotateX(18deg);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 34px, rgba(53, 52, 43, 0.35) 35px 37px),
+    linear-gradient(90deg, #625b4e, #a99a79, #635b4c);
+  clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%);
+  opacity: 0.9;
+}
+
+.solacewood-pond {
+  position: absolute;
+  right: 24%;
+  bottom: 4%;
+  width: 18%;
+  height: 23%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #a4b9ad, #405d5c 65%, #243b36);
+  box-shadow: 0 0 25px rgba(176, 203, 190, 0.2);
+}
+
+.solacewood-bridge {
+  position: absolute;
+  right: 20%;
+  bottom: 18%;
+  width: 24%;
+  height: 13%;
+  border-top: 8px solid #78664e;
+  border-radius: 50% 50% 0 0;
+  box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.25);
+}
+
+.solacewood-flowers {
+  position: absolute;
+  bottom: 0;
+  width: 35%;
+  height: 70%;
+  background:
+    radial-gradient(circle at 18% 65%, #e7b8ca 0 5px, transparent 6px),
+    radial-gradient(circle at 32% 80%, #e9d6a2 0 5px, transparent 6px),
+    radial-gradient(circle at 55% 62%, #b9a8d6 0 5px, transparent 6px),
+    radial-gradient(circle at 72% 85%, #e5b6c6 0 6px, transparent 7px),
+    radial-gradient(circle at 84% 55%, #d9d5a5 0 5px, transparent 6px);
+}
+
+.flowers-left { left: 0; }
+.flowers-right { right: 0; transform: scaleX(-1); }
+
+/* LANTERNS */
+
+.solacewood-lantern {
+  position: absolute;
+  bottom: 30%;
+  width: 17px;
+  height: 29px;
+  border: 2px solid #b79a62;
+  border-radius: 5px;
+  background: #f6d89a;
+  box-shadow: 0 0 15px #f4d28c, 0 0 40px rgba(255, 215, 140, 0.45);
+}
+
+.lantern-left { left: 16%; }
+.lantern-right { right: 15%; bottom: 22%; }
+
+/* FIREFLIES */
+
+.solacewood-fireflies {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #fff0b5 1.5px, transparent 3px),
+    radial-gradient(circle, #f4dfa0 1px, transparent 3px),
+    radial-gradient(circle, #fff0b5 2px, transparent 4px);
+  background-size: 137px 149px, 181px 193px, 223px 211px;
+  animation: fireflyDrift 9s linear infinite alternate;
+  opacity: 0.75;
+}
+
+/* SOUND AND RESTING PLACE */
+
+.solacewood-sound-area {
+  position: absolute;
+  z-index: 10;
+  bottom: 25px;
+  left: 0;
+  width: 100%;
+}
+
+.solacewood-sound-toggle {
+  margin-bottom: 0;
+}
+
+.solacewood-resting-place {
+  position: relative;
+  z-index: 12;
+  width: min(520px, 88%);
+  margin: 35px auto 50px;
+  padding: 28px 25px;
+  text-align: center;
+  color: #f4e8d2;
+  background: rgba(15, 25, 31, 0.78);
+  border: 1px solid rgba(225, 196, 139, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.solacewood-resting-icon {
+  color: #e9d5a5;
+  font-size: 2rem;
+}
+
+.solacewood-resting-place h3 {
+  color: #eddfbd;
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: normal;
+}
+
+.solacewood-resting-place p {
+  color: #d5ddcf;
+  line-height: 1.9;
+}
+
+.solacewood-signoff {
+  color: #e8cba4 !important;
+  font-style: italic;
+}
+
+/* ANIMATIONS */
+
+@keyframes fireflyDrift {
+  from { transform: translateY(10px); opacity: 0.35; }
+  to { transform: translateY(-15px); opacity: 0.8; }
+}
+
+@keyframes solacewoodStars {
+  from { opacity: 0.4; }
+  to { opacity: 0.9; }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .solacewood-moon {
+    width: 52px;
+    height: 52px;
+    right: 12%;
+  }
+
+
+  .solacewood-title {
+    top: 13%;
+  }
+
+  .solacewood-title > p:first-child {
+    letter-spacing: 1.5px;
+    font-size: 0.68rem;
+  }
+
+  .solacewood-meadow {
+    height: 35%;
+  }
+
+  .solacewood-resting-place {
+    margin-top: 110vh;
+    margin-left: 16px;
+    margin-right: 16px;
+    padding: 28px 18px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .solacewood-fireflies,
+  .solacewood-stars {
+    animation: none;
+  }
+}
+/* SOLACEWOOD SOUND CONTROL */
+
+.solacewood-sound-toggle {
+  position: relative;
+  z-index: 10;
+  display: block;
+  margin: 0 auto 25px;
+  padding: 11px 24px;
+  border: 1px solid rgba(225, 196, 139, 0.55);
+  border-radius: 30px;
+  background: rgba(20, 31, 38, 0.72);
+  color: #f1dfbd;
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 18px rgba(226, 190, 125, 0.12);
+  transition: all 0.3s ease;
+}
+
+.solacewood-sound-toggle:hover {
+  background: rgba(75, 69, 75, 0.85);
+  border-color: #e8cf9e;
+  box-shadow: 0 0 22px rgba(226, 190, 125, 0.3);
+  transform: translateY(-2px);
+}
+
+.solacewood-sound-toggle:focus-visible {
+  outline: 2px solid #f1dfbd;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solacewood-sound-toggle {
+    transition: none;
+  }
+}
+/* SOLACEWOOD - FRAMING TREES AND ARCHWAY */
+
+.solacewood-foreground {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.solacewood-old-tree {
+  position: absolute;
+  bottom: 15%;
+  width: 25%;
+  height: 88%;
+  background:
+    linear-gradient(90deg, #09151c 0%, #18272b 45%, #0b171e 100%);
+  border-radius: 48% 48% 8% 8%;
+  filter: drop-shadow(0 0 20px rgba(8, 15, 24, 0.5));
+}
+
+.tree-left {
+  left: -12%;
+  transform: rotate(5deg);
+}
+
+.tree-right {
+  right: -12%;
+  transform: rotate(-5deg);
+}
+
+.solacewood-hanging-branches {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background:
+    radial-gradient(ellipse at 0% 0%, #0b191e 0 18%, transparent 19%),
+    radial-gradient(ellipse at 22% -15%, #142329 0 18%, transparent 19%),
+    radial-gradient(ellipse at 78% -18%, #142329 0 20%, transparent 21%),
+    radial-gradient(ellipse at 100% 0%, #0b191e 0 20%, transparent 21%);
+  opacity: 0.95;
+}
+/* SOLACEWOOD - POND, BRIDGE AND GARDEN FLOOR */
+
+.solacewood-meadow {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 48%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(100, 112, 91, 0.3), transparent 55%),
+    linear-gradient(180deg, #263b3b 0%, #172c2e 55%, #0d2025 100%);
+}
+
+.solacewood-path {
+  position: absolute;
+  bottom: -18%;
+  left: 50%;
+  width: 48%;
+  height: 90%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #82766e, #514e50 65%, #343a3b);
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+  opacity: 0.8;
+}
+
+.solacewood-pond {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  width: min(440px, 58%);
+  height: 32%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background:
+    linear-gradient(180deg, rgba(169, 157, 194, 0.28), transparent 45%),
+    radial-gradient(ellipse, #56647a 0%, #303f52 55%, #1b3039 100%);
+  border: 2px solid rgba(194, 177, 196, 0.28);
+  box-shadow:
+    0 0 35px rgba(155, 151, 194, 0.2),
+    inset 0 0 25px rgba(12, 27, 40, 0.65);
+}
+
+.solacewood-bridge {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  width: min(300px, 42%);
+  height: 13%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 12% 12%;
+  border-top: 12px solid #a69a91;
+  border-bottom: 7px solid #514b50;
+  background: linear-gradient(180deg, #8c817c, #625b5b);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
+}
+
+.solacewood-flowers {
+  position: absolute;
+  bottom: 4%;
+  width: 35%;
+  height: 42%;
+  background:
+    radial-gradient(circle at 15% 65%, #e7b8d3 0 4px, transparent 5px),
+    radial-gradient(circle at 30% 45%, #d7c4ed 0 5px, transparent 6px),
+    radial-gradient(circle at 48% 75%, #f0d6b1 0 4px, transparent 5px),
+    radial-gradient(circle at 65% 48%, #c7b2e8 0 5px, transparent 6px),
+    radial-gradient(circle at 82% 70%, #e8b9d1 0 4px, transparent 5px);
+  filter: drop-shadow(0 0 5px rgba(226, 184, 224, 0.45));
+}
+
+.flowers-left { left: 0; }
+.flowers-right { right: 0; transform: scaleX(-1); }
+
+.solacewood-lantern {
+  position: absolute;
+  bottom: 24%;
+  width: 20px;
+  height: 34px;
+  border: 2px solid #c4a875;
+  border-radius: 5px;
+  background: rgba(255, 207, 126, 0.65);
+  box-shadow:
+    0 0 12px #ffd28a,
+    0 0 32px rgba(255, 193, 104, 0.6);
+}
+
+.solacewood-lantern::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 3px;
+  width: 10px;
+  height: 6px;
+  border: 2px solid #c4a875;
+  border-radius: 4px 4px 0 0;
+}
+
+.lantern-left { left: 17%; }
+.lantern-right { right: 17%; }
+
+.solacewood-fireflies {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 35%, #ffe7a2 0 2px, transparent 4px),
+    radial-gradient(circle at 28% 60%, #ffe7a2 0 2px, transparent 4px),
+    radial-gradient(circle at 72% 42%, #ffe7a2 0 2px, transparent 4px),
+    radial-gradient(circle at 88% 65%, #ffe7a2 0 2px, transparent 4px);
+  filter: drop-shadow(0 0 6px #ffe7a2);
+  animation: birthdayTwinkle 3s ease-in-out infinite alternate;
+}
+
+@media (max-width: 600px) {
+  .solacewood-meadow { height: 43%; }
+  .solacewood-pond { width: 65%; height: 25%; }
+  .solacewood-bridge { width: 48%; }
+  .solacewood-lantern { transform: scale(0.8); }
+}
+/* SOLACEWOOD - TITLE AND RESTING MESSAGE */
+
+.solacewood-title {
+  position: absolute;
+  z-index: 8;
+  top: 11%;
+  left: 50%;
+  width: min(760px, 90%);
+  transform: translateX(-50%);
+  text-align: center;
+  color: #f3dfc1;
+  text-shadow: 0 2px 15px rgba(12, 12, 30, 0.8);
+}
+
+.solacewood-title > p:first-child {
+  margin-bottom: 14px;
+  color: #e7c994;
+  font-family: Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.solacewood-title h1 {
+  margin: 0;
+  color: #f5dfb8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-shadow:
+    0 0 18px rgba(241, 205, 151, 0.35),
+    0 4px 18px rgba(0, 0, 0, 0.7);
+}
+
+.solacewood-title-divider {
+  margin: 15px 0;
+  color: #d9b77f;
+  letter-spacing: 5px;
+}
+
+.solacewood-tagline {
+  margin: 0 auto;
+  max-width: 520px;
+  color: #e6d9d0;
+  font-family: Georgia, serif;
+  font-size: clamp(0.95rem, 1.7vw, 1.15rem);
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.solacewood-resting-place {
+  position: absolute;
+  z-index: 12;
+  left: 50%;
+  bottom: 5%;
+  width: min(500px, 86%);
+  margin: 0;
+  padding: 22px 28px;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #f1e6d8;
+  background: rgba(19, 25, 39, 0.76);
+  border: 1px solid rgba(220, 190, 145, 0.42);
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(9px);
+}
+
+.solacewood-resting-icon {
+  display: block;
+  margin-bottom: 8px;
+  color: #e9c995;
+  font-size: 1.8rem;
+}
+
+.solacewood-resting-place h3 {
+  margin: 0 0 12px;
+  color: #f0d6aa;
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+}
+
+.solacewood-resting-place p {
+  margin: 0 auto 12px;
+  max-width: 420px;
+  color: #e5dce0;
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.solacewood-resting-place .solacewood-signoff {
+  margin-bottom: 0;
+  color: #e8c9d9;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .solacewood-title {
+    top: 10%;
+  }
+
+  .solacewood-title > p:first-child {
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+  }
+
+  .solacewood-resting-place {
+    bottom: 3%;
+    padding: 16px 18px;
+  }
+
+  .solacewood-resting-place h3 {
+    font-size: 1.2rem;
+  }
+
+  .solacewood-resting-place p {
+    font-size: 0.84rem;
+  }
+}
+/* SOLACEWOOD - SEPARATE THE TWO CONTROLS */
+
+#solacewood .back-to-garden {
+  position: absolute;
+  z-index: 30;
+  top: 22px;
+  left: 22px;
+  right: auto;
+  bottom: auto;
+  width: fit-content;
+  max-width: 45%;
+  margin: 0;
+  transform: none;
+}
+
+#solacewood .solacewood-sound-area {
+  position: absolute;
+  z-index: 30;
+  top: 22px;
+  right: 22px;
+  left: auto;
+  bottom: auto;
+  width: fit-content;
+  margin: 0;
+}
+
+#solacewood .solacewood-sound-toggle {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  #solacewood .back-to-garden {
+    top: 14px;
+    left: 12px;
+    max-width: 48%;
+  }
+
+  #solacewood .solacewood-sound-area {
+    top: 14px;
+    right: 12px;
+  }
+}
+/* Hide garden-wide Magic Sounds inside The Solacewood */
+body:has(#solacewood:not([hidden])) #soundToggle {
+  display: none !important;
+}
+/* SOLACEWOOD - GIVE THE BENCH AND MESSAGE THEIR OWN SPACE */
+
+.solacewood-resting-place {
+  position: absolute;
+  z-index: 12;
+  left: 24%;
+  bottom: 8%;
+  width: min(390px, 42%);
+  margin: 0;
+  padding: 20px 24px;
+  transform: translateX(-50%);
+}
+/* SOLACEWOOD - MAGIC PANEL */
+
+.solacewood-magic-panel {
+  position: absolute;
+  z-index: 25;
+  left: 50%;
+  bottom: 24%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  width: min(680px, 90%);
+}
+
+.solacewood-magic-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 155px;
+  padding: 12px 18px;
+  border: 1px solid rgba(224, 195, 145, 0.5);
+  border-radius: 30px;
+  background: rgba(20, 27, 42, 0.82);
+  color: #f0dfc5;
+  font-family: Georgia, serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(226, 190, 125, 0.12);
+  backdrop-filter: blur(8px);
+  transition: background 0.3s ease, box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.solacewood-magic-button span:first-child {
+  color: #e8c995;
+  font-size: 1.1rem;
+}
+
+.solacewood-magic-button:hover {
+  transform: translateY(-4px);
+  background: rgba(64, 54, 82, 0.9);
+  box-shadow: 0 0 24px rgba(226, 190, 180, 0.28);
+}
+
+.solacewood-magic-button:focus-visible {
+  outline: 2px solid #e8c995;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .solacewood-magic-panel {
+    bottom: 27%;
+    gap: 9px;
+    width: 94%;
+  }
+
+  .solacewood-magic-button {
+    min-width: 0;
+    padding: 10px 13px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solacewood-magic-button {
+    transition: none;
+  }
+}
+/* SOLACEWOOD - FIREFLY DISCOVERY PANEL */
+
+#fireflyDiscovery[hidden] {
+  display: none !important;
+}
+
+#fireflyDiscovery:not([hidden]) {
+  position: absolute;
+  z-index: 40;
+  left: 50%;
+  bottom: 14%;
+  transform: translateX(-50%);
+  display: block;
+  width: min(430px, 88%);
+  min-height: 150px;
+  padding: 30px 35px 25px;
+  text-align: center;
+  color: #f3e7dc;
+  background: rgba(22, 27, 46, 0.96);
+  border: 1px solid rgba(226, 196, 151, 0.55);
+  border-radius: 20px;
+  box-shadow: 0 0 35px rgba(191, 159, 225, 0.25);
+  backdrop-filter: blur(12px);
+  animation: fireflyReveal 0.5s ease both;
+}
+
+.firefly-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(231, 190, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8e8ff;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.discovered-firefly {
+  display: block;
+  margin-bottom: 12px;
+  color: #ffe6a5;
+  font-size: 2rem;
+  text-shadow: 0 0 15px #ffe6a5;
+  animation: birthdayTwinkle 2s ease-in-out infinite alternate;
+}
+
+.firefly-message-heading {
+  margin: 0 0 12px;
+  color: #e9c995;
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+}
+
+#fireflyMessage {
+  margin: 0;
+  color: #eee3e8;
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+@keyframes fireflyReveal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 15px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 600px) {
+  #fireflyDiscovery:not([hidden]) {
+    bottom: 17%;
+    padding: 28px 22px 22px;
+  }
+}
+/* SOLACEWOOD - RELEASE A WISH PANEL */
+
+#solacewoodWishPanel[hidden] {
+  display: none !important;
+}
+
+#solacewoodWishPanel:not([hidden]) {
+  position: absolute;
+  z-index: 45;
+  left: 50%;
+  bottom: 14%;
+  transform: translateX(-50%);
+  display: block;
+  width: min(460px, 88%);
+  padding: 30px 32px;
+  text-align: center;
+  color: #f3e7dc;
+  background: rgba(22, 27, 46, 0.97);
+  border: 1px solid rgba(226, 196, 151, 0.6);
+  border-radius: 20px;
+  box-shadow: 0 0 35px rgba(191, 159, 225, 0.25);
+  backdrop-filter: blur(12px);
+  animation: wishPanelReveal 0.45s ease both;
+}
+
+.wish-panel-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(231, 190, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8e8ff;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.wish-panel-icon {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 2rem;
+}
+
+.wish-panel-eyebrow {
+  color: #e9c995;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+}
+
+#solacewoodWishPanel h3 {
+  color: #f4dfc3;
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+
+.wish-panel-intro {
+  color: #e5dce5;
+  font-family: Georgia, serif;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+#solacewoodWishInput {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 18px 0 14px;
+  padding: 13px;
+  resize: vertical;
+  border: 1px solid rgba(226, 196, 151, 0.4);
+  border-radius: 12px;
+  background: rgba(8, 14, 27, 0.65);
+  color: #fff2e5;
+  font: 0.95rem Georgia, serif;
+}
+
+#solacewoodWishInput::placeholder {
+  color: #b9aebe;
+}
+
+.release-wish-submit {
+  padding: 11px 22px;
+  border: 1px solid rgba(226, 196, 151, 0.6);
+  border-radius: 25px;
+  background: rgba(91, 72, 105, 0.75);
+  color: #fff0d8;
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
+
+@keyframes wishPanelReveal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 15px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 600px) {
+  #solacewoodWishPanel:not([hidden]) {
+    bottom: 17%;
+    padding: 27px 22px;
+  }
+}
+/* SOLACEWOOD - FLOATING WISH LANTERN */
+
+.released-wish {
+  position: relative;
+  margin-top: 24px;
+  padding: 20px 12px;
+  border-top: 1px solid rgba(226, 196, 151, 0.25);
+  animation: wishMessageReveal 0.8s ease both;
+}
+
+.released-wish[hidden] {
+  display: none !important;
+}
+
+.floating-wish-lantern {
+  display: inline-block;
+  font-size: 3.5rem;
+  filter: drop-shadow(0 0 12px rgba(255, 205, 120, 0.8));
+  animation: lanternAscend 4s ease-in-out infinite;
+}
+
+.released-wish-text {
+  margin: 18px auto 12px;
+  color: #fff0d8;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.released-wish-caption {
+  color: #e9c995;
+  font-family: Georgia, serif;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+@keyframes lanternAscend {
+  0%, 100% {
+    transform: translateY(8px) rotate(-3deg);
+    filter: drop-shadow(0 0 10px rgba(255, 205, 120, 0.6));
+  }
+  50% {
+    transform: translateY(-18px) rotate(3deg);
+    filter: drop-shadow(0 0 22px rgba(255, 220, 150, 1));
+  }
+}
+
+@keyframes wishMessageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-wish-lantern,
+  .released-wish {
+    animation: none;
+  }
+}
+/* SOLACEWOOD - LANTERN JOURNEY */
+
+.solacewood-released-lantern[hidden] {
+  display: none !important;
+}
+
+.solacewood-released-lantern:not([hidden]) {
+  position: absolute;
+  z-index: 35;
+  left: 50%;
+  bottom: 12%;
+  font-size: 2.8rem;
+  pointer-events: none;
+  filter: drop-shadow(0 0 15px rgba(255, 205, 120, 0.9));
+}
+
+.solacewood-released-lantern.lantern-takeoff {
+  animation: wishLanternJourney 18s ease-in-out forwards;
+}
+
+@keyframes wishLanternJourney {
+  0% {
+    bottom: 12%;
+    left: 50%;
+    opacity: 0;
+    transform: translateX(-50%) scale(0.7) rotate(-5deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  45% {
+    left: 54%;
+    transform: translateX(-50%) scale(1) rotate(5deg);
+  }
+  75% {
+    left: 46%;
+    opacity: 1;
+    transform: translateX(-50%) scale(0.85) rotate(-4deg);
+  }
+  100% {
+    bottom: 100%;
+    left: 52%;
+    opacity: 0;
+    transform: translateX(-50%) scale(0.45) rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solacewood-released-lantern.lantern-takeoff {
+    animation-duration: 5s;
+  }
+}
+/* SOLACEWOOD - STARS LEFT BY WISHES */
+
+.solacewood-wish-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.solacewood-wish-star {
+  position: absolute;
+  display: block;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #ffe8ad;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  appearance: none;
+  -webkit-appearance: none;
+  text-shadow:
+    0 0 6px rgba(255, 224, 157, 0.95),
+    0 0 14px rgba(255, 205, 120, 0.75),
+    0 0 25px rgba(213, 183, 255, 0.5);
+  animation: wishStarTwinkle 3s ease-in-out infinite alternate;
+}
+
+.solacewood-wish-star:hover {
+  color: #fff7d9;
+  transform: scale(1.4);
+}
+
+.solacewood-wish-star:focus-visible {
+  outline: 1px solid #ffe8ad;
+  outline-offset: 5px;
+  border-radius: 50%;
+}
+
+.solacewood-wish-star {
+  position: absolute;
+  display: block;
+  color: #ffe8ad;
+  font-size: 1.2rem;
+  line-height: 1;
+  text-shadow:
+    0 0 6px rgba(255, 224, 157, 0.95),
+    0 0 14px rgba(255, 205, 120, 0.75),
+    0 0 25px rgba(213, 183, 255, 0.5);
+  animation: wishStarTwinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes wishStarTwinkle {
+  from {
+    opacity: 0.45;
+    transform: scale(0.75);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solacewood-wish-star {
+    animation: none;
+    opacity: 0.85;
+  }
+}
+/* SOLACEWOOD - SAVED WISH VIEWER */
+
+#solacewoodSavedWish[hidden] {
+  display: none !important;
+}
+
+#solacewoodSavedWish:not([hidden]) {
+  position: absolute;
+  z-index: 50;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, 88%);
+  padding: 35px 30px 28px;
+  text-align: center;
+  color: #f3e7dc;
+  background: rgba(22, 27, 46, 0.97);
+  border: 1px solid rgba(226, 196, 151, 0.65);
+  border-radius: 22px;
+  box-shadow: 0 0 40px rgba(191, 159, 225, 0.3);
+  backdrop-filter: blur(14px);
+  animation: savedWishReveal 0.45s ease both;
+}
+
+.saved-wish-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: none;
+  background: transparent;
+  color: #f3e7dc;
+  font-size: 1.7rem;
+  cursor: pointer;
+}
+
+.saved-wish-star {
+  display: block;
+  margin-bottom: 15px;
+  color: #ffe8ad;
+  font-size: 2.5rem;
+  text-shadow: 0 0 15px rgba(255, 205, 120, 0.9);
+}
+
+.saved-wish-heading {
+  margin-bottom: 15px;
+  color: #e9cda9;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.saved-wish-text {
+  color: #fff5e9;
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.saved-wish-caption {
+  margin-top: 20px;
+  color: #c9b5d9;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+@keyframes savedWishReveal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #solacewoodSavedWish:not([hidden]) {
+    animation: none;
+  }
+}
+/* SOLACEWOOD - CHANGE THE SKY */
+
+.solacewood-world {
+  transition: background 1.5s ease;
+}
+
+.solacewood-world.sky-twilight .solacewood-sky {
+  background: linear-gradient(
+    180deg,
+    #34294f 0%,
+    #765477 48%,
+    #c18b9d 100%
+  );
+}
+
+.solacewood-world.sky-enchanted .solacewood-sky {
+  background: linear-gradient(
+    180deg,
+    #102e43 0%,
+    #24566a 48%,
+    #648b91 100%
+  );
+}
+
+.solacewood-world .solacewood-sky {
+  transition: background 1.5s ease;
+}

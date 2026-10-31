@@ -115,7 +115,17 @@
     A little surprise is waiting for you ♡
   </span>
 </button>
+<button class="destination-card"
+        data-destination="solacewood"
+        type="button">
+  <span class="destination-icon">🌿</span>
+  <span class="destination-title">The Solacewood</span>
+  <span class="destination-description">
+    A hidden sanctuary where the soul can wander and rest ♡
+  </span>
+</button>
         </section>
+
 
       <!-- FINAL OUTRO SCREEN -->
       <!-- FIREFLY WISHES: ITS OWN SCREEN -->
@@ -217,6 +227,39 @@
   <!-- LOCKED BIRTHDAY COUNTDOWN -->
   <div id="birthdayLocked" class="birthday-locked">
     <div class="birthday-moon">☾</div>
+    <!-- BIRTHDAY INVITATION -->
+<details class="birthday-invitation">
+  <summary>
+    <span class="invitation-envelope">💌</span>
+    <span>You've received a little invitation</span>
+    <span class="invitation-open-hint">Tap to open ♡</span>
+  </summary>
+
+  <div class="invitation-letter">
+    <p class="invitation-heading">A Special Invitation</p>
+
+    <div class="invitation-divider">✧ ─── ♡ ─── ✧</div>
+
+    <h3>To our birthday girl, Mimi</h3>
+
+    <p>
+      You're invited to a little celebration made just for you.
+      A tiny world filled with wishes, magic, and a few surprises
+      is waiting for your special day.
+    </p>
+
+    <p>
+      So save a little time, bring your biggest smile,
+      and come back when the clock strikes twelve.
+    </p>
+
+    <p class="invitation-signoff">
+      With love, from your little corner of the garden. ♡
+    </p>
+
+    <div class="invitation-divider">☾ ✦ ❀ ✦ ☽</div>
+  </div>
+</details>
     <p class="birthday-eyebrow">✧ A little surprise is on its way ✧</p>
     <h2>Someone's Special Day</h2>
     <p class="birthday-intro">
@@ -268,6 +311,12 @@
     </button>
 
     <div id="birthdayLetter" class="birthday-letter" hidden>
+      <button
+  class="close-reveal-button"
+  type="button"
+  data-close-target="birthdayLetter"
+  aria-label="Close birthday letter"
+>×</button>
       <div class="birthday-letter-decoration">✧ ─── ♡ ─── ✧</div>
       <h3>A Little Birthday Letter</h3>
 
@@ -303,7 +352,111 @@
       </p>
       <div class="birthday-letter-decoration">☾ ✦ ❀ ✦ ☽</div>
     </div>
+        <!-- BIRTHDAY WISH JAR -->
+    <div class="birthday-wish-jar">
+      <p class="birthday-wish-eyebrow">✧ A jar full of wishes ✧</p>
+      <h3>Little Wishes for You</h3>
+      <p class="birthday-wish-intro">
+        A little reminder that good things are always waiting for you.
+      </p>
 
+      <button
+        class="wish-jar-button"
+        id="openWishJar"
+        type="button"
+        aria-label="Pick a birthday wish from the jar"
+      >
+        <span class="wish-jar-sparkles">✦　✧　✦</span>
+        <span class="wish-jar-icon">🏺</span>
+        <span class="wish-jar-label">Pick a little wish</span>
+      </button>
+
+      <div class="birthday-wish-note" id="birthdayWishNote" aria-live="polite" hidden>
+  <button
+    class="close-reveal-button"
+    type="button"
+    data-close-target="birthdayWishNote"
+    aria-label="Close birthday wish"
+  >×</button>
+
+  <span class="wish-note-heart">♡</span>
+  <p id="birthdayWishText"></p>
+  <span class="wish-note-footer">A little wish, just for you ✧</span>
+</div>
+    <!-- PERSONAL BIRTHDAY CONSTELLATION -->
+<div class="birthday-constellation">
+  <p class="constellation-eyebrow">✧ A little piece of the universe ✧</p>
+  <h3>Your Own Little Constellation</h3>
+  <p class="constellation-intro">
+    Every star holds a little reminder of what makes you, you.
+    Tap a star and see what it has to say. ♡
+  </p>
+
+  <div class="constellation-sky" id="birthdayConstellation">
+    <button class="constellation-star star-one" type="button"
+      data-message="You have a way of making ordinary conversations memorable.">✦</button>
+    <button class="constellation-star star-two" type="button"
+      data-message="Your mind has its own universe, and I love discovering little parts of it.">✧</button>
+    <button class="constellation-star star-three" type="button"
+      data-message="You deserve the same kindness and patience you give to the world.">✦</button>
+    <button class="constellation-star star-four" type="button"
+      data-message="Never underestimate how much light you bring, even when you don't notice it.">✧</button>
+    <button class="constellation-star star-five" type="button"
+      data-message="Somehow, being a little menace is part of your charm. HAHAHA.">✦</button>
+    <button class="constellation-star star-six" type="button"
+      data-message="Keep being wonderfully, unapologetically yourself. The universe has room for all of you.">✧</button>
+  </div>
+
+  <div class="constellation-message" id="constellationMessage" aria-live="polite" hidden>
+    <button class="close-reveal-button" type="button"
+  data-close-target="constellationMessage" aria-label="Close constellation message">
+  ×
+</button>
+    <span>♡</span>
+    <p id="constellationMessageText"></p>
+  </div>
+
+  <p class="constellation-footer">Six little stars. Six little reminders. All for you. ♡</p>
+</div>
+<!-- MYSTERY BIRTHDAY GIFT -->
+<div class="birthday-mystery-gift">
+  <p class="mystery-gift-eyebrow">✧ One last little secret ✧</p>
+  <h3>A Little Something for You</h3>
+  <p class="mystery-gift-intro">
+    Every adventure deserves a little unexpected treasure.
+    Are you curious what's waiting inside? ♡
+  </p>
+
+  <button
+    class="mystery-gift-button"
+    id="openMysteryGift"
+    type="button"
+    aria-label="Open your mystery birthday gift"
+  >
+    <span class="mystery-gift-sparkles">✦　✧　✦</span>
+    <span class="mystery-gift-box">🎁</span>
+    <span class="mystery-gift-label">Open your little gift</span>
+  </button>
+
+  <div
+    class="mystery-gift-message"
+    id="mysteryGiftMessage"
+    aria-live="polite"
+    hidden
+  >
+  <button
+  class="close-reveal-button"
+  type="button"
+  data-close-target="mysteryGiftMessage"
+  aria-label="Close gift message"
+>×</button>
+  
+    <span class="mystery-gift-heart">♡</span>
+    <h4>For the one-of-a-kind you</h4>
+    <p id="mysteryGiftMessageText"></p>
+    <span class="mystery-gift-footer">A little secret, kept just for you. ✧</span>
+  </div>
+</div>
     <div class="birthday-music">
       <p>✧ A little birthday melody ✧</p>
       <button id="birthdayMusicButton" type="button" aria-pressed="false">
@@ -316,6 +469,160 @@
       One more wish for you: may life be a little softer,
       a little kinder, and a lot more wonderful. ♡
     </p>
+  </div>
+  
+</section>
+<!-- THE SOLACEWOOD -->
+<!-- THE SOLACEWOOD -->
+<section class="solacewood-room destination-screen"
+         id="solacewood" hidden>
+
+  <button class="back-to-garden" type="button">← Back to Garden</button>
+
+  <div class="solacewood-world">
+
+    <!-- NIGHT SKY -->
+     <div class="solacewood-released-lantern" id="solacewoodReleasedLantern" hidden>
+  🏮
+</div>
+<div class="solacewood-wish-stars" id="solacewoodWishStars"
+  aria-label="Stars left by released wishes"></div>
+  <!-- SAVED WISH VIEWER -->
+<div class="solacewood-saved-wish" id="solacewoodSavedWish" hidden>
+  <button class="saved-wish-close" id="closeSavedWish"
+    type="button" aria-label="Close wish">×</button>
+  <span class="saved-wish-star">✦</span>
+  <p class="saved-wish-heading">A wish entrusted to the stars</p>
+  <p class="saved-wish-text" id="solacewoodSavedWishText"></p>
+  <p class="saved-wish-caption">Some wishes deserve to shine forever. ♡</p>
+</div>
+    <div class="solacewood-sky">
+      <div class="solacewood-moon"></div>
+      <div class="solacewood-stars"></div>
+      <div class="solacewood-clouds"></div>
+    </div>
+
+    <!-- DISTANT WOODLAND -->
+    <div class="solacewood-distant-forest" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+
+    <!-- TITLE -->
+    <div class="solacewood-title">
+      <p>✧ A sanctuary beyond the ordinary ✧</p>
+      <h1>The Solacewood</h1>
+      <div class="solacewood-title-divider">✧ ─── ❀ ─── ✧</div>
+      <p class="solacewood-tagline">
+        Where the world grows quiet, and the wandering soul finds rest.
+      </p>
+    </div>
+
+    <!-- FOREGROUND TREES -->
+    <div class="solacewood-foreground" aria-hidden="true">
+      <div class="solacewood-old-tree tree-left"></div>
+      <div class="solacewood-old-tree tree-right"></div>
+      <div class="solacewood-hanging-branches"></div>
+    </div>
+
+    <!-- WOODLAND FLOOR -->
+    <div class="solacewood-meadow" aria-hidden="true">
+      <div class="solacewood-path"></div>
+      <div class="solacewood-pond"></div>
+      <div class="solacewood-bridge"></div>
+      <div class="solacewood-flowers flowers-left"></div>
+      <div class="solacewood-flowers flowers-right"></div>
+      <div class="solacewood-lantern lantern-left"></div>
+      <div class="solacewood-lantern lantern-right"></div>
+      <div class="solacewood-fireflies"></div>
+    </div>
+
+    <!-- SOUND CONTROL -->
+    <div class="solacewood-sound-area">
+      <button class="solacewood-sound-toggle" id="solacewoodSoundToggle"
+        type="button" aria-pressed="false">
+        ♫ Sound Off
+      </button>
+    </div>
+    <!-- SOLACEWOOD MAGIC PANEL -->
+<div class="solacewood-magic-panel">
+
+  <button class="solacewood-magic-button" id="discoverFireflies"
+    type="button">
+    <span>✧</span>
+    <span>Discover</span>
+  </button>
+
+  <button class="solacewood-magic-button" id="releaseWish"
+    type="button">
+    <span>🏮</span>
+    <span>Release a Wish</span>
+  </button>
+
+  <button class="solacewood-magic-button" id="changeSky"
+    type="button">
+    <span>☾</span>
+    <span>Change the Sky</span>
+  </button>
+
+</div>
+<div class="firefly-discovery" id="fireflyDiscovery" hidden>
+  <button class="firefly-close" id="closeFirefly"
+    type="button" aria-label="Close message">×</button>
+
+  <span class="discovered-firefly">✦</span>
+  <p class="firefly-message-heading">A little reminder from the woods</p>
+ <p id="solacewoodFireflyMessage"></p>
+</div>
+<!-- SOLACEWOOD - RELEASE A WISH -->
+<div class="solacewood-wish-panel" id="solacewoodWishPanel" hidden>
+  <button class="wish-panel-close" id="closeWishPanel"
+    type="button" aria-label="Close wish panel">×</button>
+
+  <span class="wish-panel-icon">🏮</span>
+  <p class="wish-panel-eyebrow">✧ A wish for the universe ✧</p>
+  <h3>What does your heart wish for?</h3>
+  <p class="wish-panel-intro">
+    It can be a dream, a hope, or something you're quietly wishing for.
+    Let the night hold it for you. ♡
+  </p>
+
+  <textarea
+    id="solacewoodWishInput"
+    maxlength="180"
+    placeholder="Write your little wish here..."
+    rows="3"
+    aria-label="Write your wish"
+  ></textarea>
+
+  <button class="release-wish-submit" id="releaseWishSubmit" type="button">
+    Release my wish ✧
+  </button>
+
+  <div class="released-wish" id="releasedWish" hidden>
+    <div class="floating-wish-lantern">🏮</div>
+    <p class="released-wish-text" id="releasedWishText"></p>
+    <p class="released-wish-caption">
+      May the universe find its way to your wish. ♡
+    </p>
+  </div>
+</div>
+
+    <!-- RESTING PLACE -->
+    <div class="solacewood-resting-place">
+      <span class="solacewood-resting-icon">☾</span>
+      <h3>A Place to Simply Be</h3>
+      <p>
+        No expectations to meet, no paths you have to follow,
+        and nowhere you need to be.
+        Take your time. Let the world wait a little.
+      </p>
+      <p class="solacewood-signoff">
+        You are welcome here, just as you are. ♡
+      </p>
+    </div>
+
   </div>
 </section>
 
