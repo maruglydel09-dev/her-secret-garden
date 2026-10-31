@@ -526,7 +526,7 @@ function portalResponse() {
         type="text"
         placeholder="DD/MM/YYYY"
         autocomplete="off"
-        inputmode="numeric"
+        inputmode="text"
         maxlength="10"
         required
         aria-describedby="message"

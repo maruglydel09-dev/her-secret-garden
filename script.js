@@ -13,12 +13,14 @@ const flowerMeadow = document.getElementById("flowerMeadow");
 const lettersCottage = document.getElementById("lettersCottage");
 const fireflyWishes = document.getElementById("fireflyWishes");
 const soundtrack = document.getElementById("soundtrack");
+const birthdayTarget = new Date("2026-11-21T16:00:00Z");
 
 function hideDestinationScreens() {
   if (flowerMeadow) flowerMeadow.hidden = true;
   if (lettersCottage) lettersCottage.hidden = true;
   if (fireflyWishes) fireflyWishes.hidden = true;
   if (soundtrack) soundtrack.hidden = true;
+  if (birthdayRoom) birthdayRoom.hidden = true;
 }
 
 function showWelcome() {
@@ -79,6 +81,10 @@ document.querySelectorAll(".destination-card[data-destination]").forEach((card) 
     }
     else if (destination === "soundtrack" && soundtrack) {
   soundtrack.hidden = false;
+}
+else if (destination === "birthdaySurprise" && birthdayRoom) {
+  birthdayRoom.hidden = false;
+  checkBirthdayAccess();
 }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -580,3 +586,230 @@ if (closeGardenButton) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
+/* =================================
+   MIMI'S BIRTHDAY SURPRISE
+   Unlocks November 22, 2026 at midnight in the Philippines
+   ================================= */
+
+const birthdayRoom = document.getElementById("birthdaySurprise");
+const birthdayLocked = document.getElementById("birthdayLocked");
+const birthdayUnlocked = document.getElementById("birthdayUnlocked");
+const birthdayCardDescription = document.getElementById("birthdayCardDescription");
+
+const birthdayDays = document.getElementById("birthdayDays");
+const birthdayHours = document.getElementById("birthdayHours");
+const birthdayMinutes = document.getElementById("birthdayMinutes");
+const birthdaySeconds = document.getElementById("birthdaySeconds");
+
+const blowCandlesButton = document.getElementById("blowCandlesButton");
+const cakeCandles = document.getElementById("cakeCandles");
+const birthdayLetter = document.getElementById("birthdayLetter");
+const birthdayFinalMessage = document.getElementById("birthdayFinalMessage");
+const birthdayCakeHint = document.getElementById("birthdayCakeHint");
+const birthdayConfetti = document.getElementById("birthdayConfetti");
+
+const birthdayMusicButton = document.getElementById("birthdayMusicButton");
+
+let birthdayUnlockedState = false;
+let birthdayMusicPlaying = false;
+let birthdayAudioContext = null;
+let birthdaySongTimeouts = [];
+
+function getPhilippineTime() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Manila",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+
+  const values = {};
+  parts.forEach((part) => {
+    if (part.type !== "literal") values[part.type] = Number(part.value);
+  });
+
+  return Date.UTC(
+    values.year,
+    values.month - 1,
+    values.day,
+    values.hour - 8,
+    values.minute,
+    values.second
+  );
+}
+
+function createBirthdayConfetti() {
+  if (!birthdayConfetti) return;
+
+  birthdayConfetti.innerHTML = "";
+
+  for (let i = 0; i < 65; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.animationDelay = `${Math.random() * 2.5}s`;
+    piece.style.animationDuration = `${3 + Math.random() * 3}s`;
+    birthdayConfetti.appendChild(piece);
+  }
+}
+
+function unlockBirthdayRoom() {
+  if (birthdayUnlockedState) return;
+
+  birthdayUnlockedState = true;
+
+  if (birthdayLocked) birthdayLocked.hidden = true;
+  if (birthdayUnlocked) birthdayUnlocked.hidden = false;
+
+  if (birthdayCardDescription) {
+    birthdayCardDescription.textContent = "Your birthday surprise is ready ♡";
+  }
+
+  createBirthdayConfetti();
+  playMagicChime("letter");
+}
+
+function updateBirthdayCountdown() {
+  const now = getPhilippineTime();
+  const target = birthdayTarget.getTime();
+  const difference = target - now;
+
+  if (difference <= 0) {
+    unlockBirthdayRoom();
+    return;
+  }
+
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor((difference % 86400000) / 3600000);
+  const minutes = Math.floor((difference % 3600000) / 60000);
+  const seconds = Math.floor((difference % 60000) / 1000);
+
+  if (birthdayDays) birthdayDays.textContent = String(days).padStart(2, "0");
+  if (birthdayHours) birthdayHours.textContent = String(hours).padStart(2, "0");
+  if (birthdayMinutes) birthdayMinutes.textContent = String(minutes).padStart(2, "0");
+  if (birthdaySeconds) birthdaySeconds.textContent = String(seconds).padStart(2, "0");
+}
+
+function checkBirthdayAccess() {
+  if (getPhilippineTime() >= birthdayTarget.getTime()) {
+    unlockBirthdayRoom();
+  } else {
+    if (birthdayLocked) birthdayLocked.hidden = false;
+    if (birthdayUnlocked) birthdayUnlocked.hidden = true;
+  }
+}
+
+const birthdayMapCard = document.getElementById("birthdayMapCard");
+
+if (birthdayMapCard) {
+  birthdayMapCard.addEventListener("click", () => {
+    checkBirthdayAccess();
+  });
+}
+
+if (blowCandlesButton) {
+  blowCandlesButton.addEventListener("click", () => {
+    if (cakeCandles) cakeCandles.classList.add("blown-out");
+
+    if (birthdayCakeHint) {
+      birthdayCakeHint.textContent = "Wish made? I hope it comes true. ♡";
+    }
+
+    blowCandlesButton.disabled = true;
+    blowCandlesButton.textContent = "Your wish is on its way ✨";
+
+    if (birthdayLetter) birthdayLetter.hidden = false;
+    if (birthdayFinalMessage) birthdayFinalMessage.hidden = false;
+
+    createBirthdayConfetti();
+    playMagicChime("flower");
+
+    birthdayLetter?.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  });
+}
+
+/* A little original synthesized birthday melody */
+
+function playBirthdayMelody() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) {
+    alert("Sorry, this browser does not support the birthday melody.");
+    return;
+  }
+
+  if (!birthdayAudioContext) {
+    birthdayAudioContext = new AudioContextClass();
+  }
+
+  birthdayAudioContext.resume();
+
+  const notes = [
+    [392.00, 0.0], [392.00, 0.25], [440.00, 0.5],
+    [392.00, 0.75], [523.25, 1.0], [493.88, 1.5],
+    [392.00, 2.0], [392.00, 2.25], [440.00, 2.5],
+    [392.00, 2.75], [587.33, 3.0], [523.25, 3.5],
+    [392.00, 4.0], [392.00, 4.25], [783.99, 4.5],
+    [659.25, 5.0], [523.25, 5.5], [493.88, 6.0],
+    [440.00, 6.5], [698.46, 7.0], [698.46, 7.25],
+    [659.25, 7.5], [523.25, 8.0], [587.33, 8.5],
+    [523.25, 9.0]
+  ];
+
+  const start = birthdayAudioContext.currentTime + 0.1;
+
+  notes.forEach(([frequency, offset]) => {
+    const oscillator = birthdayAudioContext.createOscillator();
+    const gain = birthdayAudioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.0001, start + offset);
+    gain.gain.exponentialRampToValueAtTime(0.12, start + offset + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + offset + 0.45);
+
+    oscillator.connect(gain);
+    gain.connect(birthdayAudioContext.destination);
+
+    oscillator.start(start + offset);
+    oscillator.stop(start + offset + 0.5);
+  });
+}
+
+if (birthdayMusicButton) {
+  birthdayMusicButton.addEventListener("click", async () => {
+    if (birthdayMusicPlaying) {
+      birthdayMusicPlaying = false;
+      birthdayMusicButton.textContent = "🎵 Play Birthday Song";
+      birthdayMusicButton.setAttribute("aria-pressed", "false");
+      return;
+    }
+
+    birthdayMusicPlaying = true;
+    birthdayMusicButton.textContent = "♪ Birthday melody played!";
+    birthdayMusicButton.setAttribute("aria-pressed", "true");
+
+    playBirthdayMelody();
+
+    window.setTimeout(() => {
+      birthdayMusicPlaying = false;
+      birthdayMusicButton.textContent = "🎵 Play Birthday Song Again";
+      birthdayMusicButton.setAttribute("aria-pressed", "false");
+    }, 11000);
+  });
+}
+
+checkBirthdayAccess();
+updateBirthdayCountdown();
+
+window.setInterval(() => {
+  updateBirthdayCountdown();
+}, 1000);

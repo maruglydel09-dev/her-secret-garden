@@ -105,6 +105,16 @@
           <span class="destination-title">The Soundtrack</span>
           <span class="destination-description">A little melody for your garden</span>
        </button>
+
+       <button class="destination-card"
+        data-destination="birthdaySurprise"
+        type="button">
+  <span class="destination-icon">🎂</span>
+  <span class="destination-title">A Birthday Surprise</span>
+  <span class="destination-description" id="birthdayCardDescription">
+    A little surprise is waiting for you ♡
+  </span>
+</button>
         </section>
 
       <!-- FINAL OUTRO SCREEN -->
@@ -196,6 +206,117 @@
     </button>
   </div>
 
+</section>
+ 
+  <!-- BIRTHDAY SURPRISE: ITS OWN SCREEN -->
+<section class="birthday-room destination-screen"
+         id="birthdaySurprise" hidden>
+
+  <button class="back-to-garden" type="button">← Back to Garden</button>
+
+  <!-- LOCKED BIRTHDAY COUNTDOWN -->
+  <div id="birthdayLocked" class="birthday-locked">
+    <div class="birthday-moon">☾</div>
+    <p class="birthday-eyebrow">✧ A little surprise is on its way ✧</p>
+    <h2>Someone's Special Day</h2>
+    <p class="birthday-intro">
+      Psst... someone's special day is almost here.
+      Come back when the clock strikes twelve. ♡
+    </p>
+
+    <div class="birthday-countdown" aria-live="polite">
+      <div><span id="birthdayDays">00</span><small>Days</small></div>
+      <div><span id="birthdayHours">00</span><small>Hours</small></div>
+      <div><span id="birthdayMinutes">00</span><small>Minutes</small></div>
+      <div><span id="birthdaySeconds">00</span><small>Seconds</small></div>
+    </div>
+
+    <p class="birthday-date-note">November 22 · 12:00 AM · Philippine Time</p>
+    <div class="birthday-lock-icon">🔒</div>
+  </div>
+
+  <!-- BIRTHDAY REVEAL -->
+  <div id="birthdayUnlocked" class="birthday-unlocked" hidden>
+    <div class="birthday-confetti" id="birthdayConfetti" aria-hidden="true"></div>
+
+    <p class="birthday-eyebrow">✧ Today is all about you ✧</p>
+    <div class="birthday-kuromi" aria-hidden="true">🖤</div>
+    <h2>HAPPY BIRTHDAY! ♡</h2>
+    <p class="birthday-subtitle">
+      To my favorite little troublemaker...
+    </p>
+
+    <div class="birthday-cake-wrap">
+      <div class="cake-candles" id="cakeCandles">
+        <span class="candle"><i></i></span>
+        <span class="candle"><i></i></span>
+        <span class="candle"><i></i></span>
+      </div>
+      <div class="cake-top">♡</div>
+      <div class="cake-layer cake-layer-top"></div>
+      <div class="cake-layer cake-layer-bottom"></div>
+      <div class="cake-plate"></div>
+      <div class="cake-decoration">☠︎　♡　☠︎</div>
+    </div>
+
+    <p class="birthday-cake-hint" id="birthdayCakeHint">
+      Make a wish, then blow out your candles. ✨
+    </p>
+
+    <button id="blowCandlesButton" type="button">
+      Blow Out the Candles ✨
+    </button>
+
+    <div id="birthdayLetter" class="birthday-letter" hidden>
+      <div class="birthday-letter-decoration">✧ ─── ♡ ─── ✧</div>
+      <h3>A Little Birthday Letter</h3>
+
+      <p>
+        Happy birthday, Mimi! ♡
+      </p>
+
+      <p>
+        I hope this new chapter brings you more reasons to laugh,
+        more little adventures to look forward to, and plenty of
+        moments that make you feel genuinely happy.
+      </p>
+
+      <p>
+        I hope you get to enjoy today at your own pace, surrounded
+        by the things and people that make you feel loved.
+        You deserve good things, not just today but on the ordinary
+        days, too.
+      </p>
+
+      <p>
+        And please, don't change too much. Who else am I supposed
+        to bother and rage bait if not you? HAHAHA.
+      </p>
+
+      <p>
+        Thank you for being you. I hope this little corner of the
+        garden gives you another reason to smile whenever you visit.
+      </p>
+
+      <p class="birthday-signoff">
+        Have the loveliest birthday. You deserve it. ♡
+      </p>
+      <div class="birthday-letter-decoration">☾ ✦ ❀ ✦ ☽</div>
+    </div>
+
+    <div class="birthday-music">
+      <p>✧ A little birthday melody ✧</p>
+      <button id="birthdayMusicButton" type="button" aria-pressed="false">
+        🎵 Play Birthday Song
+      </button>
+      <p class="birthday-music-note">A tiny melody, made just for your day. ♡</p>
+    </div>
+
+    <p class="birthday-final-message" id="birthdayFinalMessage" hidden>
+      One more wish for you: may life be a little softer,
+      a little kinder, and a lot more wonderful. ♡
+    </p>
+  </div>
 </section>
 
       </div>
