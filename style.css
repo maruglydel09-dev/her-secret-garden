@@ -2105,7 +2105,7 @@ body {
   position: relative;
   width: 260px;
   height: 330px;
-  margin: 20px auto 45px;
+  margin: 20px auto 75px;
 }
 
 .jar-lid {
@@ -2168,8 +2168,13 @@ body {
 
 .firefly-lights {
   position: absolute;
-  inset: 65px 30px 45px;
-  z-index: 4;
+  inset: -65px -95px;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.firefly-lights .firefly {
+  pointer-events: auto;
 }
 
 .firefly {
@@ -2257,11 +2262,11 @@ body {
 }
 
 @media (max-width: 600px) {
-  .firefly-jar {
-    transform: scale(.9);
-    margin-top: 0;
-    margin-bottom: 20px;
-  }
+ .firefly-jar {
+  transform: scale(.9);
+  margin-top: 0;
+  margin-bottom: 75px;
+}
 
   .firefly-message {
     padding: 25px 20px;
@@ -3422,22 +3427,22 @@ body {
   background: #101827;
 }
 
-.solacewood-world {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 35%, rgba(105, 91, 151, 0.38), transparent 48%),
-    linear-gradient(
-      180deg,
-      #10152f 0%,
-      #252342 38%,
-      #34304d 65%,
-      #172b31 100%
-    );
+.solacewood-resting-place {
+  position: absolute;
+  z-index: 12;
+  left: 50%;
+  bottom: 22%;
+  transform: translateX(-50%);
+  width: min(520px, 88%);
+  margin: 0;
+  padding: 28px 25px;
+  text-align: center;
+  color: #f4e8d2;
+  background: rgba(15, 25, 31, 0.78);
+  border: 1px solid rgba(225, 196, 139, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
 }
 
 /* NIGHT SKY */
@@ -3720,7 +3725,8 @@ body {
   position: relative;
   z-index: 12;
   width: min(520px, 88%);
-  margin: 35px auto 50px;
+  margin: 0 auto 50px;
+  transform: translateY(-45px);
   padding: 28px 25px;
   text-align: center;
   color: #f4e8d2;
@@ -3786,13 +3792,6 @@ body {
 
   .solacewood-meadow {
     height: 35%;
-  }
-
-  .solacewood-resting-place {
-    margin-top: 110vh;
-    margin-left: 16px;
-    margin-right: 16px;
-    padding: 28px 18px;
   }
 }
 
@@ -4001,10 +4000,22 @@ body {
 }
 
 @media (max-width: 600px) {
-  .solacewood-meadow { height: 43%; }
-  .solacewood-pond { width: 65%; height: 25%; }
-  .solacewood-bridge { width: 48%; }
-  .solacewood-lantern { transform: scale(0.8); }
+  .solacewood-meadow {
+    height: 48%;
+  }
+
+  .solacewood-pond {
+    width: 65%;
+    height: 25%;
+  }
+
+  .solacewood-bridge {
+    width: 48%;
+  }
+
+  .solacewood-lantern {
+    transform: scale(0.8);
+  }
 }
 /* SOLACEWOOD - TITLE AND RESTING MESSAGE */
 
@@ -4760,4 +4771,413 @@ body:has(#solacewood:not([hidden])) #soundToggle {
 
 .solacewood-world .solacewood-sky {
   transition: background 1.5s ease;
+}
+/* SOLACEWOOD - SECOND RESTING PLAQUE */
+
+.solacewood-resting-place-right {
+  position: absolute;
+  z-index: 12;
+  right: 5%;
+  bottom: 18%;
+  width: min(420px, 36%);
+  padding: 28px 25px;
+  text-align: center;
+  color: #f4e8d2;
+  background: rgba(15, 25, 31, 0.78);
+  border: 1px solid rgba(225, 196, 139, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.solacewood-resting-place-right h3 {
+  color: #ead5b3;
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  margin: 12px 0;
+}
+
+.solacewood-resting-place-right p {
+  color: #e4d9d1;
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.solacewood-resting-place-right .solacewood-signoff {
+  color: #e7c9d9;
+  font-style: italic;
+  margin-top: 18px;
+}
+/* SOLACEWOOD - BALANCED RESTING PLAQUES */
+
+.solacewood-resting-place,
+.solacewood-resting-place-right {
+  position: absolute;
+  z-index: 12;
+  top: auto;
+  bottom: 18%;
+  width: min(420px, 40%);
+  min-height: 310px;
+  margin: 0;
+  padding: 28px 25px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: #f4e8d2;
+  background: rgba(15, 25, 31, 0.78);
+  border: 1px solid rgba(225, 196, 139, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  transform: none;
+}
+
+.solacewood-resting-place {
+  left: 5%;
+}
+
+.solacewood-resting-place-right {
+  right: 5%;
+}
+/* SOLACEWOOD - SPACING BETWEEN MAGIC PANEL AND PLAQUES */
+
+.solacewood-magic-panel {
+  bottom: 38%;
+}
+
+.solacewood-resting-place,
+.solacewood-resting-place-right {
+  bottom: 5%;
+}
+/* SOLACEWOOD - MOBILE LAYOUT */
+
+@media (max-width: 700px) {
+
+  .solacewood-world {
+    min-height: 100dvh;
+    height: auto;
+    overflow: visible;
+    padding-bottom: 40px;
+  }
+
+  .solacewood-resting-place,
+  .solacewood-resting-place-right {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: 88%;
+    min-height: 0;
+    margin: 20px auto;
+    padding: 28px 18px;
+    transform: none;
+  }
+}
+/* SOLACEWOOD - MOBILE CONTROL POSITIONING */
+
+@media (max-width: 700px) {
+  .solacewood-room > .back-to-garden {
+    position: absolute;
+    top: 15px;
+    left: 12px;
+    z-index: 60;
+    margin: 0;
+    padding: 9px 12px;
+    font-size: 0.8rem;
+  }
+
+  .solacewood-sound-area {
+    position: absolute;
+    top: 15px;
+    right: 12px;
+    bottom: auto;
+    left: auto;
+    z-index: 60;
+    width: auto;
+  }
+
+  .solacewood-magic-panel {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    z-index: 25;
+    width: 92%;
+    margin: clamp(210px, 38vh, 300px) auto 35px;    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+/* SOLACEWOOD - MOBILE TITLE SPACING */
+
+@media (max-width: 700px) {
+  .solacewood-title {
+    top: 105px;
+    width: 92%;
+  }
+
+  .solacewood-title > p:first-child {
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+  }
+
+  .solacewood-title h1 {
+    font-size: clamp(2.2rem, 10vw, 3.2rem);
+  }
+
+  .solacewood-tagline {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+}
+/* SOLACEWOOD - MOBILE TREE FRAMING */
+
+@media (max-width: 600px) {
+  .solacewood-old-tree {
+    width: 16%;
+    height: 65%;
+    bottom: 12%;
+  }
+
+  .tree-left {
+    left: -7%;
+  }
+
+  .tree-right {
+    right: -7%;
+  }
+}
+/* FIREFLY WISHES - COLLECTED JAR STARS */
+
+.collected-wish-stars {
+  position: absolute;
+  z-index: 4;
+  inset: 12% 8% 8%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.collected-wish-star {
+  position: absolute;
+  color: #ffe8ad;
+  font-size: 1.15rem;
+  line-height: 1;
+  text-shadow:
+    0 0 6px rgba(255, 224, 157, 0.95),
+    0 0 13px rgba(255, 205, 120, 0.8),
+    0 0 22px rgba(213, 183, 255, 0.6);
+  animation: collectedStarGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes collectedStarGlow {
+  from {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+/* FIREFLY WISHES - UNDISCOVERED FLOATING STARS */
+
+.firefly-jar {
+  position: relative;
+  isolation: isolate;
+}
+
+.undiscovered-wish-stars {
+  position: absolute;
+  z-index: 8;
+  inset: -65px -95px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.undiscovered-wish-stars .firefly {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.undiscovered-wish-stars .collected-wish-star {
+  position: absolute;
+  color: #ffe8ad;
+  font-size: 1.15rem;
+  line-height: 1;
+  text-shadow:
+    0 0 7px rgba(255, 224, 157, 1),
+    0 0 15px rgba(255, 205, 120, 0.9),
+    0 0 25px rgba(213, 183, 255, 0.7);
+  animation: floatingWishStar 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatingWishStar {
+  from {
+    opacity: 0.55;
+    transform: translateY(0) scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-12px) scale(1.15);
+  }
+}
+
+/* ================================
+   APOLOGY NOTE SCREEN
+================================ */
+
+.apology-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(220, 190, 220, 0.22), transparent 35%),
+    radial-gradient(circle at 80% 80%, rgba(186, 205, 174, 0.22), transparent 35%),
+    linear-gradient(145deg, #17251f, #28372d 55%, #392c40);
+}
+
+.apology-screen[hidden] {
+  display: none !important;
+}
+
+.apology-card {
+  width: min(100%, 760px);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 38px 42px;
+  border: 1px solid rgba(239, 218, 190, 0.55);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #f8efdf, #f2e5d5);
+  color: #514438;
+  box-shadow: 0 18px 65px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  animation: apologyAppear 1s ease both;
+}
+
+@keyframes apologyAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.apology-decoration {
+  color: #a88a9e;
+  font-size: 1.1rem;
+  letter-spacing: 4px;
+  margin: 8px 0 18px;
+}
+
+.apology-eyebrow {
+  color: #927b83;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.apology-card h2 {
+  color: #71566b;
+  font-family: Georgia, serif;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  margin: 12px 0 24px;
+}
+
+.apology-letter {
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.9;
+  text-align: left;
+  white-space: normal;
+}
+
+.apology-choices,
+.apology-response,
+.apology-not-ready {
+  margin-top: 28px;
+}
+
+.apology-choices p,
+.apology-response p,
+.apology-not-ready p {
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.apology-card button {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 12px auto;
+  padding: 13px 20px;
+  border: 1px solid #a88a9e;
+  border-radius: 30px;
+  background: #80677f;
+  color: #fff8ef;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.apology-card button:hover {
+  background: #69536a;
+  transform: translateY(-2px);
+}
+
+.apology-card button:focus-visible {
+  outline: 3px solid #b99ab7;
+  outline-offset: 3px;
+}
+
+.apology-card textarea {
+  display: block;
+  width: 100%;
+  min-height: 110px;
+  padding: 14px;
+  margin: 16px 0;
+  border: 1px solid #c7b4ba;
+  border-radius: 12px;
+  background: #fffaf2;
+  color: #514438;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+@media (max-width: 600px) {
+  .apology-screen {
+    padding: 14px 10px;
+    align-items: flex-start;
+  }
+
+  .apology-card {
+    padding: 26px 20px;
+    border-radius: 18px;
+  }
+
+  .apology-letter {
+    font-size: 0.94rem;
+    line-height: 1.8;
+  }
+
+  .apology-card h2 {
+    margin-bottom: 20px;
+  }
 }

@@ -13,6 +13,8 @@ const flowerMeadow = document.getElementById("flowerMeadow");
 const lettersCottage = document.getElementById("lettersCottage");
 const fireflyWishes = document.getElementById("fireflyWishes");
 const soundtrack = document.getElementById("soundtrack");
+const birthdayRoom = document.getElementById("birthdaySurprise");
+const solacewoodRoom = document.getElementById("solacewood");
 const birthdayTarget = new Date("2026-11-21T16:00:00Z");
 
 function hideDestinationScreens() {
@@ -32,12 +34,115 @@ function showWelcome() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// Show the gate only after the opening welcome message has appeared.
-if (entrance && welcomeIntro && gateContent) {
-  window.setTimeout(() => {
-    entrance.classList.add("intro-finished");
-    gateContent.setAttribute("aria-hidden", "false");
-  }, 3200);
+// APOLOGY SCREEN FLOW
+
+const apologyScreen = document.getElementById("apologyScreen");
+const apologyChoices = document.getElementById("apologyChoices");
+const apologyResponse = document.getElementById("apologyResponse");
+const apologyNotReady = document.getElementById("apologyNotReady");
+const apologyContinue = document.getElementById("apologyContinue");
+
+const acceptApologyButton = document.getElementById("acceptApology");
+const notReadyApologyButton = document.getElementById("notReadyApology");
+const continueWithoutAccepting = document.getElementById("continueWithoutAccepting");
+const continueAfterApology = document.getElementById("continueAfterApology");
+
+// Show the apology before the existing garden entrance.
+if (apologyScreen && entrance) {
+  apologyScreen.hidden = false;
+  entrance.hidden = true;
+}
+
+// Accepting opens the personal response field.
+acceptApologyButton?.addEventListener("click", () => {
+  if (apologyChoices) apologyChoices.hidden = true;
+  if (apologyResponse) apologyResponse.hidden = false;
+});
+
+// Choosing not to accept shows the reassurance.
+notReadyApologyButton?.addEventListener("click", () => {
+  if (apologyChoices) apologyChoices.hidden = true;
+  if (apologyNotReady) apologyNotReady.hidden = false;
+});
+
+// Continue without accepting.
+continueWithoutAccepting?.addEventListener("click", () => {
+  if (apologyScreen) apologyScreen.hidden = true;
+  if (entrance) entrance.hidden = false;
+  startGardenWelcomeIntro();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// Continue after accepting.
+continueAfterApology?.addEventListener("click", () => {
+  if (apologyScreen) apologyScreen.hidden = true;
+  if (entrance) entrance.hidden = false;
+  startGardenWelcomeIntro();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+// Send the apology response privately through Formspree.
+const apologyMessage = document.getElementById("apologyMessage");
+const apologySendStatus = document.getElementById("apologySendStatus");
+const sendApologyMessage = document.getElementById("sendApologyMessage");
+
+sendApologyMessage?.addEventListener("click", async () => {
+  const message = apologyMessage?.value.trim();
+
+  if (!message) {
+    apologySendStatus.textContent = "Write me a little something first. ♡";
+    return;
+  }
+
+  sendApologyMessage.disabled = true;
+  sendApologyMessage.textContent = "Sending your message...";
+
+  if (apologySendStatus) {
+    apologySendStatus.textContent = "Sending your message... ♡";
+  }
+
+  try {
+    const response = await fetch("https://formspree.io/f/xzeekgpd", {
+      method: "POST",
+      headers: {
+        Accept: "application/json"
+      },
+      body: new URLSearchParams({
+        message: message,
+        subject: "A message from Her Secret Garden"
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("Message submission failed.");
+    }
+
+    if (apologyResponse) apologyResponse.hidden = true;
+    if (apologyContinue) apologyContinue.hidden = false;
+
+    if (apologySendStatus) {
+      apologySendStatus.textContent = "Your message has been sent. Thank you for sharing it with me. ♡";
+    }
+  } catch (error) {
+    if (apologySendStatus) {
+      apologySendStatus.textContent = "Something went wrong. Please try sending your message again. ♡";
+    }
+
+    sendApologyMessage.disabled = false;
+    sendApologyMessage.textContent = "Send my message ♡";
+  }
+});
+
+/// Start the welcome introduction only after the apology screen.
+function startGardenWelcomeIntro() {
+  if (entrance && welcomeIntro && gateContent) {
+    entrance.classList.remove("intro-finished");
+    gateContent.setAttribute("aria-hidden", "true");
+
+    window.setTimeout(() => {
+      entrance.classList.add("intro-finished");
+      gateContent.setAttribute("aria-hidden", "false");
+    }, 3200);
+  }
 }
 
 if (openButton) {
@@ -479,6 +584,7 @@ if (soundToggle) {
 updateSoundButton();
 /* THE FIREFLY WISHES */
 
+
 const fireflyWishesMessages = [
   {
     title: "A Wish for Happiness",
@@ -499,43 +605,224 @@ const fireflyWishesMessages = [
   {
     title: "A Little Wish from Me",
     message: "And for my own little wish... I hope the world is gentle with you. I hope you receive the same kindness you give, and that even when days get difficult, you never forget how much you deserve good things. ♡"
+  },
+
+  {
+    title: "A Wish for Softer Days",
+    message: "Sana naman the coming days are a little kinder to you. Hindi naman kailangang laging exciting or productive. Sometimes, having a day that doesn't ask too much from you is already a blessing."
+  },
+  {
+    title: "A Gentle Reminder",
+    message: "You don't have to figure everything out today, okay? One thing at a time lang. Hindi naman karera ang buhay, and you're not falling behind just because you're taking your time."
+  },
+  {
+    title: "A Wish for Rest",
+    message: "I hope you allow yourself to rest without feeling like you have to earn it first. Puwede kang mapagod. Puwede kang huminto. The world can wait a little while."
+  },
+  {
+    title: "A Wish for Self-Kindness",
+    message: "Sana you learn to speak to yourself with the same patience you sometimes give to other people. You deserve that kind of understanding too, especially from yourself."
+  },
+  {
+    title: "A Wish for Little Victories",
+    message: "I hope you celebrate even the smallest wins. Nakabangon ka, natapos mo yung kailangan mong gawin, or simply made it through another day. Count those too. They matter."
+  },
+  {
+    title: "A Wish for Better Tomorrows",
+    message: "Whatever feels heavy right now, I hope it becomes easier to carry eventually. Hindi man agad-agad, I hope one day you'll look back and realize how far you've come."
+  },
+  {
+    title: "A Wish for Being Understood",
+    message: "Sana you find people who don't always need a lengthy explanation to understand you. People who are willing to listen, learn, and meet you halfway."
+  },
+  {
+    title: "A Wish for Your Own Pace",
+    message: "You can take your time, okay? Hindi mo kailangang sabayan ang timeline ng ibang tao. Your life is yours to experience, not a checklist you need to finish."
+  },
+  {
+    title: "A Wish for Brighter Mornings",
+    message: "May you wake up one day feeling a little lighter, with fewer things weighing on your mind and something small to look forward to. Sana marami pang ganung mornings."
+  },
+  {
+    title: "A Wish for Acceptance",
+    message: "I hope you never feel like you have to shrink yourself just to be easier for others to understand. You can be a work in progress and still be worthy of love, patience, and respect."
+  },
+  {
+    title: "A Tiny Reminder",
+    message: "Hindi lahat ng bagay kailangan mong i-overthink hanggang madaling-araw, ha? HAHAHA. Sometimes, you can just let things be and give your brain a much-needed vacation."
+  },
+  {
+    title: "A Wish for Laughter",
+    message: "I hope life keeps surprising you with the kind of laughter that makes your stomach hurt and your cheeks ache. Yung tipong kahit saglit, nakakalimutan mo lahat ng iniisip mo."
+  },
+  {
+    title: "A Wish for Boundaries",
+    message: "You are allowed to say no without writing an entire thesis to explain why. Protecting your peace doesn't make you unkind. Sometimes, it's simply necessary."
+  },
+  {
+    title: "A Wish for Confidence",
+    message: "Sana makita mo rin sa sarili mo yung good things na madaling mapansin ng ibang tao. Don't be too quick to dismiss your own worth. Give yourself some credit, please."
+  },
+  {
+    title: "A Wish for Unexpected Joy",
+    message: "May random little things find their way to you: a favorite song playing at the right moment, a good meal, a pretty sky, or a message that makes you smile for no particular reason."
+  },
+  {
+    title: "A Wish for Patience",
+    message: "Not everything will make sense right away, and that's okay. Hindi mo kailangang pilitin magkaroon ng sagot sa lahat ngayon. Some things become clearer with time."
+  },
+  {
+    title: "A Wish for Your Dreams",
+    message: "I hope you never lose sight of the things that make you excited about the future. Kahit gaano pa kaliit yung steps mo, I hope you keep moving toward the life you want."
+  },
+  {
+    title: "A Little Pang-aasar",
+    message: "Reminder lang na hindi mo kailangang makipag-compete sa sarili mong thoughts every single day. Give that brain of yours a break naman. HAHAHA. You deserve some peace too."
+  },
+  {
+    title: "A Wish for Warmth",
+    message: "I hope you encounter people who make kindness feel natural, not something you have to beg for. Yung presence pa lang nila, you can breathe a little easier."
+  },
+  {
+    title: "A Wish for New Beginnings",
+    message: "Whatever didn't work out before doesn't mean the story ends there. Marami pang chapters na hindi mo pa nababasa. I hope some of them turn out more beautiful than you imagined."
+  },
+  {
+    title: "One More Little Wish",
+    message: "And if there's one thing I hope you remember, it's this: you don't have to be at your best every day to deserve good things. Kahit ikaw lang muna, exactly as you are, that's enough. ♡"
   }
 ];
+// FIREFLY WISHES - SAVED STAR COLLECTION
 
-const fireflyMessage = document.getElementById("solacewoodFireflyMessage");
+const FIREFLY_WISHES_STORAGE_KEY = "herSecretGardenCollectedWishes";
+
+let collectedFireflyWishes = [];
+
+try {
+  collectedFireflyWishes = JSON.parse(
+    localStorage.getItem(FIREFLY_WISHES_STORAGE_KEY) || "[]"
+  );
+
+  if (!Array.isArray(collectedFireflyWishes)) {
+    collectedFireflyWishes = [];
+  }
+} catch (error) {
+  console.warn("Could not load collected Firefly Wishes:", error);
+  collectedFireflyWishes = [];
+}
+// RENDER FIREFLY WISH STARS
+
+function renderCollectedWishStars() {
+  const insideJar = document.getElementById("collectedWishStars");
+  const outsideJar = document.getElementById("undiscoveredWishStars");
+
+  if (!insideJar || !outsideJar) return;
+
+  insideJar.innerHTML = "";
+  outsideJar.innerHTML = "";
+
+  const positions = [
+    [12, 15], [42, 28], [76, 12], [25, 48], [62, 55],
+    [88, 38], [8, 72], [48, 78], [72, 85], [30, 22],
+    [55, 10], [18, 88], [84, 68], [38, 62], [65, 35],
+    [5, 42], [93, 18], [52, 45], [22, 65], [78, 50],
+    [35, 8], [68, 72], [14, 32], [90, 88], [45, 92]
+  ];
+
+  fireflyWishesMessages.forEach((wish, index) => {
+    const isCollected = collectedFireflyWishes.includes(index);
+    const star = document.createElement(isCollected ? "span" : "button");
+
+    star.className = isCollected
+      ? "collected-wish-star"
+      : "firefly";
+
+    star.textContent = "✦";
+
+    if (isCollected) {
+      const position = positions[
+        collectedFireflyWishes.indexOf(index)
+      ];
+      if (!position) return;
+
+      star.style.left = `${position[0]}%`;
+      star.style.top = `${position[1]}%`;
+      insideJar.appendChild(star);
+    } else {
+      star.type = "button";
+      star.dataset.wish = index;
+      star.setAttribute("aria-label", `Discover wish ${index + 1}`);
+
+      const position = positions[index];
+
+if (!position) return;
+
+star.style.left = `${position[0]}%`;
+star.style.top = `${position[1]}%`;
+outsideJar.appendChild(star);
+    }
+
+    star.style.animationDelay = `${(index % 6) * 0.25}s`;
+  });
+}
+
+// Restore previously collected stars
+renderCollectedWishStars();
+
+const solacewoodFireflyMessage = document.getElementById("solacewoodFireflyMessage");
+const fireflyMessage = document.getElementById("fireflyMessage");
 const fireflyMessageIcon = document.getElementById("fireflyMessageIcon");
 const fireflyMessageTitle = document.getElementById("fireflyMessageTitle");
 const fireflyMessageText = document.getElementById("fireflyMessageText");
 const closeFireflyMessage = document.getElementById("closeFireflyMessage");
 
-document.querySelectorAll(".firefly").forEach((firefly) => {
-  firefly.addEventListener("click", () => {
-    const wish = fireflyWishesMessages[Number(firefly.dataset.wish)];
+// CLICKABLE FIREFLY WISH STARS
 
-    if (!wish) return;
+document.getElementById("undiscoveredWishStars")?.addEventListener("click", (event) => {
+  const firefly = event.target.closest(".firefly");
+  if (!firefly) return;
 
-    if (fireflyMessageIcon) {
-      fireflyMessageIcon.textContent = "✨";
+  const wishIndex = Number(firefly.dataset.wish);
+  const wish = fireflyWishesMessages[wishIndex];
+
+  if (!wish) return;
+
+  // Collect the selected wish
+  if (!collectedFireflyWishes.includes(wishIndex)) {
+    collectedFireflyWishes.push(wishIndex);
+
+    try {
+      localStorage.setItem(
+        FIREFLY_WISHES_STORAGE_KEY,
+        JSON.stringify(collectedFireflyWishes)
+      );
+    } catch (error) {
+      console.warn("Could not save collected Firefly Wish:", error);
     }
 
-    if (fireflyMessageTitle) {
-      fireflyMessageTitle.textContent = wish.title;
-    }
+    renderCollectedWishStars();
+  }
 
-    if (fireflyMessageText) {
-      fireflyMessageText.textContent = wish.message;
-    }
+  if (fireflyMessageIcon) {
+    fireflyMessageIcon.textContent = "✨";
+  }
 
-    if (fireflyMessage) {
-  fireflyMessage.hidden = false;
+  if (fireflyMessageTitle) {
+    fireflyMessageTitle.textContent = wish.title;
+  }
 
-  fireflyMessage.classList.remove("letter-opening");
-  void fireflyMessage.offsetWidth;
-  fireflyMessage.classList.add("letter-opening");
-}
+  if (fireflyMessageText) {
+    fireflyMessageText.textContent = wish.message;
+  }
 
-    playMagicChime("flower");
-  });
+  if (fireflyMessage) {
+    fireflyMessage.hidden = false;
+    fireflyMessage.classList.remove("letter-opening");
+    void fireflyMessage.offsetWidth;
+    fireflyMessage.classList.add("letter-opening");
+  }
+
+  playMagicChime("flower");
 });
 
 if (closeFireflyMessage) {
@@ -595,8 +882,6 @@ if (closeGardenButton) {
    Unlocks November 22, 2026 at midnight in the Philippines
    ================================= */
 
-const birthdayRoom = document.getElementById("birthdaySurprise");
-const solacewoodRoom = document.getElementById("solacewood");
 const birthdayLocked = document.getElementById("birthdayLocked");
 const birthdayUnlocked = document.getElementById("birthdayUnlocked");
 const birthdayCardDescription = document.getElementById("birthdayCardDescription");
@@ -1262,8 +1547,15 @@ if (solacewoodReleasedLantern) {
   solacewoodReleasedLantern.classList.add("lantern-takeoff");
 
   solacewoodReleasedLantern.onanimationend = () => {
-    const left = 15 + Math.random() * 70;
-const top = 12 + Math.random() * 55;
+   const isMobile = window.matchMedia("(max-width: 700px)").matches;
+
+const left = isMobile
+  ? 8 + Math.random() * 84
+  : 15 + Math.random() * 70;
+
+const top = isMobile
+  ? 28 + Math.random() * 28
+  : 12 + Math.random() * 55;
 const wish = solacewoodWishInput.value.trim();
 
 addSolacewoodWishStar(left, top, wish);

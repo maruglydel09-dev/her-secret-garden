@@ -16,9 +16,65 @@
   </button>
 
   <main class="garden">
+    
+<!-- APOLOGY NOTE -->
+<section id="apologyScreen" class="apology-screen" hidden>
+  <div class="apology-card">
+    <div class="apology-decoration">✧ ───── ♡ ───── ✧</div>
 
+    <p class="apology-eyebrow">A little note before you enter</p>
+    <h2>Before You Enter… ♡</h2>
+
+    <div class="apology-letter">
+      Baby, before you explore this little place, I just want to take a moment to say something sincerely. I want to apologize for the jokes and comments I've made about cheating, whether I said them directly or indirectly. Alam ko naman na playful ako and mahilig mang-asar, sometimes without realizing na may mga bagay pala na hindi okay gawing joke. I understand now na hindi ka comfortable sa ganung klaseng jokes, and I'm sorry if my words made you feel like I was questioning your honesty or indirectly accusing you of something. That wasn't my intention, but I also understand na hindi porket hindi ko intention na makasakit, it means na hindi ka na pwedeng masaktan. I guess I got too comfortable with my own way of joking around and didn't really consider how those comments might come across to you. Now that you've expressed how you feel about it, I don't want to dismiss it or brush it off as another joke. I hear you, and I respect that. I also want to apologize for anything else na nasabi or nagawa ko that might have hurt you, made you uncomfortable, or came across differently from what I intended. I know I won't always get things right, and there might be times na hindi ko agad maiintindihan yung perspective mo, but I don't want that to stop me from listening, learning, and being more considerate. I know we're still figuring things out between us, and whatever we call what we have right now, I genuinely value the connection we've built. Ayokong umasta na parang may assurance or place ako na hindi pa naman natin na-establish, but at the same time, I don't want that to be a reason for me to be careless with your feelings. I think respect and consideration should never depend on labels. I'm not writing this because I expect everything to be okay right away, nor am I asking you to overlook how you felt. I just want to acknowledge where I went wrong and let you know na I'll be more mindful of my words and actions moving forward. I know an apology is only a starting point, and I hope I can show you that I mean it through the way I treat you. I'm genuinely sorry, baby. No excuses, no pressure, and no expectations. I just wanted you to know na I hear you, your feelings matter to me, and I'm willing to do better. I made this little garden with so much thought and care, hoping it would give you a place where you could wander, smile, rest, and find little things that make your days softer. So before you enter, I wanted to leave this here, too. A little apology from me, with no strings attached. Take your time, and I hope this little place makes you smile. 🌷♡
+    </div>
+
+    <div class="apology-decoration">☾ ✦ ❀ ✦ ☽</div>
+
+    <div id="apologyChoices" class="apology-choices">
+      <p>How are you feeling about my apology?</p>
+
+      <button id="acceptApology" type="button">
+        I accept your apology ♡
+      </button>
+
+      <button id="notReadyApology" type="button">
+        I'm not ready yet
+      </button>
+    </div>
+
+    <div id="apologyResponse" class="apology-response" hidden>
+      <p>If you want, leave me a little message. I'd love to hear what you have to say. No need to find the perfect words. Just be honest with me. ♡</p>
+
+      <textarea
+        id="apologyMessage"
+        placeholder="Write me a little message..."
+        rows="4"
+      ></textarea>
+
+      <button id="sendApologyMessage" type="button">
+        Send my message ♡
+      </button>
+    </div>
+
+    <div id="apologyNotReady" class="apology-not-ready" hidden>
+      <p>That's okay, baby. You don't have to force yourself to accept it right now. Take all the time you need. I won't hold it against you, and I hope you still get to enjoy this little place I made for you. ♡</p>
+
+      <button id="continueWithoutAccepting" type="button">
+        Continue to the garden ♡
+      </button>
+    </div>
+
+    <div id="apologyContinue" hidden>
+      <button id="continueAfterApology" type="button">
+        Enter your garden ♡
+      </button>
+    </div>
+  </div>
+</section>
+<!-- END APOLOGY NOTE -->
     <!-- ENTRANCE GATE -->
-    <section id="entrance" class="entrance">
+    <section id="entrance" class="entrance" hidden>
       <!-- Opening welcome introduction -->
       <div class="welcome-intro" id="welcomeIntro">
         <div class="intro-sparkles" aria-hidden="true">✧ · ˚ ✿ ˚ · ✧</div>
@@ -142,23 +198,18 @@
   </p>
 
   <div class="firefly-jar">
-    <div class="jar-lid"></div>
+  <div class="jar-lid"></div>
 
-    <div class="firefly-lights">
-      <button class="firefly" data-wish="0" type="button" aria-label="Catch the first firefly">✦</button>
-      <button class="firefly" data-wish="1" type="button" aria-label="Catch the second firefly">✧</button>
-      <button class="firefly" data-wish="2" type="button" aria-label="Catch the third firefly">✦</button>
-      <button class="firefly" data-wish="3" type="button" aria-label="Catch the fourth firefly">✧</button>
-      <button class="firefly" data-wish="4" type="button" aria-label="Catch the fifth firefly">✦</button>
-    </div>
+  <div id="undiscoveredWishStars" class="undiscovered-wish-stars"></div>
 
-    <div class="jar-neck"></div>
-    <div class="jar-body">
-      <span class="jar-glow"></span>
-      <span class="jar-heart">♡</span>
-    </div>
-    <p class="jar-caption">A jar full of little wishes</p>
+  <div class="jar-body">
+    <span class="jar-glow"></span>
+    <div id="collectedWishStars" class="collected-wish-stars"></div>
+    <span class="jar-heart">♡</span>
   </div>
+</div>
+
+  </div> <!-- closes firefly-jar -->
 
   <div id="fireflyMessage" class="letter-paper firefly-message" hidden aria-live="polite">
   <div class="paper-decoration">✧ ───── ♡ ───── ✧</div>
@@ -614,14 +665,38 @@
       <span class="solacewood-resting-icon">☾</span>
       <h3>A Place to Simply Be</h3>
       <p>
-        No expectations to meet, no paths you have to follow,
-        and nowhere you need to be.
-        Take your time. Let the world wait a little.
+       <p>
+  <p>
+  No expectations to meet, no paths you have to follow,
+  and nowhere you need to be. Here, you can set down
+  the weight of everything you have been carrying and
+  let the quiet find its way back to you. The flowers
+  will bloom without being asked, and the moon will
+  keep its place in the sky. You are allowed to pause,
+  to breathe, and to simply exist without proving
+  that you deserve a little peace.
+</p>
+</p>
       </p>
       <p class="solacewood-signoff">
         You are welcome here, just as you are. ♡
       </p>
     </div>
+    <div class="solacewood-resting-place-right">
+  <span class="solacewood-resting-icon">✧</span>
+  <h3>Where the Soul Finds Its Way</h3>
+  <p>
+    Even the oldest trees surrender their leaves when the season asks them to.
+    The rivers never rush to reach the sea, and the stars do not compete
+    to outshine one another. So, let yourself grow at your own pace.
+    You do not have to have everything figured out to be worthy
+    of the life waiting ahead of you. There is beauty in becoming,
+    even on the days when all you can do is simply exist.
+  </p>
+  <p class="solacewood-signoff">
+    May you always find your way back to yourself. ♡
+  </p>
+</div>
 
   </div>
 </section>
