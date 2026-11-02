@@ -51,6 +51,7 @@
         placeholder="Write me a little message..."
         rows="4"
       ></textarea>
+      <p id="apologySendStatus" role="status" aria-live="polite"></p>
 
       <button id="sendApologyMessage" type="button">
         Send my message ♡
@@ -114,6 +115,125 @@
 
         <button id="openGate" type="button">Open the gate ✨</button>
         <p class="hint">Take your time. This little world is yours to explore.</p>
+        <!-- ENCHANTED GARDEN GUIDE -->
+<div class="garden-guide-container">
+
+  <button id="openGardenGuide" class="garden-guide-book" type="button"
+    aria-expanded="false" aria-controls="gardenGuidePages">
+
+    <span class="guide-book-sparkles">✧ ˚ ✦ ˚ ✧</span>
+    <span class="guide-book-icon">📖</span>
+    <span class="guide-book-title">A Little Guide</span>
+    <span class="guide-book-subtitle">to Your Secret Garden</span>
+    <span class="guide-book-invitation">Open me to discover ♡</span>
+
+  </button>
+
+  <div id="gardenGuidePages" class="garden-guide-pages" hidden>
+
+  <div class="guide-book-spread" id="guideBookSpread">
+
+    <!-- SPREAD 1: WELCOME + GARDEN -->
+    <div class="guide-page">
+      <div class="guide-page-decoration">✧ ─── ♡ ─── ✧</div>
+      <p class="guide-eyebrow">A visitor's little handbook</p>
+      <h2>Welcome, Little Wanderer</h2>
+      <p>
+        Every corner of this garden holds something special.
+        There is no right order, so wander wherever your heart takes you. ♡
+      </p>
+      <div class="guide-page-art">🌙 ✨ 🌷</div>
+      <p class="guide-closing">A little world, made with love.</p>
+      <span class="guide-page-number">01</span>
+    </div>
+
+    <div class="guide-page">
+      <div class="guide-page-decoration">✧ ─── ♡ ─── ✧</div>
+      <h3>🌷 The Flower Meadow</h3>
+      <p>Explore the flowers and click the interactive ones to discover their little surprises.</p>
+
+      <div class="guide-chapter">
+        <h3>✨ The Firefly Wishes</h3>
+        <ul>
+          <li>Click a glowing star outside the jar to reveal its hidden wish.</li>
+          <li>Discovered wishes become glowing stars inside the jar.</li>
+          <li>Your collection stays saved, even after leaving or refreshing the garden.</li>
+        </ul>
+      </div>
+      <span class="guide-page-number">02</span>
+    </div>
+
+    <!-- SPREAD 2: LETTERS + MUSIC + BIRTHDAY -->
+    <div class="guide-page" hidden>
+      <div class="guide-page-decoration">✧ ─── ♡ ─── ✧</div>
+      <h3>💌 The Letters Cottage</h3>
+      <p>Choose a letter depending on what you're feeling. Each one holds a little message waiting for you.</p>
+
+      <div class="guide-chapter">
+        <h3>🎵 The Soundtrack</h3>
+        <p>Explore the music and magical sounds prepared for this little world. You can turn the sounds on or off whenever you like.</p>
+      </div>
+
+      <div class="guide-chapter">
+        <h3>🎂 The Birthday Surprise</h3>
+        <p>A special room filled with birthday surprises. Follow its countdown and discover what's waiting when the room unlocks.</p>
+      </div>
+      <span class="guide-page-number">03</span>
+    </div>
+
+    <div class="guide-page" hidden>
+      <div class="guide-page-decoration">✧ ─── ♡ ─── ✧</div>
+      <h3>🌙 The Solacewood</h3>
+      <p>A hidden sanctuary with a few little things to discover:</p>
+      <ul>
+        <li><strong>Discover Fireflies:</strong> Find and click the hidden fireflies around the woodland.</li>
+        <li><strong>Release a Wish:</strong> Write a personal wish and release it into the night sky.</li>
+        <li><strong>Saved Wishes:</strong> Select your glowing wish stars to revisit the wishes you've released.</li>
+        <li><strong>Change the Sky:</strong> Cycle through Moonlit, Twilight, and Enchanted skies.</li>
+        <li><strong>Ambient Sounds:</strong> Turn the woodland ambience on or off.</li>
+      </ul>
+      <span class="guide-page-number">04</span>
+    </div>
+
+    <!-- SPREAD 3: NAVIGATION + CLOSING -->
+    <div class="guide-page" hidden>
+      <div class="guide-page-decoration">✧ ─── ♡ ─── ✧</div>
+      <h3>🪄 A Few Things to Remember</h3>
+      <ul>
+        <li>Use <strong>Back to Garden</strong> to return to the main destination screen.</li>
+        <li>Some objects are interactive, so don't be afraid to click and explore.</li>
+        <li>You can visit destinations in any order.</li>
+        <li>Take your time. There's no need to discover everything in one visit.</li>
+      </ul>
+      <div class="guide-page-art">🗝️ ✨ 🕯️</div>
+      <span class="guide-page-number">05</span>
+    </div>
+
+    <div class="guide-page" hidden>
+      <div class="guide-page-decoration">☾ ─── ♡ ─── ☽</div>
+      <h2>Until the Next Adventure</h2>
+      <div class="guide-page-art">🌷 🪄 🌙</div>
+      <p class="guide-closing">
+        This little garden was made for you. Explore slowly,
+        follow the little lights, and make yourself at home. ♡
+      </p>
+      <span class="guide-page-number">06</span>
+    </div>
+
+  </div>
+
+  <div class="guide-book-controls">
+    <button id="previousGuidePage" type="button" disabled>← Previous</button>
+    <span id="guidePageCounter">1 / 3</span>
+    <button id="nextGuidePage" type="button">Next →</button>
+  </div>
+
+  <button id="closeGardenGuide" class="guide-close-button" type="button">
+    Close the little book ♡
+  </button>
+
+</div>
+<!-- END ENCHANTED GARDEN GUIDE -->
       </div>
     </section>
 
@@ -197,10 +317,10 @@
     Catch a little firefly and see what it has to tell you. ♡
   </p>
 
-  <div class="firefly-jar">
-  <div class="jar-lid"></div>
+ <div id="undiscoveredWishStars" class="undiscovered-wish-stars"></div>
 
-  <div id="undiscoveredWishStars" class="undiscovered-wish-stars"></div>
+<div class="firefly-jar">
+  <div class="jar-lid"></div>
 
   <div class="jar-body">
     <span class="jar-glow"></span>
@@ -208,8 +328,6 @@
     <span class="jar-heart">♡</span>
   </div>
 </div>
-
-  </div> <!-- closes firefly-jar -->
 
   <div id="fireflyMessage" class="letter-paper firefly-message" hidden aria-live="polite">
   <div class="paper-decoration">✧ ───── ♡ ───── ✧</div>

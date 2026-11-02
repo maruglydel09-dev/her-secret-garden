@@ -721,13 +721,42 @@ function renderCollectedWishStars() {
   insideJar.innerHTML = "";
   outsideJar.innerHTML = "";
 
-  const positions = [
+  // Positions for collected stars inside the jar.
+  const collectedPositions = [
     [12, 15], [42, 28], [76, 12], [25, 48], [62, 55],
     [88, 38], [8, 72], [48, 78], [72, 85], [30, 22],
     [55, 10], [18, 88], [84, 68], [38, 62], [65, 35],
     [5, 42], [93, 18], [52, 45], [22, 65], [78, 50],
     [35, 8], [68, 72], [14, 32], [90, 88], [45, 92]
   ];
+
+  // Positions for undiscovered stars around the left and right sides.
+  const outsidePositions = [
+  [4, 18], [24, 30], [12, 48], [32, 65],
+  [6, 78], [27, 88], [17, 12], [35, 43],
+  [68, 18], [91, 30], [78, 48], [96, 65],
+  [72, 80], [88, 90], [65, 38], [83, 12],
+  [3, 55], [30, 78], [70, 58], [97, 43],
+  [20, 95], [80, 95], [10, 30], [93, 20],
+  [35, 18], [66, 88]
+];
+const isMobile = window.matchMedia("(max-width: 600px)").matches;
+
+const mobileOutsidePositions = [
+  [5, 15], [95, 18],
+  [22, 25], [78, 28],
+  [8, 38], [92, 40],
+  [25, 48], [75, 50],
+  [4, 58], [96, 60],
+  [20, 68], [80, 70],
+  [7, 78], [93, 80],
+  [25, 88], [75, 90],
+  [12, 32], [88, 35],
+  [5, 48], [95, 52],
+  [18, 58], [82, 62],
+  [10, 85], [90, 86],
+  [28, 18], [72, 20]
+];
 
   fireflyWishesMessages.forEach((wish, index) => {
     const isCollected = collectedFireflyWishes.includes(index);
@@ -740,9 +769,10 @@ function renderCollectedWishStars() {
     star.textContent = "✦";
 
     if (isCollected) {
-      const position = positions[
+      const position = collectedPositions[
         collectedFireflyWishes.indexOf(index)
       ];
+
       if (!position) return;
 
       star.style.left = `${position[0]}%`;
@@ -753,13 +783,15 @@ function renderCollectedWishStars() {
       star.dataset.wish = index;
       star.setAttribute("aria-label", `Discover wish ${index + 1}`);
 
-      const position = positions[index];
+      const position = isMobile
+  ? mobileOutsidePositions[index]
+  : outsidePositions[index];
 
-if (!position) return;
+      if (!position) return;
 
-star.style.left = `${position[0]}%`;
-star.style.top = `${position[1]}%`;
-outsideJar.appendChild(star);
+      star.style.left = `${position[0]}%`;
+      star.style.top = `${position[1]}%`;
+      outsideJar.appendChild(star);
     }
 
     star.style.animationDelay = `${(index % 6) * 0.25}s`;
@@ -1588,3 +1620,86 @@ try {
     });
   });
 }
+// ENCHANTED GARDEN GUIDE INTERACTION
+
+const openGardenGuide = document.getElementById("openGardenGuide");
+const closeGardenGuide = document.getElementById("closeGardenGuide");
+const gardenGuidePages = document.getElementById("gardenGuidePages");
+
+openGardenGuide?.addEventListener("click", () => {
+  if (gardenGuidePages) {
+    gardenGuidePages.hidden = false;
+  }
+
+  openGardenGuide.hidden = true;
+  openGardenGuide.setAttribute("aria-expanded", "true");
+});
+
+closeGardenGuide?.addEventListener("click", () => {
+  if (gardenGuidePages) {
+    gardenGuidePages.hidden = true;
+  }
+
+  if (openGardenGuide) {
+    openGardenGuide.hidden = false;
+    openGardenGuide.setAttribute("aria-expanded", "false");
+    openGardenGuide.focus();
+  }
+});
+// ENCHANTED BOOK PAGE TURNING
+
+const guideBookSpread = document.getElementById("guideBookSpread");
+const previousGuidePage = document.getElementById("previousGuidePage");
+const nextGuidePage = document.getElementById("nextGuidePage");
+const guidePageCounter = document.getElementById("guidePageCounter");
+
+let currentGuideSpread = 0;
+
+const guidePages = guideBookSpread
+  ? Array.from(guideBookSpread.querySelectorAll(".guide-page"))
+  : [];
+
+const totalGuideSpreads = Math.ceil(guidePages.length / 2);
+
+function showGuideSpread() {
+  guidePages.forEach((page, index) => {
+    page.hidden = index < currentGuideSpread * 2 ||
+                  index >= currentGuideSpread * 2 + 2;
+  });
+
+  if (guidePageCounter) {
+    guidePageCounter.textContent =
+      `${currentGuideSpread + 1} / ${totalGuideSpreads}`;
+  }
+
+  if (previousGuidePage) {
+    previousGuidePage.disabled = currentGuideSpread === 0;
+  }
+
+  if (nextGuidePage) {
+    nextGuidePage.disabled =
+      currentGuideSpread === totalGuideSpreads - 1;
+  }
+}
+
+nextGuidePage?.addEventListener("click", () => {
+  if (currentGuideSpread < totalGuideSpreads - 1) {
+    currentGuideSpread++;
+    showGuideSpread();
+  }
+});
+
+previousGuidePage?.addEventListener("click", () => {
+  if (currentGuideSpread > 0) {
+    currentGuideSpread--;
+    showGuideSpread();
+  }
+});
+
+// Always reopen the book at the beginning.
+openGardenGuide?.addEventListener("click", () => {
+  currentGuideSpread = 0;
+  showGuideSpread();
+});
+
+showGuideSpread();
