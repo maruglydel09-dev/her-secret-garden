@@ -300,6 +300,24 @@
     A hidden sanctuary where the soul can wander and rest ♡
   </span>
 </button>
+<button class="destination-card"
+        data-destination="fairyMaze"
+        type="button">
+  <span class="destination-icon">🧚</span>
+  <span class="destination-title">The Lost Fairy's Maze</span>
+  <span class="destination-description">
+    A little fairy is waiting to find her way home ♡
+  </span>
+</button>
+<button class="destination-card"
+        data-destination="starlightObservatory"
+        type="button">
+  <span class="destination-icon">🔭</span>
+  <span class="destination-title">The Starlight Observatory</span>
+  <span class="destination-description">
+    A little corner among the stars, waiting to be discovered ✨
+  </span>
+</button>
         </section>
 
 
@@ -460,10 +478,16 @@
 
     <div class="birthday-cake-wrap">
       <div class="cake-candles" id="cakeCandles">
-        <span class="candle"><i></i></span>
-        <span class="candle"><i></i></span>
-        <span class="candle"><i></i></span>
-      </div>
+  <button class="candle" type="button" data-birthday-candle="1" aria-label="Open first birthday message">
+    <i></i>
+  </button>
+  <button class="candle" type="button" data-birthday-candle="2" aria-label="Open second birthday message">
+    <i></i>
+  </button>
+  <button class="candle" type="button" data-birthday-candle="3" aria-label="Open third birthday message">
+    <i></i>
+  </button>
+</div>
       <div class="cake-top">♡</div>
       <div class="cake-layer cake-layer-top"></div>
       <div class="cake-layer cake-layer-bottom"></div>
@@ -474,6 +498,18 @@
     <p class="birthday-cake-hint" id="birthdayCakeHint">
       Make a wish, then blow out your candles. ✨
     </p>
+   <div class="birthday-candle-message" id="birthdayCandleMessage" hidden>
+  <button
+    class="close-reveal-button"
+    type="button"
+    id="closeBirthdayCandleMessage"
+    aria-label="Close birthday candle message"
+  >×</button>
+
+  <span class="candle-message-sparkle">✧</span>
+  <p id="birthdayCandleMessageText"></p>
+  <span class="candle-message-footer">A little birthday thought, just for you. ♡</span>
+</div>
 
     <button id="blowCandlesButton" type="button">
       Blow Out the Candles ✨
@@ -626,6 +662,54 @@
     <span class="mystery-gift-footer">A little secret, kept just for you. ✧</span>
   </div>
 </div>
+<!-- BIRTHDAY TIME CAPSULE -->
+<div class="birthday-time-capsule">
+  <p class="time-capsule-eyebrow">✧ A little something for the future ✧</p>
+  <h3>A Time Capsule for You</h3>
+  <p class="time-capsule-intro">
+    Some things are worth keeping, even as time goes by.
+    Here are a few little messages for your future self. ♡
+  </p>
+
+  <div class="time-capsule-choices">
+  <button type="button" class="time-capsule-button" data-capsule="1">
+    <span>⏳</span>
+    <strong>For a month from now</strong>
+    <small>Open when time has passed</small>
+    <span class="capsule-lock">🔓 Available</span>
+    <span class="capsule-countdown" data-capsule-countdown="1"></span>
+  </button>
+
+  <button type="button" class="time-capsule-button" data-capsule="2" disabled>
+    <span>🌙</span>
+    <strong>For your next birthday</strong>
+    <small>A little note for future Mimi</small>
+    <span class="capsule-lock">🔒 Locked</span>
+    <span class="capsule-countdown" data-capsule-countdown="2"></span>
+  </button>
+
+  <button type="button" class="time-capsule-button" data-capsule="3" disabled>
+    <span>💜</span>
+    <strong>For whenever you need it</strong>
+    <small>A message that can wait</small>
+    <span class="capsule-lock">🔒 Locked</span>
+    <span class="capsule-countdown" data-capsule-countdown="3">Always open ♡</span>
+  </button>
+</div>
+
+  <div class="time-capsule-message" id="timeCapsuleMessage" hidden>
+    <button
+      type="button"
+      class="close-reveal-button"
+      id="closeTimeCapsuleMessage"
+      aria-label="Close time capsule message"
+    >×</button>
+    <span id="timeCapsuleSymbol">✧</span>
+    <h4 id="timeCapsuleTitle"></h4>
+    <p id="timeCapsuleText"></p>
+  </div>
+</div>
+<!-- END BIRTHDAY TIME CAPSULE -->
     <div class="birthday-music">
       <p>✧ A little birthday melody ✧</p>
       <button id="birthdayMusicButton" type="button" aria-pressed="false">
@@ -639,6 +723,7 @@
       a little kinder, and a lot more wonderful. ♡
     </p>
   </div>
+
   
 </section>
 <!-- THE SOLACEWOOD -->
@@ -696,7 +781,7 @@
     </div>
 
     <!-- WOODLAND FLOOR -->
-    <div class="solacewood-meadow" aria-hidden="true">
+    <div class="solacewood-meadow">
       <div class="solacewood-path"></div>
       <div class="solacewood-pond"></div>
       <div class="solacewood-bridge"></div>
@@ -705,14 +790,6 @@
       <div class="solacewood-lantern lantern-left"></div>
       <div class="solacewood-lantern lantern-right"></div>
       <div class="solacewood-fireflies"></div>
-    </div>
-
-    <!-- SOUND CONTROL -->
-    <div class="solacewood-sound-area">
-      <button class="solacewood-sound-toggle" id="solacewoodSoundToggle"
-        type="button" aria-pressed="false">
-        ♫ Sound Off
-      </button>
     </div>
     <!-- SOLACEWOOD MAGIC PANEL -->
 <div class="solacewood-magic-panel">
@@ -883,20 +960,15 @@
            <span class="flower-icon">💠</span>
            <span class="flower-name">Forget-Me-Not</span>
         </button>
-
-
-      </div>
-
+            </div>
       <div id="flowerMessage" class="flower-message" hidden aria-live="polite">
-        <span id="flowerMessageIcon" class="message-flower">🌷</span>
-        <p id="flowerMessageTitle" class="message-title"></p>
-        <p id="flowerMessageText" class="message-text"></p>
-        <button id="closeFlowerMessage" class="close-flower" type="button">
-          Tuck this note away ♡
-        </button>
+        <span id="flowerMessageIcon" class="flower-message-icon"></span>
+        <h3 id="flowerMessageTitle"></h3>
+        <p id="flowerMessageText"></p>
+        <button id="closeFlowerMessage" type="button">Close ♡</button>
       </div>
-    </section>
 
+    </section>
     <!-- LETTERS COTTAGE: ITS OWN SCREEN -->
     <section class="letters-cottage destination-screen" id="lettersCottage" hidden>
       <button class="back-to-garden" type="button">← Back to Garden</button>
@@ -1001,13 +1073,205 @@
     </div>
   </div>
 </section>
+<!-- THE LOST FAIRY'S MAZE -->
+<section class="fairy-maze-screen destination-screen"
+         id="fairyMaze" hidden>
+
+  <button class="back-to-garden" type="button">← Back to Garden</button>
+
+  <div class="fairy-maze-world">
+    <div class="fairy-maze-heading">
+      <p>✧ A little adventure awaits ✧</p>
+      <h1>The Lost Fairy's Maze</h1>
+      <p>Somewhere beyond these winding paths, a little light is waiting to find its way home. ♡</p>
+    </div>
+
+    <div class="fairy-maze-game">
+      <div class="fairy-maze-status">
+        <span id="fairyMazeLevel">Level 1: The Whispering Garden</span>
+        <span id="fairyMazeProgress">Find the way home ✧</span>
+      </div>
+
+      <div id="fairyMazeBoard" class="fairy-maze-board"
+           role="grid" aria-label="Fairy maze">
+      </div>
+
+      <div class="fairy-maze-controls">
+        <button type="button" id="mazeUp" aria-label="Move up">↑</button>
+        <div>
+          <button type="button" id="mazeLeft" aria-label="Move left">←</button>
+          <button type="button" id="mazeDown" aria-label="Move down">↓</button>
+          <button type="button" id="mazeRight" aria-label="Move right">→</button>
+        </div>
+      </div>
+
+      <p class="fairy-maze-instructions">
+        Use your keyboard arrows or the buttons to guide the little fairy.
+      </p>
+    </div>
+
+    <div id="fairyMazeMessage" class="fairy-maze-message" hidden>
+      <h2 id="fairyMazeMessageTitle"></h2>
+      <p id="fairyMazeMessageText"></p>
+      <button type="button" id="fairyMazeContinue">Continue ♡</button>
+    </div>
+    <div id="fairyMazeLetter" class="fairy-maze-letter" hidden>
+  <div class="fairy-maze-cottage">🏡</div>
+  <p class="fairy-maze-letter-label">A letter from the little sanctuary</p>
+  <h2>A Little Something for You ♡</h2>
+  <button type="button" id="openFairyMazeLetter">
+  Open your letter 💌
+</button>
+
+<div id="fairyMazeLetterContent" hidden>
+    <p>
+      To my little fairy,
+
+      No matter how winding the paths get, I hope you always find a place
+      where you feel safe, loved, and at home.
+
+      And whenever the world feels a little too much, may you remember
+      that you deserve gentleness, patience, and a little magic too. ♡
+    </p>
+  </div>
+</div>
+  </div>
+</section>
+<!-- END THE LOST FAIRY'S MAZE -->
 
 <!-- FINAL FADE SCREEN -->
 <section id="gardenGoodnight" class="garden-goodnight" hidden>
   <div class="goodnight-star">✦</div>
   <p>Somewhere, a little garden is waiting for you.</p>
 </section>
+<!-- THE STARLIGHT OBSERVATORY -->
+<section class="observatory-screen destination-screen"
+         id="starlightObservatory" hidden>
 
+  <button class="back-to-garden" type="button">← Back to Garden</button>
+
+  <div class="observatory-world">
+    <div class="observatory-heading">
+      <p>✧ Somewhere between the stars ✧</p>
+      <h1>The Starlight Observatory</h1>
+      <p>A little universe of wishes, memories, and things left unsaid. ♡</p>
+    </div>
+    <!-- ANIMATED CONSTELLATION SKY -->
+<div class="observatory-constellation-sky" aria-hidden="true">
+  <svg class="constellation-lines"
+     viewBox="0 0 620 180"
+     preserveAspectRatio="none">
+  <polyline
+    points="64,131 157,59 262,113 367,36 473,100 572,50"
+    fill="none"
+    stroke="#C7A45D"
+    stroke-width="1.2"
+    stroke-opacity="0.75"
+  />
+</svg>
+  <span class="sky-star sky-star-one">✦</span>
+  <span class="sky-star sky-star-two">✧</span>
+  <span class="sky-star sky-star-three">✦</span>
+  <span class="sky-star sky-star-four">✧</span>
+  <span class="sky-star sky-star-five">✦</span>
+  <span class="sky-star sky-star-six">✧</span>
+</div>
+<!-- END CONSTELLATION SKY -->
+  <div class="observatory-exploration">
+  <h2>Stories Written in the Stars</h2>
+  <p>Choose a constellation and discover the little message it holds for you. ♡</p>
+
+  <div class="constellation-choices">
+    <button type="button" class="constellation-card" data-constellation="moon">
+      <span>☾</span>
+      <strong>The Moon</strong>
+      <small>For quiet nights</small>
+    </button>
+
+    <button type="button" class="constellation-card" data-constellation="star">
+      <span>✧</span>
+      <strong>The Guiding Star</strong>
+      <small>For finding your way</small>
+    </button>
+
+    <button type="button" class="constellation-card" data-constellation="heart">
+      <span>♡</span>
+      <strong>The Heart</strong>
+      <small>For things left unsaid</small>
+    </button>
+    <button type="button" class="constellation-card" data-constellation="sagittarius">
+  <span>♐</span>
+  <strong>The Archer's Star</strong>
+  <small>For dreams and adventures</small>
+</button>
+  </div>
+  <!-- END SAGITTARIUS ARCHER'S STAR MAP -->
+ <div id="observatoryMessage" class="constellation-message" hidden>
+  <button
+  type="button"
+  id="closeObservatoryMessage"
+  class="close-reveal-button"
+  aria-label="Close constellation message"
+>×</button>
+  <span id="observatorySymbol"></span>
+  <h3 id="observatoryTitle"></h3>
+  <p id="observatoryText"></p>
+</div>
+
+  </div>
+  </div>
+
+  <!-- SAGITTARIUS ARCHER'S STAR MAP -->
+<div class="archer-star-map">
+  <!-- FLOATING CONSTELLATION MESSAGE -->
+  <div id="observatoryMessage" class="constellation-message" hidden>
+    <button
+      type="button"
+      id="closeObservatoryMessage"
+      class="close-reveal-button"
+      aria-label="Close constellation message"
+    >×</button>
+    <span id="observatorySymbol"></span>
+    <h3 id="observatoryTitle"></h3>
+    <p id="observatoryText"></p>
+  </div>
+
+  <h2>The Archer's Star Map</h2>
+  <p>Follow the stars and discover the blessings written for you. ♡</p>
+
+  <div class="archer-constellation">
+  <svg class="archer-constellation-lines"
+     viewBox="0 0 520 260"
+     preserveAspectRatio="none"
+     aria-hidden="true">
+  <line class="archer-line" x1="62.4" y1="169" x2="166.4" y2="91" />
+<line class="archer-line" x1="166.4" y1="91" x2="270.4" y2="143" />
+<line class="archer-line" x1="270.4" y1="143" x2="374.4" y2="46.8" />
+<line class="archer-line" x1="374.4" y1="46.8" x2="457.6" y2="124.8" />
+</svg>
+    <button type="button" class="archer-star" data-star="adventure" aria-label="Adventure star">✦</button>
+    <button type="button" class="archer-star" data-star="freedom" aria-label="Freedom star">✦</button>
+    <button type="button" class="archer-star" data-star="courage" aria-label="Courage star">✦</button>
+    <button type="button" class="archer-star" data-star="hope" aria-label="Hope star">✦</button>
+    <button type="button" class="archer-star" data-star="birthday" aria-label="Birthday star">✧</button>
+  </div>
+
+  <p class="archer-star-hint">Tap a star to reveal its blessing.</p>
+  <p id="archerStarProgress" class="archer-star-progress">
+  Stars discovered: 0 / 5 ✦
+</p>
+  <div id="archerStarMessage" class="archer-star-message" hidden>
+    <h3 id="archerStarTitle"></h3>
+    <p id="archerStarText"></p>
+  </div>
+  <div id="archerStarCompletion" class="archer-star-completion" hidden>
+  <span>♐ ✦ ♡ ✦</span>
+  <h3>Your Little Universe Is Complete</h3>
+  <p>You've found all five stars! Sana, wherever life takes you, you never forget how much light you carry within you. And if you ever need a little reminder, just look up. Somewhere in this little universe, there's a star that will always be yours. ♡</p>
+</div>
+</div>
+</section>
+<!-- END THE STARLIGHT OBSERVATORY -->
   </main>
 
   <script src="script.js"></script>

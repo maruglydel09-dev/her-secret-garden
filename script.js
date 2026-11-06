@@ -15,6 +15,8 @@ const fireflyWishes = document.getElementById("fireflyWishes");
 const soundtrack = document.getElementById("soundtrack");
 const birthdayRoom = document.getElementById("birthdaySurprise");
 const solacewoodRoom = document.getElementById("solacewood");
+const fairyMazeRoom = document.getElementById("fairyMaze");
+const starlightObservatoryRoom = document.getElementById("starlightObservatory");
 const birthdayTarget = new Date("2026-11-21T16:00:00Z");
 
 function hideDestinationScreens() {
@@ -24,6 +26,8 @@ function hideDestinationScreens() {
   if (soundtrack) soundtrack.hidden = true;
   if (birthdayRoom) birthdayRoom.hidden = true;
   if (solacewoodRoom) solacewoodRoom.hidden = true;
+  if (fairyMazeRoom) fairyMazeRoom.hidden = true;
+  if (starlightObservatoryRoom) starlightObservatoryRoom.hidden = true;
 }
 
 function showWelcome() {
@@ -47,14 +51,25 @@ const notReadyApologyButton = document.getElementById("notReadyApology");
 const continueWithoutAccepting = document.getElementById("continueWithoutAccepting");
 const continueAfterApology = document.getElementById("continueAfterApology");
 
-// Show the apology before the existing garden entrance.
+// Check whether the apology was already accepted.
 if (apologyScreen && entrance) {
-  apologyScreen.hidden = false;
-  entrance.hidden = true;
+  const apologyAccepted =
+    localStorage.getItem("gardenApologyAccepted") === "true";
+
+  if (apologyAccepted) {
+    apologyScreen.hidden = true;
+    entrance.hidden = false;
+    startGardenWelcomeIntro();
+  } else {
+    apologyScreen.hidden = false;
+    entrance.hidden = true;
+  }
 }
 
-// Accepting opens the personal response field.
+// Remember acceptance and open the personal response field.
 acceptApologyButton?.addEventListener("click", () => {
+  localStorage.setItem("gardenApologyAccepted", "true");
+
   if (apologyChoices) apologyChoices.hidden = true;
   if (apologyResponse) apologyResponse.hidden = false;
 });
@@ -195,6 +210,12 @@ else if (destination === "birthdaySurprise" && birthdayRoom) {
 else if (destination === "solacewood" && solacewoodRoom) {
   solacewoodRoom.hidden = false;
 }
+else if (destination === "fairyMaze" && fairyMazeRoom) {
+  fairyMazeRoom.hidden = false;
+}
+else if (destination === "starlightObservatory" && starlightObservatoryRoom) {
+  starlightObservatoryRoom.hidden = false;
+}
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
@@ -295,7 +316,6 @@ if (closeFlowerMessage) {
     playMagicChime("close");
   });
 }
-
 /* THE LETTERS COTTAGE INTERACTIONS */
 
 const letters = {
@@ -938,6 +958,42 @@ if (closeBirthdayLetter && birthdayLetter) {
 const birthdayFinalMessage = document.getElementById("birthdayFinalMessage");
 const birthdayCakeHint = document.getElementById("birthdayCakeHint");
 const birthdayConfetti = document.getElementById("birthdayConfetti");
+// INTERACTIVE BIRTHDAY CANDLES
+
+const birthdayCandleMessage = document.getElementById("birthdayCandleMessage");
+const closeBirthdayCandleMessage = document.getElementById("closeBirthdayCandleMessage");
+
+if (closeBirthdayCandleMessage && birthdayCandleMessage) {
+  closeBirthdayCandleMessage.addEventListener("click", () => {
+    birthdayCandleMessage.hidden = true;
+  });
+}
+const birthdayCandleMessageText = document.getElementById("birthdayCandleMessageText");
+
+const birthdayCandleMessages = {
+  1: "First candle: I hope you never forget how special you are, even on days when you find it difficult to see it yourself. ♡",
+  2: "Second candle: May this new chapter bring you little adventures, unexpected happiness, and moments that make you genuinely smile. ✨",
+  3: "Third candle: And may you never run out of reasons to be your wonderfully chaotic self. Please, I still need someone to rage bait. HAHAHA. ♡"
+};
+
+document.querySelectorAll("[data-birthday-candle]").forEach((candle) => {
+  candle.addEventListener("click", () => {
+    const candleNumber = candle.dataset.birthdayCandle;
+    const message = birthdayCandleMessages[candleNumber];
+
+    if (!message || !birthdayCandleMessage || !birthdayCandleMessageText) return;
+
+    birthdayCandleMessageText.textContent = message;
+    birthdayCandleMessage.hidden = false;
+
+    playMagicChime("flower");
+
+    birthdayCandleMessage.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  });
+});
 
 const birthdayMusicButton = document.getElementById("birthdayMusicButton");
 
@@ -1171,7 +1227,6 @@ if (openMysteryGift && mysteryGiftMessage && mysteryGiftMessageText) {
     mysteryGiftMessageText.textContent = giftMessage;
     mysteryGiftMessage.hidden = false;
     openMysteryGift.classList.add("is-open");
-    openMysteryGift.disabled = true;
 
     playMagicChime("flower");
 
@@ -1260,6 +1315,113 @@ updateBirthdayCountdown();
 window.setInterval(() => {
   updateBirthdayCountdown();
 }, 1000);
+
+// BIRTHDAY TIME CAPSULE
+
+const timeCapsuleMessage = document.getElementById("timeCapsuleMessage");
+const timeCapsuleSymbol = document.getElementById("timeCapsuleSymbol");
+const timeCapsuleTitle = document.getElementById("timeCapsuleTitle");
+const timeCapsuleText = document.getElementById("timeCapsuleText");
+const closeTimeCapsuleMessage = document.getElementById("closeTimeCapsuleMessage");
+
+const timeCapsuleMessages = {
+  1: {
+    symbol: "⏳",
+    title: "A Month From Now",
+    text: "Hey, Mimi. I hope the past month has been kind to you. I hope you've had reasons to smile, little things to look forward to, and moments when you felt proud of yourself. Whatever happened, I hope you're giving yourself credit for making it this far. ♡"
+  },
+  2: {
+    symbol: "🌙",
+    title: "For Your Next Birthday",
+    text: "If you're reading this on your next birthday, I hope you've grown in ways that make you happy. I hope you've experienced things you've always wanted to try and found even more reasons to love the person you're becoming. Happy birthday, future Mimi. ♡"
+  },
+  3: {
+    symbol: "💜",
+    title: "Whenever You Need It",
+    text: "A little reminder from the past: you don't have to accomplish something extraordinary to be worthy of appreciation. You are allowed to rest, make mistakes, change your mind, and take your time. I hope you never forget that. ♡"
+  }
+};
+
+// AUTOMATIC TIME-BASED CAPSULE LOCKS
+
+const capsuleUnlockDates = {
+  1: new Date("2026-12-21T16:00:00Z"),
+  2: new Date("2027-11-21T16:00:00Z"),
+  3: null
+};
+
+function updateCapsuleLocks() {
+  const now = new Date();
+
+  document.querySelectorAll("[data-capsule]").forEach((capsule) => {
+    const capsuleNumber = Number(capsule.dataset.capsule);
+    const unlockDate = capsuleUnlockDates[capsuleNumber];
+    const isUnlocked = !unlockDate || now >= unlockDate;
+
+    const lockLabel = capsule.querySelector(".capsule-lock");
+    const countdown = document.querySelector(
+      `[data-capsule-countdown="${capsuleNumber}"]`
+    );
+
+    capsule.disabled = !isUnlocked;
+
+    if (lockLabel) {
+      lockLabel.textContent = isUnlocked ? "🔓 Available" : "🔒 Locked";
+    }
+
+    if (countdown) {
+      if (isUnlocked) {
+        countdown.textContent = capsuleNumber === 3
+          ? "Always open ♡"
+          : "Your capsule is ready ♡";
+      } else {
+        const remaining = unlockDate.getTime() - now.getTime();
+
+        const days = Math.floor(remaining / 86400000);
+        const hours = Math.floor((remaining % 86400000) / 3600000);
+        const minutes = Math.floor((remaining % 3600000) / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+
+        countdown.textContent =
+          `${days}d ${hours}h ${minutes}m ${seconds}s remaining`;
+      }
+    }
+  });
+}
+
+updateCapsuleLocks();
+setInterval(updateCapsuleLocks, 1000);
+
+// OPEN CAPSULE MESSAGES
+
+document.querySelectorAll("[data-capsule]").forEach((capsule) => {
+  capsule.addEventListener("click", () => {
+    const capsuleNumber = Number(capsule.dataset.capsule);
+    const message = timeCapsuleMessages[capsuleNumber];
+
+    if (!message || capsule.disabled) return;
+
+    timeCapsuleSymbol.textContent = message.symbol;
+    timeCapsuleTitle.textContent = message.title;
+    timeCapsuleText.textContent = message.text;
+    timeCapsuleMessage.hidden = false;
+
+    playMagicChime("letter");
+
+    timeCapsuleMessage.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  });
+});
+
+// CLOSE CAPSULE MESSAGE
+
+if (closeTimeCapsuleMessage && timeCapsuleMessage) {
+  closeTimeCapsuleMessage.addEventListener("click", () => {
+    timeCapsuleMessage.hidden = true;
+  });
+}
 // THE SOLACEWOOD - MAGICAL AMBIENT SOUND
 
 const solacewoodSoundToggle = document.getElementById("solacewoodSoundToggle");
@@ -1391,6 +1553,7 @@ if (solacewoodSoundToggle) {
       await startSolacewoodSound();
     }
   });
+}
   // SOLACEWOOD - DISCOVER FIREFLIES
 
 const discoverFireflies = document.getElementById("discoverFireflies");
@@ -1424,7 +1587,6 @@ if (changeSky && solacewoodWorld) {
 }
 const fireflyDiscovery = document.getElementById("fireflyDiscovery");
 const closeFirefly = document.getElementById("closeFirefly");
-const fireflyMessage = document.getElementById("solacewoodFireflyMessage");
 
 
 const solacewoodMessages = [
@@ -1440,13 +1602,14 @@ const solacewoodMessages = [
 
 let fireflyMessageIndex = -1;
 
-if (discoverFireflies && fireflyDiscovery && fireflyMessage) {
+if (discoverFireflies && fireflyDiscovery && solacewoodFireflyMessage) {
   discoverFireflies.addEventListener("click", () => {
     fireflyMessageIndex =
   (fireflyMessageIndex + 1) % solacewoodMessages.length;
 
-const nextIndex = fireflyMessageIndex;
-fireflyMessage.replaceChildren(
+  const nextIndex = fireflyMessageIndex;
+
+solacewoodFireflyMessage.replaceChildren(
   document.createTextNode(solacewoodMessages[nextIndex])
 );
 
@@ -1465,7 +1628,6 @@ if (closeFirefly && fireflyDiscovery) {
   closeFirefly.addEventListener("click", () => {
     fireflyDiscovery.hidden = true;
   });
-}
 }
 // SOLACEWOOD - RELEASE A WISH PANEL
 
@@ -1702,4 +1864,440 @@ openGardenGuide?.addEventListener("click", () => {
   showGuideSpread();
 });
 
+// =================================
+// THE LOST FAIRY'S MAZE - GAME LOGIC
+// =================================
+const fairyMazeLevels = [
+  {
+    name: "The Whispering Garden",
+    map: [
+      "###############",
+      "#S....#.......#",
+      "#####.#.#####.#",
+      "#.....#.....#.#",
+      "#.#######.#.#.#",
+      "#.......#.#...#",
+      "#######.#.###.#",
+      "#.....#.#...#.#",
+      "#.##..#...#.#.#",
+      "#....*......#E#",
+      "###############"
+    ]
+  },
+  {
+    name: "The Forgotten Woods",
+    map: [
+      "###############",
+      "#S....#.......#",
+      "#.###.#.#####.#",
+      "#...#.#.....#.#",
+      "###.#.#####.#.#",
+      "#...#.....#...#",
+      "#.#######.###.#",
+      "#.........#...#",
+      "#.#########.#.#",
+      "#....*......#E#",
+      "###############"
+    ]
+  },
+  {
+    name: "The Lost Sanctuary",
+    map: [
+      "###############",
+      "#S....#.......#",
+      "#.###.#.#####.#",
+      "#...#.#.....#.#",
+      "###.#.#####.#.#",
+      "#...#.....#...#",
+      "#.#######.###.#",
+      "#.........#...#",
+      "#.#########.#.#",
+      "#....*......#E#",
+      "###############"
+    ]
+  }
+];
+const fairyMazeBoard = document.getElementById("fairyMazeBoard");
+const fairyMazeLevelLabel = document.getElementById("fairyMazeLevel");
+const fairyMazeProgress = document.getElementById("fairyMazeProgress");
+const fairyMazeMessage = document.getElementById("fairyMazeMessage");
+const fairyMazeMessageTitle = document.getElementById("fairyMazeMessageTitle");
+const fairyMazeMessageText = document.getElementById("fairyMazeMessageText");
+const fairyMazeContinue = document.getElementById("fairyMazeContinue");
+
+let currentFairyMazeLevel = 0;
+let fairyMazeMap = [];
+let fairyMazePlayer = { row: 0, col: 0 };
+let fairyMazeCollected = false;
+
+function renderFairyMaze() {
+  if (!fairyMazeBoard) return;
+
+  fairyMazeBoard.replaceChildren();
+  fairyMazeBoard.dataset.level = currentFairyMazeLevel + 1;
+
+  const map = fairyMazeMap;
+
+  fairyMazeBoard.style.setProperty(
+    "--maze-columns",
+    map[0].length
+  );
+
+  map.forEach((row, rowIndex) => {
+    [...row].forEach((cell, colIndex) => {
+      const tile = document.createElement("div");
+      tile.classList.add("maze-cell");
+
+      if (cell === "#") {
+        tile.classList.add("maze-wall");
+      } else {
+        tile.classList.add("maze-path");
+      }
+
+      if (
+        rowIndex === fairyMazePlayer.row &&
+        colIndex === fairyMazePlayer.col
+      ) {
+        tile.classList.add("maze-player");
+        tile.textContent = "🧚";
+      } else if (cell === "E") {
+        tile.classList.add("maze-exit");
+        tile.textContent = "🏡";
+      } else if (cell === "*" && !fairyMazeCollected) {
+  tile.classList.add("maze-collectible");
+
+  const collectibles = ["🌸", "🍄", "🔑"];
+  tile.textContent = collectibles[currentFairyMazeLevel];
+}
+
+      fairyMazeBoard.appendChild(tile);
+    });
+  });
+}
+function moveFairyMaze(direction) {
+  if (!fairyMazeMap.length || !fairyMazeBoard) return;
+  if (fairyMazeMessage && !fairyMazeMessage.hidden) return;
+
+  const moves = {
+    up: [-1, 0],
+    down: [1, 0],
+    left: [0, -1],
+    right: [0, 1]
+  };
+
+  const [rowChange, colChange] = moves[direction] || [0, 0];
+
+  const nextRow = fairyMazePlayer.row + rowChange;
+  const nextCol = fairyMazePlayer.col + colChange;
+
+  const nextCell = fairyMazeMap[nextRow]?.[nextCol];
+
+  if (!nextCell || nextCell === "#") return;
+
+  fairyMazePlayer.row = nextRow;
+  fairyMazePlayer.col = nextCol;
+
+  if (nextCell === "*") {
+    fairyMazeCollected = true;
+  }
+
+ renderFairyMaze();
+
+if (nextCell === "*") {
+  const fairyTile = fairyMazeBoard.querySelector(".maze-player");
+
+  if (fairyTile) {
+    fairyTile.classList.add("maze-collecting");
+  }
+}
+
+checkFairyMazeCompletion();
+
+  if (fairyMazeProgress) {
+  const collectibleNames = ["Enchanted flower", "Glowing mushroom", "Sanctuary key"];
+
+  fairyMazeProgress.textContent = fairyMazeCollected
+    ? `${collectibleNames[currentFairyMazeLevel]} collected! ♡`
+    : `Find the ${collectibleNames[currentFairyMazeLevel].toLowerCase()} ✧`;
+}
+}
+function loadFairyMazeLevel(levelIndex) {
+  const level = fairyMazeLevels[levelIndex];
+  if (!level || !fairyMazeBoard) return;
+
+  currentFairyMazeLevel = levelIndex;
+  fairyMazeMap = level.map.map(row => [...row]);
+  fairyMazeCollected = false;
+
+  const startRow = fairyMazeMap.findIndex(row => row.includes("S"));
+  const startCol = fairyMazeMap[startRow].indexOf("S");
+
+  fairyMazePlayer = {
+    row: startRow,
+    col: startCol
+  };
+
+  fairyMazeMap[startRow][startCol] = ".";
+
+  if (fairyMazeLevelLabel) {
+    fairyMazeLevelLabel.textContent =
+      `Level ${levelIndex + 1}: ${level.name}`;
+  }
+
+  if (fairyMazeProgress) {
+    fairyMazeProgress.textContent = "Find the way home ✧";
+  }
+
+  if (fairyMazeMessage) {
+    fairyMazeMessage.hidden = true;
+  }
+
+  renderFairyMaze();
+  fairyMazeBoard.classList.remove("maze-level-arrival");
+
+void fairyMazeBoard.offsetWidth;
+
+fairyMazeBoard.classList.add("maze-level-arrival");
+}
+function checkFairyMazeCompletion() {
+  const currentCell = fairyMazeMap[fairyMazePlayer.row]?.[fairyMazePlayer.col];
+
+  if (currentCell !== "E") return;
+
+  if (!fairyMazeCollected) {
+    if (fairyMazeProgress) {
+      fairyMazeProgress.textContent = "Find the magical star first! ✨";
+    }
+    return;
+  }
+
+  if (fairyMazeMessage) {
+    fairyMazeMessage.hidden = false;
+  }
+
+  const completionMessages = [
+  {
+    title: "A Blooming Beginning 🌸",
+    text: "The little fairy found the enchanted flower and made it through the Whispering Garden. But her journey isn't over yet. ♡"
+  },
+  {
+    title: "Through the Forgotten Woods 🍄",
+    text: "With the glowing mushroom lighting her way, the little fairy made it through the woods. Her home is closer now. ✨"
+  },
+  {
+    title: "The Lost Sanctuary ♡",
+    text: "The little fairy found the sanctuary key and finally reached her hidden home. A little message has been waiting just for you."
+  }
+];
+
+const completedLevel = completionMessages[currentFairyMazeLevel];
+
+if (fairyMazeMessageTitle && fairyMazeMessageText) {
+  fairyMazeMessageTitle.textContent = completedLevel.title;
+  fairyMazeMessageText.textContent = completedLevel.text;
+}
+
+  if (fairyMazeContinue) {
+    fairyMazeContinue.textContent =
+      currentFairyMazeLevel === 2
+        ? "Discover your message ♡"
+        : "Next adventure →";
+  }
+}
+const fairyMazeControls = {
+  mazeUp: "up",
+  mazeDown: "down",
+  mazeLeft: "left",
+  mazeRight: "right"
+};
+
+Object.entries(fairyMazeControls).forEach(([buttonId, direction]) => {
+  const button = document.getElementById(buttonId);
+
+  if (button) {
+    button.addEventListener("click", () => {
+      moveFairyMaze(direction);
+    });
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (!fairyMazeRoom || fairyMazeRoom.hidden) return;
+
+  const keyDirections = {
+    ArrowUp: "up",
+    ArrowDown: "down",
+    ArrowLeft: "left",
+    ArrowRight: "right"
+  };
+
+  const direction = keyDirections[event.key];
+
+  if (direction) {
+    event.preventDefault();
+    moveFairyMaze(direction);
+  }
+});
+if (fairyMazeContinue) {
+  fairyMazeContinue.addEventListener("click", () => {
+    if (currentFairyMazeLevel < fairyMazeLevels.length - 1) {
+      loadFairyMazeLevel(currentFairyMazeLevel + 1);
+    } else {
+      if (fairyMazeMessage) {
+  fairyMazeMessage.hidden = true;
+}
+
+if (fairyMazeLetter) {
+  fairyMazeLetter.hidden = false;
+}
+    }
+  });
+}
+// START THE LOST FAIRY'S MAZE
+loadFairyMazeLevel(0);
+// OPEN THE LOST FAIRY'S SECRET LETTER
+
+const openFairyMazeLetter = document.getElementById("openFairyMazeLetter");
+const fairyMazeLetter = document.getElementById("fairyMazeLetter");
+const fairyMazeLetterContent = document.getElementById("fairyMazeLetterContent");
+
+if (openFairyMazeLetter && fairyMazeLetterContent) {
+  openFairyMazeLetter.addEventListener("click", () => {
+    const isClosed = fairyMazeLetterContent.hidden;
+
+    fairyMazeLetterContent.hidden = !isClosed;
+    if (fairyMazeLetter) {
+  fairyMazeLetter.classList.toggle("is-open", isClosed);
+}
+
+    openFairyMazeLetter.textContent = isClosed
+      ? "Close your letter ✧"
+      : "Open your letter 💌";
+  });
+}
+// THE STARLIGHT OBSERVATORY - CONSTELLATION MESSAGES
+
+const constellationMessages = {
+  moon: {
+    symbol: "☾",
+    title: "The Moon",
+    text: "Even on the quietest nights, you deserve warmth, comfort, and a place where you can simply be yourself. ♡"
+  },
+  star: {
+    symbol: "✧",
+    title: "The Guiding Star",
+    text: "You don't have to have everything figured out. Take your time, follow your own light, and trust your little steps."
+  },
+   heart: {
+    symbol: "♡",
+    title: "The Heart",
+    text: "Some feelings are difficult to put into words, but that doesn't make them any less real. You are appreciated more than you know. ♡"
+  },
+  sagittarius: {
+    symbol: "♐",
+    title: "The Archer's Star",
+    text: "Born beneath the sign of the Archer, may you always have the courage to explore, the freedom to choose your own path, and the hope to follow every dream written among the stars. ♡"
+  }
+};
+
+document.querySelectorAll(".constellation-card").forEach((card) => {
+  card.addEventListener("click", () => {
+    const constellation = constellationMessages[card.dataset.constellation];
+
+    if (!constellation) return;
+
+    document.getElementById("observatorySymbol").textContent = constellation.symbol;
+document.getElementById("observatoryTitle").textContent = constellation.title;
+document.getElementById("observatoryText").textContent = constellation.text;
+
+document.getElementById("observatoryMessage").hidden = false;
+  });
+});
+// CLOSE OBSERVATORY CONSTELLATION POPUP
+
+const closeObservatoryMessage = document.getElementById("closeObservatoryMessage");
+const observatoryMessage = document.getElementById("observatoryMessage");
+
+if (closeObservatoryMessage && observatoryMessage) {
+  closeObservatoryMessage.addEventListener("click", () => {
+    observatoryMessage.hidden = true;
+  });
+}
+// SAGITTARIUS ARCHER'S STAR BLESSINGS
+
+const archerStarMessages = {
+  adventure: {
+    title: "Adventure",
+    text: "May you never lose that part of yourself na curious sa mundo. There's still so much waiting for you to explore, and I hope you get to experience all the little and big adventures you've been dreaming of. ♡"
+  },
+  freedom: {
+    title: "Freedom",
+    text: "Always remember na you are allowed to choose your own path, take your time, and live life at your own pace. You don't have to fit into anyone else's expectations. ♡"
+  },
+  courage: {
+    title: "Courage",
+    text: "I hope you always find the courage to face whatever comes your way, even on days when things feel a little too heavy. And don't forget, you don't always have to be strong. ♡"
+  },
+  hope: {
+    title: "Hope",
+    text: "No matter how uncertain tomorrow may seem, I hope you never run out of reasons to look forward to something good. Better days and beautiful little surprises are still waiting for you. ♡"
+  },
+  birthday: {
+    title: "Your Birthday Star",
+    text: "November 22 is your little reminder na the universe became a little more special when you came into this world. This star will always have your name written among the constellations. ♡"
+  }
+};
+
+// TRACK DISCOVERED STARS
+
+const discoveredArcherStars = new Set();
+
+const starConnections = [
+  ["adventure", "freedom"],
+  ["freedom", "courage"],
+  ["courage", "hope"],
+  ["hope", "birthday"]
+];
+
+document.querySelectorAll(".archer-star").forEach((star) => {
+  star.addEventListener("click", () => {
+    const blessing = archerStarMessages[star.dataset.star];
+
+    if (!blessing) return;
+
+    discoveredArcherStars.add(star.dataset.star);
+
+    document.getElementById("archerStarTitle").textContent = blessing.title;
+    document.getElementById("archerStarText").textContent = blessing.text;
+    document.getElementById("archerStarMessage").hidden = false;
+
+    document.getElementById("archerStarProgress").textContent =
+      `Stars discovered: ${discoveredArcherStars.size} / 5 ✦`;
+
+    star.classList.add("discovered");
+
+    // REVEAL LINES WHEN BOTH CONNECTING STARS ARE DISCOVERED
+
+    starConnections.forEach((connection, index) => {
+      const bothDiscovered = connection.every((name) =>
+        discoveredArcherStars.has(name)
+      );
+
+      if (bothDiscovered) {
+        document.querySelectorAll(".archer-line")[index]
+          .classList.add("revealed");
+      }
+    });
+
+    // REVEAL COMPLETION MESSAGE
+
+    if (discoveredArcherStars.size === 5) {
+      document.getElementById("archerStarCompletion").hidden = false;
+    }
+  });
+});
+
+// END STAR DISCOVERY TRACKER
+
+// END SAGITTARIUS ARCHER'S STAR BLESSINGS
 showGuideSpread();

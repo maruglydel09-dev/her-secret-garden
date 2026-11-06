@@ -2476,12 +2476,13 @@ body {
 
 .cake-top {
   position: absolute;
-  z-index: 2;
-  bottom: 125px;
+  z-index: 5;
+  bottom: 190px;
   left: 0;
   width: 100%;
   color: #F3C1DD;
   font-size: 27px;
+  text-align: center;
 }
 
 .cake-decoration {
@@ -3157,14 +3158,7 @@ body {
   left: 49%;
 }
 
-.constellation-message {
-  margin: 22px auto 8px;
-  padding: 20px 16px;
-  border: 1px solid rgba(242, 200, 237, 0.3);
-  border-radius: 15px;
-  background: rgba(255, 231, 247, 0.08);
-  animation: invitationReveal 0.4s ease both;
-}
+
 
 .constellation-message[hidden] {
   display: none;
@@ -3408,6 +3402,7 @@ body {
     transition: none;
   }
 }
+
 /* =========================================
    THE SOLACEWOOD - FULL SCREEN ENCHANTED WORLD
 ========================================= */
@@ -3427,22 +3422,15 @@ body {
   background: #101827;
 }
 
-.solacewood-resting-place {
-  position: absolute;
-  z-index: 12;
-  left: 50%;
-  bottom: 22%;
-  transform: translateX(-50%);
-  width: min(520px, 88%);
-  margin: 0;
-  padding: 28px 25px;
-  text-align: center;
-  color: #f4e8d2;
-  background: rgba(15, 25, 31, 0.78);
-  border: 1px solid rgba(225, 196, 139, 0.35);
-  border-radius: 20px;
-  box-shadow: 0 0 35px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(8px);
+.solacewood-world {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  height: 100%;
+  isolation: isolate;
+  overflow: hidden;
+  background: #101827;
+  transition: background 1.5s ease;
 }
 
 /* NIGHT SKY */
@@ -3455,6 +3443,15 @@ body {
   background:
     radial-gradient(ellipse at 78% 12%, rgba(190, 168, 220, 0.2), transparent 25%),
     radial-gradient(ellipse at 20% 35%, rgba(112, 94, 151, 0.2), transparent 35%);
+  transition: background 1.5s ease;
+}
+
+.solacewood-world.sky-twilight .solacewood-sky {
+  background: linear-gradient(180deg, #34294f 0%, #765477 48%, #c18b9d 100%);
+}
+
+.solacewood-world.sky-enchanted .solacewood-sky {
+  background: linear-gradient(180deg, #102e43 0%, #24566a 48%, #648b91 100%);
 }
 
 .solacewood-moon {
@@ -3493,6 +3490,7 @@ body {
     radial-gradient(ellipse at 70% 50%, rgba(207, 211, 191, 0.1), transparent 45%);
   filter: blur(25px);
 }
+
 /* DISTANT FOREST */
 
 .solacewood-distant-forest {
@@ -3526,498 +3524,6 @@ body {
 .solacewood-distant-forest span:nth-child(9) { left: 94%; height: 90%; }
 
 /* FLOATING TITLE */
-
-.solacewood-title {
-  position: absolute;
-  z-index: 8;
-  top: 12%;
-  left: 50%;
-  width: min(720px, 90%);
-  transform: translateX(-50%);
-  text-align: center;
-  text-shadow: 0 2px 15px rgba(0, 0, 0, 0.8);
-}
-
-.solacewood-title > p:first-child {
-  color: #e8d1a5;
-  letter-spacing: 3px;
-  font-size: 0.78rem;
-}
-
-.solacewood-title h1 {
-  margin: 12px 0;
-  color: #f6e6c7;
-  font-family: Georgia, serif;
-  font-size: clamp(2.8rem, 7vw, 5.5rem);
-  font-weight: normal;
-  text-shadow:
-    0 0 15px rgba(245, 218, 169, 0.4),
-    0 4px 20px rgba(0, 0, 0, 0.65);
-}
-
-.solacewood-title-divider {
-  color: #e6c995;
-  letter-spacing: 4px;
-}
-
-.solacewood-tagline {
-  color: #f0e7d6;
-  font-family: Georgia, serif;
-  font-style: italic;
-  font-size: clamp(0.9rem, 2vw, 1.1rem);
-  line-height: 1.8;
-}
-
-/* FOREGROUND TREES */
-
-.solacewood-foreground {
-  position: absolute;
-  z-index: 4;
-  inset: 0;
-  pointer-events: none;
-}
-
-.solacewood-old-tree {
-  position: absolute;
-  bottom: 14%;
-  width: 20%;
-  height: 85%;
-  background:
-    linear-gradient(90deg, #101d19, #394436 45%, #15241e);
-  clip-path: polygon(
-    35% 0, 62% 0, 70% 15%, 60% 28%,
-    75% 40%, 64% 57%, 82% 100%,
-    12% 100%, 30% 57%, 18% 40%,
-    38% 25%
-  );
-}
-
-.tree-left { left: -5%; }
-.tree-right { right: -5%; transform: scaleX(-1); }
-
-.solacewood-hanging-branches {
-  position: absolute;
-  top: -3%;
-  left: -5%;
-  width: 110%;
-  height: 27%;
-  background:
-    radial-gradient(ellipse at 8% 75%, #15291f 0 15%, transparent 16%),
-    radial-gradient(ellipse at 25% 30%, #263d2c 0 20%, transparent 21%),
-    radial-gradient(ellipse at 80% 25%, #20392a 0 20%, transparent 21%),
-    radial-gradient(ellipse at 96% 70%, #15291f 0 17%, transparent 18%);
-}
-
-/* MEADOW */
-
-.solacewood-meadow {
-  position: absolute;
-  z-index: 5;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 38%;
-  background:
-    radial-gradient(ellipse at 50% 0%, #62724b, transparent 65%),
-    linear-gradient(180deg, #354b32, #14271d);
-  overflow: hidden;
-}
-
-.solacewood-path {
-  position: absolute;
-  top: -8%;
-  left: 39%;
-  width: 22%;
-  height: 120%;
-  border-radius: 50% 50% 0 0;
-  transform: perspective(220px) rotateX(18deg);
-  background:
-    repeating-linear-gradient(0deg, transparent 0 34px, rgba(53, 52, 43, 0.35) 35px 37px),
-    linear-gradient(90deg, #625b4e, #a99a79, #635b4c);
-  clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%);
-  opacity: 0.9;
-}
-
-.solacewood-pond {
-  position: absolute;
-  right: 24%;
-  bottom: 4%;
-  width: 18%;
-  height: 23%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, #a4b9ad, #405d5c 65%, #243b36);
-  box-shadow: 0 0 25px rgba(176, 203, 190, 0.2);
-}
-
-.solacewood-bridge {
-  position: absolute;
-  right: 20%;
-  bottom: 18%;
-  width: 24%;
-  height: 13%;
-  border-top: 8px solid #78664e;
-  border-radius: 50% 50% 0 0;
-  box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.25);
-}
-
-.solacewood-flowers {
-  position: absolute;
-  bottom: 0;
-  width: 35%;
-  height: 70%;
-  background:
-    radial-gradient(circle at 18% 65%, #e7b8ca 0 5px, transparent 6px),
-    radial-gradient(circle at 32% 80%, #e9d6a2 0 5px, transparent 6px),
-    radial-gradient(circle at 55% 62%, #b9a8d6 0 5px, transparent 6px),
-    radial-gradient(circle at 72% 85%, #e5b6c6 0 6px, transparent 7px),
-    radial-gradient(circle at 84% 55%, #d9d5a5 0 5px, transparent 6px);
-}
-
-.flowers-left { left: 0; }
-.flowers-right { right: 0; transform: scaleX(-1); }
-
-/* LANTERNS */
-
-.solacewood-lantern {
-  position: absolute;
-  bottom: 30%;
-  width: 17px;
-  height: 29px;
-  border: 2px solid #b79a62;
-  border-radius: 5px;
-  background: #f6d89a;
-  box-shadow: 0 0 15px #f4d28c, 0 0 40px rgba(255, 215, 140, 0.45);
-}
-
-.lantern-left { left: 16%; }
-.lantern-right { right: 15%; bottom: 22%; }
-
-/* FIREFLIES */
-
-.solacewood-fireflies {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(circle, #fff0b5 1.5px, transparent 3px),
-    radial-gradient(circle, #f4dfa0 1px, transparent 3px),
-    radial-gradient(circle, #fff0b5 2px, transparent 4px);
-  background-size: 137px 149px, 181px 193px, 223px 211px;
-  animation: fireflyDrift 9s linear infinite alternate;
-  opacity: 0.75;
-}
-
-/* SOUND AND RESTING PLACE */
-
-.solacewood-sound-area {
-  position: absolute;
-  z-index: 10;
-  bottom: 25px;
-  left: 0;
-  width: 100%;
-}
-
-.solacewood-sound-toggle {
-  margin-bottom: 0;
-}
-
-.solacewood-resting-place {
-  position: relative;
-  z-index: 12;
-  width: min(520px, 88%);
-  margin: 0 auto 50px;
-  transform: translateY(-45px);
-  padding: 28px 25px;
-  text-align: center;
-  color: #f4e8d2;
-  background: rgba(15, 25, 31, 0.78);
-  border: 1px solid rgba(225, 196, 139, 0.35);
-  border-radius: 20px;
-  box-shadow: 0 0 35px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(8px);
-}
-
-.solacewood-resting-icon {
-  color: #e9d5a5;
-  font-size: 2rem;
-}
-
-.solacewood-resting-place h3 {
-  color: #eddfbd;
-  font-family: Georgia, serif;
-  font-size: 1.6rem;
-  font-weight: normal;
-}
-
-.solacewood-resting-place p {
-  color: #d5ddcf;
-  line-height: 1.9;
-}
-
-.solacewood-signoff {
-  color: #e8cba4 !important;
-  font-style: italic;
-}
-
-/* ANIMATIONS */
-
-@keyframes fireflyDrift {
-  from { transform: translateY(10px); opacity: 0.35; }
-  to { transform: translateY(-15px); opacity: 0.8; }
-}
-
-@keyframes solacewoodStars {
-  from { opacity: 0.4; }
-  to { opacity: 0.9; }
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-  .solacewood-moon {
-    width: 52px;
-    height: 52px;
-    right: 12%;
-  }
-
-
-  .solacewood-title {
-    top: 13%;
-  }
-
-  .solacewood-title > p:first-child {
-    letter-spacing: 1.5px;
-    font-size: 0.68rem;
-  }
-
-  .solacewood-meadow {
-    height: 35%;
-  }
-}
-
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-  .solacewood-fireflies,
-  .solacewood-stars {
-    animation: none;
-  }
-}
-/* SOLACEWOOD SOUND CONTROL */
-
-.solacewood-sound-toggle {
-  position: relative;
-  z-index: 10;
-  display: block;
-  margin: 0 auto 25px;
-  padding: 11px 24px;
-  border: 1px solid rgba(225, 196, 139, 0.55);
-  border-radius: 30px;
-  background: rgba(20, 31, 38, 0.72);
-  color: #f1dfbd;
-  font-family: Georgia, serif;
-  font-size: 0.95rem;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 0 18px rgba(226, 190, 125, 0.12);
-  transition: all 0.3s ease;
-}
-
-.solacewood-sound-toggle:hover {
-  background: rgba(75, 69, 75, 0.85);
-  border-color: #e8cf9e;
-  box-shadow: 0 0 22px rgba(226, 190, 125, 0.3);
-  transform: translateY(-2px);
-}
-
-.solacewood-sound-toggle:focus-visible {
-  outline: 2px solid #f1dfbd;
-  outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .solacewood-sound-toggle {
-    transition: none;
-  }
-}
-/* SOLACEWOOD - FRAMING TREES AND ARCHWAY */
-
-.solacewood-foreground {
-  position: absolute;
-  z-index: 4;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.solacewood-old-tree {
-  position: absolute;
-  bottom: 15%;
-  width: 25%;
-  height: 88%;
-  background:
-    linear-gradient(90deg, #09151c 0%, #18272b 45%, #0b171e 100%);
-  border-radius: 48% 48% 8% 8%;
-  filter: drop-shadow(0 0 20px rgba(8, 15, 24, 0.5));
-}
-
-.tree-left {
-  left: -12%;
-  transform: rotate(5deg);
-}
-
-.tree-right {
-  right: -12%;
-  transform: rotate(-5deg);
-}
-
-.solacewood-hanging-branches {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 30%;
-  background:
-    radial-gradient(ellipse at 0% 0%, #0b191e 0 18%, transparent 19%),
-    radial-gradient(ellipse at 22% -15%, #142329 0 18%, transparent 19%),
-    radial-gradient(ellipse at 78% -18%, #142329 0 20%, transparent 21%),
-    radial-gradient(ellipse at 100% 0%, #0b191e 0 20%, transparent 21%);
-  opacity: 0.95;
-}
-/* SOLACEWOOD - POND, BRIDGE AND GARDEN FLOOR */
-
-.solacewood-meadow {
-  position: absolute;
-  z-index: 5;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 48%;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 20%, rgba(100, 112, 91, 0.3), transparent 55%),
-    linear-gradient(180deg, #263b3b 0%, #172c2e 55%, #0d2025 100%);
-}
-
-.solacewood-path {
-  position: absolute;
-  bottom: -18%;
-  left: 50%;
-  width: 48%;
-  height: 90%;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, #82766e, #514e50 65%, #343a3b);
-  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
-  opacity: 0.8;
-}
-
-.solacewood-pond {
-  position: absolute;
-  top: 22%;
-  left: 50%;
-  width: min(440px, 58%);
-  height: 32%;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background:
-    linear-gradient(180deg, rgba(169, 157, 194, 0.28), transparent 45%),
-    radial-gradient(ellipse, #56647a 0%, #303f52 55%, #1b3039 100%);
-  border: 2px solid rgba(194, 177, 196, 0.28);
-  box-shadow:
-    0 0 35px rgba(155, 151, 194, 0.2),
-    inset 0 0 25px rgba(12, 27, 40, 0.65);
-}
-
-.solacewood-bridge {
-  position: absolute;
-  top: 25%;
-  left: 50%;
-  width: min(300px, 42%);
-  height: 13%;
-  transform: translateX(-50%);
-  border-radius: 50% 50% 12% 12%;
-  border-top: 12px solid #a69a91;
-  border-bottom: 7px solid #514b50;
-  background: linear-gradient(180deg, #8c817c, #625b5b);
-  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
-}
-
-.solacewood-flowers {
-  position: absolute;
-  bottom: 4%;
-  width: 35%;
-  height: 42%;
-  background:
-    radial-gradient(circle at 15% 65%, #e7b8d3 0 4px, transparent 5px),
-    radial-gradient(circle at 30% 45%, #d7c4ed 0 5px, transparent 6px),
-    radial-gradient(circle at 48% 75%, #f0d6b1 0 4px, transparent 5px),
-    radial-gradient(circle at 65% 48%, #c7b2e8 0 5px, transparent 6px),
-    radial-gradient(circle at 82% 70%, #e8b9d1 0 4px, transparent 5px);
-  filter: drop-shadow(0 0 5px rgba(226, 184, 224, 0.45));
-}
-
-.flowers-left { left: 0; }
-.flowers-right { right: 0; transform: scaleX(-1); }
-
-.solacewood-lantern {
-  position: absolute;
-  bottom: 24%;
-  width: 20px;
-  height: 34px;
-  border: 2px solid #c4a875;
-  border-radius: 5px;
-  background: rgba(255, 207, 126, 0.65);
-  box-shadow:
-    0 0 12px #ffd28a,
-    0 0 32px rgba(255, 193, 104, 0.6);
-}
-
-.solacewood-lantern::before {
-  content: "";
-  position: absolute;
-  top: -8px;
-  left: 3px;
-  width: 10px;
-  height: 6px;
-  border: 2px solid #c4a875;
-  border-radius: 4px 4px 0 0;
-}
-
-.lantern-left { left: 17%; }
-.lantern-right { right: 17%; }
-
-.solacewood-fireflies {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 12% 35%, #ffe7a2 0 2px, transparent 4px),
-    radial-gradient(circle at 28% 60%, #ffe7a2 0 2px, transparent 4px),
-    radial-gradient(circle at 72% 42%, #ffe7a2 0 2px, transparent 4px),
-    radial-gradient(circle at 88% 65%, #ffe7a2 0 2px, transparent 4px);
-  filter: drop-shadow(0 0 6px #ffe7a2);
-  animation: birthdayTwinkle 3s ease-in-out infinite alternate;
-}
-
-@media (max-width: 600px) {
-  .solacewood-meadow {
-    height: 48%;
-  }
-
-  .solacewood-pond {
-    width: 65%;
-    height: 25%;
-  }
-
-  .solacewood-bridge {
-    width: 48%;
-  }
-
-  .solacewood-lantern {
-    transform: scale(0.8);
-  }
-}
-/* SOLACEWOOD - TITLE AND RESTING MESSAGE */
 
 .solacewood-title {
   position: absolute;
@@ -4059,8 +3565,8 @@ body {
 }
 
 .solacewood-tagline {
-  margin: 0 auto;
   max-width: 520px;
+  margin: 0 auto;
   color: #e6d9d0;
   font-family: Georgia, serif;
   font-size: clamp(0.95rem, 1.7vw, 1.15rem);
@@ -4068,78 +3574,218 @@ body {
   line-height: 1.7;
 }
 
-.solacewood-resting-place {
+/* FOREGROUND TREES */
+
+.solacewood-foreground {
   position: absolute;
-  z-index: 12;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.solacewood-old-tree {
+  position: absolute;
+  bottom: 15%;
+  width: 25%;
+  height: 88%;
+  border-radius: 48% 48% 8% 8%;
+  background: linear-gradient(90deg, #09151c 0%, #18272b 45%, #0b171e 100%);
+  filter: drop-shadow(0 0 20px rgba(8, 15, 24, 0.5));
+}
+
+.tree-left {
+  left: -12%;
+  transform: rotate(5deg);
+}
+
+.tree-right {
+  right: -12%;
+  transform: rotate(-5deg);
+}
+
+.solacewood-hanging-branches {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background:
+    radial-gradient(ellipse at 0% 0%, #0b191e 0 18%, transparent 19%),
+    radial-gradient(ellipse at 22% -15%, #142329 0 18%, transparent 19%),
+    radial-gradient(ellipse at 78% -18%, #142329 0 20%, transparent 21%),
+    radial-gradient(ellipse at 100% 0%, #0b191e 0 20%, transparent 21%);
+  opacity: 0.95;
+}
+
+/* MEADOW, PATH, POND AND BRIDGE */
+
+.solacewood-meadow {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 48%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(100, 112, 91, 0.3), transparent 55%),
+    linear-gradient(180deg, #263b3b 0%, #172c2e 55%, #0d2025 100%);
+}
+
+.solacewood-path {
+  position: absolute;
+  bottom: -18%;
   left: 50%;
-  bottom: 5%;
-  width: min(500px, 86%);
-  margin: 0;
-  padding: 22px 28px;
+  width: 48%;
+  height: 90%;
   transform: translateX(-50%);
-  text-align: center;
-  color: #f1e6d8;
-  background: rgba(19, 25, 39, 0.76);
-  border: 1px solid rgba(220, 190, 145, 0.42);
-  border-radius: 16px;
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(9px);
+  background: linear-gradient(180deg, #82766e, #514e50 65%, #343a3b);
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+  opacity: 0.8;
 }
 
-.solacewood-resting-icon {
+.solacewood-pond {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  width: min(440px, 58%);
+  height: 32%;
+  transform: translateX(-50%);
+  border: 2px solid rgba(194, 177, 196, 0.28);
+  border-radius: 50%;
+  background:
+    linear-gradient(180deg, rgba(169, 157, 194, 0.28), transparent 45%),
+    radial-gradient(ellipse, #56647a 0%, #303f52 55%, #1b3039 100%);
+  box-shadow:
+    0 0 35px rgba(155, 151, 194, 0.2),
+    inset 0 0 25px rgba(12, 27, 40, 0.65);
+}
+
+.solacewood-bridge {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  width: min(300px, 42%);
+  height: 13%;
+  transform: translateX(-50%);
+  border-top: 12px solid #a69a91;
+  border-bottom: 7px solid #514b50;
+  border-radius: 50% 50% 12% 12%;
+  background: linear-gradient(180deg, #8c817c, #625b5b);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
+}
+
+.solacewood-flowers {
+  position: absolute;
+  bottom: 4%;
+  width: 35%;
+  height: 42%;
+  background:
+    radial-gradient(circle at 15% 65%, #e7b8d3 0 4px, transparent 5px),
+    radial-gradient(circle at 30% 45%, #d7c4ed 0 5px, transparent 6px),
+    radial-gradient(circle at 48% 75%, #f0d6b1 0 4px, transparent 5px),
+    radial-gradient(circle at 65% 48%, #c7b2e8 0 5px, transparent 6px),
+    radial-gradient(circle at 82% 70%, #e8b9d1 0 4px, transparent 5px);
+  filter: drop-shadow(0 0 5px rgba(226, 184, 224, 0.45));
+}
+
+.flowers-left { left: 0; }
+.flowers-right { right: 0; transform: scaleX(-1); }
+
+/* LANTERNS */
+
+.solacewood-lantern {
+  position: absolute;
+  bottom: 24%;
+  width: 20px;
+  height: 34px;
+  border: 2px solid #c4a875;
+  border-radius: 5px;
+  background: rgba(255, 207, 126, 0.65);
+  box-shadow:
+    0 0 12px #ffd28a,
+    0 0 32px rgba(255, 193, 104, 0.6);
+}
+
+.solacewood-lantern::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 3px;
+  width: 10px;
+  height: 6px;
+  border: 2px solid #c4a875;
+  border-radius: 4px 4px 0 0;
+}
+
+.lantern-left { left: 17%; }
+.lantern-right { right: 17%; }
+
+/* FIREFLIES */
+
+.solacewood-fireflies {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 35%, #ffe7a2 0 2px, transparent 4px),
+    radial-gradient(circle at 28% 60%, #ffe7a2 0 2px, transparent 4px),
+    radial-gradient(circle at 72% 42%, #ffe7a2 0 2px, transparent 4px),
+    radial-gradient(circle at 88% 65%, #ffe7a2 0 2px, transparent 4px);
+  filter: drop-shadow(0 0 6px #ffe7a2);
+  animation: birthdayTwinkle 3s ease-in-out infinite alternate;
+}
+
+/* SOUND CONTROL */
+
+.solacewood-sound-area {
+  position: absolute;
+  z-index: 5;
+  top: 22px;
+  right: 22px;
+  left: auto;
+  bottom: auto;
+  width: fit-content;
+  margin: 0;
+}
+
+.solacewood-sound-toggle {
+  position: relative;
+  z-index: 10;
   display: block;
-  margin-bottom: 8px;
-  color: #e9c995;
-  font-size: 1.8rem;
-}
-
-.solacewood-resting-place h3 {
-  margin: 0 0 12px;
-  color: #f0d6aa;
-  font-family: Georgia, serif;
-  font-size: 1.45rem;
-  font-weight: 400;
-}
-
-.solacewood-resting-place p {
-  margin: 0 auto 12px;
-  max-width: 420px;
-  color: #e5dce0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 11px 24px;
+  border: 1px solid rgba(225, 196, 139, 0.55);
+  border-radius: 30px;
+  background: rgba(20, 31, 38, 0.72);
+  color: #f1dfbd;
   font-family: Georgia, serif;
   font-size: 0.95rem;
-  line-height: 1.7;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 18px rgba(226, 190, 125, 0.12);
+  transition: all 0.3s ease;
 }
 
-.solacewood-resting-place .solacewood-signoff {
-  margin-bottom: 0;
-  color: #e8c9d9;
-  font-style: italic;
+.solacewood-sound-toggle:hover {
+  background: rgba(75, 69, 75, 0.85);
+  border-color: #e8cf9e;
+  box-shadow: 0 0 22px rgba(226, 190, 125, 0.3);
+  transform: translateY(-2px);
 }
 
-@media (max-width: 600px) {
-  .solacewood-title {
-    top: 10%;
-  }
-
-  .solacewood-title > p:first-child {
-    font-size: 0.68rem;
-    letter-spacing: 2px;
-  }
-
-  .solacewood-resting-place {
-    bottom: 3%;
-    padding: 16px 18px;
-  }
-
-  .solacewood-resting-place h3 {
-    font-size: 1.2rem;
-  }
-
-  .solacewood-resting-place p {
-    font-size: 0.84rem;
-  }
+.solacewood-sound-toggle:focus-visible {
+  outline: 2px solid #f1dfbd;
+  outline-offset: 4px;
 }
-/* SOLACEWOOD - SEPARATE THE TWO CONTROLS */
+
+/* BACK TO GARDEN */
 
 #solacewood .back-to-garden {
   position: absolute;
@@ -4154,66 +3800,26 @@ body {
   transform: none;
 }
 
-#solacewood .solacewood-sound-area {
-  position: absolute;
-  z-index: 30;
-  top: 22px;
-  right: 22px;
-  left: auto;
-  bottom: auto;
-  width: fit-content;
-  margin: 0;
-}
+/* HIDE GLOBAL SOUND BUTTON */
 
-#solacewood .solacewood-sound-toggle {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0;
-  white-space: nowrap;
-}
-
-@media (max-width: 600px) {
-  #solacewood .back-to-garden {
-    top: 14px;
-    left: 12px;
-    max-width: 48%;
-  }
-
-  #solacewood .solacewood-sound-area {
-    top: 14px;
-    right: 12px;
-  }
-}
-/* Hide garden-wide Magic Sounds inside The Solacewood */
 body:has(#solacewood:not([hidden])) #soundToggle {
   display: none !important;
 }
-/* SOLACEWOOD - GIVE THE BENCH AND MESSAGE THEIR OWN SPACE */
 
-.solacewood-resting-place {
-  position: absolute;
-  z-index: 12;
-  left: 24%;
-  bottom: 8%;
-  width: min(390px, 42%);
-  margin: 0;
-  padding: 20px 24px;
-  transform: translateX(-50%);
-}
-/* SOLACEWOOD - MAGIC PANEL */
+/* MAGIC PANEL */
 
 .solacewood-magic-panel {
   position: absolute;
   z-index: 25;
   left: 50%;
-  bottom: 24%;
-  transform: translateX(-50%);
+  bottom: 38%;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
   width: min(680px, 90%);
+  transform: translateX(-50%);
 }
 
 .solacewood-magic-button {
@@ -4233,8 +3839,7 @@ body:has(#solacewood:not([hidden])) #soundToggle {
   cursor: pointer;
   box-shadow: 0 0 18px rgba(226, 190, 125, 0.12);
   backdrop-filter: blur(8px);
-  transition: background 0.3s ease, box-shadow 0.3s ease,
-    transform 0.3s ease;
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .solacewood-magic-button span:first-child {
@@ -4253,28 +3858,76 @@ body:has(#solacewood:not([hidden])) #soundToggle {
   outline-offset: 4px;
 }
 
-@media (max-width: 600px) {
-  .solacewood-magic-panel {
-    bottom: 27%;
-    gap: 9px;
-    width: 94%;
-  }
+/* RESTING PLAQUES */
 
-  .solacewood-magic-button {
-    min-width: 0;
-    padding: 10px 13px;
-    font-size: 0.78rem;
-  }
+.solacewood-resting-place,
+.solacewood-resting-place-right {
+  position: absolute;
+  z-index: 12;
+  top: auto;
+  bottom: 5%;
+  width: min(420px, 40%);
+  min-height: 310px;
+  margin: 0;
+  padding: 28px 25px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: #f4e8d2;
+  background: rgba(15, 25, 31, 0.78);
+  border: 1px solid rgba(225, 196, 139, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  transform: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .solacewood-magic-button {
-    transition: none;
-  }
-}
-/* SOLACEWOOD - FIREFLY DISCOVERY PANEL */
+.solacewood-resting-place { left: 5%; }
+.solacewood-resting-place-right { right: 5%; }
 
-#fireflyDiscovery[hidden] {
+.solacewood-resting-icon {
+  display: block;
+  margin-bottom: 8px;
+  color: #e9c995;
+  font-size: 1.8rem;
+}
+
+.solacewood-resting-place h3,
+.solacewood-resting-place-right h3 {
+  margin: 0 0 12px;
+  color: #f0d6aa;
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+}
+
+.solacewood-resting-place p,
+.solacewood-resting-place-right p {
+  max-width: 420px;
+  margin: 0 auto 12px;
+  color: #e5dce0;
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.solacewood-resting-place .solacewood-signoff,
+.solacewood-resting-place-right .solacewood-signoff {
+  margin-top: 18px;
+  margin-bottom: 0;
+  color: #e8c9d9;
+  font-style: italic;
+}
+
+/* FIREFLY DISCOVERY PANEL */
+
+#fireflyDiscovery[hidden],
+#solacewoodWishPanel[hidden],
+.solacewood-released-lantern[hidden],
+.released-wish[hidden],
+#solacewoodSavedWish[hidden] {
   display: none !important;
 }
 
@@ -4283,11 +3936,11 @@ body:has(#solacewood:not([hidden])) #soundToggle {
   z-index: 40;
   left: 50%;
   bottom: 14%;
-  transform: translateX(-50%);
   display: block;
   width: min(430px, 88%);
   min-height: 150px;
   padding: 30px 35px 25px;
+  transform: translateX(-50%);
   text-align: center;
   color: #f3e7dc;
   background: rgba(22, 27, 46, 0.96);
@@ -4298,7 +3951,8 @@ body:has(#solacewood:not([hidden])) #soundToggle {
   animation: fireflyReveal 0.5s ease both;
 }
 
-.firefly-close {
+.firefly-close,
+.wish-panel-close {
   position: absolute;
   top: 10px;
   right: 12px;
@@ -4339,38 +3993,17 @@ body:has(#solacewood:not([hidden])) #soundToggle {
   line-height: 1.8;
 }
 
-@keyframes fireflyReveal {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 15px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-}
-
-@media (max-width: 600px) {
-  #fireflyDiscovery:not([hidden]) {
-    bottom: 17%;
-    padding: 28px 22px 22px;
-  }
-}
-/* SOLACEWOOD - RELEASE A WISH PANEL */
-
-#solacewoodWishPanel[hidden] {
-  display: none !important;
-}
+/* RELEASE A WISH PANEL */
 
 #solacewoodWishPanel:not([hidden]) {
   position: absolute;
   z-index: 45;
   left: 50%;
   bottom: 14%;
-  transform: translateX(-50%);
   display: block;
   width: min(460px, 88%);
   padding: 30px 32px;
+  transform: translateX(-50%);
   text-align: center;
   color: #f3e7dc;
   background: rgba(22, 27, 46, 0.97);
@@ -4379,20 +4012,6 @@ body:has(#solacewood:not([hidden])) #soundToggle {
   box-shadow: 0 0 35px rgba(191, 159, 225, 0.25);
   backdrop-filter: blur(12px);
   animation: wishPanelReveal 0.45s ease both;
-}
-
-.wish-panel-close {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  width: 30px;
-  height: 30px;
-  border: 1px solid rgba(231, 190, 255, 0.35);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  color: #f8e8ff;
-  font-size: 21px;
-  cursor: pointer;
 }
 
 .wish-panel-icon {
@@ -4448,24 +4067,7 @@ body:has(#solacewood:not([hidden])) #soundToggle {
   cursor: pointer;
 }
 
-@keyframes wishPanelReveal {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 15px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-}
-
-@media (max-width: 600px) {
-  #solacewoodWishPanel:not([hidden]) {
-    bottom: 17%;
-    padding: 27px 22px;
-  }
-}
-/* SOLACEWOOD - FLOATING WISH LANTERN */
+/* RELEASED WISH */
 
 .released-wish {
   position: relative;
@@ -4473,10 +4075,6 @@ body:has(#solacewood:not([hidden])) #soundToggle {
   padding: 20px 12px;
   border-top: 1px solid rgba(226, 196, 151, 0.25);
   animation: wishMessageReveal 0.8s ease both;
-}
-
-.released-wish[hidden] {
-  display: none !important;
 }
 
 .floating-wish-lantern {
@@ -4502,39 +4100,7 @@ body:has(#solacewood:not([hidden])) #soundToggle {
   font-style: italic;
 }
 
-@keyframes lanternAscend {
-  0%, 100% {
-    transform: translateY(8px) rotate(-3deg);
-    filter: drop-shadow(0 0 10px rgba(255, 205, 120, 0.6));
-  }
-  50% {
-    transform: translateY(-18px) rotate(3deg);
-    filter: drop-shadow(0 0 22px rgba(255, 220, 150, 1));
-  }
-}
-
-@keyframes wishMessageReveal {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .floating-wish-lantern,
-  .released-wish {
-    animation: none;
-  }
-}
-/* SOLACEWOOD - LANTERN JOURNEY */
-
-.solacewood-released-lantern[hidden] {
-  display: none !important;
-}
+/* LANTERN JOURNEY */
 
 .solacewood-released-lantern:not([hidden]) {
   position: absolute;
@@ -4550,39 +4116,7 @@ body:has(#solacewood:not([hidden])) #soundToggle {
   animation: wishLanternJourney 18s ease-in-out forwards;
 }
 
-@keyframes wishLanternJourney {
-  0% {
-    bottom: 12%;
-    left: 50%;
-    opacity: 0;
-    transform: translateX(-50%) scale(0.7) rotate(-5deg);
-  }
-  10% {
-    opacity: 1;
-  }
-  45% {
-    left: 54%;
-    transform: translateX(-50%) scale(1) rotate(5deg);
-  }
-  75% {
-    left: 46%;
-    opacity: 1;
-    transform: translateX(-50%) scale(0.85) rotate(-4deg);
-  }
-  100% {
-    bottom: 100%;
-    left: 52%;
-    opacity: 0;
-    transform: translateX(-50%) scale(0.45) rotate(5deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .solacewood-released-lantern.lantern-takeoff {
-    animation-duration: 5s;
-  }
-}
-/* SOLACEWOOD - STARS LEFT BY WISHES */
+/* STARS LEFT BY WISHES */
 
 .solacewood-wish-stars {
   position: absolute;
@@ -4631,51 +4165,16 @@ body:has(#solacewood:not([hidden])) #soundToggle {
   border-radius: 50%;
 }
 
-.solacewood-wish-star {
-  position: absolute;
-  display: block;
-  color: #ffe8ad;
-  font-size: 1.2rem;
-  line-height: 1;
-  text-shadow:
-    0 0 6px rgba(255, 224, 157, 0.95),
-    0 0 14px rgba(255, 205, 120, 0.75),
-    0 0 25px rgba(213, 183, 255, 0.5);
-  animation: wishStarTwinkle 3s ease-in-out infinite alternate;
-}
-
-@keyframes wishStarTwinkle {
-  from {
-    opacity: 0.45;
-    transform: scale(0.75);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .solacewood-wish-star {
-    animation: none;
-    opacity: 0.85;
-  }
-}
-/* SOLACEWOOD - SAVED WISH VIEWER */
-
-#solacewoodSavedWish[hidden] {
-  display: none !important;
-}
+/* SAVED WISH VIEWER */
 
 #solacewoodSavedWish:not([hidden]) {
   position: absolute;
   z-index: 50;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%);
   width: min(420px, 88%);
   padding: 35px 30px 28px;
+  transform: translate(-50%, -50%);
   text-align: center;
   color: #f3e7dc;
   background: rgba(22, 27, 46, 0.97);
@@ -4728,144 +4227,265 @@ body:has(#solacewood:not([hidden])) #soundToggle {
   font-style: italic;
 }
 
+/* ANIMATIONS */
+
+@keyframes solacewoodStars {
+  from { opacity: 0.4; }
+  to { opacity: 0.9; }
+}
+
+@keyframes fireflyReveal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 15px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes wishPanelReveal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 15px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes wishMessageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lanternAscend {
+  0%, 100% {
+    transform: translateY(8px) rotate(-3deg);
+    filter: drop-shadow(0 0 10px rgba(255, 205, 120, 0.6));
+  }
+  50% {
+    transform: translateY(-18px) rotate(3deg);
+    filter: drop-shadow(0 0 22px rgba(255, 220, 150, 1));
+  }
+}
+
+@keyframes wishLanternJourney {
+  0% {
+    bottom: 12%;
+    left: 50%;
+    opacity: 0;
+    transform: translateX(-50%) scale(0.7) rotate(-5deg);
+  }
+  10% { opacity: 1; }
+  45% {
+    left: 54%;
+    transform: translateX(-50%) scale(1) rotate(5deg);
+  }
+  75% {
+    left: 46%;
+    opacity: 1;
+    transform: translateX(-50%) scale(0.85) rotate(-4deg);
+  }
+  100% {
+    bottom: 100%;
+    left: 52%;
+    opacity: 0;
+    transform: translateX(-50%) scale(0.45) rotate(5deg);
+  }
+}
+
+@keyframes wishStarTwinkle {
+  from {
+    opacity: 0.45;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
 @keyframes savedWishReveal {
   from {
     opacity: 0;
     transform: translate(-50%, -46%);
   }
-
   to {
     opacity: 1;
     transform: translate(-50%, -50%);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #solacewoodSavedWish:not([hidden]) {
-    animation: none;
-  }
-}
-/* SOLACEWOOD - CHANGE THE SKY */
-
-.solacewood-world {
-  transition: background 1.5s ease;
-}
-
-.solacewood-world.sky-twilight .solacewood-sky {
-  background: linear-gradient(
-    180deg,
-    #34294f 0%,
-    #765477 48%,
-    #c18b9d 100%
-  );
-}
-
-.solacewood-world.sky-enchanted .solacewood-sky {
-  background: linear-gradient(
-    180deg,
-    #102e43 0%,
-    #24566a 48%,
-    #648b91 100%
-  );
-}
-
-.solacewood-world .solacewood-sky {
-  transition: background 1.5s ease;
-}
-/* SOLACEWOOD - SECOND RESTING PLAQUE */
-
-.solacewood-resting-place-right {
-  position: absolute;
-  z-index: 12;
-  right: 5%;
-  bottom: 18%;
-  width: min(420px, 36%);
-  padding: 28px 25px;
-  text-align: center;
-  color: #f4e8d2;
-  background: rgba(15, 25, 31, 0.78);
-  border: 1px solid rgba(225, 196, 139, 0.35);
-  border-radius: 20px;
-  box-shadow: 0 0 35px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(8px);
-}
-
-.solacewood-resting-place-right h3 {
-  color: #ead5b3;
-  font-family: Georgia, serif;
-  font-size: 1.35rem;
-  margin: 12px 0;
-}
-
-.solacewood-resting-place-right p {
-  color: #e4d9d1;
-  font-family: Georgia, serif;
-  font-size: 0.95rem;
-  line-height: 1.8;
-}
-
-.solacewood-resting-place-right .solacewood-signoff {
-  color: #e7c9d9;
-  font-style: italic;
-  margin-top: 18px;
-}
-/* SOLACEWOOD - BALANCED RESTING PLAQUES */
-
-.solacewood-resting-place,
-.solacewood-resting-place-right {
-  position: absolute;
-  z-index: 12;
-  top: auto;
-  bottom: 18%;
-  width: min(420px, 40%);
-  min-height: 310px;
-  margin: 0;
-  padding: 28px 25px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-  color: #f4e8d2;
-  background: rgba(15, 25, 31, 0.78);
-  border: 1px solid rgba(225, 196, 139, 0.35);
-  border-radius: 20px;
-  box-shadow: 0 0 35px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(8px);
-  transform: none;
-}
-
-.solacewood-resting-place {
-  left: 5%;
-}
-
-.solacewood-resting-place-right {
-  right: 5%;
-}
-/* SOLACEWOOD - SPACING BETWEEN MAGIC PANEL AND PLAQUES */
-
-.solacewood-magic-panel {
-  bottom: 38%;
-}
-
-.solacewood-resting-place,
-.solacewood-resting-place-right {
-  bottom: 5%;
-}
-/* SOLACEWOOD - MOBILE LAYOUT */
+/* =========================================
+   SOLACEWOOD - MOBILE LAYOUT
+========================================= */
 
 @media (max-width: 700px) {
+  .solacewood-room {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
 
   .solacewood-world {
     min-height: 100dvh;
     height: auto;
-    overflow: visible;
-    padding-bottom: 40px;
+    overflow: hidden;
+    padding-bottom: 35px;
+  }
+
+  .solacewood-sky {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100dvh;
+  }
+
+  .solacewood-foreground {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100dvh;
+  }
+
+  .solacewood-meadow {
+  position: absolute;
+  top: 52dvh;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  height: 48dvh;
+  z-index: 10;
+}
+  .solacewood-moon {
+    top: 9%;
+    right: 12%;
+    width: 52px;
+    height: 52px;
+  }
+
+    #solacewood .solacewood-title {
+    position: relative;
+    top: 100px !important;
+    right: 0;
+    width: 130%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+    transform: none;
+    box-sizing: border-box;
+    text-align: center;
+    z-index: 8;
+    left: -10px;
+  }
+
+  .solacewood-title > p:first-child {
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .solacewood-title h1 {
+    font-size: clamp(2.2rem, 10vw, 3.2rem);
+  }
+    .solacewood-title-divider {
+    margin: 12px 0;
+    letter-spacing: 3px;
+  }
+
+  .solacewood-tagline {
+    max-width: 340px;
+    margin: 0 auto;
+    padding: 0 8px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .solacewood-tagline {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .solacewood-old-tree {
+    width: 16%;
+    height: 65%;
+    bottom: 12%;
+  }
+
+  .tree-left { left: -7%; }
+  .tree-right { right: -7%; }
+
+  .solacewood-pond {
+    width: 65%;
+    height: 25%;
+  }
+
+  .solacewood-bridge {
+    width: 48%;
+  }
+
+  .solacewood-lantern {
+    transform: scale(0.8);
+  }
+
+  #solacewood .back-to-garden {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: auto;
+    z-index: 30;
+    max-width: 42%;
+    padding: 8px 10px;
+    font-size: 0.72rem;
+  }
+
+  #solacewood .solacewood-sound-area {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    left: auto;
+    z-index: 30;
+  }
+
+  #solacewood .solacewood-sound-toggle {
+    padding: 8px 10px;
+    font-size: 0.72rem;
+  }
+
+  .solacewood-sound-toggle {
+    padding: 9px 12px;
+    font-size: 0.8rem;
+  }
+
+  .solacewood-magic-panel {
+    position: relative;
+    top: auto;
+    left: auto;
+    bottom: auto;
+    width: 92%;
+    margin: 210px auto 35px;
+    transform: none;
+    gap: 10px;
+  }
+
+  .solacewood-magic-button {
+    min-width: 0;
+    padding: 10px 13px;
+    font-size: 0.78rem;
   }
 
   .solacewood-resting-place,
   .solacewood-resting-place-right {
     position: relative;
+    top: auto;
     left: auto;
     right: auto;
     bottom: auto;
@@ -4875,84 +4495,71 @@ body:has(#solacewood:not([hidden])) #soundToggle {
     padding: 28px 18px;
     transform: none;
   }
-}
-/* SOLACEWOOD - MOBILE CONTROL POSITIONING */
 
-@media (max-width: 700px) {
-  .solacewood-room > .back-to-garden {
-    position: absolute;
-    top: 15px;
-    left: 12px;
-    z-index: 60;
-    margin: 0;
-    padding: 9px 12px;
-    font-size: 0.8rem;
-  }
-
-  .solacewood-sound-area {
-    position: absolute;
-    top: 15px;
-    right: 12px;
+  #fireflyDiscovery:not([hidden]),
+  #solacewoodWishPanel:not([hidden]) {
+    position: fixed;
+    top: 50%;
     bottom: auto;
-    left: auto;
-    z-index: 60;
-    width: auto;
+    left: 50%;
+    width: min(430px, 88%);
+    max-height: 75dvh;
+    overflow-y: auto;
+    transform: translate(-50%, -50%);
   }
+}
 
+/* SMALLER PHONES */
+
+@media (max-width: 400px) {
   .solacewood-magic-panel {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    transform: none;
-    z-index: 25;
-    width: 92%;
-    margin: clamp(210px, 38vh, 300px) auto 35px;    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
+    width: 94%;
+    gap: 8px;
+  }
+
+  .solacewood-magic-button {
+    padding: 9px 10px;
+    font-size: 0.72rem;
+  }
+
+  .solacewood-resting-place,
+  .solacewood-resting-place-right {
+    padding: 24px 16px;
+  }
+
+  #fireflyDiscovery:not([hidden]),
+  #solacewoodWishPanel:not([hidden]) {
+    padding: 25px 18px;
   }
 }
-/* SOLACEWOOD - MOBILE TITLE SPACING */
 
-@media (max-width: 700px) {
-  .solacewood-title {
-    top: 105px;
-    width: 92%;
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .solacewood-stars,
+  .solacewood-fireflies,
+  .solacewood-sound-toggle,
+  .solacewood-magic-button,
+  .floating-wish-lantern,
+  .released-wish,
+  .solacewood-wish-star,
+  #solacewoodSavedWish:not([hidden]) {
+    animation: none;
+    transition: none;
   }
 
-  .solacewood-title > p:first-child {
-    font-size: 0.68rem;
-    letter-spacing: 2px;
+  .solacewood-released-lantern.lantern-takeoff {
+    animation-duration: 5s;
   }
 
-  .solacewood-title h1 {
-    font-size: clamp(2.2rem, 10vw, 3.2rem);
-  }
-
-  .solacewood-tagline {
-    font-size: 0.9rem;
-    line-height: 1.6;
-  }
-}
-/* SOLACEWOOD - MOBILE TREE FRAMING */
-
-@media (max-width: 600px) {
-  .solacewood-old-tree {
-    width: 16%;
-    height: 65%;
-    bottom: 12%;
-  }
-
-  .tree-left {
-    left: -7%;
-  }
-
-  .tree-right {
-    right: -7%;
+  .solacewood-wish-star {
+    opacity: 0.85;
   }
 }
-/* FIREFLY WISHES - COLLECTED JAR STARS */
+
+/* =========================================
+   FIREFLY WISHES - COLLECTED JAR STARS
+========================================= */
 
 .collected-wish-stars {
   position: absolute;
@@ -4979,20 +4586,19 @@ body:has(#solacewood:not([hidden])) #soundToggle {
     opacity: 0.5;
     transform: scale(0.8);
   }
-
   to {
     opacity: 1;
     transform: scale(1.15);
   }
 }
+
 /* FIREFLY WISHES - UNDISCOVERED FLOATING STARS */
 
 .firefly-jar {
   position: relative;
+  z-index: 2;
   isolation: isolate;
 }
-
-/* FIREFLY WISHES - SCREEN-WIDE FLOATING STARS */
 
 .firefly-wishes {
   position: relative;
@@ -5002,24 +4608,13 @@ body:has(#solacewood:not([hidden])) #soundToggle {
   position: absolute;
   inset: 0;
   z-index: 1;
-  pointer-events: none;
   overflow: visible;
+  pointer-events: none;
 }
 
 .undiscovered-wish-stars .firefly {
   position: absolute;
-  pointer-events: auto;
-  cursor: pointer;
   z-index: 1;
-}
-
-.firefly-jar {
-  position: relative;
-  z-index: 2;
-  isolation: isolate;
-}
-
-.undiscovered-wish-stars .firefly {
   pointer-events: auto;
   cursor: pointer;
 }
@@ -5041,12 +4636,12 @@ body:has(#solacewood:not([hidden])) #soundToggle {
     opacity: 0.55;
     transform: translateY(0) scale(0.85);
   }
-
   to {
     opacity: 1;
     transform: translateY(-12px) scale(1.15);
   }
 }
+
 
 /* ================================
    APOLOGY NOTE SCREEN
@@ -5221,7 +4816,6 @@ body:has(#solacewood:not([hidden])) #soundToggle {
   margin: 28px auto 35px;
   z-index: 5;
 }
-
 /* Closed enchanted book */
 
 .garden-guide-book {
@@ -5465,5 +5059,1194 @@ body:has(#solacewood:not([hidden])) #soundToggle {
   .guide-chapter li,
   .guide-closing {
     font-size: 0.9rem;
+  }
+}
+/* =================================
+   THE LOST FAIRY'S MAZE
+================================= */
+
+.fairy-maze-screen {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding: 35px 20px 60px;
+  color: #E8DDF5;
+  background:
+    radial-gradient(ellipse at 50% 25%, #563477 0%, transparent 55%),
+    linear-gradient(180deg, #101B35 0%, #21152E 65%, #142B27 100%);
+}
+
+.fairy-maze-world {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.fairy-maze-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.fairy-maze-heading > p:first-child {
+  color: #C7A45D;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+}
+
+.fairy-maze-heading h1 {
+  color: #E8DDF5;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 12px 0;
+  text-shadow: 0 0 20px #D85B9B55;
+}
+
+.fairy-maze-heading > p:last-child {
+  color: #E9DFC6;
+  line-height: 1.8;
+}
+
+.fairy-maze-game {
+  width: min(100%, 620px);
+  margin: 30px auto;
+  padding: 22px;
+  border: 1px solid #C7A45D88;
+  border-radius: 20px;
+  background: #21152ECC;
+  box-shadow: 0 15px 45px #00000055;
+}
+
+.fairy-maze-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: #E9DFC6;
+  font-size: 0.9rem;
+}
+
+.fairy-maze-board {
+  display: grid;
+  grid-template-columns: repeat(var(--maze-columns, 15), minmax(0, 1fr));
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 2px solid #C7A45D88;
+  border-radius: 10px;
+  background: #142B27;
+}
+
+.maze-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  font-size: clamp(10px, 2.5vw, 22px);
+  user-select: none;
+}
+
+.maze-wall {
+  background: #254E43;
+  box-shadow: inset 0 0 5px #101B35AA;
+}
+
+.maze-path {
+  background: #E9DFC6;
+}
+
+.maze-player {
+  background: #E9DFC6;
+  font-size: clamp(15px, 3vw, 25px);
+}
+
+.maze-exit {
+  background: #C7A45D;
+  font-size: clamp(15px, 3vw, 25px);
+}
+
+.maze-collectible {
+  background: #E9DFC6;
+  color: #D85B9B;
+}
+
+.fairy-maze-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 22px auto 12px;
+}
+
+.fairy-maze-controls > div {
+  display: flex;
+  gap: 8px;
+}
+
+.fairy-maze-controls button {
+  width: 52px;
+  height: 48px;
+  border: 1px solid #C7A45D;
+  border-radius: 12px;
+  background: #563477;
+  color: #FFFFFF;
+  font-size: 1.4rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.fairy-maze-controls button:hover {
+  background: #75499B;
+  transform: translateY(-2px);
+}
+
+.fairy-maze-controls button:active {
+  transform: scale(0.95);
+}
+
+.fairy-maze-instructions {
+  text-align: center;
+  color: #E8DDF5;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.fairy-maze-message {
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 25px;
+  text-align: center;
+  border: 1px solid #C7A45D;
+  border-radius: 18px;
+  background: #21152E;
+  color: #E9DFC6;
+  box-shadow: 0 10px 35px #00000055;
+}
+
+.fairy-maze-message h2 {
+  color: #E8DDF5;
+  font-family: Georgia, serif;
+}
+
+.fairy-maze-message p {
+  line-height: 1.8;
+}
+
+.fairy-maze-message button {
+  margin-top: 12px;
+  padding: 12px 24px;
+  border: 1px solid #C7A45D;
+  border-radius: 30px;
+  background: #563477;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .fairy-maze-screen {
+    padding: 20px 12px 45px;
+  }
+
+  .fairy-maze-game {
+    padding: 14px;
+  }
+
+  .fairy-maze-status {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .fairy-maze-controls button {
+    width: 58px;
+    height: 52px;
+  }
+}
+/* =================================
+   LOST FAIRY'S MAZE - LEVEL THEMES
+================================= */
+
+/* Level 1: Whispering Garden */
+.fairy-maze-board[data-level="1"] {
+  border-color: #D8B6E8;
+  box-shadow: 0 0 22px #D8B6E855;
+}
+
+.fairy-maze-board[data-level="1"] .maze-wall {
+  background: #563477;
+}
+
+.fairy-maze-board[data-level="1"] .maze-path {
+  background: #E8DDF5;
+}
+
+/* Level 2: Forgotten Woods */
+.fairy-maze-board[data-level="2"] {
+  border-color: #8BBF91;
+  box-shadow: 0 0 22px #8BBF9155;
+}
+
+.fairy-maze-board[data-level="2"] .maze-wall {
+  background: #173C32;
+}
+
+.fairy-maze-board[data-level="2"] .maze-path {
+  background: #D9E8C9;
+}
+
+/* Level 3: Lost Sanctuary */
+.fairy-maze-board[data-level="3"] {
+  border-color: #C7A45D;
+  box-shadow: 0 0 25px #C7A45D66;
+}
+
+.fairy-maze-board[data-level="3"] .maze-wall {
+  background: #302044;
+}
+
+.fairy-maze-board[data-level="3"] .maze-path {
+  background: #E9DFC6;
+}
+/* =================================
+   LOST FAIRY'S MAZE - FAIRY ANIMATION
+================================= */
+
+.maze-player {
+  animation: fairyFloat 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px #D85B9B);
+}
+
+@keyframes fairyFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.maze-collectible {
+  animation: collectibleGlow 2s ease-in-out infinite;
+}
+
+@keyframes collectibleGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 2px #C7A45D);
+    transform: scale(1);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 8px #D85B9B);
+    transform: scale(1.12);
+  }
+}
+/* =================================
+   MAZE - COLLECTION SPARKLE
+================================= */
+
+.maze-player.maze-collecting {
+  animation: fairyCollect 0.45s ease-out;
+  filter:
+    drop-shadow(0 0 6px #FFFFFF)
+    drop-shadow(0 0 12px #D85B9B);
+}
+
+@keyframes fairyCollect {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.45);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+/* =================================
+   MAZE - LEVEL TRANSITION
+================================= */
+
+.fairy-maze-board.maze-level-arrival {
+  animation: mazeArrival 0.65s ease-out;
+}
+
+@keyframes mazeArrival {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.96);
+    filter: brightness(1.8);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+/* =================================
+   LOST FAIRY'S MAZE - SECRET COTTAGE
+================================= */
+
+.fairy-maze-letter {
+  max-width: 520px;
+  margin: 30px auto;
+  padding: 30px 24px;
+  text-align: center;
+  color: #E9DFC6;
+  background:
+    radial-gradient(ellipse at top, #563477 0%, transparent 70%),
+    #21152E;
+  border: 1px solid #C7A45D;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px #00000066;
+  animation: mazeArrival 0.65s ease-out;
+  position: relative;
+}
+
+.fairy-maze-cottage {
+  font-size: 4rem;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 12px #C7A45D88);
+}
+
+.fairy-maze-letter-label {
+  color: #C7A45D;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.fairy-maze-letter h2 {
+  color: #E8DDF5;
+  font-family: Georgia, serif;
+  line-height: 1.4;
+}
+
+.fairy-maze-letter button {
+  margin-top: 18px;
+  padding: 12px 24px;
+  border: 1px solid #C7A45D;
+  border-radius: 30px;
+  background: #563477;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+  position: relative;
+z-index: 6;
+}
+
+.fairy-maze-letter button:hover {
+  background: #75499B;
+  transform: translateY(-2px);
+}
+
+#fairyMazeLetterContent {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 32px);
+  max-width: 460px;
+  max-height: 75%;
+  overflow-y: auto;
+  margin: 0;
+  padding: 22px;
+  border-radius: 14px;
+  background: #E9DFC6;
+  color: #302044;
+  text-align: left;
+  line-height: 1.9;
+  white-space: pre-line;
+  box-shadow: 0 12px 35px #00000066;
+}
+.fairy-maze-letter.is-open #openFairyMazeLetter {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  margin: 0;
+}
+/* =================================
+   THE STARLIGHT OBSERVATORY
+================================= */
+
+.observatory-screen {
+  min-height: 100vh;
+  padding: 40px 20px 70px;
+  color: #E8DDF5;
+  background:
+    radial-gradient(circle at 50% 15%, #563477 0%, transparent 38%),
+    radial-gradient(circle at 15% 80%, #254E43 0%, transparent 35%),
+    linear-gradient(180deg, #101B35 0%, #21152E 100%);
+  overflow: hidden;
+}
+
+.observatory-world {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.observatory-heading {
+  padding: 45px 20px 35px;
+}
+
+.observatory-heading p:first-child {
+  color: #C7A45D;
+  letter-spacing: 3px;
+  font-size: 0.85rem;
+}
+
+.observatory-heading h1 {
+  color: #E8DDF5;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 15px 0;
+  text-shadow: 0 0 20px #C7A45D55;
+}
+
+.observatory-heading p:last-child {
+  color: #E9DFC6;
+  line-height: 1.8;
+}
+.observatory-world {
+  position: relative;
+}
+
+.observatory-world::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.65;
+  background-image:
+    radial-gradient(2px 2px at 10% 15%, #fff 50%, transparent 100%),
+    radial-gradient(2px 2px at 25% 35%, #C7A45D 50%, transparent 100%),
+    radial-gradient(2px 2px at 45% 12%, #fff 50%, transparent 100%),
+    radial-gradient(2px 2px at 65% 28%, #E8DDF5 50%, transparent 100%),
+    radial-gradient(2px 2px at 85% 18%, #fff 50%, transparent 100%),
+    radial-gradient(2px 2px at 90% 55%, #C7A45D 50%, transparent 100%),
+    radial-gradient(2px 2px at 15% 70%, #E8DDF5 50%, transparent 100%),
+    radial-gradient(2px 2px at 75% 80%, #fff 50%, transparent 100%);
+}
+
+.observatory-heading {
+  position: relative;
+  z-index: 1;
+}
+/* OBSERVATORY - CONSTELLATION EXPLORATION */
+
+.observatory-exploration {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.observatory-exploration h2 {
+  color: #C7A45D;
+  font-family: Georgia, serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.observatory-exploration > p {
+  color: #E9DFC6;
+  line-height: 1.8;
+}
+
+.constellation-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.constellation-card {
+  min-height: 170px;
+  padding: 22px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #C7A45D88;
+  border-radius: 18px;
+  background: #21152EAA;
+  color: #E8DDF5;
+  cursor: pointer;
+  transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.constellation-card:hover {
+  transform: translateY(-6px);
+  background: #563477CC;
+  box-shadow: 0 0 22px #C7A45D44;
+}
+
+.constellation-card span {
+  color: #C7A45D;
+  font-size: 2.8rem;
+}
+
+.constellation-card strong {
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.constellation-card small {
+  color: #E9DFC6;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 600px) {
+  .constellation-choices {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .constellation-card {
+    min-height: 130px;
+  }
+}
+/* SAGITTARIUS ARCHER'S STAR MAP */
+
+.archer-star-map {
+  position: relative;
+  margin: 55px auto 35px;
+  padding: 30px 20px;
+  max-width: 720px;
+  text-align: center;
+  border: 1px solid #C7A45D66;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #21152ECC, #101B35EE);
+  box-shadow: 0 0 30px #56347744;
+}
+
+.archer-star-map h2 {
+  color: #E8DDF5;
+  font-family: Georgia, serif;
+  margin-bottom: 10px;
+}
+
+.archer-star-map > p {
+  color: #E9DFC6;
+}
+
+.archer-constellation {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  height: 260px;
+  margin: 30px auto 15px;
+  background:
+    radial-gradient(circle at 20% 30%, #C7A45D22 1px, transparent 2px),
+    radial-gradient(circle at 70% 60%, #E8DDF555 1px, transparent 2px);
+  background-size: 45px 45px, 65px 65px;
+}
+
+.archer-constellation-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px #C7A45D);
+  opacity: 1;
+  transition: opacity 0.8s ease;
+}
+.archer-line {
+  fill: none;
+  stroke: #C7A45D;
+  stroke-width: 1.5;
+  stroke-opacity: 0.8;
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  filter: drop-shadow(0 0 5px #C7A45D);
+  transition: stroke-dashoffset 1s ease;
+}
+
+.archer-line.revealed {
+  stroke-dashoffset: 0;
+}
+
+.archer-star {
+  z-index: 1;
+}
+
+.archer-star.discovered {
+  color: #FFF0B8;
+  text-shadow:
+    0 0 8px #FFF0B8,
+    0 0 18px #C7A45D,
+    0 0 30px #C7A45D;
+  animation: archerStarGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes archerStarGlow {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
+
+.archer-star {
+  position: absolute;
+  border: none;
+  background: transparent;
+  color: #C7A45D;
+  font-size: 2rem;
+  cursor: pointer;
+  text-shadow: 0 0 10px #C7A45D, 0 0 22px #E8DDF5;
+  transition: transform 0.25s, color 0.25s;
+  transform: translate(-50%, -50%);
+}
+
+.archer-star:hover {
+  transform: translate(-50%, -50%) scale(1.5);
+  color: #fff0b8;
+}
+.archer-star[data-star="adventure"] {
+  top: 65%;
+  left: 12%;
+}
+
+.archer-star[data-star="freedom"] {
+  top: 35%;
+  left: 32%;
+}
+
+.archer-star[data-star="courage"] {
+  top: 55%;
+  left: 52%;
+}
+
+.archer-star[data-star="hope"] {
+  top: 18%;
+  left: 72%;
+}
+
+.archer-star[data-star="birthday"] {
+  top: 48%;
+  left: 88%;
+}
+
+.archer-star-hint {
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.archer-star-message {
+  margin: 20px auto 0;
+  padding: 20px;
+  max-width: 460px;
+  border: 1px solid #C7A45D88;
+  border-radius: 16px;
+  background: #21152E;
+  color: #E8DDF5;
+}
+
+.archer-star-message h3 {
+  color: #C7A45D;
+  font-family: Georgia, serif;
+  margin-bottom: 10px;
+}
+
+/* END SAGITTARIUS ARCHER'S STAR MAP */
+/* OBSERVATORY FLOATING MESSAGE */
+
+.constellation-message {
+  position: absolute;
+  top: 370px;
+  left: 20px;
+  right: 20px;
+  z-index: 20;
+  width: auto;
+  max-width: 480px;
+  margin: auto;
+  padding: 20px 16px;
+  border: 1px solid rgba(242, 200, 237, 0.3);
+  border-radius: 15px;
+  background: rgba(33, 21, 46, 0.96);
+  box-shadow: 0 0 30px rgba(216, 91, 155, 0.3);
+  transform: translateY(-50%);
+  animation: none;
+}
+
+.constellation-message > span {
+  display: block;
+  color: #C7A45D;
+  font-size: 3rem;
+  margin-bottom: 12px;
+  text-shadow: 0 0 18px #C7A45D88;
+}
+
+.constellation-message h3 {
+  color: #E8DDF5;
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+}
+
+.constellation-message p {
+  color: #E9DFC6;
+  line-height: 1.9;
+  font-size: 1rem;
+  max-width: 480px;
+  margin: 15px auto 0;
+}
+/* SELECTED CONSTELLATION GLOW */
+
+.constellation-card.constellation-selected {
+  background: linear-gradient(145deg, #563477, #21152E);
+  border-color: #C7A45D;
+  box-shadow:
+    0 0 12px #C7A45D88,
+    0 0 30px #D85B9B44,
+    inset 0 0 18px #E8DDF522;
+  transform: translateY(-5px);
+}
+
+.constellation-card.constellation-selected span {
+  color: #FFF0B8;
+  text-shadow:
+    0 0 10px #FFF0B8,
+    0 0 25px #C7A45D;
+}
+/* Keep the constellation message hidden until selected */
+.constellation-message[hidden] {
+  display: none !important;
+}
+
+.constellation-message:not([hidden]) {
+  display: block !important;
+}
+/* OBSERVATORY MOBILE CONSTELLATION POPUP */
+
+@media (max-width: 600px) {
+  .observatory-screen {
+    position: relative;
+  }
+
+  #observatoryMessage {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 40px);
+    max-width: 420px;
+    max-height: 75vh;
+    overflow-y: auto;
+    z-index: 9999;
+    margin: 0;
+    padding: 55px 24px 30px;
+    box-shadow: 0 0 0 100vmax rgba(5, 8, 25, 0.78),
+                0 0 35px #C7A45D55;
+  }
+
+  #closeObservatoryMessage {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    z-index: 10000;
+    font-size: 1.6rem;
+  }
+}
+/* OBSERVATORY - ANIMATED CONSTELLATION SKY */
+
+.observatory-constellation-sky {
+  position: relative;
+  width: min(100%, 620px);
+  height: 180px;
+  margin: 0 auto 25px;
+  z-index: 1;
+  overflow: visible;
+}
+/* CONSTELLATION SVG LINES */
+
+.constellation-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sky-star {
+  z-index: 1;
+}
+
+.sky-star {
+  position: absolute;
+  color: #FFF0B8;
+  font-size: 1.8rem;
+  text-shadow: 0 0 10px #FFF0B8, 0 0 22px #C7A45D;
+  animation: observatoryTwinkle 2.5s ease-in-out infinite alternate;
+}
+
+.sky-star-one { left: 8%; top: 65%; }
+.sky-star-two { left: 23%; top: 25%; animation-delay: 0.5s; }
+.sky-star-three { left: 40%; top: 55%; animation-delay: 1s; }
+.sky-star-four { left: 57%; top: 12%; animation-delay: 1.5s; }
+.sky-star-five { left: 74%; top: 48%; animation-delay: 0.8s; }
+.sky-star-six { left: 90%; top: 20%; animation-delay: 1.2s; }
+
+@keyframes observatoryTwinkle {
+  from {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+/* OBSERVATORY - SHOOTING STAR */
+
+.observatory-constellation-sky::after {
+  content: "✦";
+  position: absolute;
+  top: 15%;
+  left: -10%;
+  color: #FFF8D6;
+  font-size: 18px;
+  text-shadow: 0 0 8px #FFF0B8, 0 0 18px #C7A45D;
+  opacity: 0;
+  transform: rotate(-25deg);
+  animation: shootingStar 8s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes shootingStar {
+  0%, 65% {
+    left: -10%;
+    top: 35%;
+    opacity: 0;
+  }
+
+  68% {
+    opacity: 1;
+  }
+
+  78% {
+    left: 110%;
+    top: 35%;
+    opacity: 0;
+  }
+
+  100% {
+    left: 110%;
+    top: 35%;
+    opacity: 0;
+  }
+}
+/* INTERACTIVE BIRTHDAY CANDLES */
+
+.cake-candles .candle {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  width: 9px;
+  height: 38px;
+  border-radius: 4px 4px 2px 2px;
+  background: repeating-linear-gradient(
+    135deg,
+    #F3C1DD 0 5px,
+    #563477 5px 10px
+  );
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cake-candles .candle:focus-visible {
+  outline: 2px solid #C7A45D;
+  outline-offset: 5px;
+  border-radius: 8px;
+}
+
+.cake-candles .candle:hover {
+  filter: brightness(1.25);
+}
+
+/* BIRTHDAY CANDLE MESSAGE */
+
+.birthday-candle-message {
+  position: relative;
+  max-width: 520px;
+  margin: 25px auto;
+  padding: 25px 22px;
+  border: 1px solid #C7A45D99;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at top, #563477AA, transparent 75%),
+    #101B35;
+  color: #E9DFC6;
+  text-align: center;
+  box-shadow: 0 0 25px #C7A45D22;
+  animation: mazeArrival 0.6s ease-out;
+}
+
+.candle-message-sparkle {
+  display: block;
+  color: #C7A45D;
+  font-size: 2rem;
+  margin-bottom: 12px;
+  text-shadow: 0 0 15px #C7A45D88;
+}
+
+.birthday-candle-message p {
+  line-height: 1.9;
+  margin: 0 auto 15px;
+}
+
+.candle-message-footer {
+  color: #E8DDF5;
+  font-family: Georgia, serif;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.birthday-candle-message[hidden] {
+  display: none !important;
+}
+/* BIRTHDAY TIME CAPSULE */
+
+.birthday-time-capsule {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  margin: 65px auto;
+  padding: 35px 24px;
+  text-align: center;
+  border: 1px solid #C7A45D66;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at top, #56347788, transparent 75%),
+    #101B35;
+  box-shadow: 0 0 30px #C7A45D18;
+}
+
+.time-capsule-eyebrow {
+  color: #C7A45D;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+}
+
+.birthday-time-capsule h3 {
+  color: #E8DDF5;
+  font-family: Georgia, serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin: 15px 0;
+}
+
+.time-capsule-intro {
+  color: #E9DFC6;
+  line-height: 1.8;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+.time-capsule-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.time-capsule-button {
+  min-height: 170px;
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid #C7A45D88;
+  border-radius: 18px;
+  background: #21152E;
+  color: #E8DDF5;
+  cursor: pointer;
+  transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.time-capsule-button:hover {
+  transform: translateY(-5px);
+  background: #563477;
+  box-shadow: 0 0 22px #C7A45D33;
+}
+
+.time-capsule-button span {
+  font-size: 2.5rem;
+}
+
+.time-capsule-button strong {
+  font-family: Georgia, serif;
+  font-size: 1rem;
+}
+
+.time-capsule-button small {
+  color: #E9DFC6;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.time-capsule-message {
+  position: relative;
+  max-width: 600px;
+  margin: 35px auto 0;
+  padding: 35px 25px;
+  border: 1px solid #C7A45D;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at top, #563477AA, transparent 75%),
+    #101B35;
+  box-shadow: 0 0 30px #C7A45D22;
+  animation: mazeArrival 0.6s ease-out;
+}
+
+.time-capsule-message > span {
+  display: block;
+  color: #C7A45D;
+  font-size: 2.8rem;
+  margin-bottom: 12px;
+}
+
+.time-capsule-message h4 {
+  color: #E8DDF5;
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+}
+
+.time-capsule-message p {
+  color: #E9DFC6;
+  line-height: 1.9;
+  margin: 15px auto 0;
+}
+
+.time-capsule-message[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .time-capsule-choices {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .time-capsule-button {
+    min-height: 135px;
+  }
+}
+/* BIRTHDAY TIME CAPSULE LOCK STATES */
+
+.time-capsule-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  filter: saturate(0.55);
+  transform: none;
+  box-shadow: none;
+  background: #151326;
+  border-color: #786B8A66;
+}
+
+.time-capsule-button:disabled:hover {
+  transform: none;
+  background: #151326;
+  box-shadow: none;
+}
+
+.capsule-lock {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 6px 12px;
+  border: 1px solid #C7A45D88;
+  border-radius: 20px;
+  color: #FFF0B8;
+  background: #101B35;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+.time-capsule-button:disabled .capsule-lock {
+  color: #B8AFC5;
+  border-color: #786B8A88;
+  background: #21152E;
+}
+.capsule-lock {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 4px 9px;
+  border: 1px solid #C7A45D66;
+  border-radius: 20px;
+  color: #FFF0B8;
+  background: #101B35;
+  font-size: 0.68rem;
+  font-weight: normal;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+}
+.time-capsule-button .capsule-lock {
+  display: inline-block;
+  font-size: 0.65rem !important;
+  padding: 3px 8px;
+  margin-top: 4px;
+  line-height: 1.2;
+  width: fit-content;
+  border-radius: 20px;
+}
+
+.time-capsule-button .capsule-lock {
+  flex: 0 0 auto;
+}
+/* SMALL TIME CAPSULE COUNTDOWN */
+.time-capsule-button .capsule-countdown {
+  display: block;
+  font-size: 0.65rem !important;
+  font-weight: normal;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+  padding: 0;
+  margin-top: 4px;
+  color: #C7A45D;
+  text-align: center;
+  text-shadow: none;
+  width: fit-content;
+  max-width: 100%;
+  flex: 0 0 auto;
+}
+@keyframes floatingMessageReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* PHONE POSITION - OBSERVATORY POPUP */
+
+@media (max-width: 600px) {
+  .constellation-message {
+    top: 270px;
   }
 }
