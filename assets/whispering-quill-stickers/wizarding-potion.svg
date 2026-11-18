@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Amethyst potion bottle">
+ <path d="M100 8 113 22 133 15 140 34 160 37 158 58 178 70 167 89 184 105 168 121 174 142 152 149 148 171 127 169 112 190 96 176 77 187 66 168 43 169 40 147 19 139 27 118 10 102 27 85 19 64 40 56 43 34 66 37 77 16 96 25Z" fill="#fffdf8" stroke="#fffdf8" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="100" cy="100" r="78" fill="#fbf7ef" stroke="#8b5eb4" stroke-width="4"/>
+ <path d="M80 35h40v28l20 18v64q0 12-13 12H73q-13 0-13-12V81l20-18Z" fill="#eadff3" stroke="#8b5eb4" stroke-width="9"/><path d="M69 105q30-18 62 0v40H69Z" fill="#8b5eb4"/><path d="M80 35h40v16H80Z" fill="#d9bd75"/><circle cx="88" cy="121" r="6" fill="#fff" opacity=".8"/><path d="m143 45 4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#f1d278"/>
+ <circle cx="155" cy="43" r="11" fill="#f4d882" stroke="#fffaf0" stroke-width="4"/>
+</svg>

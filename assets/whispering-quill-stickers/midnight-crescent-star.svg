@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Crescent and star">
+ <path d="M100 8 113 22 133 15 140 34 160 37 158 58 178 70 167 89 184 105 168 121 174 142 152 149 148 171 127 169 112 190 96 176 77 187 66 168 43 169 40 147 19 139 27 118 10 102 27 85 19 64 40 56 43 34 66 37 77 16 96 25Z" fill="#fffdf8" stroke="#fffdf8" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="100" cy="100" r="78" fill="#fbf7ef" stroke="#8064b5" stroke-width="4"/>
+ <path d="M128 39a63 63 0 1 0 34 111A69 69 0 0 1 128 39Z" fill="#8064b5"/><path d="m77 48 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z" fill="#f4d98c"/><circle cx="145" cy="59" r="6" fill="#f4d98c"/>
+ <circle cx="155" cy="43" r="11" fill="#f4d882" stroke="#fffaf0" stroke-width="4"/>
+</svg>

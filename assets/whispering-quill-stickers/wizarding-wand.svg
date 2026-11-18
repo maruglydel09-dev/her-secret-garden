@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Wand with a sparkle">
+ <path d="M100 8 113 22 133 15 140 34 160 37 158 58 178 70 167 89 184 105 168 121 174 142 152 149 148 171 127 169 112 190 96 176 77 187 66 168 43 169 40 147 19 139 27 118 10 102 27 85 19 64 40 56 43 34 66 37 77 16 96 25Z" fill="#fffdf8" stroke="#fffdf8" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="100" cy="100" r="78" fill="#fbf7ef" stroke="#8d6945" stroke-width="4"/>
+ <path d="m66 149 70-100 12 9-70 100Z" fill="#8d6945"/><path d="m135 47 14-20 12 9-13 20Z" fill="#f0d277"/><path d="m61 52 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z" fill="#f2d779"/><circle cx="145" cy="112" r="6" fill="#f2d779"/><circle cx="54" cy="126" r="4" fill="#f2d779"/>
+ <circle cx="155" cy="43" r="11" fill="#f4d882" stroke="#fffaf0" stroke-width="4"/>
+</svg>

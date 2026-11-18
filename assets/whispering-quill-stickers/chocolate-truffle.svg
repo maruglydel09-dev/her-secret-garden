@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Cocoa-dusted truffle">
+ <path d="M100 8 113 22 133 15 140 34 160 37 158 58 178 70 167 89 184 105 168 121 174 142 152 149 148 171 127 169 112 190 96 176 77 187 66 168 43 169 40 147 19 139 27 118 10 102 27 85 19 64 40 56 43 34 66 37 77 16 96 25Z" fill="#fffdf8" stroke="#fffdf8" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="100" cy="100" r="78" fill="#fbf7ef" stroke="#8b6048" stroke-width="4"/>
+ <circle cx="100" cy="103" r="54" fill="#8b6048"/><path d="M62 90q36-29 76 0m-70 27q33-24 64 0m-46-64 29 103" fill="none" stroke="#caa77f" stroke-width="6" opacity=".8"/><circle cx="83" cy="76" r="8" fill="#f4dfb6"/>
+ <circle cx="155" cy="43" r="11" fill="#f4d882" stroke="#fffaf0" stroke-width="4"/>
+</svg>

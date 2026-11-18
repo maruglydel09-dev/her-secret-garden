@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" role="img" aria-labelledby="title description">
+  <title id="title">Mimi's Birthday Bouquet</title>
+  <desc id="description">A hand-drawn pastel bouquet of layered pink and ivory roses, tulips, lavender, and baby's breath. Celestial pink and lavender paper is tied with a purple satin bow and golden star, with a tiny mischievous bunny charm among the flowers.</desc>
+  <!-- Original editable vector artwork. No background shape: the canvas is transparent. -->
+  <defs>
+    <linearGradient id="pink-paper" x2="0.8" y2="1">
+      <stop stop-color="#fae2e9"/><stop offset="1" stop-color="#d8a8c4"/>
+    </linearGradient>
+    <linearGradient id="lilac-paper" x2="0.8" y2="1">
+      <stop stop-color="#e9def4"/><stop offset="1" stop-color="#b9a3d1"/>
+    </linearGradient>
+    <linearGradient id="satin" x2="0.3" y2="1">
+      <stop stop-color="#9472ad"/><stop offset="0.45" stop-color="#614379"/><stop offset="1" stop-color="#402c59"/>
+    </linearGradient>
+    <g id="leaf" fill="#91b89d" stroke="#5f8778" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0C-28-6-40-31-31-60C-4-52 10-24 0 0Z"/>
+      <path d="M0 0L-24-46" fill="none"/>
+    </g>
+    <!-- Each rose contains distinct outer, folded, and curled inner petals. -->
+    <g id="rose" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-40 18C-61 1-48-30-28-35C-22-58 10-61 25-43C51-44 65-17 48 4C56 27 32 47 10 41C-9 58-37 43-40 18Z" fill="var(--outer, #eeb3c8)"/>
+      <path d="M-28-35C-41-8-17 8 2 4C-9-14-5-34 12-47" fill="var(--petal, #f9cedb)"/>
+      <path d="M25-43C5-38-6-18 2 4C24 8 42-8 48 4C50-16 40-31 25-43Z" fill="var(--light, #ffe3e8)"/>
+      <path d="M-40 18C-24 9-10 10 2 4C20 27 13 37 10 41C-13 43-28 32-40 18Z" fill="var(--petal, #f9cedb)"/>
+      <path d="M48 4C31-1 25 13 2 4C-4 20 7 34 24 32C39 30 46 20 48 4Z" fill="var(--outer, #eeb3c8)"/>
+      <path d="M-23-8C-26-26-7-35 8-28C23-32 36-16 27-3C24 11 6 18-6 10C-16 12-25 1-23-8Z" fill="var(--petal, #f9cedb)"/>
+      <path d="M-23-8C-8-17 3-12 8-28C-8-32-23-24-23-8Z" fill="var(--light, #ffe3e8)"/>
+      <path d="M8-28C5-10 12-4 27-3C34-16 23-30 8-28Z" fill="var(--outer, #eeb3c8)"/>
+      <path d="M-15-1C-8-14 9-14 16-5C18 6 4 13-6 10C-13 8-16 5-15-1Z" fill="var(--light, #ffe3e8)"/>
+      <path d="M-7-2C-3-10 10-8 10-1C10 5 1 6-1 1" fill="none"/>
+    </g>
+    <g id="tulip" stroke="#b17496" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 22Q-9 58 0 86" fill="none" stroke="#6c947c" stroke-width="5"/>
+      <path d="M-1 64Q-29 60-28 34Q-6 38-1 64" fill="#a3c6a2" stroke="#6c947c"/>
+      <path d="M-23-17Q-21-40 0-47Q22-37 23-16L15 13Q0 35-15 12Z" fill="#f9d9e4"/>
+      <path d="M0 24C-30 20-35-14-29-36C-10-31 3-10 0 24Z" fill="#edb0cb"/>
+      <path d="M0 24C28 19 33-10 29-36C9-29-3-11 0 24Z" fill="#f5c5da"/>
+      <path d="M-21-19Q-18 3-9 10" fill="none" stroke="#ffe6ed"/>
+    </g>
+    <g id="lavender" stroke="#769784" stroke-width="2.5" stroke-linecap="round">
+      <path d="M0 30L0-65"/>
+      <g fill="#b6a1d4" stroke="#8c75ac" stroke-width="1.5">
+        <ellipse cx="-6" cy="-14" rx="5" ry="9" transform="rotate(-30 -6 -14)"/>
+        <ellipse cx="6" cy="-25" rx="5" ry="9" transform="rotate(30 6 -25)"/>
+        <ellipse cx="-6" cy="-35" rx="4.5" ry="8" transform="rotate(-30 -6 -35)"/>
+        <ellipse cx="5" cy="-45" rx="4.5" ry="8" transform="rotate(30 5 -45)"/>
+        <ellipse cx="0" cy="-59" rx="4" ry="8" fill="#d3c3e8"/>
+      </g>
+    </g>
+    <g id="white-flower" fill="#fff9ea" stroke="#c4b9b1" stroke-width="1.2">
+      <path d="M0-4C-8-14-15-3-7 2C-13 11 0 17 3 7C14 12 18-1 8-3C11-13 0-15 0-4Z"/>
+      <circle cx="2" cy="1" r="2.3" fill="#dec486" stroke="none"/>
+    </g>
+    <g id="breath" stroke="#91a690" stroke-width="1.6" fill="none" stroke-linecap="round">
+      <path d="M0 60L-4 0M-2 33L-24 10M-1 45L22 19M-4 12L12-9"/>
+      <g fill="#fff8ec" stroke="#d5cbbd" stroke-width="1">
+        <circle cx="-4" cy="0" r="4"/><circle cx="-24" cy="10" r="4.5"/>
+        <circle cx="22" cy="19" r="4"/><circle cx="12" cy="-9" r="4.5"/>
+        <circle cx="-14" cy="-8" r="3"/><circle cx="29" cy="9" r="3"/>
+      </g>
+    </g>
+    <path id="star" d="M0-10L3-3L11-2L5 3L6 11L0 7L-7 11L-5 3L-11-2L-3-3Z"/>
+    <g id="castle" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M-17 12V-5L-11-13L-5-5V1H6V-9L12-19L18-9V12ZM-17-5H-5M6-9H18M-2 12V5Q2 1 6 5V12"/>
+    </g>
+  </defs>
+
+  <!-- Back paper fans: deliberately uneven folds frame the triangular flower crown. -->
+  <g stroke="#9b82ad" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M287 584L96 254L120 171L279 262L330 585Z" fill="url(#lilac-paper)"/>
+    <path d="M305 589L265 203L408 158L511 265L346 592Z" fill="url(#lilac-paper)"/>
+    <path d="M120 171L145 291L279 262" fill="#f1e6f5"/>
+    <path d="M408 158L411 284L511 265" fill="#f4eafa"/>
+    <path d="M145 291L287 584M411 284L330 585" fill="none" opacity="0.6"/>
+  </g>
+
+  <!-- Stems and fern-like foliage, tucked behind the individual blooms. -->
+  <g fill="none" stroke="#719581" stroke-width="6" stroke-linecap="round">
+    <path d="M307 540L173 247M316 537L382 221M306 534L288 124M314 532L437 330M294 530L143 347"/>
+  </g>
+  <g>
+    <use href="#leaf" transform="translate(203 308) rotate(-42) scale(1.1)"/>
+    <use href="#leaf" transform="translate(181 274) rotate(-75)"/>
+    <use href="#leaf" transform="translate(250 222) rotate(-18)"/>
+    <use href="#leaf" transform="translate(318 182) rotate(39)"/>
+    <use href="#leaf" transform="translate(362 267) rotate(77) scale(1.15)"/>
+    <use href="#leaf" transform="translate(426 316) rotate(111)"/>
+    <use href="#leaf" transform="translate(200 377) rotate(-75) scale(1.2)"/>
+    <use href="#leaf" transform="translate(361 387) rotate(96) scale(1.1)"/>
+    <use href="#leaf" transform="translate(275 344) rotate(-26)"/>
+  </g>
+  <g>
+    <use href="#lavender" transform="translate(220 197) rotate(-24) scale(1.15)"/>
+    <use href="#lavender" transform="translate(340 141) rotate(16)"/>
+    <use href="#lavender" transform="translate(404 242) rotate(32) scale(1.1)"/>
+    <use href="#lavender" transform="translate(140 333) rotate(-43)"/>
+    <use href="#lavender" transform="translate(452 355) rotate(47)"/>
+    <use href="#breath" transform="translate(253 132) rotate(-12)"/>
+    <use href="#breath" transform="translate(150 239) rotate(-25)"/>
+    <use href="#breath" transform="translate(418 254) rotate(31)"/>
+    <use href="#breath" transform="translate(448 370) rotate(47)"/>
+  </g>
+
+  <!-- Tall tulips establish the peak and the two gently spreading shoulders. -->
+  <use href="#tulip" transform="translate(284 146) rotate(-8) scale(1.05)"/>
+  <use href="#tulip" transform="translate(171 227) rotate(-27) scale(0.95)"/>
+  <use href="#tulip" transform="translate(385 210) rotate(24)"/>
+
+  <!-- Rose palette overrides are local, keeping every petal editable. -->
+  <g color="#b67c96">
+    <use href="#rose" transform="translate(238 242) rotate(-17) scale(1.07)"/>
+    <use href="#rose" transform="translate(362 317) rotate(18) scale(1.14)"/>
+    <use href="#rose" transform="translate(197 360) rotate(-30) scale(0.94)"/>
+  </g>
+  <g color="#b7a183" style="--outer:#e9d6b6;--petal:#fff0d5;--light:#fff9e9">
+    <use href="#rose" transform="translate(316 224) rotate(14) scale(0.88)"/>
+    <use href="#rose" transform="translate(270 331) rotate(-7) scale(1.12)"/>
+    <use href="#rose" transform="translate(410 381) rotate(31) scale(0.72)"/>
+  </g>
+  <g>
+    <use href="#white-flower" transform="translate(185 298) scale(1.05)"/>
+    <use href="#white-flower" transform="translate(328 286) rotate(20)"/>
+    <use href="#white-flower" transform="translate(307 402) scale(1.15)"/>
+    <use href="#white-flower" transform="translate(355 403) scale(0.8)"/>
+    <use href="#breath" transform="translate(163 391) rotate(-35) scale(0.8)"/>
+    <use href="#lavender" transform="translate(230 422) rotate(-24) scale(0.8)"/>
+    <use href="#lavender" transform="translate(373 422) rotate(28) scale(0.7)"/>
+  </g>
+
+  <!-- Tiny jester-bunny charm: plum ears, ivory face, pink skull-shaped badge. -->
+  <g transform="translate(409 293) rotate(12)" stroke="#685171" stroke-width="2" stroke-linejoin="round">
+    <path d="M-20 1L-32-34L-12-21L0-10L15-29L28-36L23 4Q33 34 0 37Q-31 34-20 1Z" fill="#51415e"/>
+    <circle cx="-32" cy="-35" r="4" fill="#e6b8d2"/><circle cx="29" cy="-37" r="4" fill="#e6b8d2"/>
+    <path d="M-18 13Q0 2 19 13Q24 30 0 32Q-23 30-18 13Z" fill="#fff0e8"/>
+    <path d="M-6 0C-10-12 11-13 9-1L5 3V6H-3V3Z" fill="#e8a8c9" stroke="none"/>
+    <g fill="#51415e" stroke="none"><circle cx="-3" cy="-4" r="1.5"/><circle cx="4" cy="-4" r="1.5"/><ellipse cx="-8" cy="19" rx="2" ry="3"/><ellipse cx="9" cy="19" rx="2" ry="3"/></g>
+    <path d="M-2 25Q1 28 4 24" fill="none" stroke-width="1.5"/>
+    <ellipse cx="-13" cy="24" rx="4" ry="2" fill="#eeb5cd" stroke="none"/>
+    <ellipse cx="14" cy="24" rx="4" ry="2" fill="#eeb5cd" stroke="none"/>
+  </g>
+
+  <!-- Front wrapping embraces the flowers rather than hiding their crown. -->
+  <g stroke="#b28caa" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M117 355Q182 401 300 438L374 683L282 709L211 631Z" fill="url(#pink-paper)"/>
+    <path d="M478 358Q423 406 300 438L250 681L323 714L399 629Z" fill="url(#lilac-paper)"/>
+    <path d="M117 355L169 433L300 438Q193 409 117 355Z" fill="#ffe9ee"/>
+    <path d="M478 358L425 443L300 438Q406 410 478 358Z" fill="#f2e6f6"/>
+    <path d="M169 433L278 621M425 443L329 631M300 438L310 568" fill="none" opacity="0.65"/>
+    <path d="M250 681L282 709L304 640L323 714L353 692L323 594L284 592Z" fill="#eed1e0"/>
+  </g>
+
+  <!-- Celestial print, all vector shapes, with two little fairy-tale castles. -->
+  <g fill="#e8c886" stroke="#c6a064" stroke-width="1.2">
+    <use href="#star" transform="translate(211 487) rotate(-12) scale(0.8)"/>
+    <use href="#star" transform="translate(368 488) rotate(18) scale(0.65)"/>
+    <use href="#star" transform="translate(264 651) scale(0.5)"/>
+    <use href="#star" transform="translate(350 645) rotate(20) scale(0.55)"/>
+    <path d="M381 444A13 13 0 1 0 400 460A15 15 0 0 1 381 444Z"/>
+    <path d="M224 539A10 10 0 1 0 238 552A12 12 0 0 1 224 539Z"/>
+    <circle cx="189" cy="456" r="2"/><circle cx="248" cy="518" r="2"/><circle cx="394" cy="476" r="2"/><circle cx="365" cy="557" r="2"/>
+  </g>
+  <g color="#aa88b5"><use href="#castle" transform="translate(376 526) rotate(17) scale(0.8)"/><use href="#castle" transform="translate(248 590) rotate(-18) scale(0.65)"/></g>
+
+  <!-- Satin bow: two asymmetrical loops, folded tails, and a suspended star. -->
+  <g stroke="#4f355e" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M293 579Q261 620 239 673L272 664L289 687Q315 626 314 585Z" fill="url(#satin)"/>
+    <path d="M315 578Q340 617 379 647L347 650L338 680Q307 628 300 590Z" fill="url(#satin)"/>
+    <path d="M299 575C267 534 214 521 206 545C194 580 247 609 299 587Z" fill="url(#satin)"/>
+    <path d="M312 574C343 531 392 531 397 552C404 586 354 607 311 589Z" fill="url(#satin)"/>
+    <path d="M219 549Q247 547 289 578M384 553Q354 549 321 580M280 610L265 650M328 610L348 646" fill="none" stroke="#b295c6" stroke-width="3"/>
+    <path d="M294 568Q303 564 318 570L322 590Q307 600 293 590Z" fill="#79568f"/>
+    <path d="M309 593Q328 614 311 632" fill="none" stroke="#d3b06d" stroke-width="2.5"/>
+    <use href="#star" transform="translate(310 640) scale(1.4)" fill="#f0d28c" stroke="#b28a4d" stroke-width="1.5"/>
+  </g>
+  <!-- A few quiet flecks leave breathing room around the collectible silhouette. -->
+  <g fill="#e6cb94"><use href="#star" transform="translate(112 306) scale(0.5)"/><use href="#star" transform="translate(461 209) scale(0.45)"/><circle cx="156" cy="173" r="3"/><circle cx="448" cy="437" r="2.5"/></g>
+</svg>

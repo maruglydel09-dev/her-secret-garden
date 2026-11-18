@@ -17,9 +17,301 @@ const birthdayRoom = document.getElementById("birthdaySurprise");
 const solacewoodRoom = document.getElementById("solacewood");
 const fairyMazeRoom = document.getElementById("fairyMaze");
 const starlightObservatoryRoom = document.getElementById("starlightObservatory");
+const dragonsDen = document.getElementById("dragonsDen");
+const enchantedArtStudio = document.getElementById("enchantedArtStudio");
+const whisperingQuill = document.getElementById("whisperingQuill");
+const eleventhHour = document.getElementById("eleventhHour");
+const bureauOfLostThings = document.getElementById("bureauOfLostThings");
 const birthdayTarget = new Date("2026-11-21T16:00:00Z");
 
-function hideDestinationScreens() {
+const DESTINATION_DISCOVERIES_KEY = "herSecretGardenDiscoveredDestinations";
+const DESTINATION_DISCOVERY_REGISTRY = [
+  { id: "flowerMeadow", name: "The Flower Meadow", icon: "🌷" },
+  { id: "fireflyWishes", name: "The Firefly Wishes", icon: "🪄" },
+  { id: "lettersCottage", name: "The Letters Cottage", icon: "💌" },
+  { id: "soundtrack", name: "The Soundtrack", icon: "🎵" },
+  { id: "birthdaySurprise", name: "A Birthday Surprise", icon: "🎂" },
+  { id: "solacewood", name: "The Solacewood", icon: "🌿" },
+  { id: "fairyMaze", name: "The Lost Fairy's Maze", icon: "🧚" },
+  { id: "starlightObservatory", name: "The Starlight Observatory", icon: "🔭" },
+  { id: "dragonsDen", name: "Dragon's Den", icon: "🐉" },
+  { id: "enchantedArtStudio", name: "Enchanted Art Studio", icon: "🎨", quarter: "Creative Quarter" },
+  { id: "whisperingQuill", name: "Whispering Quill", icon: "✒️", quarter: "Creative Quarter" },
+  { id: "eleventhHour", name: "The Eleventh Hour", icon: "🍀" },
+  { id: "bureauOfLostThings", name: "The Bureau of Lost Things", icon: "🗝️", quarter: "Creative Quarter" }
+];
+const destinationDiscoveryIds = new Set(
+  DESTINATION_DISCOVERY_REGISTRY.map((destination) => destination.id)
+);
+
+function loadDiscoveredDestinationIds() {
+  try {
+    const savedIds = JSON.parse(
+      localStorage.getItem(DESTINATION_DISCOVERIES_KEY) || "[]"
+    );
+
+    return new Set(
+      Array.isArray(savedIds)
+        ? savedIds.filter((id) => typeof id === "string" && destinationDiscoveryIds.has(id))
+        : []
+    );
+  } catch (error) {
+    console.warn("Could not load discovered destinations:", error);
+    return new Set();
+  }
+}
+
+const discoveredDestinationIds = loadDiscoveredDestinationIds();
+// Keep the Bureau visitable on every visit without persisting its discovery.
+discoveredDestinationIds.add("bureauOfLostThings");
+
+function saveDiscoveredDestinationIds() {
+  try {
+    localStorage.setItem(
+      DESTINATION_DISCOVERIES_KEY,
+      JSON.stringify([...discoveredDestinationIds].filter((id) => id !== "bureauOfLostThings"))
+    );
+    return true;
+  } catch (error) {
+    console.warn("Could not save discovered destinations:", error);
+    return false;
+  }
+}
+
+function recordDestinationDiscovery(id) {
+  if (!destinationDiscoveryIds.has(id) || discoveredDestinationIds.has(id)) {
+    return false;
+  }
+
+  discoveredDestinationIds.add(id);
+  if (!saveDiscoveredDestinationIds()) {
+    discoveredDestinationIds.delete(id);
+    return false;
+  }
+
+  refreshEnchantedMap();
+  return true;
+}
+
+const enchantedMapInterface = document.getElementById("enchantedMapInterface");
+const enchantedMapLandmarks = document.getElementById("enchantedMapLandmarks");
+const welcomeDestinationNavigation = document.getElementById("welcomeDestinationNavigation");
+const enchantedMapTitle = document.getElementById("enchantedMapTitle");
+const enchantedMapPlaceholder = document.getElementById("enchantedMapPlaceholder");
+const enchantedMapDialog = document.getElementById("enchantedMapDialog");
+const enchantedMapDialogCloseButton = document.getElementById("closeEnchantedMap");
+const physicalEnchantedMap = document.getElementById("physicalEnchantedMap");
+let enchantedMapOpeningTrigger = null;
+
+function syncDiscoveredDestinationIds() {
+  const latestDiscoveredIds = loadDiscoveredDestinationIds();
+  latestDiscoveredIds.forEach((id) => discoveredDestinationIds.add(id));
+}
+
+function renderEnchantedMapLandmarks() {
+  if (!enchantedMapLandmarks) return;
+
+  enchantedMapLandmarks.setAttribute("role", "group");
+  enchantedMapLandmarks.replaceChildren();
+
+  DESTINATION_DISCOVERY_REGISTRY.forEach((destination) => {
+    const isDiscovered = discoveredDestinationIds.has(destination.id);
+    const landmark = isDiscovered
+      ? document.createElement("button")
+      : document.createElement("div");
+
+    landmark.className = isDiscovered
+      ? "enchanted-map-landmark is-discovered"
+      : "enchanted-map-landmark is-undiscovered";
+
+    if (isDiscovered) {
+      landmark.type = "button";
+      landmark.dataset.mapDestination = destination.id;
+      landmark.setAttribute("aria-label", `Visit ${destination.name}`);
+
+      const icon = document.createElement("span");
+      icon.className = "enchanted-map-landmark-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = destination.icon;
+
+      const name = document.createElement("span");
+      name.className = "enchanted-map-landmark-name";
+      name.textContent = destination.name;
+      landmark.append(icon, name);
+      landmark.style.cssText = "box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;min-width:0;min-height:64px;padding:12px;border:1px solid rgba(214,185,111,.72);border-radius:14px;background:linear-gradient(135deg,rgba(86,52,119,.8),rgba(33,21,46,.94));color:#F3E8C9;text-align:left;cursor:pointer;box-shadow:inset 0 0 14px rgba(214,185,111,.1);";
+      icon.style.cssText = "flex:0 0 auto;font-size:24px;filter:drop-shadow(0 0 7px rgba(243,216,144,.45));";
+      name.style.cssText = "min-width:0;font-family:Georgia,serif;font-size:14px;line-height:1.35;overflow-wrap:anywhere;";
+    } else {
+      landmark.setAttribute("role", "img");
+      landmark.setAttribute("aria-label", `${destination.name}, not yet discovered`);
+      landmark.setAttribute("aria-disabled", "true");
+
+      const mysteryMark = document.createElement("span");
+      mysteryMark.className = "enchanted-map-landmark-mystery";
+      mysteryMark.setAttribute("aria-hidden", "true");
+      mysteryMark.textContent = "?";
+
+      const name = document.createElement("span");
+      name.className = "enchanted-map-landmark-name";
+      name.textContent = destination.name;
+
+      landmark.append(mysteryMark, name);
+      landmark.style.cssText = "box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;min-width:0;min-height:64px;padding:12px;border:1px dashed rgba(214,185,111,.38);border-radius:14px;background:linear-gradient(135deg,rgba(86,52,119,.25),rgba(16,27,53,.55));color:rgba(232,221,245,.8);user-select:none;";
+      mysteryMark.style.cssText = "flex:0 0 auto;font-family:Georgia,serif;font-size:22px;text-shadow:0 0 15px rgba(232,221,245,.5);";
+      name.style.cssText = "min-width:0;font-family:Georgia,serif;font-size:14px;line-height:1.35;overflow-wrap:anywhere;";
+    }
+
+    enchantedMapLandmarks.appendChild(landmark);
+  });
+}
+
+function refreshEnchantedMap() {
+  syncDiscoveredDestinationIds();
+  renderEnchantedMapLandmarks();
+}
+
+function renderWelcomeDestinationNavigation() {
+  if (!welcomeDestinationNavigation) return;
+
+  welcomeDestinationNavigation.replaceChildren();
+  const quarterGroups = new Map();
+  DESTINATION_DISCOVERY_REGISTRY.forEach((destination) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "welcome-destination-button";
+    button.dataset.welcomeDestination = destination.id;
+    button.textContent = destination.name;
+    if (destination.quarter) {
+      let group = quarterGroups.get(destination.quarter);
+      if (!group) {
+        group = document.createElement("div");
+        group.className = "art-studio-quarter-group";
+        group.setAttribute("role", "group");
+        group.setAttribute("aria-label", destination.quarter);
+        const label = document.createElement("p");
+        label.className = "art-studio-quarter-label";
+        label.textContent = destination.quarter;
+        group.appendChild(label);
+        quarterGroups.set(destination.quarter, group);
+        welcomeDestinationNavigation.appendChild(group);
+      }
+      group.appendChild(button);
+    } else {
+      welcomeDestinationNavigation.appendChild(button);
+    }
+  });
+}
+
+welcomeDestinationNavigation?.addEventListener("click", (event) => {
+  const button = event.target instanceof Element
+    ? event.target.closest("button[data-welcome-destination]")
+    : null;
+  if (!button || !welcomeDestinationNavigation.contains(button)) return;
+
+  openDestination(button.dataset.welcomeDestination, button);
+});
+
+renderWelcomeDestinationNavigation();
+
+// The Secret Keeper's Letter has its own native modal and content.
+const secretKeeperLetterButton = document.getElementById("secretKeeperLetterButton");
+const secretKeeperLetterDialog = document.getElementById("secretKeeperLetterDialog");
+const closeSecretKeeperLetter = document.getElementById("closeSecretKeeperLetter");
+
+secretKeeperLetterButton?.addEventListener("click", () => {
+  if (!secretKeeperLetterDialog || secretKeeperLetterDialog.open) return;
+  secretKeeperLetterDialog.showModal();
+  secretKeeperLetterDialog.scrollTop = 0;
+  document.getElementById("secretKeeperLetterTitle")?.focus({ preventScroll: true });
+});
+
+closeSecretKeeperLetter?.addEventListener("click", () => {
+  secretKeeperLetterDialog?.close();
+});
+
+// Native Escape cancellation closes the dialog and also fires this event.
+secretKeeperLetterDialog?.addEventListener("close", () => {
+  secretKeeperLetterButton?.focus({ preventScroll: true });
+});
+
+function openEnchantedMapDialog(event) {
+  if (
+    !enchantedMapDialog ||
+    !enchantedMapDialogCloseButton ||
+    !enchantedMapInterface ||
+    !enchantedMapPlaceholder ||
+    enchantedMapDialog.open
+  ) {
+    return;
+  }
+
+  refreshEnchantedMap();
+  enchantedMapOpeningTrigger = event.currentTarget;
+  enchantedMapDialog.appendChild(enchantedMapInterface);
+  enchantedMapDialog.showModal();
+  enchantedMapDialogCloseButton.focus();
+}
+
+function closeEnchantedMapInterface(restoreFocus = true) {
+  if (!enchantedMapDialog || !enchantedMapInterface || !enchantedMapPlaceholder) return;
+
+  if (enchantedMapDialog.open) enchantedMapDialog.close();
+  enchantedMapPlaceholder.after(enchantedMapInterface);
+
+  if (restoreFocus && enchantedMapOpeningTrigger?.isConnected) {
+    enchantedMapOpeningTrigger.focus({ preventScroll: true });
+  }
+  enchantedMapOpeningTrigger = null;
+}
+
+physicalEnchantedMap?.addEventListener("click", openEnchantedMapDialog);
+
+enchantedMapDialogCloseButton?.addEventListener("click", () => {
+  closeEnchantedMapInterface();
+});
+
+enchantedMapDialog?.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  closeEnchantedMapInterface();
+});
+
+enchantedMapLandmarks?.addEventListener("click", (event) => {
+  const landmark = event.target instanceof Element
+    ? event.target.closest("button[data-map-destination]")
+    : null;
+  if (!landmark) return;
+
+  const destinationId = landmark.dataset.mapDestination;
+  const destinationScreen = document.getElementById(destinationId);
+  if (
+    !destinationDiscoveryIds.has(destinationId) ||
+    !discoveredDestinationIds.has(destinationId) ||
+    !destinationScreen?.classList.contains("destination-screen")
+  ) return;
+
+  if (openDestination(destinationId, landmark) === false) return;
+  if (enchantedMapDialog?.open) {
+    closeEnchantedMapInterface(false);
+  }
+  // A modal makes the destination inert until it closes; focus it afterwards.
+  if (destinationId === "whisperingQuill") {
+    document.getElementById("whispering-quill-title")?.focus({ preventScroll: true });
+  } else if (destinationId === "bureauOfLostThings") {
+    window.HerSecretGardenBureau?.focusCurrent();
+  }
+});
+
+refreshEnchantedMap();
+recordDestinationDiscovery("dragonsDen");
+recordDestinationDiscovery("eleventhHour");
+
+function hideDestinationScreens(onQuillLeaveReady) {
+  if (enchantedArtStudio && !enchantedArtStudio.hidden) {
+    if (window.HerSecretGardenArtStudio?.requestLeave() === false) return false;
+    window.HerSecretGardenArtStudio?.suspend();
+  }
+  if (whisperingQuill && !whisperingQuill.hidden &&
+      window.HerSecretGardenWhisperingQuill?.requestLeave(onQuillLeaveReady) === false) return false;
   if (flowerMeadow) flowerMeadow.hidden = true;
   if (lettersCottage) lettersCottage.hidden = true;
   if (fireflyWishes) fireflyWishes.hidden = true;
@@ -28,14 +320,26 @@ function hideDestinationScreens() {
   if (solacewoodRoom) solacewoodRoom.hidden = true;
   if (fairyMazeRoom) fairyMazeRoom.hidden = true;
   if (starlightObservatoryRoom) starlightObservatoryRoom.hidden = true;
+  if (dragonsDen) dragonsDen.hidden = true;
+  if (enchantedArtStudio) enchantedArtStudio.hidden = true;
+  if (whisperingQuill) whisperingQuill.hidden = true;
+  if (eleventhHour) eleventhHour.hidden = true;
+  if (bureauOfLostThings) bureauOfLostThings.hidden = true;
+  closeAcademyPotionLaboratory(false);
+  return true;
 }
 
-function showWelcome() {
-  hideDestinationScreens();
+function showWelcome(scrollBehavior = "smooth") {
+  const returningFromQuill = Boolean(whisperingQuill && !whisperingQuill.hidden);
+  if (hideDestinationScreens(showWelcome) === false) return;
   if (gardenLoading) gardenLoading.hidden = true;
   if (entrance) entrance.hidden = true;
+  refreshEnchantedMap();
   if (welcome) welcome.hidden = false;
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (returningFromQuill) {
+    document.querySelector('[data-welcome-destination="whisperingQuill"]')?.focus({ preventScroll: true });
+  }
+  window.scrollTo({ top: 0, behavior: scrollBehavior === "auto" ? "auto" : "smooth" });
 }
 
 // APOLOGY SCREEN FLOW
@@ -53,8 +357,14 @@ const continueAfterApology = document.getElementById("continueAfterApology");
 
 // Check whether the apology was already accepted.
 if (apologyScreen && entrance) {
-  const apologyAccepted =
-    localStorage.getItem("gardenApologyAccepted") === "true";
+  let apologyAccepted = false;
+
+  try {
+    apologyAccepted =
+      localStorage.getItem("gardenApologyAccepted") === "true";
+  } catch (error) {
+    console.warn("Could not read apology acceptance from localStorage:", error);
+  }
 
   if (apologyAccepted) {
     apologyScreen.hidden = true;
@@ -68,7 +378,11 @@ if (apologyScreen && entrance) {
 
 // Remember acceptance and open the personal response field.
 acceptApologyButton?.addEventListener("click", () => {
-  localStorage.setItem("gardenApologyAccepted", "true");
+  try {
+    localStorage.setItem("gardenApologyAccepted", "true");
+  } catch (error) {
+    console.warn("Could not save apology acceptance to localStorage:", error);
+  }
 
   if (apologyChoices) apologyChoices.hidden = true;
   if (apologyResponse) apologyResponse.hidden = false;
@@ -178,6 +492,7 @@ if (openButton) {
       // Preserve the existing loading-to-garden transition.
       window.setTimeout(() => {
         if (gardenLoading) gardenLoading.hidden = true;
+        refreshEnchantedMap();
         if (welcome) welcome.hidden = false;
         window.scrollTo({ top: 0, behavior: "smooth" });
       }, 1500);
@@ -185,40 +500,1398 @@ if (openButton) {
   });
 }
 
-// The welcome screen's destination cards open their own separate sections.
-document.querySelectorAll(".destination-card[data-destination]").forEach((card) => {
-  card.addEventListener("click", () => {
-    const destination = card.dataset.destination;
-    hideDestinationScreens();
-    if (welcome) welcome.hidden = true;
+function openDestination(destination, trigger = null) {
+  const destinationTrigger = trigger instanceof HTMLElement
+    ? trigger
+    : document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  if (!destinationDiscoveryIds.has(destination)) return false;
+  if (destination === "enchantedArtStudio" && enchantedArtStudio && !enchantedArtStudio.hidden) return true;
 
-    if (destination === "flowerMeadow" && flowerMeadow) {
-      flowerMeadow.hidden = false;
-    } else if (destination === "lettersCottage" && lettersCottage) {
-      lettersCottage.hidden = false;
+  if (hideDestinationScreens(() => openDestination(destination)) === false) return false;
+  if (welcome) welcome.hidden = true;
+
+  if (destination === "flowerMeadow" && flowerMeadow) {
+    flowerMeadow.hidden = false;
+  } else if (destination === "lettersCottage" && lettersCottage) {
+    lettersCottage.hidden = false;
+  }
+  else if (destination === "fireflyWishes" && fireflyWishes) {
+    fireflyWishes.hidden = false;
+  }
+  else if (destination === "soundtrack" && soundtrack) {
+    soundtrack.hidden = false;
+  }
+  else if (destination === "birthdaySurprise" && birthdayRoom) {
+    birthdayRoom.hidden = false;
+    checkBirthdayAccess();
+    playBirthdayUnlockCelebration();
+  }
+  else if (destination === "solacewood" && solacewoodRoom) {
+    solacewoodRoom.hidden = false;
+  }
+  else if (destination === "fairyMaze" && fairyMazeRoom) {
+    fairyMazeRoom.hidden = false;
+  }
+  else if (destination === "starlightObservatory" && starlightObservatoryRoom) {
+    starlightObservatoryRoom.hidden = false;
+  }
+  else if (destination === "dragonsDen" && dragonsDen) {
+    dragonsDen.hidden = false;
+    renderAcademyIntroduction();
+    setAcademyDragonExpression("neutral");
+    greetAcademyDragonOnVisit();
+  }
+  else if (destination === "whisperingQuill" && whisperingQuill) {
+    whisperingQuill.hidden = false;
+    document.getElementById("whispering-quill-title")?.focus({ preventScroll: true });
+  }
+  else if (destination === "eleventhHour" && eleventhHour) {
+    eleventhHour.hidden = false;
+    renderEleventhHourDragonCameo();
+    document.getElementById("eleventh-hour-title")?.focus({ preventScroll: true });
+  }
+  else if (destination === "bureauOfLostThings" && bureauOfLostThings) {
+    bureauOfLostThings.hidden = false;
+    window.HerSecretGardenBureau?.open(destinationTrigger);
+  }
+
+  if (destination === "enchantedArtStudio" && enchantedArtStudio) {
+    enchantedArtStudio.hidden = false;
+    window.HerSecretGardenArtStudio?.resume();
+  }
+
+  const openedDestination = document.getElementById(destination);
+  if (
+    openedDestination &&
+    !openedDestination.hidden &&
+    (destination !== "birthdaySurprise" || birthdayUnlockedState)
+  ) {
+    if (destination !== "bureauOfLostThings") recordDestinationDiscovery(destination);
+  }
+  const bureauPrefersReducedMotion = destination === "bureauOfLostThings" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: bureauPrefersReducedMotion ? "auto" : "smooth" });
+  return true;
+}
+
+const eleventhHourDragonName = document.getElementById("eleventh-hour-dragon-name");
+function renderEleventhHourDragonCameo() {
+  if (!eleventhHourDragonName) return;
+  const name = window.HerSecretGardenDragonName?.getName?.();
+  eleventhHourDragonName.textContent = name || "your little dragon";
+}
+window.addEventListener("her-secret-garden:dragon-name-changed", renderEleventhHourDragonCameo);
+
+// ACADEMY OF MAGICAL MISHAPS: BABY DRAGON INTRODUCTION
+const ACADEMY_PROGRESS_STORAGE_KEY = "herSecretGardenAcademyProgress";
+const ACADEMY_PROGRESS_VERSION = 1;
+const ACADEMY_CLUE_IDS = ["footprints", "ingredients", "wrappers"];
+const HER_SECRET_GARDEN_DRAGON_NAME_CHANGED_EVENT = "her-secret-garden:dragon-name-changed";
+
+function createEmptyAcademyProgress() {
+  return {
+    version: ACADEMY_PROGRESS_VERSION,
+    discoveredClueIds: [],
+    introductionSeen: false,
+    dragonName: ""
+  };
+}
+
+function loadAcademyProgress() {
+  try {
+    const savedProgress = JSON.parse(
+      localStorage.getItem(ACADEMY_PROGRESS_STORAGE_KEY) || "null"
+    );
+
+    if (!savedProgress || savedProgress.version !== ACADEMY_PROGRESS_VERSION) {
+      return createEmptyAcademyProgress();
     }
-    else if (destination === "fireflyWishes" && fireflyWishes) {
-      fireflyWishes.hidden = false;
+
+    const discoveredClueIds = Array.isArray(savedProgress.discoveredClueIds)
+      ? [...new Set(savedProgress.discoveredClueIds.filter((id) => ACADEMY_CLUE_IDS.includes(id)))]
+      : [];
+    const dragonName = typeof savedProgress.dragonName === "string"
+      ? [...savedProgress.dragonName.trim()].slice(0, 32).join("")
+      : "";
+
+    return {
+      ...savedProgress,
+      version: ACADEMY_PROGRESS_VERSION,
+      discoveredClueIds,
+      introductionSeen: savedProgress.introductionSeen === true,
+      dragonName
+    };
+  } catch (error) {
+    console.warn("Could not load Academy progress:", error);
+    return createEmptyAcademyProgress();
+  }
+}
+
+const academyProgress = loadAcademyProgress();
+
+// Birthday data is populated only after the protected Function authorizes access.
+let birthdayContentData = null;
+
+function getSavedAcademyDragonName() {
+  return typeof academyProgress.dragonName === "string" ? academyProgress.dragonName : "";
+}
+
+function getAcademyDragonDisplayName(fallback = "My Little Dragon") {
+  return getSavedAcademyDragonName() || fallback;
+}
+
+Object.defineProperty(window, "HerSecretGardenDragonName", {
+  configurable: false,
+  enumerable: false,
+  writable: false,
+  value: Object.freeze({
+    getName: getSavedAcademyDragonName,
+    getDisplayName: getAcademyDragonDisplayName,
+    getStickerCollectionLabel() {
+      const name = getSavedAcademyDragonName();
+      return name ? `${name}'s Treasures` : "My Little Dragon";
     }
-    else if (destination === "soundtrack" && soundtrack) {
-  soundtrack.hidden = false;
+  })
+});
+
+function updateBirthdayDragonNameReferences() {
+  const references = birthdayContentData?.messages?.dragonReferences;
+  if (!references) return;
+  const name = getSavedAcademyDragonName();
+  const sentenceName = name || "your little dragon";
+  const lookalikeLine = document.getElementById("birthdayChocolateDragonLookalikeLine");
+  const realDragonPostscript = document.getElementById("birthdayChocolateRealDragonPostscript");
+  const realDragonWarning = document.getElementById("birthdayChocolateRealDragonWarning");
+  const owlPostscript = document.getElementById("birthdayOwlDragonPostscript");
+  if (lookalikeLine) lookalikeLine.textContent = name ? references.lookalikeNamed.replace("{name}", name) : references.lookalikeDefault;
+  if (realDragonPostscript) realDragonPostscript.textContent = references.postscript.replace("{sentenceName}", sentenceName);
+  if (realDragonWarning) realDragonWarning.textContent = references.warning.replace("{target}", name ? "the real " + name : "your little dragon");
+  if (owlPostscript) owlPostscript.textContent = references.owlPostscript.replace("{sentenceName}", sentenceName);
 }
-else if (destination === "birthdaySurprise" && birthdayRoom) {
-  birthdayRoom.hidden = false;
-  checkBirthdayAccess();
+
+function saveAcademyProgress() {
+  try {
+    localStorage.setItem(
+      ACADEMY_PROGRESS_STORAGE_KEY,
+      JSON.stringify(academyProgress)
+    );
+    return true;
+  } catch (error) {
+    console.warn("Could not save Academy progress:", error);
+    return false;
+  }
 }
-else if (destination === "solacewood" && solacewoodRoom) {
-  solacewoodRoom.hidden = false;
+
+const ACADEMY_DRAGON_DIALOGUE = {
+  pet: [
+    "Mmm, yes. That is an excellent head pat. You may continue, Mimi.",
+    "Petting accepted. I am now at least twelve percent fluffier.",
+    "Aww. Okay, fine. You can stay in my nest a little longer.",
+    "Aww, ang sarap pala ng head pats. You can do that again."
+  ],
+  startled: [
+    "Eep! Mimi, warn a tiny dragon before the pokes!",
+    "I was not startled. I was testing my dramatic reflexes.",
+    "That poke was suspicious. I shall investigate it after I recover.",
+    "Ay! Mimi, warning naman before poking a tiny dragon!"
+  ],
+  curiosity: [
+    "What is that little bottle for? I could investigate. From a safe distance. Maybe.",
+    "Mimi, do you think the roots go all the way up the tree? I want to check. Not climb. Probably.",
+    "I found a shiny pebble earlier. It is now part of my very important treasure collection.",
+    "Why does that jar go plink when I tap it? I have several more questions.",
+    "Mimi, silip tayo sa shelf? I promise I won't touch anything. Much."
+  ],
+  chocolate: [
+    "Did you bring chocolate? Asking for a friend. The friend is me.",
+    "I was saving that chocolate for later. Later is now, actually.",
+    "Mimi, I found a crumb. It was delicious and also a very big discovery.",
+    "Mimi, may snack ba tayo? I have a very serious snack emergency.",
+    "Those wrappers are clearly fabricated evidence. I would never leave them there. Probably."
+  ],
+  playful: [
+    "I am a mighty dragon. Please do not perceive my current weakness.",
+    "I have eaten your homework. You're welcome. Wait, you didn't bring homework? Suspicious.",
+    "I wasn't hiding. I was practicing being difficult to find. I passed.",
+    "I have an important announcement: this nest is soft, and I am staying here.",
+    "Mimi, I can be very quiet. ...Was that quiet enough?"
+  ],
+  sleeping: [
+    "Goodnight, Mimi. Bantay ako sa dreams ko. And maybe a cookie.",
+    "If I snore, that is just a tiny dragon purr. Very different.",
+    "Nest secured. Chocolate secured. Mimi, you may admire my excellent nap planning."
+  ],
+  waking: [
+    "Mmm? I'm awake. I was guarding my dreams, obviously.",
+    "Good morning—wait, is it morning? I have been asleep for approximately one tiny nap.",
+    "Gising na ako! Did anything happen while I was resting? Any snacks?"
+  ]
+};
+
+const academyDragonLastDialogueByTopic = new Map();
+let academyDragonLastDialogue = "";
+let academyDragonHasBeenIntroducedThisSession = academyProgress.introductionSeen;
+
+function chooseAcademyDragonDialogue(topic) {
+  const options = ACADEMY_DRAGON_DIALOGUE[topic];
+  if (!options || options.length === 0) return "";
+
+  const previousForTopic = academyDragonLastDialogueByTopic.get(topic);
+  let available = options.filter((line) => line !== previousForTopic && line !== academyDragonLastDialogue);
+  if (available.length === 0) {
+    available = options.filter((line) => line !== previousForTopic);
+  }
+
+  const line = available[Math.floor(Math.random() * available.length)];
+  academyDragonLastDialogueByTopic.set(topic, line);
+  academyDragonLastDialogue = line;
+  return line;
 }
-else if (destination === "fairyMaze" && fairyMazeRoom) {
-  fairyMazeRoom.hidden = false;
+
+function setAcademyDragonDialogue(message) {
+  const dialogue = document.getElementById(
+    academyProgress.dragonName ? "academyDragonNamedMessage" : "academyDragonUnnamedMessage"
+  );
+  if (!dialogue || dialogue.hidden || !message) return false;
+
+  dialogue.textContent = message;
+  return true;
 }
-else if (destination === "starlightObservatory" && starlightObservatoryRoom) {
-  starlightObservatoryRoom.hidden = false;
+
+function greetAcademyDragonOnVisit() {
+  if (!academyProgress.introductionSeen) return;
+
+  const name = academyProgress.dragonName;
+  const greeting = academyDragonHasBeenIntroducedThisSession
+    ? (name
+      ? `${name} missed you, Mimi! I saved you a spot in the nest. Then I sat in it.`
+      : "Mimi, you're back! I saved you a spot in the nest. Then I sat in it.")
+    : (name
+      ? `${name} has been waiting to meet you, Mimi! I was hiding from that very suspicious jar.`
+      : "Mimi! You found me! I was hiding from that very suspicious jar. Can we keep this between us?");
+  setAcademyDragonDialogue(greeting);
+  academyDragonHasBeenIntroducedThisSession = true;
 }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+function introduceAcademyDragon() {
+  const name = academyProgress.dragonName;
+  setAcademyDragonDialogue(name
+    ? `${name} has been waiting to meet you, Mimi! I was hiding from that very suspicious jar.`
+    : "Mimi! You found me! I was hiding from that very suspicious jar. Can we keep this between us?");
+  academyDragonHasBeenIntroducedThisSession = true;
+}
+
+function renderAcademyIntroduction() {
+  const clueButtons = document.querySelectorAll(".academy-clue-trigger[data-academy-clue]");
+  const foundClueIds = new Set(academyProgress.discoveredClueIds);
+
+  clueButtons.forEach((button) => {
+    const clueId = button.dataset.academyClue;
+    const observation = document.getElementById(button.getAttribute("aria-controls"));
+    const discovered = foundClueIds.has(clueId);
+
+    button.setAttribute("aria-expanded", String(discovered));
+    if (observation) observation.hidden = !discovered;
+  });
+
+  const allCluesFound = ACADEMY_CLUE_IDS.every((id) => foundClueIds.has(id));
+  if (allCluesFound && !academyProgress.introductionSeen) {
+    academyProgress.introductionSeen = true;
+    saveAcademyProgress();
+  }
+
+  const dragonReveal = document.getElementById("academyBabyDragonReveal");
+  const discoveryStatus = document.getElementById("academyDiscoveryStatus");
+  const introduction = document.getElementById("academyDragonIntroduction");
+  const unnamedMessage = document.getElementById("academyDragonUnnamedMessage");
+  const namedMessage = document.getElementById("academyDragonNamedMessage");
+  const nameForm = document.getElementById("academyDragonNameForm");
+  const chosenName = getSavedAcademyDragonName();
+  const dragonDisplayName = getAcademyDragonDisplayName();
+  const dragonControls = document.querySelector(".academy-dragon-controls");
+  const interactionLabels = [
+    [dragonControls?.querySelector('button[data-academy-expression="petted"]'), `Pet ${dragonDisplayName}`],
+    [dragonControls?.querySelector('button[data-academy-expression="startled"]'), `Poke ${dragonDisplayName}`],
+    [dragonControls?.querySelector('button[data-academy-expression="happy"]'), `Talk to ${dragonDisplayName}`],
+    [document.getElementById("academyDragonSleepButton"), `Let ${dragonDisplayName} nap`],
+    [document.getElementById("academyDragonWakeButton"), `Wake ${dragonDisplayName}`],
+    [document.getElementById("academyDragonWanderButton"), `Wander with ${dragonDisplayName}`]
+  ];
+
+  interactionLabels.forEach(([button, label]) => {
+    if (button) button.textContent = label;
+  });
+
+  if (dragonReveal) dragonReveal.hidden = !academyProgress.introductionSeen;
+
+  if (discoveryStatus) {
+    if (academyProgress.introductionSeen && chosenName) {
+      discoveryStatus.textContent = `${chosenName} is waiting in the laboratory.`;
+    } else if (academyProgress.introductionSeen) {
+      discoveryStatus.textContent = "The clues lead to a tiny baby dragon hiding in the laboratory!";
+    } else {
+      discoveryStatus.textContent = `${foundClueIds.size} of ${ACADEMY_CLUE_IDS.length} little clues found. Look around the laboratory.`;
+    }
+  }
+
+  if (introduction) {
+    introduction.textContent = chosenName
+      ? `${chosenName} peeks out from behind a jar, blinks at you, and gives a shy puff of smoke. This tiny baby dragon looks very pleased to have a new friend.`
+      : "A round little dragon peeks out from behind a jar, blinks at you, and gives a shy puff of smoke. It looks like your new little friend.";
+  }
+
+  if (nameForm) nameForm.hidden = Boolean(chosenName) && !academyDragonNameEditing;
+  if (academyDragonRenameButton) academyDragonRenameButton.hidden = !chosenName || academyDragonNameEditing;
+  if (academyDragonNameCancelButton) academyDragonNameCancelButton.hidden = !academyDragonNameEditing;
+  if (academyDragonNameLabel) {
+    academyDragonNameLabel.textContent = chosenName
+      ? "What would you like me to be called now?"
+      : "I don't have a name yet. What would you like to call me?";
+  }
+  if (academyDragonNameSubmitButton) {
+    academyDragonNameSubmitButton.textContent = chosenName ? "Save Name" : "Choose this name";
+  }
+  if (unnamedMessage) unnamedMessage.hidden = Boolean(chosenName);
+  if (namedMessage) {
+    namedMessage.hidden = !chosenName;
+    namedMessage.textContent = chosenName
+      ? `“${chosenName}? I love it! Now, can we investigate why the potion shelf smells like chocolate? For science, obviously.”`
+      : "";
+  }
+  updateBirthdayDragonNameReferences();
+  updateVisibleAcademyLabDragonComment();
+}
+
+document.querySelectorAll(".academy-clue-trigger[data-academy-clue]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const clueId = button.dataset.academyClue;
+    if (!ACADEMY_CLUE_IDS.includes(clueId) || academyProgress.discoveredClueIds.includes(clueId)) {
+      return;
+    }
+
+    const introductionWasSeen = academyProgress.introductionSeen;
+    academyProgress.discoveredClueIds.push(clueId);
+    if (ACADEMY_CLUE_IDS.every((id) => academyProgress.discoveredClueIds.includes(id))) {
+      academyProgress.introductionSeen = true;
+    }
+
+    const saved = saveAcademyProgress();
+    renderAcademyIntroduction();
+    if (!introductionWasSeen && academyProgress.introductionSeen) {
+      introduceAcademyDragon();
+    }
+    if (!saved) {
+      const discoveryStatus = document.getElementById("academyDiscoveryStatus");
+      if (discoveryStatus) {
+        discoveryStatus.textContent = "I can remember what you found while this garden stays open, but couldn't save it for next time.";
+      }
+    }
   });
 });
+
+const academyDragonNameForm = document.getElementById("academyDragonNameForm");
+const academyDragonNameInput = document.getElementById("academyDragonNameInput");
+const academyDragonNameLabel = document.getElementById("academyDragonNameLabel");
+const academyDragonNameSubmitButton = document.getElementById("academyDragonNameSubmitButton");
+const academyDragonNameCancelButton = document.getElementById("academyDragonNameCancelButton");
+const academyDragonNameStatus = document.getElementById("academyDragonNameStatus");
+const academyDragonRenameButton = document.getElementById("academyDragonRenameButton");
+let academyDragonNameEditing = false;
+const academyBabyDragonReveal = document.getElementById("academyBabyDragonReveal");
+const academyDragonPortrait = document.getElementById("academyDragonPortrait");
+const academyPotionLaboratory = document.getElementById("academyPotionLaboratory");
+const academyPotionLaboratoryDoorway = document.getElementById("academyPotionLaboratoryDoorway");
+const academyReturnToDragonDen = document.getElementById("academyReturnToDragonDen");
+const academyPotionLaboratoryTitle = document.getElementById("academyPotionLaboratoryTitle");
+const academyLabIngredientChoices = document.getElementById("academyLabIngredientChoices");
+const academyLabSelectedIngredients = document.getElementById("academyLabSelectedIngredients");
+const academyLabTrayEmpty = document.getElementById("academyLabTrayEmpty");
+const academyLabBrewButton = document.getElementById("academyLabBrewButton");
+const academyLabBrewStatus = document.getElementById("academyLabBrewStatus");
+const academyLabBrewResult = document.getElementById("academyLabBrewResult");
+const academyLabBrewResultTitle = document.getElementById("academyLabBrewResultTitle");
+const academyLabBrewResultDescription = document.getElementById("academyLabBrewResultDescription");
+const academyLabMimisaurBrewComment = document.getElementById("academyLabMimisaurBrewComment");
+const academyLabOpenJournalButton = document.getElementById("academyLabOpenJournalButton");
+const academyPotionJournal = document.getElementById("academyPotionJournal");
+const academyLabBrewingSection = document.querySelector(".academy-lab-brewing");
+const academyLabCloseJournalButton = document.getElementById("academyLabCloseJournalButton");
+const academyPotionJournalTitle = document.getElementById("academyPotionJournalTitle");
+const academyLabJournalDiscoveredPotions = document.getElementById("academyLabJournalDiscoveredPotions");
+const academyLabJournalPotionsEmpty = document.getElementById("academyLabDiscoveredPotionsEmpty");
+const academyLabJournalMishaps = document.getElementById("academyLabJournalMishaps");
+const academyLabJournalMishapsEmpty = document.getElementById("academyLabMishapsEmpty");
+const academyLabJournalLockedRecipes = document.getElementById("academyLabJournalLockedRecipes");
+const academyDragonCharacter = academyDragonPortrait?.querySelector(".academy-dragon-character");
+const academyDragonControls = document.querySelector(".academy-dragon-controls");
+const academyDragonSleepButton = document.getElementById("academyDragonSleepButton");
+const academyDragonWakeButton = document.getElementById("academyDragonWakeButton");
+const academyDragonWanderButton = document.getElementById("academyDragonWanderButton");
+const academyDragonExpressionStatus = document.getElementById("academyDragonExpressionStatus");
+const ACADEMY_DRAGON_EXPRESSIONS = ["neutral", "happy", "petted", "startled", "sleeping"];
+const ACADEMY_DRAGON_REACTION_ANIMATIONS = {
+  pet: "academyDragonPetNuzzle",
+  poke: "academyDragonPokeHop",
+  talk: "academyDragonTalkBounce",
+  nap: "academyDragonNapSettle",
+  wake: "academyDragonWakeBounce",
+  wander: "academyDragonWander"
+};
+const academyDragonReducedMotionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+let academyDragonWanderTimer = null;
+let academyPotionLaboratoryOpeningTrigger = null;
+const ACADEMY_LAB_MIN_INGREDIENTS = 2;
+const ACADEMY_LAB_INITIAL_STATUS = "Choose at least two ingredients to begin.";
+const ACADEMY_LAB_INGREDIENTS = [
+  { id: "moonberry", name: "Moonberry", description: "A sweet, glowing purple berry.", icon: "🫐" },
+  { id: "emberroot", name: "Emberroot", description: "A warm, reddish magical root.", icon: "🥕" },
+  { id: "stardust", name: "Stardust", description: "Shimmering golden powder.", icon: "✨" },
+  { id: "glowcap-mushroom", name: "Glowcap Mushroom", description: "A tiny luminous mushroom.", icon: "🍄" },
+  { id: "crystal-dew", name: "Crystal Dew", description: "Liquid gathered from enchanted crystals.", icon: "💧" },
+  { id: "shadowmint", name: "Shadowmint", description: "Cool, dark purple leaves.", icon: "🌿" }
+];
+const ACADEMY_LAB_INGREDIENT_BY_ID = new Map(
+  ACADEMY_LAB_INGREDIENTS.map((ingredient) => [ingredient.id, ingredient])
+);
+const ACADEMY_LAB_RECIPES = new Map([
+  [["moonberry", "crystal-dew"].sort().join("|"), {
+    id: "moonberry-glow",
+    title: "Moonberry Glow",
+    description: "A gentle violet light floats above the brew. It looks like a night-light for one very small, sleepy dragon."
+  }],
+  [["emberroot", "stardust"].sort().join("|"), {
+    id: "hearthspark-syrup",
+    title: "Hearthspark Syrup",
+    description: "A warm amber syrup gives off a cozy glow. Best admired from a sensible distance until it stops crackling."
+  }],
+  [["glowcap-mushroom", "shadowmint"].sort().join("|"), {
+    id: "quietstep-tonic",
+    title: "Quietstep Tonic",
+    description: "The bubbles go quiet and the whole room feels softer. Somewhere, a tiny dragon is trying very hard not to giggle."
+  }],
+  [["crystal-dew", "moonberry", "stardust"].sort().join("|"), {
+    id: "moonpool-fizz",
+    title: "Moonpool Fizz",
+    description: "Silver-lilac bubbles rise in a neat little spiral. The cauldron looks pleased with itself, and honestly, fair enough."
+  }]
+]);
+const ACADEMY_LAB_MISHAPS = [
+  {
+    id: "squeaky-foam",
+    title: "The Squeaky Foam Incident",
+    description: "A mountain of lavender foam squeaks every time it bubbles. The cauldron has developed a very opinionated voice."
+  },
+  {
+    id: "glitter-cloud",
+    title: "The Extremely Shiny Cloud",
+    description: "A harmless gold cloud poofs up and dusts the room in sparkle. The shelves look fancy; the floor is less impressed."
+  },
+  {
+    id: "puddle-of-plops",
+    title: "The Puddle of Plops",
+    description: "The brew turns into a few plump, wobbling bubbles that go plop, plop, plop. Nothing is ruined. The cauldron is just being weird."
+  },
+  {
+    id: "polite-smoke",
+    title: "A Very Polite Puff of Smoke",
+    description: "A plum-colored puff curls up, gives a tiny wave, and disappears. That was not in the notes, if there were notes."
+  }
+];
+const ACADEMY_LAB_RECIPE_JOURNAL_ICONS = new Map([
+  ["moonberry-glow", "🧪"],
+  ["hearthspark-syrup", "🍯"],
+  ["quietstep-tonic", "🌙"],
+  ["moonpool-fizz", "🫧"]
+]);
+const ACADEMY_LAB_MISHAP_JOURNAL_ICONS = new Map([
+  ["squeaky-foam", "🫧"],
+  ["glitter-cloud", "✨"],
+  ["puddle-of-plops", "💧"],
+  ["polite-smoke", "💨"]
+]);
+const ACADEMY_LAB_MIMISAUR_SUCCESS_COMMENTS = [
+  (dragonName) => `${dragonName} looks unusually proud. They say they only stirred once. The spoon has a different story.`,
+  (dragonName) => `${dragonName} offers a suspicious crumb as a garnish. They seem very confident about it.`
+];
+const ACADEMY_LAB_MIMISAUR_MISHAP_COMMENTS = [
+  (dragonName) => `${dragonName} says that purple puff was here when they arrived. They arrived ten seconds ago.`,
+  (dragonName) => `${dragonName} looks innocent beside a very suspicious wrapper. Nobody asked about the wrapper.`
+];
+
+function getAcademyLabDragonComment(kind, index) {
+  const comments = kind === "success"
+    ? ACADEMY_LAB_MIMISAUR_SUCCESS_COMMENTS
+    : ACADEMY_LAB_MIMISAUR_MISHAP_COMMENTS;
+  const makeComment = comments[index];
+  return typeof makeComment === "function"
+    ? makeComment(getAcademyDragonDisplayName("Your little dragon"))
+    : "";
+}
+
+function updateVisibleAcademyLabDragonComment() {
+  if (!academyLabMimisaurBrewComment || academyLabMimisaurBrewComment.hidden) return;
+  const kind = academyLabMimisaurBrewComment.dataset.dragonCommentKind;
+  const index = Number(academyLabMimisaurBrewComment.dataset.dragonCommentIndex);
+  if (!kind || !Number.isInteger(index)) return;
+  const previousComment = academyLabMimisaurBrewComment.textContent;
+  const nextComment = getAcademyLabDragonComment(kind, index);
+  academyLabMimisaurBrewComment.textContent = nextComment;
+  if (previousComment && academyLabBrewStatus?.textContent.includes(previousComment)) {
+    academyLabBrewStatus.textContent = academyLabBrewStatus.textContent.replace(previousComment, nextComment);
+  }
+}
+const ACADEMY_POTION_JOURNAL_STORAGE_KEY = "herSecretGardenPotionJournal";
+const ACADEMY_POTION_JOURNAL_VERSION = 1;
+let academyPotionJournalStorageWritable = true;
+let academyPotionJournalNeedsSave = false;
+
+function createEmptyAcademyPotionJournal() {
+  return {
+    discoveredPotionIds: new Set(),
+    discoveredMishapIds: new Set()
+  };
+}
+
+function loadAcademyPotionJournal() {
+  let rawJournal;
+  try {
+    rawJournal = localStorage.getItem(ACADEMY_POTION_JOURNAL_STORAGE_KEY);
+  } catch (error) {
+    academyPotionJournalStorageWritable = false;
+    console.warn("Could not load the Potion Journal:", error);
+    return createEmptyAcademyPotionJournal();
+  }
+
+  if (rawJournal === null) return createEmptyAcademyPotionJournal();
+
+  let savedJournal;
+  try {
+    savedJournal = JSON.parse(rawJournal);
+  } catch (error) {
+    academyPotionJournalStorageWritable = false;
+    console.warn("Potion Journal data is malformed and will be left untouched:", error);
+    return createEmptyAcademyPotionJournal();
+  }
+
+  if (
+    !savedJournal ||
+    typeof savedJournal !== "object" ||
+    Array.isArray(savedJournal) ||
+    savedJournal.version !== ACADEMY_POTION_JOURNAL_VERSION
+  ) {
+    academyPotionJournalStorageWritable = false;
+    console.warn("Potion Journal data has an unsupported format and will be left untouched.");
+    return createEmptyAcademyPotionJournal();
+  }
+
+  const validPotionIds = new Set([...ACADEMY_LAB_RECIPES.values()].map((recipe) => recipe.id));
+  const validMishapIds = new Set(ACADEMY_LAB_MISHAPS.map((mishap) => mishap.id));
+  const discoveredPotionIds = Array.isArray(savedJournal.discoveredPotionIds)
+    ? savedJournal.discoveredPotionIds.filter((id) => typeof id === "string" && validPotionIds.has(id))
+    : [];
+  const discoveredMishapIds = Array.isArray(savedJournal.discoveredMishapIds)
+    ? savedJournal.discoveredMishapIds.filter((id) => typeof id === "string" && validMishapIds.has(id))
+    : [];
+
+  return {
+    discoveredPotionIds: new Set(discoveredPotionIds),
+    discoveredMishapIds: new Set(discoveredMishapIds)
+  };
+}
+
+const academyPotionJournalProgress = loadAcademyPotionJournal();
+
+function saveAcademyPotionJournal() {
+  if (!academyPotionJournalStorageWritable) return false;
+
+  try {
+    localStorage.setItem(
+      ACADEMY_POTION_JOURNAL_STORAGE_KEY,
+      JSON.stringify({
+        version: ACADEMY_POTION_JOURNAL_VERSION,
+        discoveredPotionIds: [...academyPotionJournalProgress.discoveredPotionIds],
+        discoveredMishapIds: [...academyPotionJournalProgress.discoveredMishapIds]
+      })
+    );
+    return true;
+  } catch (error) {
+    console.warn("Could not save the Potion Journal:", error);
+    return false;
+  }
+}
+
+const academyLabSelectedIngredientIds = new Set();
+let academyLabIsBrewing = false;
+let academyLabBrewTimer = null;
+let academyLabLastMishapId = null;
+
+function clearAcademyDragonWanderTimer() {
+  if (academyDragonWanderTimer !== null) {
+    window.clearTimeout(academyDragonWanderTimer);
+    academyDragonWanderTimer = null;
+  }
+}
+
+function canAcademyDragonWander() {
+  return Boolean(
+    academyDragonPortrait &&
+    academyBabyDragonReveal &&
+    !academyBabyDragonReveal.hidden &&
+    dragonsDen &&
+    !dragonsDen.hidden &&
+    dragonsDen.dataset.academyRoom !== "potion-laboratory" &&
+    !document.hidden &&
+    ["neutral", "happy"].includes(academyDragonPortrait.dataset.expression) &&
+    !academyDragonPortrait.hasAttribute("data-reaction") &&
+    !academyDragonReducedMotionQuery?.matches
+  );
+}
+
+function scheduleAcademyDragonWander() {
+  clearAcademyDragonWanderTimer();
+  if (!canAcademyDragonWander()) return;
+
+  const delay = 24000 + Math.random() * 18000;
+  academyDragonWanderTimer = window.setTimeout(() => {
+    academyDragonWanderTimer = null;
+    if (canAcademyDragonWander()) {
+      triggerAcademyDragonReaction("wander");
+    } else {
+      syncAcademyDragonIdleMotionVisibility();
+    }
+  }, delay);
+}
+
+function cancelAcademyDragonReaction() {
+  academyDragonPortrait?.removeAttribute("data-reaction");
+}
+
+function triggerAcademyDragonReaction(reaction) {
+  if (!academyDragonCharacter || !ACADEMY_DRAGON_REACTION_ANIMATIONS[reaction]) return;
+  if (
+    !dragonsDen ||
+    dragonsDen.hidden ||
+    dragonsDen.dataset.academyRoom === "potion-laboratory" ||
+    document.hidden ||
+    !academyBabyDragonReveal ||
+    academyBabyDragonReveal.hidden
+  ) {
+    return;
+  }
+  if (
+    reaction === "wander" &&
+    (!dragonsDen || dragonsDen.hidden || !academyBabyDragonReveal || academyBabyDragonReveal.hidden ||
+      document.hidden || academyDragonPortrait?.dataset.expression === "sleeping")
+  ) {
+    return;
+  }
+
+  clearAcademyDragonWanderTimer();
+  cancelAcademyDragonReaction();
+  if (academyDragonReducedMotionQuery?.matches) {
+    if (reaction === "wander") {
+      setAcademyDragonDialogue(chooseAcademyDragonDialogue("curiosity"));
+    }
+    syncAcademyDragonIdleMotionVisibility();
+    return;
+  }
+
+  // Reflow lets a repeated reaction restart cleanly after cancelling its predecessor.
+  void academyDragonCharacter.getBoundingClientRect();
+  academyDragonPortrait.dataset.reaction = reaction;
+  syncAcademyDragonIdleMotionVisibility();
+}
+
+academyDragonCharacter?.addEventListener("animationend", (event) => {
+  if (event.target !== academyDragonCharacter) return;
+
+  const reaction = academyDragonPortrait?.dataset.reaction;
+  if (event.animationName === ACADEMY_DRAGON_REACTION_ANIMATIONS[reaction]) {
+    cancelAcademyDragonReaction();
+    syncAcademyDragonIdleMotionVisibility();
+  }
+});
+
+const handleAcademyDragonReducedMotionChange = (event) => {
+  if (event.matches) cancelAcademyDragonReaction();
+  syncAcademyDragonIdleMotionVisibility();
+};
+if (academyDragonReducedMotionQuery?.addEventListener) {
+  academyDragonReducedMotionQuery.addEventListener("change", handleAcademyDragonReducedMotionChange);
+} else {
+  academyDragonReducedMotionQuery?.addListener?.(handleAcademyDragonReducedMotionChange);
+}
+
+function syncAcademyDragonIdleMotionVisibility() {
+  if (!academyDragonPortrait) return;
+
+  if (
+    document.hidden ||
+    !dragonsDen ||
+    dragonsDen.hidden ||
+    dragonsDen.dataset.academyRoom === "potion-laboratory"
+  ) {
+    academyDragonPortrait.removeAttribute("data-idle-motion-active");
+  } else {
+    academyDragonPortrait.setAttribute("data-idle-motion-active", "");
+  }
+
+  scheduleAcademyDragonWander();
+}
+
+function renderAcademyLabIngredientChoices() {
+  if (!academyLabIngredientChoices) return;
+
+  const fragment = document.createDocumentFragment();
+  ACADEMY_LAB_INGREDIENTS.forEach((ingredient) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "academy-lab-ingredient";
+    button.dataset.ingredientId = ingredient.id;
+    button.setAttribute("aria-pressed", "false");
+    button.setAttribute("aria-label", `${ingredient.name}. ${ingredient.description}`);
+
+    const icon = document.createElement("span");
+    icon.className = "academy-lab-ingredient-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = ingredient.icon;
+
+    const copy = document.createElement("span");
+    copy.className = "academy-lab-ingredient-copy";
+    const name = document.createElement("span");
+    name.className = "academy-lab-ingredient-name";
+    name.textContent = ingredient.name;
+    const description = document.createElement("span");
+    description.className = "academy-lab-ingredient-description";
+    description.textContent = ingredient.description;
+    copy.append(name, description);
+    button.append(icon, copy);
+    fragment.append(button);
+  });
+
+  academyLabIngredientChoices.replaceChildren(fragment);
+}
+
+function syncAcademyLabControls() {
+  if (academyPotionLaboratory) {
+    const selectedCount = academyLabSelectedIngredientIds.size;
+    academyPotionLaboratory.dataset.ingredientReadiness = selectedCount === 0
+      ? "none"
+      : selectedCount < 3
+        ? "gentle"
+        : "charged";
+  }
+
+  academyLabIngredientChoices?.querySelectorAll("button[data-ingredient-id]").forEach((button) => {
+    const selected = academyLabSelectedIngredientIds.has(button.dataset.ingredientId);
+    button.setAttribute("aria-pressed", String(selected));
+    button.disabled = academyLabIsBrewing;
+  });
+  academyLabSelectedIngredients?.querySelectorAll("button[data-remove-ingredient]").forEach((button) => {
+    button.disabled = academyLabIsBrewing;
+  });
+  if (academyLabBrewButton) {
+    academyLabBrewButton.disabled = academyLabIsBrewing ||
+      academyLabSelectedIngredientIds.size < ACADEMY_LAB_MIN_INGREDIENTS;
+  }
+  if (academyLabOpenJournalButton) academyLabOpenJournalButton.disabled = academyLabIsBrewing;
+  academyPotionLaboratory?.setAttribute("aria-busy", String(academyLabIsBrewing));
+}
+
+function renderAcademyLabSelectedIngredients() {
+  if (!academyLabSelectedIngredients) return;
+
+  const fragment = document.createDocumentFragment();
+  academyLabSelectedIngredientIds.forEach((id) => {
+    const ingredient = ACADEMY_LAB_INGREDIENT_BY_ID.get(id);
+    if (!ingredient) return;
+
+    const item = document.createElement("li");
+    const label = document.createElement("span");
+    label.textContent = ingredient.name;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "academy-lab-remove";
+    remove.dataset.removeIngredient = id;
+    remove.setAttribute("aria-label", `Remove ${ingredient.name}`);
+    remove.textContent = "×";
+    item.append(label, remove);
+    fragment.append(item);
+  });
+
+  academyLabSelectedIngredients.replaceChildren(fragment);
+  if (academyLabTrayEmpty) {
+    academyLabTrayEmpty.hidden = academyLabSelectedIngredientIds.size > 0;
+  }
+  syncAcademyLabControls();
+}
+
+function createAcademyLabJournalEntry({ icon, title, description, ingredientIds = [], locked = false, variant = "potion" }) {
+  const entry = document.createElement("article");
+  entry.className = `academy-lab-journal-entry is-${locked ? "locked" : variant}`;
+
+  const mark = document.createElement("span");
+  mark.className = "academy-lab-journal-mark";
+  mark.setAttribute("aria-hidden", "true");
+  mark.textContent = icon;
+
+  const copy = document.createElement("div");
+  copy.className = "academy-lab-journal-entry-copy";
+  const heading = document.createElement("h5");
+  heading.textContent = title;
+  const text = document.createElement("p");
+  text.textContent = description;
+  copy.append(heading, text);
+
+  entry.append(mark, copy);
+  if (ingredientIds.length) {
+    const ingredients = document.createElement("p");
+    ingredients.className = "academy-lab-journal-ingredients";
+    const ingredientsLabel = document.createElement("span");
+    ingredientsLabel.className = "academy-lab-journal-ingredients-label";
+    ingredientsLabel.textContent = "Ingredients:";
+    ingredients.append(ingredientsLabel);
+    ingredientIds.forEach((id) => {
+      const ingredientName = ACADEMY_LAB_INGREDIENT_BY_ID.get(id)?.name;
+      if (!ingredientName) return;
+      const chip = document.createElement("span");
+      chip.className = "academy-lab-journal-ingredient-chip";
+      chip.textContent = ingredientName;
+      ingredients.append(chip);
+    });
+    entry.append(ingredients);
+  }
+  return entry;
+}
+
+function renderAcademyPotionJournal() {
+  if (!academyPotionJournal) return;
+
+  const discoveredPotionFragment = document.createDocumentFragment();
+  const lockedRecipeFragment = document.createDocumentFragment();
+  ACADEMY_LAB_RECIPES.forEach((recipe, combinationKey) => {
+    if (academyPotionJournalProgress.discoveredPotionIds.has(recipe.id)) {
+      discoveredPotionFragment.append(createAcademyLabJournalEntry({
+        icon: ACADEMY_LAB_RECIPE_JOURNAL_ICONS.get(recipe.id) || "🧪",
+        title: recipe.title,
+        description: recipe.description,
+        ingredientIds: combinationKey.split("|")
+      }));
+    } else {
+      lockedRecipeFragment.append(createAcademyLabJournalEntry({
+        icon: "?",
+        title: "Undiscovered Recipe",
+        description: "Its name and ingredients are still a little secret.",
+        locked: true
+      }));
+    }
+  });
+  academyLabJournalDiscoveredPotions?.replaceChildren(discoveredPotionFragment);
+  academyLabJournalLockedRecipes?.replaceChildren(lockedRecipeFragment);
+  if (academyLabJournalPotionsEmpty) {
+    academyLabJournalPotionsEmpty.hidden = academyPotionJournalProgress.discoveredPotionIds.size > 0;
+  }
+
+  const mishapFragment = document.createDocumentFragment();
+  ACADEMY_LAB_MISHAPS.forEach((mishap) => {
+    if (!academyPotionJournalProgress.discoveredMishapIds.has(mishap.id)) return;
+    mishapFragment.append(createAcademyLabJournalEntry({
+      icon: ACADEMY_LAB_MISHAP_JOURNAL_ICONS.get(mishap.id) || "✨",
+      title: mishap.title,
+      description: mishap.description,
+      variant: "mishap"
+    }));
+  });
+  academyLabJournalMishaps?.replaceChildren(mishapFragment);
+  if (academyLabJournalMishapsEmpty) {
+    academyLabJournalMishapsEmpty.hidden = academyPotionJournalProgress.discoveredMishapIds.size > 0;
+  }
+}
+
+function recordAcademyPotionJournalDiscovery(result) {
+  let isNewDiscovery = false;
+  if (result.kind === "success") {
+    if (!academyPotionJournalProgress.discoveredPotionIds.has(result.id)) {
+      academyPotionJournalProgress.discoveredPotionIds.add(result.id);
+      isNewDiscovery = true;
+    }
+  } else {
+    if (!academyPotionJournalProgress.discoveredMishapIds.has(result.id)) {
+      academyPotionJournalProgress.discoveredMishapIds.add(result.id);
+      isNewDiscovery = true;
+    }
+  }
+
+  if (isNewDiscovery) academyPotionJournalNeedsSave = true;
+  const pendingChangesSaved = academyPotionJournalNeedsSave && saveAcademyPotionJournal();
+  if (pendingChangesSaved) {
+    academyPotionJournalNeedsSave = false;
+  }
+  if (isNewDiscovery || pendingChangesSaved) renderAcademyPotionJournal();
+  return {
+    isNewDiscovery,
+    saved: !academyPotionJournalNeedsSave
+  };
+}
+
+function clearAcademyLabBrewResult() {
+  if (academyPotionLaboratory) {
+    delete academyPotionLaboratory.dataset.brewResult;
+    delete academyPotionLaboratory.dataset.brewPotion;
+    delete academyPotionLaboratory.dataset.brewState;
+  }
+  if (academyLabBrewResult) {
+    academyLabBrewResult.hidden = true;
+    academyLabBrewResult.removeAttribute("data-result-kind");
+  }
+  if (academyLabBrewResultTitle) academyLabBrewResultTitle.textContent = "";
+  if (academyLabBrewResultDescription) academyLabBrewResultDescription.textContent = "";
+  if (academyLabMimisaurBrewComment) {
+    academyLabMimisaurBrewComment.textContent = "";
+    academyLabMimisaurBrewComment.hidden = true;
+    delete academyLabMimisaurBrewComment.dataset.dragonCommentKind;
+    delete academyLabMimisaurBrewComment.dataset.dragonCommentIndex;
+  }
+}
+
+function academyLabRecipeKey(ingredientIds) {
+  return [...ingredientIds].sort().join("|");
+}
+
+function chooseAcademyLabMishap() {
+  const possibleMishaps = ACADEMY_LAB_MISHAPS.filter((mishap) => mishap.id !== academyLabLastMishapId);
+  const choices = possibleMishaps.length ? possibleMishaps : ACADEMY_LAB_MISHAPS;
+  const mishap = choices[Math.floor(Math.random() * choices.length)];
+  academyLabLastMishapId = mishap.id;
+  return mishap;
+}
+
+function resolveAcademyLabBrew(ingredientIds) {
+  const uniqueIngredientIds = [...new Set(ingredientIds)];
+  const valid = uniqueIngredientIds.length >= ACADEMY_LAB_MIN_INGREDIENTS &&
+    uniqueIngredientIds.length === ingredientIds.length &&
+    uniqueIngredientIds.every((id) => ACADEMY_LAB_INGREDIENT_BY_ID.has(id));
+  if (!valid) return null;
+
+  const recipe = ACADEMY_LAB_RECIPES.get(academyLabRecipeKey(uniqueIngredientIds));
+  return recipe
+    ? { kind: "success", ...recipe }
+    : { kind: "mishap", ...chooseAcademyLabMishap() };
+}
+
+function finishAcademyLabBrew(result) {
+  academyLabBrewTimer = null;
+  academyLabIsBrewing = false;
+  if (academyPotionLaboratory) {
+    academyPotionLaboratory.dataset.brewState = "result";
+    academyPotionLaboratory.dataset.brewResult = result.kind;
+    academyPotionLaboratory.dataset.brewPotion = result.id;
+  }
+  if (academyLabBrewResult) {
+    academyLabBrewResult.dataset.resultKind = result.kind;
+    academyLabBrewResult.hidden = false;
+  }
+  if (academyLabBrewResultTitle) academyLabBrewResultTitle.textContent = result.title;
+  if (academyLabBrewResultDescription) academyLabBrewResultDescription.textContent = result.description;
+
+  if (academyLabMimisaurBrewComment) {
+    academyLabMimisaurBrewComment.hidden = true;
+    academyLabMimisaurBrewComment.textContent = "";
+    delete academyLabMimisaurBrewComment.dataset.dragonCommentKind;
+    delete academyLabMimisaurBrewComment.dataset.dragonCommentIndex;
+    if (Math.random() < 0.35) {
+      const comments = result.kind === "success"
+        ? ACADEMY_LAB_MIMISAUR_SUCCESS_COMMENTS
+        : ACADEMY_LAB_MIMISAUR_MISHAP_COMMENTS;
+      const commentIndex = Math.floor(Math.random() * comments.length);
+      academyLabMimisaurBrewComment.dataset.dragonCommentKind = result.kind;
+      academyLabMimisaurBrewComment.dataset.dragonCommentIndex = String(commentIndex);
+      academyLabMimisaurBrewComment.textContent = getAcademyLabDragonComment(result.kind, commentIndex);
+      academyLabMimisaurBrewComment.hidden = false;
+    }
+  }
+
+  const discovery = recordAcademyPotionJournalDiscovery(result);
+  if (academyLabBrewStatus) {
+    const mimisaurComment = academyLabMimisaurBrewComment && !academyLabMimisaurBrewComment.hidden
+      ? ` ${academyLabMimisaurBrewComment.textContent}`
+      : "";
+    const firstDiscoveryMessage = discovery.isNewDiscovery
+      ? discovery.saved
+        ? " Added to your Potion Journal."
+        : " Added to this session's Potion Journal, but it could not be saved for next time."
+      : "";
+    academyLabBrewStatus.textContent = result.kind === "success"
+      ? `${result.title} is ready. ${result.description}${mimisaurComment}${firstDiscoveryMessage}`
+      : `${result.title}. ${result.description}${mimisaurComment}${firstDiscoveryMessage}`;
+  }
+  syncAcademyLabControls();
+}
+
+function startAcademyLabBrew() {
+  if (academyLabIsBrewing || !academyPotionLaboratory || academyPotionLaboratory.hidden) return;
+
+  const ingredientIds = [...academyLabSelectedIngredientIds];
+  const result = resolveAcademyLabBrew(ingredientIds);
+  if (!result) {
+    if (academyLabBrewStatus) academyLabBrewStatus.textContent = ACADEMY_LAB_INITIAL_STATUS;
+    if (academyLabBrewButton) academyLabBrewButton.disabled = true;
+    return;
+  }
+
+  clearAcademyLabBrewResult();
+  academyLabIsBrewing = true;
+  academyPotionLaboratory.dataset.brewState = "brewing";
+  if (academyLabBrewStatus) academyLabBrewStatus.textContent = "The ingredients tumble into the cauldron. It is bubbling now, so best not to poke it.";
+  syncAcademyLabControls();
+
+  if (academyDragonReducedMotionQuery?.matches) {
+    finishAcademyLabBrew(result);
+    return;
+  }
+  academyLabBrewTimer = window.setTimeout(() => finishAcademyLabBrew(result), 1700);
+}
+
+function resetAcademyPotionExperiment() {
+  if (academyLabBrewTimer !== null) {
+    window.clearTimeout(academyLabBrewTimer);
+    academyLabBrewTimer = null;
+  }
+  academyLabIsBrewing = false;
+  academyLabSelectedIngredientIds.clear();
+  academyLabLastMishapId = null;
+  clearAcademyLabBrewResult();
+  if (academyLabBrewStatus) academyLabBrewStatus.textContent = ACADEMY_LAB_INITIAL_STATUS;
+  if (academyPotionJournal) academyPotionJournal.hidden = true;
+  if (academyLabBrewingSection) academyLabBrewingSection.hidden = false;
+  if (academyLabOpenJournalButton) {
+    academyLabOpenJournalButton.hidden = false;
+    academyLabOpenJournalButton.setAttribute("aria-expanded", "false");
+  }
+  renderAcademyLabSelectedIngredients();
+  syncAcademyLabControls();
+}
+
+function updateAcademyLabSelectionStatus(action, ingredient) {
+  clearAcademyLabBrewResult();
+  const count = academyLabSelectedIngredientIds.size;
+  if (!academyLabBrewStatus) return;
+  if (count < ACADEMY_LAB_MIN_INGREDIENTS) {
+    academyLabBrewStatus.textContent = `${ingredient.name} ${action}. Choose at least one more ingredient.`;
+  } else {
+    academyLabBrewStatus.textContent = `${ingredient.name} ${action}. ${count} ingredients are in the tray; ready when you are.`;
+  }
+}
+
+renderAcademyLabIngredientChoices();
+renderAcademyLabSelectedIngredients();
+renderAcademyPotionJournal();
+
+function animateAcademyLabViewEntry(view) {
+  if (!view) return;
+
+  view.classList.remove("is-entering");
+  if (academyDragonReducedMotionQuery?.matches) return;
+  requestAnimationFrame(() => {
+    if (view.hidden) return;
+    view.classList.add("is-entering");
+    const handleViewAnimationEnd = (event) => {
+      if (event.target === view && event.animationName === "academyLabViewReveal") {
+        view.classList.remove("is-entering");
+        view.removeEventListener("animationend", handleViewAnimationEnd);
+      }
+    };
+    view.addEventListener("animationend", handleViewAnimationEnd);
+  });
+}
+
+function syncAcademyPotionLabAmbientEffects() {
+  if (!academyPotionLaboratory) return;
+  academyPotionLaboratory.classList.toggle(
+    "academy-lab-ambient-active",
+    !academyPotionLaboratory.hidden && !document.hidden
+  );
+}
+
+academyLabOpenJournalButton?.addEventListener("click", () => {
+  if (academyLabIsBrewing || !academyPotionJournal || !academyLabBrewingSection) return;
+  renderAcademyPotionJournal();
+  academyLabBrewingSection.hidden = true;
+  academyLabOpenJournalButton.hidden = true;
+  academyPotionJournal.hidden = false;
+  academyLabOpenJournalButton.setAttribute("aria-expanded", "true");
+  animateAcademyLabViewEntry(academyPotionJournal);
+  academyPotionJournalTitle?.focus();
+});
+
+academyLabCloseJournalButton?.addEventListener("click", () => {
+  if (!academyPotionJournal || !academyLabBrewingSection) return;
+  academyPotionJournal.hidden = true;
+  academyLabBrewingSection.hidden = false;
+  academyLabOpenJournalButton.hidden = false;
+  academyLabOpenJournalButton?.setAttribute("aria-expanded", "false");
+  animateAcademyLabViewEntry(academyLabBrewingSection);
+  academyLabOpenJournalButton?.focus();
+});
+
+academyLabIngredientChoices?.addEventListener("click", (event) => {
+  const button = event.target instanceof Element
+    ? event.target.closest("button[data-ingredient-id]")
+    : null;
+  const ingredient = button ? ACADEMY_LAB_INGREDIENT_BY_ID.get(button.dataset.ingredientId) : null;
+  if (!button || !ingredient || academyLabIsBrewing) return;
+
+  const wasSelected = academyLabSelectedIngredientIds.has(ingredient.id);
+  if (wasSelected) academyLabSelectedIngredientIds.delete(ingredient.id);
+  else academyLabSelectedIngredientIds.add(ingredient.id);
+  renderAcademyLabSelectedIngredients();
+  updateAcademyLabSelectionStatus(wasSelected ? "removed" : "added", ingredient);
+});
+
+academyLabSelectedIngredients?.addEventListener("click", (event) => {
+  const button = event.target instanceof Element
+    ? event.target.closest("button[data-remove-ingredient]")
+    : null;
+  const ingredient = button ? ACADEMY_LAB_INGREDIENT_BY_ID.get(button.dataset.removeIngredient) : null;
+  if (!button || !ingredient || academyLabIsBrewing) return;
+
+  academyLabSelectedIngredientIds.delete(ingredient.id);
+  renderAcademyLabSelectedIngredients();
+  updateAcademyLabSelectionStatus("removed", ingredient);
+  [...(academyLabIngredientChoices?.querySelectorAll("button[data-ingredient-id]") || [])]
+    .find((choice) => choice.dataset.ingredientId === ingredient.id)
+    ?.focus();
+});
+
+academyLabBrewButton?.addEventListener("click", startAcademyLabBrew);
+
+function openAcademyPotionLaboratory() {
+  if (
+    !dragonsDen ||
+    dragonsDen.hidden ||
+    !academyPotionLaboratory ||
+    dragonsDen.dataset.academyRoom === "potion-laboratory"
+  ) {
+    return;
+  }
+
+  resetAcademyPotionExperiment();
+  academyPotionLaboratoryOpeningTrigger = academyPotionLaboratoryDoorway;
+  clearAcademyDragonWanderTimer();
+  cancelAcademyDragonReaction();
+  academyPotionLaboratory.hidden = false;
+  dragonsDen.dataset.academyRoom = "potion-laboratory";
+  academyPotionLaboratoryDoorway?.setAttribute("aria-expanded", "true");
+  syncAcademyPotionLabAmbientEffects();
+  syncAcademyDragonIdleMotionVisibility();
+  academyPotionLaboratoryTitle?.focus();
+}
+
+function closeAcademyPotionLaboratory(restoreFocus = true) {
+  if (!dragonsDen || !academyPotionLaboratory) return;
+
+  const wasOpen = dragonsDen.dataset.academyRoom === "potion-laboratory";
+  resetAcademyPotionExperiment();
+  academyPotionLaboratory.hidden = true;
+  delete dragonsDen.dataset.academyRoom;
+  academyPotionLaboratoryDoorway?.setAttribute("aria-expanded", "false");
+  syncAcademyPotionLabAmbientEffects();
+  syncAcademyDragonIdleMotionVisibility();
+
+  if (restoreFocus && wasOpen && academyPotionLaboratoryOpeningTrigger?.isConnected) {
+    academyPotionLaboratoryOpeningTrigger.focus();
+  }
+  academyPotionLaboratoryOpeningTrigger = null;
+}
+
+academyPotionLaboratoryDoorway?.addEventListener("click", openAcademyPotionLaboratory);
+academyReturnToDragonDen?.addEventListener("click", () => {
+  closeAcademyPotionLaboratory();
+});
+
+document.addEventListener("visibilitychange", () => {
+  syncAcademyDragonIdleMotionVisibility();
+  syncAcademyPotionLabAmbientEffects();
+});
+if ("MutationObserver" in window) {
+  const academyDragonVisibilityObserver = new MutationObserver(syncAcademyDragonIdleMotionVisibility);
+  if (dragonsDen) {
+    academyDragonVisibilityObserver.observe(dragonsDen, {
+      attributes: true,
+      attributeFilter: ["hidden", "data-academy-room"]
+    });
+  }
+  if (academyBabyDragonReveal) {
+    academyDragonVisibilityObserver.observe(academyBabyDragonReveal, {
+      attributes: true,
+      attributeFilter: ["hidden"]
+    });
+  }
+}
+syncAcademyDragonIdleMotionVisibility();
+
+function setAcademyDragonExpression(expression, moveFocus = false) {
+  if (!academyDragonPortrait || !ACADEMY_DRAGON_EXPRESSIONS.includes(expression)) {
+    return false;
+  }
+
+  cancelAcademyDragonReaction();
+  const previousExpression = academyDragonPortrait.dataset.expression;
+  academyDragonPortrait.dataset.expression = expression;
+
+  const isSleeping = expression === "sleeping";
+  if (academyDragonSleepButton) academyDragonSleepButton.hidden = isSleeping;
+  if (academyDragonWakeButton) academyDragonWakeButton.hidden = !isSleeping;
+  if (academyDragonWanderButton) academyDragonWanderButton.disabled = isSleeping;
+  academyDragonControls?.querySelectorAll("button[data-academy-expression]").forEach((button) => {
+    if (button !== academyDragonSleepButton && button !== academyDragonWakeButton) {
+      button.disabled = isSleeping;
+    }
+  });
+
+  const expressionMessages = {
+    neutral: "The baby dragon looks curious and content.",
+    happy: "The baby dragon brightens up, ready to listen.",
+    petted: "The baby dragon closes its eyes and enjoys the gentle attention.",
+    startled: "The baby dragon's eyes widen in surprise.",
+    sleeping: "The baby dragon curls up for a cozy nap."
+  };
+  if (academyDragonExpressionStatus) {
+    academyDragonExpressionStatus.textContent = expressionMessages[expression];
+  }
+
+  if (expression === "petted") {
+    setAcademyDragonDialogue(chooseAcademyDragonDialogue("pet"));
+  } else if (expression === "startled") {
+    setAcademyDragonDialogue(chooseAcademyDragonDialogue("startled"));
+  } else if (expression === "happy") {
+    const talkTopics = ["curiosity", "chocolate", "playful"];
+    const topic = talkTopics[Math.floor(Math.random() * talkTopics.length)];
+    setAcademyDragonDialogue(chooseAcademyDragonDialogue(topic));
+  } else if (expression === "sleeping") {
+    setAcademyDragonDialogue(chooseAcademyDragonDialogue("sleeping"));
+  } else if (expression === "neutral" && previousExpression === "sleeping") {
+    setAcademyDragonDialogue(chooseAcademyDragonDialogue("waking"));
+  }
+
+  if (moveFocus) {
+    const focusTarget = isSleeping ? academyDragonWakeButton : academyDragonSleepButton;
+    focusTarget?.focus({ preventScroll: true });
+  }
+
+  syncAcademyDragonIdleMotionVisibility();
+  return true;
+}
+
+academyDragonControls?.addEventListener("click", (event) => {
+  const control = event.target instanceof Element
+    ? event.target.closest("button[data-academy-expression]")
+    : null;
+  if (!control || !academyDragonControls.contains(control)) return;
+
+  const expression = control.dataset.academyExpression;
+  const changesSleepControl = expression === "sleeping" || expression === "neutral";
+  setAcademyDragonExpression(expression, changesSleepControl);
+
+  const reaction = control === academyDragonWakeButton
+    ? "wake"
+    : {
+      petted: "pet",
+      startled: "poke",
+      happy: "talk",
+      sleeping: "nap"
+    }[expression];
+  if (reaction) triggerAcademyDragonReaction(reaction);
+});
+
+academyDragonWanderButton?.addEventListener("click", () => {
+  if (academyDragonPortrait?.dataset.expression === "sleeping") return;
+  if (academyDragonPortrait?.hasAttribute("data-reaction")) return;
+  triggerAcademyDragonReaction("wander");
+});
+
+academyDragonNameInput?.addEventListener("input", () => {
+  academyDragonNameInput.setCustomValidity("");
+});
+
+academyDragonRenameButton?.addEventListener("click", () => {
+  academyDragonNameEditing = true;
+  academyDragonNameInput.setCustomValidity("");
+  academyDragonNameStatus.hidden = true;
+  academyDragonNameStatus.textContent = "";
+  academyDragonNameInput.value = getSavedAcademyDragonName();
+  renderAcademyIntroduction();
+  academyDragonNameInput.focus();
+});
+
+academyDragonNameCancelButton?.addEventListener("click", () => {
+  academyDragonNameEditing = false;
+  academyDragonNameInput.setCustomValidity("");
+  academyDragonNameInput.value = getSavedAcademyDragonName();
+  academyDragonNameStatus.hidden = true;
+  academyDragonNameStatus.textContent = "";
+  renderAcademyIntroduction();
+  academyDragonRenameButton.focus();
+});
+
+academyDragonNameForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const chosenName = [...(academyDragonNameInput?.value.trim() || "")].slice(0, 32).join("");
+  if (!chosenName) {
+    academyDragonNameInput?.setCustomValidity("Please enter the name you chose for your little dragon.");
+    academyDragonNameInput?.reportValidity();
+    return;
+  }
+
+  academyDragonNameInput.setCustomValidity("");
+  academyDragonNameInput.value = chosenName;
+  const previousName = getSavedAcademyDragonName();
+  academyProgress.dragonName = [...chosenName].slice(0, 32).join("");
+  const saved = saveAcademyProgress();
+  if (!saved) {
+    academyProgress.dragonName = previousName;
+    renderAcademyIntroduction();
+    academyDragonNameStatus.textContent = previousName
+      ? "Your previous name is still saved. This new name could not be saved; please try again."
+      : "Your dragon's name could not be saved. Please try again; it has not been saved for next time.";
+    academyDragonNameStatus.hidden = false;
+    academyDragonNameInput.focus();
+    return;
+  }
+
+  academyDragonNameEditing = false;
+  academyDragonNameStatus.hidden = true;
+  academyDragonNameStatus.textContent = "";
+  renderAcademyIntroduction();
+  window.dispatchEvent(new Event(HER_SECRET_GARDEN_DRAGON_NAME_CHANGED_EVENT));
+  document.getElementById("academyDragonNamedMessage")?.focus({ preventScroll: true });
+});
+
+renderAcademyIntroduction();
+window.dispatchEvent(new Event(HER_SECRET_GARDEN_DRAGON_NAME_CHANGED_EVENT));
+
+// Main welcome-screen Firefly Sanctuary interaction.
+const fireflySanctuary = document.getElementById("fireflySanctuary");
+const fireflySanctuaryToggle = document.getElementById("fireflySanctuaryToggle");
+const fireflySanctuaryMessage = document.getElementById("fireflySanctuaryMessage");
+
+if (fireflySanctuary && fireflySanctuaryToggle && fireflySanctuaryMessage) {
+  fireflySanctuaryToggle.addEventListener("click", () => {
+    const waking = fireflySanctuaryToggle.getAttribute("aria-pressed") !== "true";
+
+    fireflySanctuaryToggle.setAttribute("aria-pressed", String(waking));
+    fireflySanctuaryToggle.textContent = waking
+      ? "Let the Fireflies Rest"
+      : "Wake the Fireflies";
+    fireflySanctuary.classList.toggle("is-awake", waking);
+    fireflySanctuary.classList.toggle("is-settled", !waking);
+    fireflySanctuaryMessage.textContent = waking
+      ? "Oh? You found their little hideaway! 👀 Go on, wake them gently. They're friendly... mostly. HAHAHA. 🐉"
+      : "There they go, settling back among the leaves. Little lights need their rest too. ♡";
+  });
+}
 
 
 // Back buttons return to the welcome screen without reopening the gate.
@@ -284,6 +1957,80 @@ const flowerMessages = {
 
 };
 
+const LITTLE_COLLECTION_BOOK_KEY = "herSecretGardenLittleCollectionBook";
+
+function loadLittleCollectionDiscoveryIds() {
+  try {
+    const savedIds = JSON.parse(
+      localStorage.getItem(LITTLE_COLLECTION_BOOK_KEY) || "[]"
+    );
+
+    return new Set(Array.isArray(savedIds) ? savedIds : []);
+  } catch (error) {
+    console.warn("Could not load Little Collection Book discoveries:", error);
+    return new Set();
+  }
+}
+
+const littleCollectionDiscoveryIds = loadLittleCollectionDiscoveryIds();
+
+function recordLittleCollectionDiscovery(id) {
+  if (littleCollectionDiscoveryIds.has(id)) return;
+
+  littleCollectionDiscoveryIds.add(id);
+
+  try {
+    localStorage.setItem(
+      LITTLE_COLLECTION_BOOK_KEY,
+      JSON.stringify([...littleCollectionDiscoveryIds])
+    );
+  } catch (error) {
+    console.warn("Could not save Little Collection Book discovery:", error);
+  }
+}
+
+function renderLittleCollectionFlowers() {
+  const items = document.getElementById("littleCollectionFlowersItems");
+  if (!items) return;
+
+  items.replaceChildren();
+  let hasDiscoveredFlowers = false;
+
+  Object.entries(flowerMessages).forEach(([flowerName, message]) => {
+    if (!littleCollectionDiscoveryIds.has(`flower:${flowerName}`)) return;
+
+    hasDiscoveredFlowers = true;
+
+    const card = document.createElement("article");
+    card.className = "little-collection-card";
+
+    const illustration = document.createElement("span");
+    illustration.className = "little-collection-card-illustration";
+    illustration.textContent = message.icon;
+
+    const title = document.createElement("span");
+    title.className = "little-collection-card-title";
+    title.textContent = message.title;
+
+    const note = document.createElement("span");
+    note.className = "little-collection-card-note";
+    note.textContent = message.message;
+
+    card.append(illustration, title, note);
+    items.appendChild(card);
+  });
+
+  if (!hasDiscoveredFlowers) {
+    const emptyMessage = document.createElement("div");
+    emptyMessage.className = "little-collection-card-note";
+    emptyMessage.textContent =
+      "No little blooms collected just yet. The garden is waiting for you to discover them ♡";
+    items.appendChild(emptyMessage);
+  }
+}
+
+renderLittleCollectionFlowers();
+
 const flowerMessage = document.getElementById("flowerMessage");
 const flowerMessageIcon = document.getElementById("flowerMessageIcon");
 const flowerMessageTitle = document.getElementById("flowerMessageTitle");
@@ -307,6 +2054,9 @@ document.querySelectorAll(".flower").forEach((flower) => {
       behavior: "smooth",
       block: "nearest"
     });
+
+    recordLittleCollectionDiscovery(`flower:${flower.dataset.flower}`);
+    renderLittleCollectionFlowers();
   });
 });
 
@@ -316,6 +2066,257 @@ if (closeFlowerMessage) {
     playMagicChime("close");
   });
 }
+
+// THE MEMORY KEEPER - FIRST NOTE AND JOURNAL
+const MEMORY_KEEPER_NOTES_KEY = "herSecretGardenMemoryKeeperNotes";
+const MEMORY_KEEPER_FIRST_NOTE = {
+  id: "memory-keeper:first-note",
+  title: "A Note from the Memory Keeper",
+  message:
+    "Every garden has its own little stories. Some are hidden among flowers, some beneath the stars, and some are found in the most unexpected places.\n\nI wonder what we'll discover here? ✨"
+};
+const MEMORY_KEEPER_SOLACEWOOD_NOTE = {
+  id: "memory-keeper:solacewood:first-encounter",
+  title: "A Little Secret from the Memory Keeper",
+  message:
+    "Psst... Mimi! 👀\n\nYou know, people leave all sorts of things in places like this. Wishes, little hopes, things they don't always say out loud.\n\nI sometimes collect the ones that glow a little brighter. Not because they're mine to keep, ha! I just think some things deserve a safe little place.\n\nAnyway, don't tell anyone I'm being sentimental. I have a reputation to maintain. HAHAHA. 🐉"
+};
+const MEMORY_KEEPER_MAZE_NOTE = {
+  id: "memory-keeper:maze:first-encounter",
+  title: "A Little Note from the Maze",
+  message:
+    "Psst... Mimi! 👀\n\nYou made it through all those twists and turns! I was totally not worried. Okay, maybe a little. HAHAHA.\n\nSometimes the path gets confusing, and you might have to try a different way. That's alright. You don't have to figure everything out on the first try.\n\nAnyway, I may or may not have borrowed a little fairy dust to leave this note here. Don't tell the fairies. We have a reputation to protect. 🐉"
+};
+const MEMORY_KEEPER_OBSERVATORY_NOTE = {
+  id: "memory-keeper:observatory:first-encounter",
+  title: "A Secret Among the Stars",
+  message:
+    "Psst... Mimi! 👀\n\nI've been watching the stars from up here. They're quite pretty, aren't they? Although, between you and me, I think the sky could use a tiny dragon or two.\n\nYou know, stars don't all shine the same way. Some are bright, some are a little shy, and some take their time before you even notice them.\n\nI suppose that's what makes looking up so interesting. You never really know what little wonder you'll find next.\n\nAnyway, I should get back to stargazing. Very important dragon business, you see. HAHAHA. 🐉"
+};
+const MEMORY_KEEPER_NOTES = [
+  MEMORY_KEEPER_FIRST_NOTE,
+  MEMORY_KEEPER_SOLACEWOOD_NOTE,
+  MEMORY_KEEPER_MAZE_NOTE,
+  MEMORY_KEEPER_OBSERVATORY_NOTE
+];
+
+function loadMemoryKeeperNoteIds() {
+  try {
+    const savedNoteIds = JSON.parse(
+      localStorage.getItem(MEMORY_KEEPER_NOTES_KEY) || "[]"
+    );
+
+    return new Set(
+      Array.isArray(savedNoteIds)
+        ? savedNoteIds.filter((id) => typeof id === "string")
+        : []
+    );
+  } catch (error) {
+    console.warn("Could not load Memory Keeper discoveries:", error);
+    return new Set();
+  }
+}
+
+const memoryKeeperNoteIds = loadMemoryKeeperNoteIds();
+
+function recordMemoryKeeperNote(id) {
+  if (memoryKeeperNoteIds.has(id)) return;
+
+  memoryKeeperNoteIds.add(id);
+
+  try {
+    localStorage.setItem(
+      MEMORY_KEEPER_NOTES_KEY,
+      JSON.stringify([...memoryKeeperNoteIds])
+    );
+  } catch (error) {
+    console.warn("Could not save Memory Keeper discovery:", error);
+  }
+}
+
+function updateMemoryKeeperNoteDisplay() {
+  const noteButton = document.getElementById("memoryKeeperNoteReveal");
+  const notePanel = document.getElementById("memoryKeeperFirstNote");
+  const noteMessage = document.getElementById("memoryKeeperFirstNoteMessage");
+  const discoveryCount = document.getElementById("memoryKeeperDiscoveryCount");
+  const hasDiscoveredNote = memoryKeeperNoteIds.has(MEMORY_KEEPER_FIRST_NOTE.id);
+
+  if (discoveryCount) {
+    discoveryCount.textContent = `Little Discoveries: ${hasDiscoveredNote ? 1 : 0}/1`;
+  }
+
+  if (noteButton) {
+    noteButton.textContent = hasDiscoveredNote
+      ? "Read the note again"
+      : "Open the sealed note";
+    noteButton.setAttribute("aria-expanded", String(hasDiscoveredNote));
+  }
+
+  if (notePanel) {
+    notePanel.hidden = !hasDiscoveredNote;
+  }
+
+  if (noteMessage) {
+    noteMessage.textContent = MEMORY_KEEPER_FIRST_NOTE.message;
+  }
+}
+
+function renderMemoryKeeperJournal() {
+  const items = document.getElementById("memoryKeeperJournalItems");
+  if (!items) return;
+
+  items.replaceChildren();
+
+  const discoveredNotes = MEMORY_KEEPER_NOTES.filter((note) =>
+    memoryKeeperNoteIds.has(note.id)
+  );
+
+  if (discoveredNotes.length === 0) {
+    const emptyState = document.createElement("p");
+    emptyState.className = "memory-keeper-journal-empty";
+    emptyState.textContent =
+      "Wala pang notes dito, Mimi. Open the sealed note above para may ma-save tayong first little memory. ♡";
+    items.appendChild(emptyState);
+    return;
+  }
+
+  discoveredNotes.forEach((note) => {
+    const entry = document.createElement("article");
+    entry.className = "memory-keeper-journal-entry";
+
+    const title = document.createElement("h4");
+    title.textContent = note.title;
+
+    const message = document.createElement("p");
+    message.textContent = note.message;
+
+    entry.append(title, message);
+    items.appendChild(entry);
+  });
+}
+
+const memoryKeeperNoteReveal = document.getElementById("memoryKeeperNoteReveal");
+if (memoryKeeperNoteReveal) {
+  memoryKeeperNoteReveal.addEventListener("click", () => {
+    recordMemoryKeeperNote(MEMORY_KEEPER_FIRST_NOTE.id);
+    updateMemoryKeeperNoteDisplay();
+    renderMemoryKeeperJournal();
+  });
+}
+
+const memoryKeeperJournalToggle = document.getElementById("memoryKeeperJournalToggle");
+const memoryKeeperJournalPanel = document.getElementById("memoryKeeperJournalPanel");
+
+if (memoryKeeperJournalToggle && memoryKeeperJournalPanel) {
+  memoryKeeperJournalToggle.addEventListener("click", () => {
+    const isOpening = memoryKeeperJournalPanel.hidden;
+    memoryKeeperJournalPanel.hidden = !isOpening;
+    memoryKeeperJournalToggle.setAttribute("aria-expanded", String(isOpening));
+    memoryKeeperJournalToggle.textContent = isOpening
+      ? "Close the Memory Journal"
+      : "Open the Memory Journal";
+
+    if (isOpening) renderMemoryKeeperJournal();
+  });
+}
+
+const memoryKeeperDiscoveriesContent = document.getElementById("memoryKeeperDiscoveriesContent");
+const memoryKeeperDiscoveriesToggle = document.getElementById("memoryKeeperDiscoveriesToggle");
+
+if (memoryKeeperDiscoveriesContent && memoryKeeperDiscoveriesToggle) {
+  const updateMemoryKeeperDiscoveriesToggle = (isOpen) => {
+    memoryKeeperDiscoveriesContent.hidden = !isOpen;
+    memoryKeeperDiscoveriesToggle.setAttribute("aria-expanded", String(isOpen));
+    memoryKeeperDiscoveriesToggle.textContent = isOpen
+      ? "Close Little Discoveries"
+      : "Open Little Discoveries";
+  };
+
+  memoryKeeperDiscoveriesToggle.addEventListener("click", () => {
+    updateMemoryKeeperDiscoveriesToggle(memoryKeeperDiscoveriesContent.hidden);
+  });
+
+  updateMemoryKeeperDiscoveriesToggle(!memoryKeeperDiscoveriesContent.hidden);
+}
+
+const solacewoodMemoryKeeperTrigger = document.getElementById("solacewoodMemoryKeeperTrigger");
+const solacewoodMemoryKeeperNote = document.getElementById("solacewoodMemoryKeeperNote");
+const closeSolacewoodMemoryKeeperNote = document.getElementById("closeSolacewoodMemoryKeeperNote");
+
+if (solacewoodMemoryKeeperTrigger && solacewoodMemoryKeeperNote) {
+  solacewoodMemoryKeeperTrigger.addEventListener("click", () => {
+    solacewoodMemoryKeeperNote.hidden = false;
+    solacewoodMemoryKeeperTrigger.setAttribute("aria-expanded", "true");
+
+    if (!memoryKeeperNoteIds.has(MEMORY_KEEPER_SOLACEWOOD_NOTE.id)) {
+      recordMemoryKeeperNote(MEMORY_KEEPER_SOLACEWOOD_NOTE.id);
+
+      if (memoryKeeperJournalPanel && !memoryKeeperJournalPanel.hidden) {
+        renderMemoryKeeperJournal();
+      }
+    }
+  });
+
+  closeSolacewoodMemoryKeeperNote?.addEventListener("click", () => {
+    solacewoodMemoryKeeperNote.hidden = true;
+    solacewoodMemoryKeeperTrigger.setAttribute("aria-expanded", "false");
+    solacewoodMemoryKeeperTrigger.focus();
+  });
+}
+
+const mazeMemoryKeeperTrigger = document.getElementById("mazeMemoryKeeperTrigger");
+const mazeMemoryKeeperNote = document.getElementById("mazeMemoryKeeperNote");
+const closeMazeMemoryKeeperNote = document.getElementById("closeMazeMemoryKeeperNote");
+
+if (mazeMemoryKeeperTrigger && mazeMemoryKeeperNote) {
+  mazeMemoryKeeperTrigger.addEventListener("click", () => {
+    mazeMemoryKeeperNote.hidden = false;
+    mazeMemoryKeeperTrigger.setAttribute("aria-expanded", "true");
+
+    if (!memoryKeeperNoteIds.has(MEMORY_KEEPER_MAZE_NOTE.id)) {
+      recordMemoryKeeperNote(MEMORY_KEEPER_MAZE_NOTE.id);
+
+      if (memoryKeeperJournalPanel && !memoryKeeperJournalPanel.hidden) {
+        renderMemoryKeeperJournal();
+      }
+    }
+  });
+
+  closeMazeMemoryKeeperNote?.addEventListener("click", () => {
+    mazeMemoryKeeperNote.hidden = true;
+    mazeMemoryKeeperTrigger.setAttribute("aria-expanded", "false");
+    mazeMemoryKeeperTrigger.focus();
+  });
+}
+
+const observatoryMemoryKeeperTrigger = document.getElementById("observatoryMemoryKeeperTrigger");
+const observatoryMemoryKeeperNote = document.getElementById("observatoryMemoryKeeperNote");
+const closeObservatoryMemoryKeeperNote = document.getElementById("closeObservatoryMemoryKeeperNote");
+
+if (observatoryMemoryKeeperTrigger && observatoryMemoryKeeperNote) {
+  observatoryMemoryKeeperTrigger.addEventListener("click", () => {
+    observatoryMemoryKeeperNote.hidden = false;
+    observatoryMemoryKeeperTrigger.setAttribute("aria-expanded", "true");
+
+    if (!memoryKeeperNoteIds.has(MEMORY_KEEPER_OBSERVATORY_NOTE.id)) {
+      recordMemoryKeeperNote(MEMORY_KEEPER_OBSERVATORY_NOTE.id);
+
+      if (memoryKeeperJournalPanel && !memoryKeeperJournalPanel.hidden) {
+        renderMemoryKeeperJournal();
+      }
+    }
+  });
+
+  closeObservatoryMemoryKeeperNote?.addEventListener("click", () => {
+    observatoryMemoryKeeperNote.hidden = true;
+    observatoryMemoryKeeperTrigger.setAttribute("aria-expanded", "false");
+    observatoryMemoryKeeperTrigger.focus();
+  });
+}
+
+updateMemoryKeeperNoteDisplay();
+renderMemoryKeeperJournal();
+
 /* THE LETTERS COTTAGE INTERACTIONS */
 
 const letters = {
@@ -486,9 +2487,7 @@ if (closeLetter) {
 
 /* HER SECRET GARDEN: MAGICAL SOUND ENGINE */
 
-const soundToggle = document.getElementById("soundToggle");
-const soundIcon = document.getElementById("soundIcon");
-const soundLabel = document.getElementById("soundLabel");
+const soundToggles = document.querySelectorAll(".sound-toggle");
 
 let magicSoundsEnabled = false;
 let magicAudioContext = null;
@@ -559,21 +2558,26 @@ function playMagicChime(kind = "letter") {
 }
 
 function updateSoundButton() {
-  if (soundIcon) soundIcon.textContent = magicSoundsEnabled ? "🔔" : "🔇";
+  soundToggles.forEach((toggle) => {
+    const soundIcon = toggle.querySelector(".sound-icon");
+    const soundLabel = toggle.querySelector(".sound-label");
 
-  if (soundLabel) {
-    soundLabel.textContent = magicSoundsEnabled
-      ? "Magic Sounds: ON"
-      : "Magic Sounds: OFF";
-  }
+    if (soundIcon) {
+      soundIcon.textContent = magicSoundsEnabled ? "🔔" : "🔇";
+    }
 
-  if (soundToggle) {
-    soundToggle.setAttribute("aria-pressed", String(magicSoundsEnabled));
-  }
+    if (soundLabel) {
+      soundLabel.textContent = magicSoundsEnabled
+        ? "Magic Sounds: ON"
+        : "Magic Sounds: OFF";
+    }
+
+    toggle.setAttribute("aria-pressed", String(magicSoundsEnabled));
+  });
 }
 
-if (soundToggle) {
-  soundToggle.addEventListener("click", async () => {
+soundToggles.forEach((toggle) => {
+  toggle.addEventListener("click", async () => {
     magicSoundsEnabled = !magicSoundsEnabled;
 
     if (magicSoundsEnabled) {
@@ -599,7 +2603,7 @@ if (soundToggle) {
       updateSoundButton();
     }
   });
-}
+});
 
 updateSoundButton();
 /* THE FIREFLY WISHES */
@@ -821,6 +2825,47 @@ const mobileOutsidePositions = [
 // Restore previously collected stars
 renderCollectedWishStars();
 
+function renderLittleCollectionFireflyWishes() {
+  const items = document.getElementById("littleCollectionFireflyWishesItems");
+  if (!items) return;
+
+  items.replaceChildren();
+  let hasCollectedWishes = false;
+
+  [...new Set(collectedFireflyWishes)].forEach((wishIndex) => {
+    const wish = fireflyWishesMessages[wishIndex];
+    if (!wish) return;
+
+    hasCollectedWishes = true;
+
+    const card = document.createElement("article");
+    card.className = "little-collection-card";
+
+    const illustration = document.createElement("span");
+    illustration.className = "little-collection-card-illustration";
+    illustration.textContent = "✦";
+
+    const title = document.createElement("span");
+    title.className = "little-collection-card-title";
+    title.textContent = wish.title;
+
+    const note = document.createElement("span");
+    note.className = "little-collection-card-note";
+    note.textContent = wish.message;
+
+    card.append(illustration, title, note);
+    items.appendChild(card);
+  });
+
+  if (!hasCollectedWishes) {
+    const emptyMessage = document.createElement("div");
+    emptyMessage.className = "little-collection-card-note";
+    emptyMessage.textContent =
+      "No firefly wishes collected yet. Catch a little light when you’re ready ♡";
+    items.appendChild(emptyMessage);
+  }
+}
+
 const solacewoodFireflyMessage = document.getElementById("solacewoodFireflyMessage");
 const fireflyMessage = document.getElementById("fireflyMessage");
 const fireflyMessageIcon = document.getElementById("fireflyMessageIcon");
@@ -900,7 +2945,7 @@ const closeGardenButton = document.getElementById("closeGarden");
 // Open the final goodbye scene
 if (leaveGardenButton) {
   leaveGardenButton.addEventListener("click", () => {
-    hideDestinationScreens();
+    if (hideDestinationScreens(() => leaveGardenButton.click()) === false) return;
 
     if (welcome) welcome.hidden = true;
     if (gardenOutro) gardenOutro.hidden = false;
@@ -931,13 +2976,226 @@ if (closeGardenButton) {
 }
 /* =================================
    MIMI'S BIRTHDAY SURPRISE
-   Unlocks November 22, 2026 at midnight in the Philippines
+   Server approval is required before post-unlock content is mounted.
    ================================= */
+const birthdayLocked = document.getElementById("birthdayLocked");
+const birthdayDays = document.getElementById("birthdayDays");
+const birthdayHours = document.getElementById("birthdayHours");
+const birthdayMinutes = document.getElementById("birthdayMinutes");
+const birthdaySeconds = document.getElementById("birthdaySeconds");
+const birthdayContentStatus = document.getElementById("birthdayContentStatus");
+const birthdayContentMount = document.getElementById("birthdayContentMount");
+let birthdayUnlockedState = false;
+let birthdayContentPromise = null;
+let birthdayLastDeniedAt = 0;
+let birthdayUnlockCelebrationPlayed = false;
+let birthdayInteractionsInitialized = false;
+
+const birthdayTestTimeParam = new URLSearchParams(window.location.search).get("birthdayTestTime");
+const isLocalBirthdayTestHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const parsedBirthdayTestTime =
+  isLocalBirthdayTestHost && birthdayTestTimeParam !== null
+    ? Date.parse(birthdayTestTimeParam)
+    : NaN;
+
+let birthdayTestClock = Number.isFinite(parsedBirthdayTestTime)
+  ? { timestamp: parsedBirthdayTestTime, startedAt: performance.now() }
+  : null;
+
+if (birthdayTestClock) {
+  window.setBirthdayTestTime = (timestamp) => {
+    const parsedTimestamp = Date.parse(timestamp);
+
+    if (!Number.isFinite(parsedTimestamp)) {
+      console.error("Use a valid birthday test timestamp, such as 2026-11-21T16:01:00Z.");
+      return false;
+    }
+
+    birthdayTestClock = {
+      timestamp: parsedTimestamp,
+      startedAt: performance.now()
+    };
+    console.info("Birthday test time set to", new Date(parsedTimestamp).toISOString());
+    return true;
+  };
+}
+
+function getPhilippineTime() {
+  const birthdayClockDate = birthdayTestClock
+    ? new Date(birthdayTestClock.timestamp + performance.now() - birthdayTestClock.startedAt)
+    : new Date();
+
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Manila",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(birthdayClockDate);
+
+  const values = {};
+  parts.forEach((part) => {
+    if (part.type !== "literal") values[part.type] = Number(part.value);
+  });
+
+  return Date.UTC(
+    values.year,
+    values.month - 1,
+    values.day,
+    values.hour - 8,
+    values.minute,
+    values.second
+  );
+}
+
+
+function createBirthdayConfetti() {
+  const birthdayConfetti = document.getElementById("birthdayConfetti");
+  if (!birthdayConfetti) return;
+  birthdayConfetti.replaceChildren();
+  for (let i = 0; i < 65; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti-piece";
+    piece.style.left = (Math.random() * 100) + "%";
+    piece.style.animationDelay = (Math.random() * 2.5) + "s";
+    piece.style.animationDuration = (3 + Math.random() * 3) + "s";
+    birthdayConfetti.appendChild(piece);
+  }
+}
+
+function playBirthdayUnlockCelebration() {
+  if (birthdayUnlockCelebrationPlayed || !birthdayUnlockedState || !birthdayRoom || birthdayRoom.hidden) return;
+  birthdayUnlockCelebrationPlayed = true;
+  createBirthdayConfetti();
+  playMagicChime("letter");
+}
+
+function setBirthdayAccessStatus(message) {
+  if (!birthdayContentStatus) return;
+  birthdayContentStatus.textContent = message;
+  birthdayContentStatus.hidden = !message;
+}
+
+async function checkBirthdayAccess({ force = false } = {}) {
+  if (birthdayContentData) {
+    birthdayUnlockedState = true;
+    if (birthdayLocked) birthdayLocked.hidden = true;
+    if (birthdayContentMount) birthdayContentMount.hidden = false;
+    setBirthdayAccessStatus("");
+    playBirthdayUnlockCelebration();
+    return true;
+  }
+  if (birthdayContentPromise) return birthdayContentPromise;
+  if (!force && performance.now() < birthdayLastDeniedAt) return false;
+
+  birthdayContentPromise = (async () => {
+    setBirthdayAccessStatus("Checking birthday room access...");
+    try {
+      const response = await fetch("/api/birthday-content", {
+        method: "GET",
+        credentials: "same-origin",
+        headers: { Accept: "application/json" },
+        cache: "no-store"
+      });
+      const contentType = response.headers.get("Content-Type") || "";
+      if (response.status === 403) {
+        setBirthdayAccessStatus("The birthday room is still waiting for its day.");
+        birthdayLastDeniedAt = performance.now() + 10000;
+        return false;
+      }
+      if (response.status === 503) {
+        setBirthdayAccessStatus("The birthday room is unavailable right now. Please try again later.");
+        birthdayLastDeniedAt = performance.now() + 10000;
+        return false;
+      }
+      if (!response.ok || !contentType.toLowerCase().includes("application/json")) {
+        setBirthdayAccessStatus("The birthday room could not be opened. Please try again later.");
+        birthdayLastDeniedAt = performance.now() + 10000;
+        return false;
+      }
+
+      const payload = await response.json();
+      if (!payload || payload.ok !== true || typeof payload.html !== "string" ||
+          !payload.messages || !payload.messages.candles || !Array.isArray(payload.messages.wishes) ||
+          !payload.messages.timeCapsules || typeof payload.messages.gift !== "string" ||
+          !payload.messages.archerBirthday || !payload.messages.dragonReferences ||
+          !Array.isArray(payload.messages.musicNotes) || !payload.ui) {
+        setBirthdayAccessStatus("The birthday room could not be opened. Please try again later.");
+        birthdayLastDeniedAt = performance.now() + 10000;
+        return false;
+      }
+
+      const template = document.createElement("template");
+      // This is application-owned HTML returned only by the protected Function.
+      template.innerHTML = payload.html;
+      const unlocked = template.content.querySelector("#birthdayUnlocked");
+      if (!unlocked || template.content.querySelector("script")) {
+        setBirthdayAccessStatus("The birthday room could not be opened. Please try again later.");
+        birthdayLastDeniedAt = performance.now() + 10000;
+        return false;
+      }
+
+      unlocked.hidden = false;
+      birthdayContentMount.replaceChildren(template.content);
+      initializeBirthdayInteractions(payload);
+      birthdayContentData = payload;
+      updateBirthdayDragonNameReferences();
+      archerStarMessages.birthday = payload.messages.archerBirthday;
+      renderLittleCollectionArcherStars();
+      birthdayUnlockedState = true;
+      if (birthdayLocked) birthdayLocked.hidden = true;
+      birthdayContentMount.hidden = false;
+      setBirthdayAccessStatus("");
+      playBirthdayUnlockCelebration();
+      return true;
+    } catch (error) {
+      setBirthdayAccessStatus("The birthday room could not be reached. Please try again.");
+      birthdayLastDeniedAt = performance.now() + 10000;
+      return false;
+    }
+  })();
+  try { return await birthdayContentPromise; }
+  finally { birthdayContentPromise = null; }
+}
+
+function updateBirthdayCountdown() {
+  const difference = birthdayTarget.getTime() - getPhilippineTime();
+  if (difference <= 0) {
+    if (birthdayDays) birthdayDays.textContent = "00";
+    if (birthdayHours) birthdayHours.textContent = "00";
+    if (birthdayMinutes) birthdayMinutes.textContent = "00";
+    if (birthdaySeconds) birthdaySeconds.textContent = "00";
+    void checkBirthdayAccess();
+    return;
+  }
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor((difference % 86400000) / 3600000);
+  const minutes = Math.floor((difference % 3600000) / 60000);
+  const seconds = Math.floor((difference % 60000) / 1000);
+  if (birthdayDays) birthdayDays.textContent = String(days).padStart(2, "0");
+  if (birthdayHours) birthdayHours.textContent = String(hours).padStart(2, "0");
+  if (birthdayMinutes) birthdayMinutes.textContent = String(minutes).padStart(2, "0");
+  if (birthdaySeconds) birthdaySeconds.textContent = String(seconds).padStart(2, "0");
+}
+
+function unlockBirthdayRoom() { return checkBirthdayAccess({ force: true }); }
+function checkBirthdayAccessPublic() { return checkBirthdayAccess({ force: true }); }
+const birthdayMapCard = document.getElementById("birthdayMapCard");
+birthdayMapCard?.addEventListener("click", () => { void checkBirthdayAccessPublic(); });
+
+function initializeBirthdayInteractions(content) {
+  if (birthdayInteractionsInitialized) return;
+  let birthdayMusicPlaying = false;
+  let birthdayAudioContext = null;
+  let birthdaySongTimeouts = [];
+  let birthdaySongOscillators = [];
+  let birthdaySongPlaybackId = 0;
 
 const birthdayLocked = document.getElementById("birthdayLocked");
 const birthdayUnlocked = document.getElementById("birthdayUnlocked");
-const birthdayCardDescription = document.getElementById("birthdayCardDescription");
-
 const birthdayDays = document.getElementById("birthdayDays");
 const birthdayHours = document.getElementById("birthdayHours");
 const birthdayMinutes = document.getElementById("birthdayMinutes");
@@ -970,11 +3228,7 @@ if (closeBirthdayCandleMessage && birthdayCandleMessage) {
 }
 const birthdayCandleMessageText = document.getElementById("birthdayCandleMessageText");
 
-const birthdayCandleMessages = {
-  1: "First candle: I hope you never forget how special you are, even on days when you find it difficult to see it yourself. ♡",
-  2: "Second candle: May this new chapter bring you little adventures, unexpected happiness, and moments that make you genuinely smile. ✨",
-  3: "Third candle: And may you never run out of reasons to be your wonderfully chaotic self. Please, I still need someone to rage bait. HAHAHA. ♡"
-};
+const birthdayCandleMessages = content.messages.candles;
 
 document.querySelectorAll("[data-birthday-candle]").forEach((candle) => {
   candle.addEventListener("click", () => {
@@ -996,121 +3250,16 @@ document.querySelectorAll("[data-birthday-candle]").forEach((candle) => {
 });
 
 const birthdayMusicButton = document.getElementById("birthdayMusicButton");
-
-let birthdayUnlockedState = false;
-let birthdayMusicPlaying = false;
-let birthdayAudioContext = null;
-let birthdaySongTimeouts = [];
-
-function getPhilippineTime() {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Asia/Manila",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hourCycle: "h23"
-  }).formatToParts(new Date());
-
-  const values = {};
-  parts.forEach((part) => {
-    if (part.type !== "literal") values[part.type] = Number(part.value);
-  });
-
-  return Date.UTC(
-    values.year,
-    values.month - 1,
-    values.day,
-    values.hour - 8,
-    values.minute,
-    values.second
-  );
-}
-
-function createBirthdayConfetti() {
-  if (!birthdayConfetti) return;
-
-  birthdayConfetti.innerHTML = "";
-
-  for (let i = 0; i < 65; i++) {
-    const piece = document.createElement("span");
-    piece.className = "confetti-piece";
-    piece.style.left = `${Math.random() * 100}%`;
-    piece.style.animationDelay = `${Math.random() * 2.5}s`;
-    piece.style.animationDuration = `${3 + Math.random() * 3}s`;
-    birthdayConfetti.appendChild(piece);
-  }
-}
-
-function unlockBirthdayRoom() {
-  if (birthdayUnlockedState) return;
-
-  birthdayUnlockedState = true;
-
-  if (birthdayLocked) birthdayLocked.hidden = true;
-  if (birthdayUnlocked) birthdayUnlocked.hidden = false;
-
-  if (birthdayCardDescription) {
-    birthdayCardDescription.textContent = "Your birthday surprise is ready ♡";
-  }
-
-  createBirthdayConfetti();
-  playMagicChime("letter");
-}
-
-function updateBirthdayCountdown() {
-  const now = getPhilippineTime();
-  const target = birthdayTarget.getTime();
-  const difference = target - now;
-
-  if (difference <= 0) {
-    unlockBirthdayRoom();
-    return;
-  }
-
-  const days = Math.floor(difference / 86400000);
-  const hours = Math.floor((difference % 86400000) / 3600000);
-  const minutes = Math.floor((difference % 3600000) / 60000);
-  const seconds = Math.floor((difference % 60000) / 1000);
-
-  if (birthdayDays) birthdayDays.textContent = String(days).padStart(2, "0");
-  if (birthdayHours) birthdayHours.textContent = String(hours).padStart(2, "0");
-  if (birthdayMinutes) birthdayMinutes.textContent = String(minutes).padStart(2, "0");
-  if (birthdaySeconds) birthdaySeconds.textContent = String(seconds).padStart(2, "0");
-}
-
-
-function checkBirthdayAccess() {
-  const PREVIEW_BIRTHDAY = false; // TEMPORARY PREVIEW
-
-  if (PREVIEW_BIRTHDAY || getPhilippineTime() >= birthdayTarget.getTime()) {
-    unlockBirthdayRoom();
-  } else {
-    if (birthdayLocked) birthdayLocked.hidden = false;
-    if (birthdayUnlocked) birthdayUnlocked.hidden = true;
-  }
-}
-
-const birthdayMapCard = document.getElementById("birthdayMapCard");
-
-if (birthdayMapCard) {
-  birthdayMapCard.addEventListener("click", () => {
-    checkBirthdayAccess();
-  });
-}
-
 if (blowCandlesButton) {
   blowCandlesButton.addEventListener("click", () => {
     if (cakeCandles) cakeCandles.classList.add("blown-out");
 
     if (birthdayCakeHint) {
-      birthdayCakeHint.textContent = "Wish made? I hope it comes true. ♡";
+      birthdayCakeHint.textContent = content.ui.cakeHintAfterBlow;
     }
 
     blowCandlesButton.disabled = true;
-    blowCandlesButton.textContent = "Your wish is on its way ✨";
+    blowCandlesButton.textContent = content.ui.candleButtonAfterBlow;
 
     if (birthdayLetter) birthdayLetter.hidden = false;
     if (birthdayFinalMessage) birthdayFinalMessage.hidden = false;
@@ -1138,16 +3287,7 @@ if (closeWishNote && birthdayWishNote) {
   });
 }
 
-const birthdayWishes = [
-  "May you always find little reasons to smile, even on the most ordinary days. ♡",
-  "May life surprise you with beautiful things you never knew you needed. ✨",
-  "May you have the courage to chase the things that make your heart happy.",
-  "May the people around you remind you that you are appreciated and loved.",
-  "May your days be filled with laughter, peaceful moments, and unexpected adventures.",
-  "May you never feel like you have to shrink yourself to fit into someone else's world.",
-  "May every little dream you keep close to your heart find its way to you.",
-  "And may you always have someone willing to bother you just enough. HAHAHA. ♡"
-];
+const birthdayWishes = content.messages.wishes;
 
 let lastBirthdayWishIndex = -1;
 
@@ -1214,107 +3354,412 @@ const closeMysteryGift = document.querySelector(
   '[data-close-target="mysteryGiftMessage"]'
 );
 
+const birthdayChocolateDragonArt = document.querySelector(".birthday-chocolate-dragon-art");
+let birthdayChocolateDragonFrame = 0;
+let birthdayChocolateDragonOpening = 0;
+
+function cancelBirthdayChocolateDragonHop() {
+  birthdayChocolateDragonOpening += 1;
+  window.cancelAnimationFrame(birthdayChocolateDragonFrame);
+  birthdayChocolateDragonFrame = 0;
+  birthdayChocolateDragonArt?.contentDocument?.getElementById("birthdayChocolateMimisaurCharacter")
+    ?.classList.remove("birthday-chocolate-dragon-hopping");
+}
+
+function revealBirthdayChocolateDragonHop() {
+  cancelBirthdayChocolateDragonHop();
+  const opening = birthdayChocolateDragonOpening;
+  const art = birthdayChocolateDragonArt;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const character = art?.contentDocument?.getElementById("birthdayChocolateMimisaurCharacter");
+  if (!art || !character || reducedMotion.matches) return;
+  if (opening !== birthdayChocolateDragonOpening || mysteryGiftMessage.hidden || birthdayRoom.hidden) return;
+  art.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "center" });
+  let previousTop = null;
+  let previousScroll = null;
+  let settledFrames = 0;
+  function waitForSettledView() {
+    birthdayChocolateDragonFrame = 0;
+    if (opening !== birthdayChocolateDragonOpening || mysteryGiftMessage.hidden || birthdayRoom.hidden || reducedMotion.matches) return;
+    const rect = art.getBoundingClientRect();
+    const stable = previousTop !== null && Math.abs(rect.top - previousTop) < 0.5 &&
+      Math.abs(window.scrollY - previousScroll) < 0.5;
+    settledFrames = stable ? settledFrames + 1 : 0;
+    previousTop = rect.top;
+    previousScroll = window.scrollY;
+    if (settledFrames >= 8) {
+      // A single class starts one hop only after scrolling/reveal motion settles.
+      if (rect.bottom > 0 && rect.top < window.innerHeight) character.classList.add("birthday-chocolate-dragon-hopping");
+      return;
+    }
+    birthdayChocolateDragonFrame = window.requestAnimationFrame(waitForSettledView);
+  }
+  birthdayChocolateDragonFrame = window.requestAnimationFrame(waitForSettledView);
+}
+
+// A single load listener handles first opening before the same-origin SVG is ready.
+birthdayChocolateDragonArt?.addEventListener("load", () => {
+  if (birthdayUnlockedState && birthdayRoom && !birthdayRoom.hidden && birthdayUnlocked && !birthdayUnlocked.hidden && mysteryGiftMessage && !mysteryGiftMessage.hidden) {
+    revealBirthdayChocolateDragonHop();
+  }
+});
+
 if (closeMysteryGift && mysteryGiftMessage) {
   closeMysteryGift.addEventListener("click", () => {
+    cancelBirthdayChocolateDragonHop();
     mysteryGiftMessage.hidden = true;
+    openMysteryGift?.setAttribute("aria-expanded", "false");
+    openMysteryGift?.classList.remove("is-open");
+    openMysteryGift?.focus({ preventScroll: true });
   });
 }
 
 if (openMysteryGift && mysteryGiftMessage && mysteryGiftMessageText) {
   openMysteryGift.addEventListener("click", () => {
-    const giftMessage = `I hope you never feel the need to make yourself smaller just to fit into a world that doesn't always understand you. Keep exploring, questioning, dreaming, and being wonderfully yourself. You have your own way of seeing the world, and that's something worth celebrating. And even if I remain your resident rage baiter, I'll always be cheering for you and all the little adventures ahead. HAHAHA. ♡`;
+    if (!birthdayUnlockedState || !birthdayRoom || birthdayRoom.hidden || !birthdayUnlocked || birthdayUnlocked.hidden || !mysteryGiftMessage.hidden) return;
+    const giftMessage = content.messages.gift;
 
     mysteryGiftMessageText.textContent = giftMessage;
     mysteryGiftMessage.hidden = false;
     openMysteryGift.classList.add("is-open");
+    openMysteryGift.setAttribute("aria-expanded", "true");
 
     playMagicChime("flower");
 
-    mysteryGiftMessage.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
+    if (!birthdayChocolateDragonArt || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      mysteryGiftMessage.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+    revealBirthdayChocolateDragonHop();
+  });
+}
+
+// BIRTHDAY BOUQUET KEEPSAKE — independent of access checks and saved progress.
+const birthdayBouquetOpen = document.getElementById("birthday-bouquet-open");
+const birthdayBouquetClose = document.getElementById("birthday-bouquet-close");
+const birthdayBouquetReveal = document.getElementById("birthday-bouquet-reveal");
+
+birthdayBouquetOpen?.addEventListener("click", () => {
+  if (!birthdayUnlockedState || birthdayRoom?.hidden || birthdayUnlocked?.hidden || !birthdayBouquetReveal) return;
+  const opening = birthdayBouquetReveal.hidden;
+  birthdayBouquetReveal.hidden = !opening;
+  birthdayBouquetOpen.setAttribute("aria-expanded", String(opening));
+});
+
+birthdayBouquetClose?.addEventListener("click", () => {
+  if (!birthdayBouquetReveal) return;
+  birthdayBouquetReveal.hidden = true;
+  birthdayBouquetOpen?.setAttribute("aria-expanded", "false");
+  birthdayBouquetOpen?.focus({ preventScroll: true });
+});
+
+// BIRTHDAY OWL POST — local disclosure state only; existing access rules apply.
+const birthdayOwlPostOpen = document.getElementById("birthday-owl-post-open");
+const birthdayOwlPostClose = document.getElementById("birthday-owl-post-close");
+const birthdayOwlPostLetter = document.getElementById("birthday-owl-post-letter");
+
+birthdayOwlPostOpen?.addEventListener("click", () => {
+  if (!birthdayUnlockedState || !birthdayRoom || birthdayRoom.hidden || !birthdayUnlocked || birthdayUnlocked.hidden || !birthdayOwlPostLetter) return;
+  const opening = birthdayOwlPostLetter.hidden;
+  birthdayOwlPostLetter.hidden = !opening;
+  birthdayOwlPostOpen.setAttribute("aria-expanded", String(opening));
+});
+
+birthdayOwlPostClose?.addEventListener("click", () => {
+  if (!birthdayOwlPostLetter) return;
+  birthdayOwlPostLetter.hidden = true;
+  birthdayOwlPostOpen?.setAttribute("aria-expanded", "false");
+  birthdayOwlPostOpen?.focus({ preventScroll: true });
+});
+
+// MEMORY IN A BOTTLE — isolated plain-text wish storage and disclosure.
+const BIRTHDAY_MEMORY_BOTTLE_KEY = "herSecretGardenBirthdayMemoryBottle2026";
+const birthdayMemoryBottle = Object.fromEntries(
+  ["open", "close", "reveal", "saved", "text", "edit", "form", "input", "counter", "cancel", "status"]
+    .map((name) => [name, document.getElementById(`birthday-memory-bottle-${name}`)])
+);
+let birthdayMemoryBottleBaseline = null;
+let birthdayMemoryBottleWish = "";
+let birthdayMemoryBottleLoaded = false;
+let birthdayMemoryBottleEditing = false;
+
+function birthdayMemoryBottleAccessible() {
+  return birthdayUnlockedState && birthdayRoom && !birthdayRoom.hidden && birthdayUnlocked && !birthdayUnlocked.hidden;
+}
+
+function birthdayMemoryBottleRead() {
+  const raw = localStorage.getItem(BIRTHDAY_MEMORY_BOTTLE_KEY);
+  if (raw === null) return { raw, wish: "" };
+  const record = JSON.parse(raw);
+  if (!record || record.version !== 1 || typeof record.wish !== "string" ||
+      !record.wish.trim() || record.wish.length > 1000 ||
+      typeof record.updatedAt !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(record.updatedAt) ||
+      !Number.isFinite(Date.parse(record.updatedAt))) {
+    throw new Error("Invalid saved wish");
+  }
+  return { raw, wish: record.wish };
+}
+
+function birthdayMemoryBottleDirty() {
+  const draft = birthdayMemoryBottle.input?.value || "";
+  return birthdayMemoryBottleEditing && draft !== birthdayMemoryBottleWish &&
+    Boolean(draft.trim() || birthdayMemoryBottleWish);
+}
+
+function birthdayMemoryBottleBeforeUnload(event) {
+  if (!birthdayMemoryBottleDirty()) return;
+  event.preventDefault();
+  event.returnValue = "";
+}
+
+function birthdayMemoryBottleRefresh() {
+  const ui = birthdayMemoryBottle;
+  ui.form.hidden = !birthdayMemoryBottleEditing;
+  ui.saved.hidden = !birthdayMemoryBottleWish;
+  ui.edit.hidden = birthdayMemoryBottleEditing;
+  ui.text.textContent = birthdayMemoryBottleWish;
+  ui.counter.textContent = `${ui.input.value.length} / 1,000 characters`;
+  window.removeEventListener("beforeunload", birthdayMemoryBottleBeforeUnload);
+  if (birthdayMemoryBottleDirty()) window.addEventListener("beforeunload", birthdayMemoryBottleBeforeUnload);
+}
+
+function birthdayMemoryBottleLoad() {
+  try {
+    const saved = birthdayMemoryBottleRead();
+    birthdayMemoryBottleBaseline = saved.raw;
+    birthdayMemoryBottleWish = saved.wish;
+    birthdayMemoryBottle.input.value = saved.wish;
+    birthdayMemoryBottleEditing = !saved.wish;
+    birthdayMemoryBottleLoaded = true;
+    birthdayMemoryBottle.input.removeAttribute("aria-invalid");
+    birthdayMemoryBottle.status.textContent = "";
+    birthdayMemoryBottleRefresh();
+    return true;
+  } catch {
+    birthdayMemoryBottle.status.textContent = "Your saved wish could not be read. Nothing was replaced. Check browser storage and reopen to retry.";
+    return false;
+  }
+}
+
+if (Object.values(birthdayMemoryBottle).every(Boolean)) {
+  const ui = birthdayMemoryBottle;
+  ui.open.addEventListener("click", () => {
+    if (!birthdayMemoryBottleAccessible()) return;
+    const opening = ui.reveal.hidden;
+    ui.reveal.hidden = !opening;
+    ui.open.setAttribute("aria-expanded", String(opening));
+    if (opening && !birthdayMemoryBottleLoaded) birthdayMemoryBottleLoad();
+  });
+  ui.close.addEventListener("click", () => {
+    ui.reveal.hidden = true;
+    ui.open.setAttribute("aria-expanded", "false");
+    ui.open.focus({ preventScroll: true });
+  });
+  ui.edit.addEventListener("click", () => {
+    if (!birthdayMemoryBottleAccessible() || !birthdayMemoryBottleLoaded) return;
+    // Load the latest version only when explicitly starting a fresh edit.
+    if (!birthdayMemoryBottleEditing && !birthdayMemoryBottleLoad()) return;
+    birthdayMemoryBottleEditing = true;
+    birthdayMemoryBottleRefresh();
+    ui.input.focus();
+  });
+  ui.input.addEventListener("input", () => {
+    ui.input.removeAttribute("aria-invalid");
+    ui.status.textContent = "";
+    birthdayMemoryBottleRefresh();
+  });
+  ui.cancel.addEventListener("click", () => {
+    if (!birthdayMemoryBottleAccessible()) return;
+    if (birthdayMemoryBottleDirty() && !window.confirm("Discard your unsaved changes and return to the saved wish?")) return;
+    // A failed read leaves the draft intact; conflicts can be resolved by cancelling.
+    if (birthdayMemoryBottleLoad()) {
+      ui.status.textContent = "Editing cancelled. Your saved wish is unchanged.";
+      if (birthdayMemoryBottleWish) ui.edit.focus();
+      else ui.input.focus();
+    }
+  });
+  ui.form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!birthdayMemoryBottleAccessible() || !birthdayMemoryBottleLoaded || !birthdayMemoryBottleEditing) return;
+    const wish = ui.input.value;
+    if (!wish.trim() || wish.length > 1000) {
+      ui.input.setAttribute("aria-invalid", "true");
+      ui.status.textContent = "Write a wish of 1–1,000 characters before sealing it. Your saved wish has not changed.";
+      ui.input.focus();
+      return;
+    }
+    try {
+      if (localStorage.getItem(BIRTHDAY_MEMORY_BOTTLE_KEY) !== birthdayMemoryBottleBaseline) {
+        ui.status.textContent = "This wish changed in another tab. Your draft is still here. Copy it somewhere safe, then use Cancel Editing to load the latest saved wish.";
+        return;
+      }
+      const raw = JSON.stringify({ version: 1, wish, updatedAt: new Date().toISOString() });
+      localStorage.setItem(BIRTHDAY_MEMORY_BOTTLE_KEY, raw);
+      birthdayMemoryBottleBaseline = raw;
+      birthdayMemoryBottleWish = wish;
+      birthdayMemoryBottleEditing = false;
+      birthdayMemoryBottleRefresh();
+      ui.status.textContent = "Your wish is sealed in this browser. ♡";
+      ui.edit.focus();
+    } catch {
+      ui.status.textContent = "Your wish could not be saved. Your draft is still here; please try again. Nothing was submitted.";
+    }
   });
 }
 
 /* A little original synthesized birthday melody */
 
-function playBirthdayMelody() {
+function stopBirthdayMelody(invalidatePendingPlayback = true) {
+  if (invalidatePendingPlayback) birthdaySongPlaybackId += 1;
+
+  birthdaySongTimeouts.forEach((timeoutId) => window.clearTimeout(timeoutId));
+  birthdaySongTimeouts = [];
+
+  birthdaySongOscillators.forEach(({ oscillator, gain }) => {
+    try {
+      oscillator.stop();
+    } catch (error) {
+      // The oscillator may have already finished or stopped.
+    }
+
+    try {
+      oscillator.disconnect();
+    } catch (error) {
+      // The oscillator may already be disconnected.
+    }
+
+    try {
+      gain.disconnect();
+    } catch (error) {
+      // The gain node may already be disconnected.
+    }
+  });
+
+  birthdaySongOscillators = [];
+}
+
+async function playBirthdayMelody() {
+  const playbackId = ++birthdaySongPlaybackId;
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
 
   if (!AudioContextClass) {
     alert("Sorry, this browser does not support the birthday melody.");
-    return;
+    return false;
   }
 
-  if (!birthdayAudioContext) {
-    birthdayAudioContext = new AudioContextClass();
+  try {
+    if (!birthdayAudioContext) {
+      birthdayAudioContext = new AudioContextClass();
+    }
+
+    await birthdayAudioContext.resume();
+  } catch (error) {
+    console.warn("Could not start the birthday melody:", error);
+    return false;
   }
 
-  birthdayAudioContext.resume();
+  if (playbackId !== birthdaySongPlaybackId || !birthdayMusicPlaying) {
+    return false;
+  }
 
-  const notes = [
-    [392.00, 0.0], [392.00, 0.25], [440.00, 0.5],
-    [392.00, 0.75], [523.25, 1.0], [493.88, 1.5],
-    [392.00, 2.0], [392.00, 2.25], [440.00, 2.5],
-    [392.00, 2.75], [587.33, 3.0], [523.25, 3.5],
-    [392.00, 4.0], [392.00, 4.25], [783.99, 4.5],
-    [659.25, 5.0], [523.25, 5.5], [493.88, 6.0],
-    [440.00, 6.5], [698.46, 7.0], [698.46, 7.25],
-    [659.25, 7.5], [523.25, 8.0], [587.33, 8.5],
-    [523.25, 9.0]
-  ];
+  const notes = content.messages.musicNotes;
 
   const start = birthdayAudioContext.currentTime + 0.1;
 
-  notes.forEach(([frequency, offset]) => {
-    const oscillator = birthdayAudioContext.createOscillator();
-    const gain = birthdayAudioContext.createGain();
+  try {
+    notes.forEach(([frequency, offset]) => {
+      const oscillator = birthdayAudioContext.createOscillator();
+      const gain = birthdayAudioContext.createGain();
 
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
+      oscillator.type = "sine";
+      oscillator.frequency.value = frequency;
 
-    gain.gain.setValueAtTime(0.0001, start + offset);
-    gain.gain.exponentialRampToValueAtTime(0.12, start + offset + 0.03);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + offset + 0.45);
+      gain.gain.setValueAtTime(0.0001, start + offset);
+      gain.gain.exponentialRampToValueAtTime(0.12, start + offset + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + offset + 0.45);
 
-    oscillator.connect(gain);
-    gain.connect(birthdayAudioContext.destination);
+      oscillator.connect(gain);
+      gain.connect(birthdayAudioContext.destination);
 
-    oscillator.start(start + offset);
-    oscillator.stop(start + offset + 0.5);
-  });
+      const oscillatorRecord = { oscillator, gain };
+      birthdaySongOscillators.push(oscillatorRecord);
+      oscillator.addEventListener("ended", () => {
+        try {
+          oscillator.disconnect();
+        } catch (error) {
+          // The oscillator may already be disconnected.
+        }
+
+        try {
+          gain.disconnect();
+        } catch (error) {
+          // The gain node may already be disconnected.
+        }
+
+        birthdaySongOscillators = birthdaySongOscillators.filter(
+          (record) => record !== oscillatorRecord
+        );
+      }, { once: true });
+
+      oscillator.start(start + offset);
+      oscillator.stop(start + offset + 0.5);
+    });
+  } catch (error) {
+    console.warn("Could not schedule the birthday melody:", error);
+    stopBirthdayMelody(false);
+    return false;
+  }
+
+  return true;
 }
 
 if (birthdayMusicButton) {
   birthdayMusicButton.addEventListener("click", async () => {
     if (birthdayMusicPlaying) {
       birthdayMusicPlaying = false;
-      birthdayMusicButton.textContent = "🎵 Play Birthday Song";
+      stopBirthdayMelody();
+      birthdayMusicButton.textContent = content.ui.musicPlay;
       birthdayMusicButton.setAttribute("aria-pressed", "false");
       return;
     }
 
+    stopBirthdayMelody();
     birthdayMusicPlaying = true;
-    birthdayMusicButton.textContent = "♪ Birthday melody played!";
+    birthdayMusicButton.textContent = content.ui.musicPlayed;
     birthdayMusicButton.setAttribute("aria-pressed", "true");
 
-    playBirthdayMelody();
+    const melodyPromise = playBirthdayMelody();
+    const playbackId = birthdaySongPlaybackId;
+    const melodyStarted = await melodyPromise;
 
-    window.setTimeout(() => {
+    if (!melodyStarted) {
+      if (birthdaySongPlaybackId === playbackId && birthdayMusicPlaying) {
+        birthdayMusicPlaying = false;
+        birthdayMusicButton.textContent = content.ui.musicAgain;
+        birthdayMusicButton.setAttribute("aria-pressed", "false");
+      }
+      return;
+    }
+
+    if (birthdaySongPlaybackId !== playbackId || !birthdayMusicPlaying) return;
+
+    const resetTimeout = window.setTimeout(() => {
+      if (
+        !birthdayMusicPlaying ||
+        birthdaySongPlaybackId !== playbackId
+      ) {
+        return;
+      }
+
       birthdayMusicPlaying = false;
-      birthdayMusicButton.textContent = "🎵 Play Birthday Song Again";
+      stopBirthdayMelody();
+      birthdayMusicButton.textContent = content.ui.musicAgain;
       birthdayMusicButton.setAttribute("aria-pressed", "false");
     }, 11000);
+    birthdaySongTimeouts.push(resetTimeout);
   });
 }
 
-checkBirthdayAccess();
-updateBirthdayCountdown();
-
-window.setInterval(() => {
-  updateBirthdayCountdown();
-}, 1000);
 
 // BIRTHDAY TIME CAPSULE
 
@@ -1324,23 +3769,7 @@ const timeCapsuleTitle = document.getElementById("timeCapsuleTitle");
 const timeCapsuleText = document.getElementById("timeCapsuleText");
 const closeTimeCapsuleMessage = document.getElementById("closeTimeCapsuleMessage");
 
-const timeCapsuleMessages = {
-  1: {
-    symbol: "⏳",
-    title: "A Month From Now",
-    text: "Hey, Mimi. I hope the past month has been kind to you. I hope you've had reasons to smile, little things to look forward to, and moments when you felt proud of yourself. Whatever happened, I hope you're giving yourself credit for making it this far. ♡"
-  },
-  2: {
-    symbol: "🌙",
-    title: "For Your Next Birthday",
-    text: "If you're reading this on your next birthday, I hope you've grown in ways that make you happy. I hope you've experienced things you've always wanted to try and found even more reasons to love the person you're becoming. Happy birthday, future Mimi. ♡"
-  },
-  3: {
-    symbol: "💜",
-    title: "Whenever You Need It",
-    text: "A little reminder from the past: you don't have to accomplish something extraordinary to be worthy of appreciation. You are allowed to rest, make mistakes, change your mind, and take your time. I hope you never forget that. ♡"
-  }
-};
+const timeCapsuleMessages = content.messages.timeCapsules;
 
 // AUTOMATIC TIME-BASED CAPSULE LOCKS
 
@@ -1366,14 +3795,14 @@ function updateCapsuleLocks() {
     capsule.disabled = !isUnlocked;
 
     if (lockLabel) {
-      lockLabel.textContent = isUnlocked ? "🔓 Available" : "🔒 Locked";
+      lockLabel.textContent = isUnlocked ? content.ui.capsuleAvailable : content.ui.capsuleLocked;
     }
 
     if (countdown) {
       if (isUnlocked) {
         countdown.textContent = capsuleNumber === 3
-          ? "Always open ♡"
-          : "Your capsule is ready ♡";
+          ? content.ui.capsuleAlwaysOpen
+          : content.ui.capsuleReady;
       } else {
         const remaining = unlockDate.getTime() - now.getTime();
 
@@ -1422,6 +3851,13 @@ if (closeTimeCapsuleMessage && timeCapsuleMessage) {
     timeCapsuleMessage.hidden = true;
   });
 }
+
+birthdayInteractionsInitialized = true;
+
+}
+
+updateBirthdayCountdown();
+window.setInterval(updateBirthdayCountdown, 1000);
 // THE SOLACEWOOD - MAGICAL AMBIENT SOUND
 
 const solacewoodSoundToggle = document.getElementById("solacewoodSoundToggle");
@@ -1697,6 +4133,54 @@ function restoreSolacewoodWishStars() {
 }
 
 restoreSolacewoodWishStars();
+
+function renderLittleCollectionYourWishes() {
+  const items = document.getElementById("littleCollectionYourWishesItems");
+  if (!items) return;
+
+  let savedWishes = [];
+
+  try {
+    const storedWishes = JSON.parse(
+      localStorage.getItem(SOLACEWOOD_WISH_STARS_KEY) || "[]"
+    );
+
+    if (Array.isArray(storedWishes)) {
+      savedWishes = storedWishes;
+    }
+  } catch (error) {
+    console.warn("Could not load Solacewood wishes for the collection book:", error);
+  }
+
+  items.replaceChildren();
+  let renderedWishCount = 0;
+
+  savedWishes.forEach((savedWish) => {
+    if (
+      !savedWish ||
+      typeof savedWish.wish !== "string" ||
+      !savedWish.wish.trim()
+    ) {
+      return;
+    }
+
+    const card = document.createElement("article");
+    card.className = "little-collection-your-wish-card";
+    card.textContent = savedWish.wish;
+
+    items.appendChild(card);
+    renderedWishCount++;
+  });
+
+  if (renderedWishCount === 0) {
+    const emptyMessage = document.createElement("div");
+    emptyMessage.className = "little-collection-card-note";
+    emptyMessage.textContent =
+      "No wishes written in the stars just yet. Whenever you're ready, the sky will listen ♡";
+    items.appendChild(emptyMessage);
+  }
+}
+
 // SOLACEWOOD - CLOSE SAVED WISH
 
 const closeSavedWish = document.getElementById("closeSavedWish");
@@ -1795,6 +4279,7 @@ openGardenGuide?.addEventListener("click", () => {
 
   openGardenGuide.hidden = true;
   openGardenGuide.setAttribute("aria-expanded", "true");
+  gardenGuidePages?.focus({ preventScroll: true });
 });
 
 closeGardenGuide?.addEventListener("click", () => {
@@ -1806,6 +4291,12 @@ closeGardenGuide?.addEventListener("click", () => {
     openGardenGuide.hidden = false;
     openGardenGuide.setAttribute("aria-expanded", "false");
     openGardenGuide.focus();
+  }
+});
+gardenGuidePages?.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !gardenGuidePages.hidden) {
+    event.preventDefault();
+    closeGardenGuide?.click();
   }
 });
 // ENCHANTED BOOK PAGE TURNING
@@ -1824,6 +4315,7 @@ const guidePages = guideBookSpread
 const totalGuideSpreads = Math.ceil(guidePages.length / 2);
 
 function showGuideSpread() {
+  const focusedControl = document.activeElement;
   guidePages.forEach((page, index) => {
     page.hidden = index < currentGuideSpread * 2 ||
                   index >= currentGuideSpread * 2 + 2;
@@ -1841,6 +4333,10 @@ function showGuideSpread() {
   if (nextGuidePage) {
     nextGuidePage.disabled =
       currentGuideSpread === totalGuideSpreads - 1;
+  }
+  if ((focusedControl === previousGuidePage && previousGuidePage?.disabled) ||
+      (focusedControl === nextGuidePage && nextGuidePage?.disabled)) {
+    gardenGuidePages?.focus({ preventScroll: true });
   }
 }
 
@@ -1870,6 +4366,11 @@ openGardenGuide?.addEventListener("click", () => {
 const fairyMazeLevels = [
   {
     name: "The Whispering Garden",
+    treasure: {
+      id: "maze:level-1:enchanted-flower",
+      title: "Enchanted Flower",
+      icon: "🌸"
+    },
     map: [
       "###############",
       "#S....#.......#",
@@ -1886,6 +4387,11 @@ const fairyMazeLevels = [
   },
   {
     name: "The Forgotten Woods",
+    treasure: {
+      id: "maze:level-2:glowing-mushroom",
+      title: "Glowing Mushroom",
+      icon: "🍄"
+    },
     map: [
       "###############",
       "#S....#.......#",
@@ -1902,6 +4408,11 @@ const fairyMazeLevels = [
   },
   {
     name: "The Lost Sanctuary",
+    treasure: {
+      id: "maze:level-3:sanctuary-key",
+      title: "Sanctuary Key",
+      icon: "🔑"
+    },
     map: [
       "###############",
       "#S....#.......#",
@@ -1917,6 +4428,47 @@ const fairyMazeLevels = [
     ]
   }
 ];
+
+function renderLittleCollectionMazeTreasures() {
+  const items = document.getElementById("littleCollectionMazeTreasuresItems");
+  if (!items) return;
+
+  items.replaceChildren();
+  let hasDiscoveredTreasures = false;
+
+  fairyMazeLevels.forEach((level) => {
+    if (!littleCollectionDiscoveryIds.has(level.treasure.id)) return;
+
+    hasDiscoveredTreasures = true;
+
+    const card = document.createElement("article");
+    card.className = "little-collection-card";
+
+    const illustration = document.createElement("span");
+    illustration.className = "little-collection-card-illustration";
+    illustration.textContent = level.treasure.icon;
+
+    const title = document.createElement("span");
+    title.className = "little-collection-card-title";
+    title.textContent = level.treasure.title;
+
+    const note = document.createElement("span");
+    note.className = "little-collection-card-note";
+    note.textContent = `Found in ${level.name}`;
+
+    card.append(illustration, title, note);
+    items.appendChild(card);
+  });
+
+  if (!hasDiscoveredTreasures) {
+    const emptyMessage = document.createElement("div");
+    emptyMessage.className = "little-collection-card-note";
+    emptyMessage.textContent =
+      "No maze treasures found just yet. There are still little wonders waiting beyond the paths ♡";
+    items.appendChild(emptyMessage);
+  }
+}
+
 const fairyMazeBoard = document.getElementById("fairyMazeBoard");
 const fairyMazeLevelLabel = document.getElementById("fairyMazeLevel");
 const fairyMazeProgress = document.getElementById("fairyMazeProgress");
@@ -1999,6 +4551,9 @@ function moveFairyMaze(direction) {
 
   if (nextCell === "*") {
     fairyMazeCollected = true;
+    recordLittleCollectionDiscovery(
+      fairyMazeLevels[currentFairyMazeLevel].treasure.id
+    );
   }
 
  renderFairyMaze();
@@ -2123,6 +4678,7 @@ Object.entries(fairyMazeControls).forEach(([buttonId, direction]) => {
 
 document.addEventListener("keydown", (event) => {
   if (!fairyMazeRoom || fairyMazeRoom.hidden) return;
+  if (event.target?.closest?.("#mazeMemoryKeeperEncounter")) return;
 
   const keyDirections = {
     ArrowUp: "up",
@@ -2242,15 +4798,66 @@ const archerStarMessages = {
     title: "Hope",
     text: "No matter how uncertain tomorrow may seem, I hope you never run out of reasons to look forward to something good. Better days and beautiful little surprises are still waiting for you. ♡"
   },
-  birthday: {
-    title: "Your Birthday Star",
-    text: "November 22 is your little reminder na the universe became a little more special when you came into this world. This star will always have your name written among the constellations. ♡"
-  }
 };
+
+function renderLittleCollectionArcherStars() {
+  const items = document.getElementById("littleCollectionArcherStarsItems");
+  if (!items) return;
+
+  items.replaceChildren();
+  let hasDiscoveredStars = false;
+
+  Object.entries(archerStarMessages).forEach(([starName, blessing]) => {
+    if (!littleCollectionDiscoveryIds.has(`archer:${starName}`)) return;
+
+    hasDiscoveredStars = true;
+
+    const card = document.createElement("article");
+    card.className = "little-collection-card";
+
+    const illustration = document.createElement("span");
+    illustration.className = "little-collection-card-illustration";
+    const sourceStar = document.querySelector(
+      `.archer-star[data-star="${starName}"]`
+    );
+    illustration.textContent = sourceStar
+      ? sourceStar.textContent.trim()
+      : "✦";
+
+    const title = document.createElement("span");
+    title.className = "little-collection-card-title";
+    title.textContent = blessing.title;
+
+    const note = document.createElement("span");
+    note.className = "little-collection-card-note";
+    note.textContent = blessing.text;
+
+    card.append(illustration, title, note);
+    items.appendChild(card);
+  });
+
+  if (!hasDiscoveredStars) {
+    const emptyMessage = document.createElement("div");
+    emptyMessage.className = "little-collection-card-note";
+    emptyMessage.textContent =
+      "No stars discovered just yet. Archer's sky is waiting for you ♡";
+    items.appendChild(emptyMessage);
+  }
+}
 
 // TRACK DISCOVERED STARS
 
 const discoveredArcherStars = new Set();
+let archerBirthdayStarRequestPending = false;
+
+function showArcherBirthdayStarUnavailable() {
+  const title = document.getElementById("archerStarTitle");
+  const text = document.getElementById("archerStarText");
+  const message = document.getElementById("archerStarMessage");
+  if (title) title.textContent = "A Little Longer";
+  if (text) text.textContent = "This star is still waiting for its special night. ✨";
+  if (message) message.hidden = false;
+}
 
 const starConnections = [
   ["adventure", "freedom"],
@@ -2261,10 +4868,22 @@ const starConnections = [
 
 document.querySelectorAll(".archer-star").forEach((star) => {
   star.addEventListener("click", () => {
+    if (star.dataset.star === "birthday" && !archerStarMessages.birthday) {
+      if (archerBirthdayStarRequestPending) return;
+      archerBirthdayStarRequestPending = true;
+      void checkBirthdayAccess().then((approved) => {
+        if (approved) star.click();
+        else showArcherBirthdayStarUnavailable();
+      }).finally(() => {
+        archerBirthdayStarRequestPending = false;
+      });
+      return;
+    }
     const blessing = archerStarMessages[star.dataset.star];
 
     if (!blessing) return;
 
+    recordLittleCollectionDiscovery(`archer:${star.dataset.star}`);
     discoveredArcherStars.add(star.dataset.star);
 
     document.getElementById("archerStarTitle").textContent = blessing.title;
@@ -2301,3 +4920,35 @@ document.querySelectorAll(".archer-star").forEach((star) => {
 
 // END SAGITTARIUS ARCHER'S STAR BLESSINGS
 showGuideSpread();
+
+// THE LITTLE COLLECTION BOOK - OPEN AND CLOSE
+const littleCollectionBookToggle = document.getElementById("littleCollectionBookToggle");
+const littleCollectionBookPanel = document.getElementById("littleCollectionBookPanel");
+const closeLittleCollectionBook = document.getElementById("closeLittleCollectionBook");
+
+if (littleCollectionBookToggle && littleCollectionBookPanel) {
+  littleCollectionBookToggle.addEventListener("click", () => {
+    littleCollectionBookPanel.hidden = false;
+    renderLittleCollectionFlowers();
+    renderLittleCollectionFireflyWishes();
+    renderLittleCollectionMazeTreasures();
+    renderLittleCollectionArcherStars();
+    renderLittleCollectionYourWishes();
+    littleCollectionBookToggle.setAttribute("aria-expanded", "true");
+    littleCollectionBookPanel.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+}
+
+if (closeLittleCollectionBook && littleCollectionBookPanel) {
+  closeLittleCollectionBook.addEventListener("click", () => {
+    littleCollectionBookPanel.hidden = true;
+
+    if (littleCollectionBookToggle) {
+      littleCollectionBookToggle.setAttribute("aria-expanded", "false");
+      littleCollectionBookToggle.focus();
+    }
+  });
+}

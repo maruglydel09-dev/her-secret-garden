@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Warm cocoa cup">
+ <path d="M100 8 113 22 133 15 140 34 160 37 158 58 178 70 167 89 184 105 168 121 174 142 152 149 148 171 127 169 112 190 96 176 77 187 66 168 43 169 40 147 19 139 27 118 10 102 27 85 19 64 40 56 43 34 66 37 77 16 96 25Z" fill="#fffdf8" stroke="#fffdf8" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="100" cy="100" r="78" fill="#fbf7ef" stroke="#9b7054" stroke-width="4"/>
+ <path d="M50 79h95l-10 72H61Z" fill="#fff0d6" stroke="#9b7054" stroke-width="8"/><path d="M145 91h16q16 24-12 31" fill="none" stroke="#9b7054" stroke-width="8"/><path d="M57 97h81v22H57Z" fill="#80523e"/><path d="M82 64q-13-16 1-27m25 27q-13-16 1-27" fill="none" stroke="#c3a56f" stroke-width="5" stroke-linecap="round"/><circle cx="81" cy="108" r="4" fill="#f1d9b7"/><circle cx="111" cy="108" r="4" fill="#f1d9b7"/>
+ <circle cx="155" cy="43" r="11" fill="#f4d882" stroke="#fffaf0" stroke-width="4"/>
+</svg>

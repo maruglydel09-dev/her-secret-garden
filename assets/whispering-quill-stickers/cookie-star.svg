@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Star-shaped cookie">
+ <path d="M100 8 113 22 133 15 140 34 160 37 158 58 178 70 167 89 184 105 168 121 174 142 152 149 148 171 127 169 112 190 96 176 77 187 66 168 43 169 40 147 19 139 27 118 10 102 27 85 19 64 40 56 43 34 66 37 77 16 96 25Z" fill="#fffdf8" stroke="#fffdf8" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="100" cy="100" r="78" fill="#fbf7ef" stroke="#c49a52" stroke-width="4"/>
+ <path d="m100 35 19 43 47 5-35 32 10 47-41-24-41 24 10-47-35-32 47-5Z" fill="#c49a52" stroke="#9c784a" stroke-width="7"/><circle cx="82" cy="91" r="6" fill="#604432"/><circle cx="119" cy="102" r="6" fill="#604432"/><circle cx="99" cy="128" r="6" fill="#604432"/><path d="m72 70 20 4" stroke="#f5dfbd" stroke-width="6" stroke-linecap="round"/>
+ <circle cx="155" cy="43" r="11" fill="#f4d882" stroke="#fffaf0" stroke-width="4"/>
+</svg>

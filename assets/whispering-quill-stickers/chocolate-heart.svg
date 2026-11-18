@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Chocolate heart">
+ <path d="M100 8 113 22 133 15 140 34 160 37 158 58 178 70 167 89 184 105 168 121 174 142 152 149 148 171 127 169 112 190 96 176 77 187 66 168 43 169 40 147 19 139 27 118 10 102 27 85 19 64 40 56 43 34 66 37 77 16 96 25Z" fill="#fffdf8" stroke="#fffdf8" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="100" cy="100" r="78" fill="#fbf7ef" stroke="#805044" stroke-width="4"/>
+ <path d="M100 150 47 99C15 61 66 36 100 76c34-40 85-15 53 23Z" fill="#805044" stroke="#57352d" stroke-width="6"/><path d="M62 88q-6-18 12-22" fill="none" stroke="#dfb797" stroke-width="6" stroke-linecap="round"/><circle cx="129" cy="112" r="5" fill="#ecc477"/>
+ <circle cx="155" cy="43" r="11" fill="#f4d882" stroke="#fffaf0" stroke-width="4"/>
+</svg>

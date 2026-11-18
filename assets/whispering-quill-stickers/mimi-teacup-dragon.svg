@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Tiny dragon curled in a teacup">
+ <path d="M100 8 113 22 133 15 140 34 160 37 158 58 178 70 167 89 184 105 168 121 174 142 152 149 148 171 127 169 112 190 96 176 77 187 66 168 43 169 40 147 19 139 27 118 10 102 27 85 19 64 40 56 43 34 66 37 77 16 96 25Z" fill="#fffdf8" stroke="#fffdf8" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="100" cy="100" r="78" fill="#fbf7ef" stroke="#9d78c7" stroke-width="4"/>
+ <path d="M49 94h101l-12 59H61Z" fill="#e8d8ef" stroke="#a685b3" stroke-width="7"/><path d="M150 104h15q16 25-10 31" fill="none" stroke="#a685b3" stroke-width="8"/><circle cx="98" cy="92" r="34" fill="#bda0de"/><path d="m74 67-17-18 27 7m31 1 19-16-4 27" fill="#e5d9f1" stroke="#8e73ae" stroke-width="4"/><circle cx="86" cy="90" r="4" fill="#44364f"/><circle cx="107" cy="90" r="4" fill="#44364f"/><path d="M90 101q7 7 14 0" fill="none" stroke="#73547b" stroke-width="3"/><path d="M63 153h78" stroke="#d5b96e" stroke-width="6"/>
+ <circle cx="155" cy="43" r="11" fill="#f4d882" stroke="#fffaf0" stroke-width="4"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Sparkling little bat">
+ <path d="M100 8 113 22 133 15 140 34 160 37 158 58 178 70 167 89 184 105 168 121 174 142 152 149 148 171 127 169 112 190 96 176 77 187 66 168 43 169 40 147 19 139 27 118 10 102 27 85 19 64 40 56 43 34 66 37 77 16 96 25Z" fill="#fffdf8" stroke="#fffdf8" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="100" cy="100" r="78" fill="#fbf7ef" stroke="#584078" stroke-width="4"/>
+ <path d="M47 78 27 50l28 12 8-27 20 31q17-13 34 0l20-31 8 27 28-12-20 28 4 55-27-18-30 28-30-28-27 18Z" fill="#584078"/><circle cx="88" cy="101" r="5" fill="#ffe9a8"/><circle cx="112" cy="101" r="5" fill="#ffe9a8"/>
+ <circle cx="155" cy="43" r="11" fill="#f4d882" stroke="#fffaf0" stroke-width="4"/>
+</svg>

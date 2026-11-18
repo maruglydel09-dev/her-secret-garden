@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Tiny dragon peeking from an envelope">
+ <path d="M100 8 113 22 133 15 140 34 160 37 158 58 178 70 167 89 184 105 168 121 174 142 152 149 148 171 127 169 112 190 96 176 77 187 66 168 43 169 40 147 19 139 27 118 10 102 27 85 19 64 40 56 43 34 66 37 77 16 96 25Z" fill="#fffdf8" stroke="#fffdf8" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="100" cy="100" r="78" fill="#fbf7ef" stroke="#9d78c7" stroke-width="4"/>
+ <path d="M33 88 100 47l67 41v66H33Z" fill="#e8d8bb" stroke="#b69972" stroke-width="7"/><path d="m35 91 65 48 65-48" fill="none" stroke="#b69972" stroke-width="6"/><circle cx="101" cy="93" r="37" fill="#bda0de"/><path d="m73 69-17-19 28 8m34 1 21-15-5 29" fill="#e5d9f1" stroke="#8e73ae" stroke-width="4"/><circle cx="89" cy="91" r="4" fill="#463651"/><circle cx="109" cy="91" r="4" fill="#463651"/><path d="M91 104q8 7 16 0" fill="none" stroke="#73547b" stroke-width="3"/><circle cx="100" cy="118" r="7" fill="#d5a6b4"/>
+ <circle cx="155" cy="43" r="11" fill="#f4d882" stroke="#fffaf0" stroke-width="4"/>
+</svg>

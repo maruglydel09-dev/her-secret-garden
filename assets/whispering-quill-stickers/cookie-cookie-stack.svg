@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Stack of little cookies">
+ <path d="M100 8 113 22 133 15 140 34 160 37 158 58 178 70 167 89 184 105 168 121 174 142 152 149 148 171 127 169 112 190 96 176 77 187 66 168 43 169 40 147 19 139 27 118 10 102 27 85 19 64 40 56 43 34 66 37 77 16 96 25Z" fill="#fffdf8" stroke="#fffdf8" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="100" cy="100" r="78" fill="#fbf7ef" stroke="#b98354" stroke-width="4"/>
+ <ellipse cx="99" cy="135" rx="52" ry="20" fill="#996741"/><ellipse cx="100" cy="111" rx="49" ry="21" fill="#b98354" stroke="#96653f" stroke-width="6"/><ellipse cx="93" cy="82" rx="48" ry="21" fill="#d5a16a" stroke="#96653f" stroke-width="6"/><g fill="#604432"><circle cx="75" cy="78" r="5"/><circle cx="105" cy="87" r="5"/><circle cx="126" cy="77" r="5"/><circle cx="84" cy="108" r="5"/><circle cx="114" cy="115" r="5"/></g>
+ <circle cx="155" cy="43" r="11" fill="#f4d882" stroke="#fffaf0" stroke-width="4"/>
+</svg>

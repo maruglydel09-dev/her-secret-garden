@@ -1,18 +1,22 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Her Secret Garden</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="art-studio.css">
+  <link rel="stylesheet" href="whispering-quill.css?v=quill-library-backup-20261112-a">
+  <link rel="stylesheet" href="eleventh-hour.css?v=stage4-20261112-a">
+  <link rel="stylesheet" href="bureau-of-lost-things.css?v=stage6-20261113-a">
 </head>
 <body>
 
   <!-- MAGICAL SOUND CONTROL -->
   <button id="soundToggle" class="sound-toggle"
           type="button" aria-pressed="false">
-    <span id="soundIcon">🔇</span>
-    <span id="soundLabel">Magic Sounds: OFF</span>
+    <span class="sound-icon">🔇</span>
+    <span class="sound-label">Magic Sounds: OFF</span>
   </button>
 
   <main class="garden">
@@ -129,7 +133,7 @@
 
   </button>
 
-  <div id="gardenGuidePages" class="garden-guide-pages" hidden>
+  <div id="gardenGuidePages" class="garden-guide-pages" role="region" aria-label="A Little Guide to Your Secret Garden" tabindex="-1" hidden>
 
   <div class="guide-book-spread" id="guideBookSpread">
 
@@ -199,7 +203,7 @@
   <span class="guide-page-number">04</span>
 </div>
 
-    <!-- SPREAD 3: NAVIGATION + CLOSING -->
+    <!-- SPREADS 3–5: STUDIO, QUILL + ELEVENTH HOUR; SPREADS 6–7: BUREAU + CLOSING -->
    <div class="guide-page" hidden>
   <div class="guide-page-decoration">✧ ─── ♡ ─── ✧</div>
   <h3>🏹 The Archer's Star Map</h3>
@@ -230,6 +234,122 @@
 </div>
 
     <div class="guide-page" hidden>
+      <div class="guide-page-decoration" aria-hidden="true">✧ ─── ♡ ─── ✧</div>
+      <h3>🎨 The Enchanted Art Studio</h3>
+      <p>A cozy cottage for your little daydreams. Find it under <strong>Creative Quarter</strong> on the garden's destination screen. Once discovered, its light on the Garden Map will bring you back, too. ♡</p>
+      <div class="guide-chapter">
+        <h3>A little color, a little possibility</h3>
+        <ul>
+          <li>Draw and paint on the canvas with <strong>Pencil</strong> for fine lines, <strong>Brush</strong> for soft strokes, or <strong>Marker</strong> for translucent color. <strong>Eraser</strong> lifts paint from your selected layer.</li>
+          <li>Pick a drawing color and brush size, then draw with a mouse, pen, or one finger. Scroll the page outside the paper.</li>
+          <li>Build up to six <strong>Layers</strong>. Select, name, hide, soften their opacity, or move them up and down. A hidden or fully transparent layer needs to be shown before you can draw on it.</li>
+          <li><strong>Undo / Redo</strong> lets you retrace recent strokes and changes, including Clear Canvas. History lasts for this visit and has a limited memory budget.</li>
+          <li>Use <strong>Zoom</strong> to look closer and <strong>Hand / Pan</strong> to drag the paper; arrow keys pan when the paper has focus. <strong>Fit to Easel</strong> or <strong>Reset View</strong> brings the whole artwork home.</li>
+          <li>Choose a <strong>Magical Background</strong> beneath your layers. Transparent shows a checkerboard preview that won't appear in your finished PNG.</li>
+        </ul>
+      </div>
+      <span class="guide-page-number">06</span>
+    </div>
+
+    <div class="guide-page" hidden>
+      <div class="guide-page-decoration" aria-hidden="true">✧ ─── ♡ ─── ✧</div>
+      <h3>🖼 A Little Gallery of Your Own</h3>
+      <p>Give your painting a title and a little place to stay. Your Little Art Gallery waits inside the Studio.</p>
+      <div class="guide-chapter">
+        <h3>Keep your little wonders safe</h3>
+        <ul>
+          <li><strong>Save</strong> keeps a new painting, or updates the project you have open. <strong>Save As New</strong> keeps a separate copy without replacing the original.</li>
+          <li>Open, rename, duplicate, or delete saved paintings in the <strong>Little Art Gallery</strong>. Save your latest changes before switching projects; nothing saves automatically.</li>
+          <li><strong>Download PNG</strong> makes a finished image. <strong>Export Editable Backup</strong> makes a <strong>.hsgart</strong> file with your layers and background, including unsaved edits. Downloading doesn't mark the gallery version as saved.</li>
+          <li><strong>Import Editable Backup</strong> reads a .hsgart file and, after your confirmation, creates a new saved project. It never replaces an existing painting. You can choose whether to open it afterward.</li>
+        </ul>
+      </div>
+      <p>Gallery paintings live <strong>only in this browser on this device</strong>. They don't automatically sync, and clearing browser data can erase them. Private browsing may not keep them either. Keep editable backups somewhere safe, so your little wonders can come home again. ♡</p>
+      <span class="guide-page-number">07</span>
+    </div>
+
+    <div class="guide-page" hidden>
+      <div class="guide-page-decoration" aria-hidden="true">✧ ─── ♡ ─── ✧</div>
+      <h3>✒ Whispering Quill</h3>
+      <p>A warm little writing cottage in the <strong>Creative Quarter</strong>. Its moonlit window and candlelit desk are waiting for your words.</p>
+      <div class="guide-chapter">
+        <h3>Three quiet places to write</h3>
+        <ul>
+          <li><strong>Little Journal:</strong> Keep memories, reflections, and everyday thoughts.</li>
+          <li><strong>Unsent Letters:</strong> Write a private letter that never has to be sent.</li>
+          <li><strong>Open Pages:</strong> Make room for poems, stories, ideas, and anything else.</li>
+        </ul>
+      </div>
+      <span class="guide-page-number">08</span>
+    </div>
+
+    <div class="guide-page" hidden>
+      <div class="guide-page-decoration" aria-hidden="true">☾ · ✧ · ☽</div>
+      <h3>A small note about your pages</h3>
+      <p>Each writing space keeps one resumable working draft, saved in this browser on this device. Drafts do not automatically sync to the cloud, and browser storage is not encrypted or guaranteed. Clearing browser data may erase them.</p>
+      <p>Changes autosave after a short pause. The page will tell you when saving is confirmed. Pages you save can be revisited in the <strong>Page Library</strong>. Reading Mode offers <strong>Download TXT</strong> and <strong>Print / Save as PDF</strong>. From the Library, you can export a backup or restore one; restore adds Library pages without replacing existing pages or drafts. Backup files are not encrypted, and Unsent Letters are never sent by the website. ♡</p>
+      <span class="guide-page-number">09</span>
+    </div>
+
+    <div class="guide-page" hidden>
+      <div class="guide-page-decoration" aria-hidden="true">✧ ─── ☾ ─── ✧</div>
+      <h3>The Eleventh Hour — Where Impossible Little Things Happen</h3>
+      <p class="guide-eyebrow">“You've found a minute the world forgot.”</p>
+      <p>Find this little realm at <strong>Garden Map → Creative Quarter</strong>.</p>
+      <ul>
+        <li><strong>The Minute That Doesn't Exist 🕰️:</strong> Make a silent wish or write a private, temporary wish. Neither is saved.</li>
+        <li><strong>The Clover That Chose You 🍀:</strong> Choose Hope, Courage, Love, or Surprise for a little message from the Garden.</li>
+        <li><strong>The Star That Fell the Wrong Way 🌠:</strong> Guide a fallen star upward through five steps to discover a constellation. Repeat the journey to find more.</li>
+        <li><strong>The Almost-Wishes ⭐:</strong> Write a wish, fold it into a paper star, then keep or release it. Kept stars can be reopened and read privately. Releasing a saved star asks for confirmation and permanently deletes that star.
+          <br><span>Kept stars stay in this browser on this device; they are not automatically backed up or synced. Clearing browser or site data may erase them. Others using this browser profile may be able to read them.</span>
+        </li>
+        <li><strong>The Coincidence Machine ⚙️:</strong> Turn the brass-and-emerald crank for one of 24 whimsical surprises from Little Luck, Impossible Objects, Small Comforts, or Dragon Department. Results are temporary and are not saved.</li>
+      </ul>
+      <span class="guide-page-number">10</span>
+    </div>
+
+    <div class="guide-page" hidden>
+      <div class="guide-page-decoration" aria-hidden="true">✧ ─── 🗝 ─── ✧</div>
+      <h3>🗝 The Bureau of Lost Things</h3>
+      <p class="guide-eyebrow">“Not everything that disappears is meant to stay lost.”</p>
+      <p>Find the Bureau on the <strong>Garden Map</strong>. Its moonlit office has five stations, each ready to help a mystery along:</p>
+      <ul>
+        <li><strong>Incoming Tray</strong> holds the training file and official cases.</li>
+        <li><strong>Investigation Desk</strong> is for inspecting evidence and interviewing witnesses.</li>
+        <li><strong>Evidence Board</strong> lets you connect clues and make a deduction.</li>
+        <li><strong>Resolution Counter</strong> offers a choice of ending once the facts are in.</li>
+        <li><strong>Archive Cabinets</strong> keep a record of official case endings.</li>
+      </ul>
+      <p>Take your time, visit the stations in any order, and ask for optional hints in three gentle levels whenever you need them.</p>
+      <span class="guide-page-number">11</span>
+    </div>
+
+    <div class="guide-page" hidden>
+      <div class="guide-page-decoration" aria-hidden="true">☾ · ✧ · ☽</div>
+      <h3>Clues, choices, and case files</h3>
+      <p>Each official mystery has three kind-hearted resolution choices. Your first chosen ending becomes that case's official Archive record; other endings you discover are kept as alternate possibilities. You can replay an investigation without erasing its official history.</p>
+      <p>The Archive is saved locally in this browser when storage is available. It stays on this device and does not automatically sync elsewhere.</p>
+      <div class="guide-chapter">
+        <h3>Three official mysteries</h3>
+        <ul>
+          <li><strong>The Missing Morning</strong></li>
+          <li><strong>The Laugh That Never Arrived</strong></li>
+          <li><strong>The Courage Left on a Train</strong></li>
+        </ul>
+      </div>
+      <p class="guide-closing">A careful question, a kindly witness, and a little patience can take you a long way. ♡</p>
+      <span class="guide-page-number">12</span>
+    </div>
+
+    <div class="guide-page" hidden>
+      <div class="guide-page-decoration" aria-hidden="true">☾ · ✧ · ☽</div>
+      <h3>A Little Dragon, All Their Own 🐉</h3>
+      <p>A permanently tiny lavender baby dragon lives among the Garden's wonders. They love chocolate, and you may choose the name the Garden uses for them.</p>
+      <p class="guide-closing">A little name, a little dragon, and plenty of chocolate crumbs. ♡</p>
+      <span class="guide-page-number">13</span>
+    </div>
+
+    <div class="guide-page" hidden>
       <div class="guide-page-decoration">☾ ─── ♡ ─── ☽</div>
       <h2>Until the Next Adventure</h2>
       <div class="guide-page-art">🌷 🪄 🌙</div>
@@ -237,15 +357,15 @@
         This little garden was made for you. Explore slowly,
         follow the little lights, and make yourself at home. ♡
       </p>
-      <span class="guide-page-number">06</span>
+      <span class="guide-page-number">14</span>
     </div>
 
   </div>
 
   <div class="guide-book-controls">
-    <button id="previousGuidePage" type="button" disabled>← Previous</button>
-    <span id="guidePageCounter">1 / 3</span>
-    <button id="nextGuidePage" type="button">Next →</button>
+    <button id="previousGuidePage" type="button" aria-label="Previous guidebook spread" aria-controls="guideBookSpread" disabled>← Previous</button>
+    <span id="guidePageCounter" aria-label="Current guidebook spread" aria-live="polite" aria-atomic="true">1 / 7</span>
+    <button id="nextGuidePage" type="button" aria-label="Next guidebook spread" aria-controls="guideBookSpread">Next →</button>
   </div>
 
   <button id="closeGardenGuide" class="guide-close-button" type="button">
@@ -271,73 +391,170 @@
       <h2>Welcome to Her Secret Garden</h2>
       <p>A little magic is waiting around every corner. Where would you like to wander?</p>
 
-      <div class="map-heading">
-        <span>✦</span> THE ENCHANTED MAP <span>✦</span>
+      <button id="secretKeeperLetterButton" class="secret-keeper-letter-button" type="button" aria-haspopup="dialog" aria-controls="secretKeeperLetterDialog">
+        <span aria-hidden="true">✧</span> A Little Note for You
+      </button>
+
+      <div id="chooseDestinationHeading" class="map-heading">
+        <span>✦</span> CHOOSE YOUR DESTINATION <span>✦</span>
       </div>
 
-      <!-- GARDEN DESTINATIONS -->
-      <div class="garden-destinations">
+      <nav
+        id="welcomeDestinationNavigation"
+        class="welcome-destination-navigation"
+        aria-labelledby="chooseDestinationHeading"
+      ></nav>
 
-        <button class="destination-card" data-destination="flowerMeadow">
-          <span class="destination-icon">🌷</span>
-          <span class="destination-title">The Flower Meadow</span>
-          <span class="destination-description">Little blooms, little messages</span>
+      <!-- PERMANENT ENCHANTED MAP -->
+      <span id="enchantedMapPlaceholder" hidden aria-hidden="true"></span>
+      <section
+        id="enchantedMapInterface"
+        class="enchanted-map-interface"
+        aria-labelledby="enchantedMapTitle"
+        aria-describedby="enchantedMapIntroduction"
+      >
+        <div class="enchanted-map-panel">
+          <div class="enchanted-map-panel-heading">
+            <div>
+              <p class="enchanted-map-eyebrow">A little path through the garden</p>
+              <h2 id="enchantedMapTitle" tabindex="-1">The Enchanted Map</h2>
+            </div>
+          </div>
+          <p id="enchantedMapIntroduction" class="enchanted-map-introduction">
+            Every little light marks a place waiting in your garden. Some paths have already begun to remember you.
+          </p>
+          <div
+            id="enchantedMapLandmarks"
+            class="enchanted-map-landmarks"
+            aria-label="Garden destination landmarks"
+            aria-live="polite"
+          ></div>
+        </div>
+      </section>
+
+      <!-- FIREFLY SANCTUARY -->
+      <section
+        id="fireflySanctuary"
+        class="firefly-sanctuary"
+        aria-labelledby="fireflySanctuaryTitle"
+      >
+        <div class="firefly-sanctuary-lights" aria-hidden="true">
+          <span class="firefly-sanctuary-light">✦</span>
+          <span class="firefly-sanctuary-light">✧</span>
+          <span class="firefly-sanctuary-light">✦</span>
+          <span class="firefly-sanctuary-light">✧</span>
+          <span class="firefly-sanctuary-light">✦</span>
+          <span class="firefly-sanctuary-light">✧</span>
+          <span class="firefly-sanctuary-light">✦</span>
+        </div>
+        <div class="firefly-sanctuary-content">
+          <h3 id="fireflySanctuaryTitle" class="firefly-sanctuary-title">The Firefly Sanctuary</h3>
+          <p class="firefly-sanctuary-description">
+            A quiet clearing beneath the leaves, where little golden lights gather after dusk.
+          </p>
+          <button
+            id="fireflySanctuaryToggle"
+            class="firefly-sanctuary-toggle"
+            type="button"
+            aria-pressed="false"
+          >
+            Wake the Fireflies
+          </button>
+          <p
+            id="fireflySanctuaryMessage"
+            class="firefly-sanctuary-message"
+            aria-live="polite"
+          ></p>
+        </div>
+      </section>
+
+      <!-- THE PHYSICAL ENCHANTED MAP -->
+      <button
+        id="physicalEnchantedMap"
+        class="physical-enchanted-map"
+        type="button"
+        aria-label="Open the enchanted map"
+        aria-controls="enchantedMapInterface"
+      >
+        <span class="physical-enchanted-map-ribbon" aria-hidden="true">A little treasure</span>
+        <span class="physical-enchanted-map-art" aria-hidden="true">✧</span>
+        <span class="physical-enchanted-map-title">A Map Left Beneath the Moonflowers</span>
+        <span class="physical-enchanted-map-hint">The parchment stirs with a quiet glow. Take a closer look.</span>
+      </button>
+
+      <!-- THE LITTLE COLLECTION BOOK -->
+      <button
+        id="littleCollectionBookToggle"
+        class="little-collection-book-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="littleCollectionBookPanel"
+      >
+        The Little Collection Book
+      </button>
+
+      <section
+        id="littleCollectionBookPanel"
+        class="little-collection-book-panel"
+        aria-labelledby="littleCollectionBookHeading"
+        hidden
+      >
+        <h3 id="littleCollectionBookHeading">The Little Collection Book</h3>
+        <button
+          id="closeLittleCollectionBook"
+          class="little-collection-book-close"
+          type="button"
+        >
+          Close the book
         </button>
 
-        <button class="destination-card" data-destination="fireflyWishes" type="button">
-          <span class="destination-icon">🪄</span>
-          <span class="destination-title">The Firefly Wishes</span>
-          <span class="destination-description">Little lights, little wishes</span>
-       </button>
+        <section
+          id="littleCollectionFlowers"
+          class="little-collection-section"
+          aria-labelledby="littleCollectionFlowersHeading"
+        >
+          <h4 id="littleCollectionFlowersHeading">Flowers</h4>
+          <div id="littleCollectionFlowersItems" class="little-collection-items"></div>
+        </section>
 
-        <button class="destination-card" data-destination="lettersCottage">
-          <span class="destination-icon">💌</span>
-          <span class="destination-title">The Letters Cottage</span>
-          <span class="destination-description">Sealed letters waiting for you</span>
-        </button>
+        <section
+          id="littleCollectionFireflyWishes"
+          class="little-collection-section"
+          aria-labelledby="littleCollectionFireflyWishesHeading"
+        >
+          <h4 id="littleCollectionFireflyWishesHeading">Firefly Wishes</h4>
+          <div id="littleCollectionFireflyWishesItems" class="little-collection-items"></div>
+        </section>
 
-        <button class="destination-card" data-destination="soundtrack" type="button">
-          <span class="destination-icon">🎵</span>
-          <span class="destination-title">The Soundtrack</span>
-          <span class="destination-description">A little melody for your garden</span>
-       </button>
+        <section
+          id="littleCollectionMazeTreasures"
+          class="little-collection-section"
+          aria-labelledby="littleCollectionMazeTreasuresHeading"
+        >
+          <h4 id="littleCollectionMazeTreasuresHeading">Maze Treasures</h4>
+          <div id="littleCollectionMazeTreasuresItems" class="little-collection-items"></div>
+        </section>
 
-       <button class="destination-card"
-        data-destination="birthdaySurprise"
-        type="button">
-  <span class="destination-icon">🎂</span>
-  <span class="destination-title">A Birthday Surprise</span>
-  <span class="destination-description" id="birthdayCardDescription">
-    A little surprise is waiting for you ♡
-  </span>
-</button>
-<button class="destination-card"
-        data-destination="solacewood"
-        type="button">
-  <span class="destination-icon">🌿</span>
-  <span class="destination-title">The Solacewood</span>
-  <span class="destination-description">
-    A hidden sanctuary where the soul can wander and rest ♡
-  </span>
-</button>
-<button class="destination-card"
-        data-destination="fairyMaze"
-        type="button">
-  <span class="destination-icon">🧚</span>
-  <span class="destination-title">The Lost Fairy's Maze</span>
-  <span class="destination-description">
-    A little fairy is waiting to find her way home ♡
-  </span>
-</button>
-<button class="destination-card"
-        data-destination="starlightObservatory"
-        type="button">
-  <span class="destination-icon">🔭</span>
-  <span class="destination-title">The Starlight Observatory</span>
-  <span class="destination-description">
-    A little corner among the stars, waiting to be discovered ✨
-  </span>
-</button>
+        <section
+          id="littleCollectionArcherStars"
+          class="little-collection-section"
+          aria-labelledby="littleCollectionArcherStarsHeading"
+        >
+          <h4 id="littleCollectionArcherStarsHeading">Archer's Stars</h4>
+          <div id="littleCollectionArcherStarsItems" class="little-collection-items"></div>
+        </section>
+
+        <section
+          id="littleCollectionYourWishes"
+          class="little-collection-section"
+          aria-labelledby="littleCollectionYourWishesHeading"
+        >
+          <h4 id="littleCollectionYourWishesHeading">Your Wishes</h4>
+          <div id="littleCollectionYourWishesItems" class="little-collection-items"></div>
+        </section>
+      </section>
+      <!-- END THE LITTLE COLLECTION BOOK -->
+
         </section>
 
 
@@ -416,10 +633,10 @@
   <div class="soundtrack-controls">
     <p>✧ A little magic for the journey ✧</p>
 
-    <button id="soundToggle" class="sound-toggle"
+    <button id="soundtrackSoundToggle" class="sound-toggle"
             type="button" aria-pressed="false">
-      <span id="soundIcon">🔇</span>
-      <span id="soundLabel">Magic Sounds: OFF</span>
+      <span class="sound-icon">🔇</span>
+      <span class="sound-label">Magic Sounds: OFF</span>
     </button>
   </div>
 
@@ -485,264 +702,8 @@
     <div class="birthday-lock-icon">🔒</div>
   </div>
 
-  <!-- BIRTHDAY REVEAL -->
-  <div id="birthdayUnlocked" class="birthday-unlocked" hidden>
-    <div class="birthday-confetti" id="birthdayConfetti" aria-hidden="true"></div>
-
-    <p class="birthday-eyebrow">✧ Today is all about you ✧</p>
-    <div class="birthday-kuromi" aria-hidden="true">🖤</div>
-    <h2>HAPPY BIRTHDAY! ♡</h2>
-    <p class="birthday-subtitle">
-      To my favorite little troublemaker...
-    </p>
-
-    <div class="birthday-cake-wrap">
-      <div class="cake-candles" id="cakeCandles">
-  <button class="candle" type="button" data-birthday-candle="1" aria-label="Open first birthday message">
-    <i></i>
-  </button>
-  <button class="candle" type="button" data-birthday-candle="2" aria-label="Open second birthday message">
-    <i></i>
-  </button>
-  <button class="candle" type="button" data-birthday-candle="3" aria-label="Open third birthday message">
-    <i></i>
-  </button>
-</div>
-      <div class="cake-top">♡</div>
-      <div class="cake-layer cake-layer-top"></div>
-      <div class="cake-layer cake-layer-bottom"></div>
-      <div class="cake-plate"></div>
-      <div class="cake-decoration">☠︎　♡　☠︎</div>
-    </div>
-
-    <p class="birthday-cake-hint" id="birthdayCakeHint">
-      Make a wish, then blow out your candles. ✨
-    </p>
-   <div class="birthday-candle-message" id="birthdayCandleMessage" hidden>
-  <button
-    class="close-reveal-button"
-    type="button"
-    id="closeBirthdayCandleMessage"
-    aria-label="Close birthday candle message"
-  >×</button>
-
-  <span class="candle-message-sparkle">✧</span>
-  <p id="birthdayCandleMessageText"></p>
-  <span class="candle-message-footer">A little birthday thought, just for you. ♡</span>
-</div>
-
-    <button id="blowCandlesButton" type="button">
-      Blow Out the Candles ✨
-    </button>
-
-    <div id="birthdayLetter" class="birthday-letter" hidden>
-      <button
-  class="close-reveal-button"
-  type="button"
-  data-close-target="birthdayLetter"
-  aria-label="Close birthday letter"
->×</button>
-      <div class="birthday-letter-decoration">✧ ─── ♡ ─── ✧</div>
-      <h3>A Little Birthday Letter</h3>
-
-      <p>
-        Happy birthday, Mimi! ♡
-      </p>
-
-      <p>
-        I hope this new chapter brings you more reasons to laugh,
-        more little adventures to look forward to, and plenty of
-        moments that make you feel genuinely happy.
-      </p>
-
-      <p>
-        I hope you get to enjoy today at your own pace, surrounded
-        by the things and people that make you feel loved.
-        You deserve good things, not just today but on the ordinary
-        days, too.
-      </p>
-
-      <p>
-        And please, don't change too much. Who else am I supposed
-        to bother and rage bait if not you? HAHAHA.
-      </p>
-
-      <p>
-        Thank you for being you. I hope this little corner of the
-        garden gives you another reason to smile whenever you visit.
-      </p>
-
-      <p class="birthday-signoff">
-        Have the loveliest birthday. You deserve it. ♡
-      </p>
-      <div class="birthday-letter-decoration">☾ ✦ ❀ ✦ ☽</div>
-    </div>
-        <!-- BIRTHDAY WISH JAR -->
-    <div class="birthday-wish-jar">
-      <p class="birthday-wish-eyebrow">✧ A jar full of wishes ✧</p>
-      <h3>Little Wishes for You</h3>
-      <p class="birthday-wish-intro">
-        A little reminder that good things are always waiting for you.
-      </p>
-
-      <button
-        class="wish-jar-button"
-        id="openWishJar"
-        type="button"
-        aria-label="Pick a birthday wish from the jar"
-      >
-        <span class="wish-jar-sparkles">✦　✧　✦</span>
-        <span class="wish-jar-icon">🏺</span>
-        <span class="wish-jar-label">Pick a little wish</span>
-      </button>
-
-      <div class="birthday-wish-note" id="birthdayWishNote" aria-live="polite" hidden>
-  <button
-    class="close-reveal-button"
-    type="button"
-    data-close-target="birthdayWishNote"
-    aria-label="Close birthday wish"
-  >×</button>
-
-  <span class="wish-note-heart">♡</span>
-  <p id="birthdayWishText"></p>
-  <span class="wish-note-footer">A little wish, just for you ✧</span>
-</div>
-    <!-- PERSONAL BIRTHDAY CONSTELLATION -->
-<div class="birthday-constellation">
-  <p class="constellation-eyebrow">✧ A little piece of the universe ✧</p>
-  <h3>Your Own Little Constellation</h3>
-  <p class="constellation-intro">
-    Every star holds a little reminder of what makes you, you.
-    Tap a star and see what it has to say. ♡
-  </p>
-
-  <div class="constellation-sky" id="birthdayConstellation">
-    <button class="constellation-star star-one" type="button"
-      data-message="You have a way of making ordinary conversations memorable.">✦</button>
-    <button class="constellation-star star-two" type="button"
-      data-message="Your mind has its own universe, and I love discovering little parts of it.">✧</button>
-    <button class="constellation-star star-three" type="button"
-      data-message="You deserve the same kindness and patience you give to the world.">✦</button>
-    <button class="constellation-star star-four" type="button"
-      data-message="Never underestimate how much light you bring, even when you don't notice it.">✧</button>
-    <button class="constellation-star star-five" type="button"
-      data-message="Somehow, being a little menace is part of your charm. HAHAHA.">✦</button>
-    <button class="constellation-star star-six" type="button"
-      data-message="Keep being wonderfully, unapologetically yourself. The universe has room for all of you.">✧</button>
-  </div>
-
-  <div class="constellation-message" id="constellationMessage" aria-live="polite" hidden>
-    <button class="close-reveal-button" type="button"
-  data-close-target="constellationMessage" aria-label="Close constellation message">
-  ×
-</button>
-    <span>♡</span>
-    <p id="constellationMessageText"></p>
-  </div>
-
-  <p class="constellation-footer">Six little stars. Six little reminders. All for you. ♡</p>
-</div>
-<!-- MYSTERY BIRTHDAY GIFT -->
-<div class="birthday-mystery-gift">
-  <p class="mystery-gift-eyebrow">✧ One last little secret ✧</p>
-  <h3>A Little Something for You</h3>
-  <p class="mystery-gift-intro">
-    Every adventure deserves a little unexpected treasure.
-    Are you curious what's waiting inside? ♡
-  </p>
-
-  <button
-    class="mystery-gift-button"
-    id="openMysteryGift"
-    type="button"
-    aria-label="Open your mystery birthday gift"
-  >
-    <span class="mystery-gift-sparkles">✦　✧　✦</span>
-    <span class="mystery-gift-box">🎁</span>
-    <span class="mystery-gift-label">Open your little gift</span>
-  </button>
-
-  <div
-    class="mystery-gift-message"
-    id="mysteryGiftMessage"
-    aria-live="polite"
-    hidden
-  >
-  <button
-  class="close-reveal-button"
-  type="button"
-  data-close-target="mysteryGiftMessage"
-  aria-label="Close gift message"
->×</button>
-  
-    <span class="mystery-gift-heart">♡</span>
-    <h4>For the one-of-a-kind you</h4>
-    <p id="mysteryGiftMessageText"></p>
-    <span class="mystery-gift-footer">A little secret, kept just for you. ✧</span>
-  </div>
-</div>
-<!-- BIRTHDAY TIME CAPSULE -->
-<div class="birthday-time-capsule">
-  <p class="time-capsule-eyebrow">✧ A little something for the future ✧</p>
-  <h3>A Time Capsule for You</h3>
-  <p class="time-capsule-intro">
-    Some things are worth keeping, even as time goes by.
-    Here are a few little messages for your future self. ♡
-  </p>
-
-  <div class="time-capsule-choices">
-  <button type="button" class="time-capsule-button" data-capsule="1">
-    <span>⏳</span>
-    <strong>For a month from now</strong>
-    <small>Open when time has passed</small>
-    <span class="capsule-lock">🔓 Available</span>
-    <span class="capsule-countdown" data-capsule-countdown="1"></span>
-  </button>
-
-  <button type="button" class="time-capsule-button" data-capsule="2" disabled>
-    <span>🌙</span>
-    <strong>For your next birthday</strong>
-    <small>A little note for future Mimi</small>
-    <span class="capsule-lock">🔒 Locked</span>
-    <span class="capsule-countdown" data-capsule-countdown="2"></span>
-  </button>
-
-  <button type="button" class="time-capsule-button" data-capsule="3" disabled>
-    <span>💜</span>
-    <strong>For whenever you need it</strong>
-    <small>A message that can wait</small>
-    <span class="capsule-lock">🔒 Locked</span>
-    <span class="capsule-countdown" data-capsule-countdown="3">Always open ♡</span>
-  </button>
-</div>
-
-  <div class="time-capsule-message" id="timeCapsuleMessage" hidden>
-    <button
-      type="button"
-      class="close-reveal-button"
-      id="closeTimeCapsuleMessage"
-      aria-label="Close time capsule message"
-    >×</button>
-    <span id="timeCapsuleSymbol">✧</span>
-    <h4 id="timeCapsuleTitle"></h4>
-    <p id="timeCapsuleText"></p>
-  </div>
-</div>
-<!-- END BIRTHDAY TIME CAPSULE -->
-    <div class="birthday-music">
-      <p>✧ A little birthday melody ✧</p>
-      <button id="birthdayMusicButton" type="button" aria-pressed="false">
-        🎵 Play Birthday Song
-      </button>
-      <p class="birthday-music-note">A tiny melody, made just for your day. ♡</p>
-    </div>
-
-    <p class="birthday-final-message" id="birthdayFinalMessage" hidden>
-      One more wish for you: may life be a little softer,
-      a little kinder, and a lot more wonderful. ♡
-    </p>
-  </div>
+    <p id="birthdayContentStatus" class="birthday-content-status" role="status" aria-live="polite" hidden></p>
+    <div id="birthdayContentMount" hidden></div>
 
   
 </section>
@@ -811,6 +772,13 @@
       <div class="solacewood-lantern lantern-right"></div>
       <div class="solacewood-fireflies"></div>
     </div>
+    <!-- SOUND CONTROL -->
+    <div class="solacewood-sound-area">
+      <button class="solacewood-sound-toggle" id="solacewoodSoundToggle"
+        type="button" aria-pressed="false">
+        ♫ Sound Off
+      </button>
+    </div>
     <!-- SOLACEWOOD MAGIC PANEL -->
 <div class="solacewood-magic-panel">
 
@@ -832,6 +800,39 @@
     <span>Change the Sky</span>
   </button>
 
+</div>
+<div class="solacewood-memory-keeper-area">
+  <button
+    id="solacewoodMemoryKeeperTrigger"
+    class="solacewood-memory-keeper-trigger"
+    type="button"
+    aria-expanded="false"
+    aria-controls="solacewoodMemoryKeeperNote"
+  >
+    <span aria-hidden="true">🐉</span>
+    <span>A tiny visitor...</span>
+  </button>
+  <section
+    id="solacewoodMemoryKeeperNote"
+    class="solacewood-memory-keeper-note"
+    aria-labelledby="solacewoodMemoryKeeperNoteTitle"
+    hidden
+  >
+    <button
+      id="closeSolacewoodMemoryKeeperNote"
+      class="solacewood-memory-keeper-close"
+      type="button"
+      aria-label="Close the Memory Keeper's note"
+    >×</button>
+    <h3 id="solacewoodMemoryKeeperNoteTitle">A Little Secret from the Memory Keeper</h3>
+    <p id="solacewoodMemoryKeeperNoteMessage">Psst... Mimi! 👀
+
+You know, people leave all sorts of things in places like this. Wishes, little hopes, things they don't always say out loud.
+
+I sometimes collect the ones that glow a little brighter. Not because they're mine to keep, ha! I just think some things deserve a safe little place.
+
+Anyway, don't tell anyone I'm being sentimental. I have a reputation to maintain. HAHAHA. 🐉</p>
+  </section>
 </div>
 <div class="firefly-discovery" id="fireflyDiscovery" hidden>
   <button class="firefly-close" id="closeFirefly"
@@ -949,6 +950,62 @@
         Every flower holds a little something for you.
         Choose one and see what blooms. ♡
       </p>
+
+      <article class="memory-keeper-introduction" aria-labelledby="memoryKeeperIntroductionTitle">
+        <span class="memory-keeper-dragon" aria-hidden="true">🐉</span>
+        <div class="memory-keeper-introduction-copy">
+          <h3 id="memoryKeeperIntroductionTitle">The Memory Keeper</h3>
+          <p>Oh? May visitor! 👀</p>
+          <p>Hi, Mimi! I'm the Memory Keeper. Basically, ako yung tiny dragon na mahilig mangialam sa little details around this garden. I collect interesting moments, random discoveries, and a few secrets here and there.</p>
+          <p>Don't worry, hindi ako chismoso... well, not entirely. HAHAHA.</p>
+        </div>
+      </article>
+
+      <div class="memory-keeper-journal-area">
+        <button
+          id="memoryKeeperDiscoveriesToggle"
+          class="memory-keeper-journal-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="memoryKeeperDiscoveriesContent"
+        >
+          Open Little Discoveries
+        </button>
+      </div>
+      <div id="memoryKeeperDiscoveriesContent" class="memory-keeper-discoveries-content" hidden>
+        <div class="memory-keeper-note-area">
+          <p id="memoryKeeperDiscoveryCount" class="memory-keeper-discovery-count" aria-live="polite">Little Discoveries: 0/1</p>
+          <button
+            id="memoryKeeperNoteReveal"
+            class="memory-keeper-note-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="memoryKeeperFirstNote"
+          >
+            Open the sealed note
+          </button>
+          <article id="memoryKeeperFirstNote" class="memory-keeper-first-note" aria-labelledby="memoryKeeperFirstNoteTitle" hidden>
+            <h3 id="memoryKeeperFirstNoteTitle">A Note from the Memory Keeper</h3>
+            <p id="memoryKeeperFirstNoteMessage">Every garden has its own little stories. Some are hidden among flowers, some beneath the stars, and some are found in the most unexpected places. I wonder what we'll discover here? ✨</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="memory-keeper-journal-area">
+        <button
+          id="memoryKeeperJournalToggle"
+          class="memory-keeper-journal-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="memoryKeeperJournalPanel"
+        >
+          Open the Memory Journal
+        </button>
+        <section id="memoryKeeperJournalPanel" class="memory-keeper-journal-panel" aria-labelledby="memoryKeeperJournalTitle" hidden>
+          <h3 id="memoryKeeperJournalTitle">The Memory Journal</h3>
+          <div id="memoryKeeperJournalItems" class="memory-keeper-journal-items" aria-live="polite"></div>
+        </section>
+      </div>
 
       <div class="flower-bed">
         <button class="flower" data-flower="rose" type="button">
@@ -1155,6 +1212,36 @@
     </p>
   </div>
 </div>
+    <section id="mazeMemoryKeeperEncounter" class="fairy-maze-memory-keeper" aria-label="Memory Keeper encounter">
+      <button
+        type="button"
+        id="mazeMemoryKeeperTrigger"
+        class="fairy-maze-memory-keeper-trigger"
+        aria-expanded="false"
+        aria-controls="mazeMemoryKeeperNote"
+      >
+        🐉 Psst... over here!
+      </button>
+
+      <article id="mazeMemoryKeeperNote" class="fairy-maze-memory-keeper-note" hidden>
+        <button
+          type="button"
+          id="closeMazeMemoryKeeperNote"
+          class="fairy-maze-memory-keeper-close"
+          aria-label="Close the Memory Keeper's maze note"
+        >
+          Close ×
+        </button>
+        <h2>A Little Note from the Maze</h2>
+        <p>Psst... Mimi! 👀
+
+You made it through all those twists and turns! I was totally not worried. Okay, maybe a little. HAHAHA.
+
+Sometimes the path gets confusing, and you might have to try a different way. That's alright. You don't have to figure everything out on the first try.
+
+Anyway, I may or may not have borrowed a little fairy dust to leave this note here. Don't tell the fairies. We have a reputation to protect. 🐉</p>
+      </article>
+    </section>
   </div>
 </section>
 <!-- END THE LOST FAIRY'S MAZE -->
@@ -1197,6 +1284,42 @@
   <span class="sky-star sky-star-six">✧</span>
 </div>
 <!-- END CONSTELLATION SKY -->
+  <section class="observatory-memory-keeper" aria-label="Memory Keeper's observatory note">
+    <button
+      type="button"
+      id="observatoryMemoryKeeperTrigger"
+      class="observatory-memory-keeper-trigger"
+      aria-expanded="false"
+      aria-controls="observatoryMemoryKeeperNote"
+    >
+      🐉 Psst... look up!
+    </button>
+    <article
+      id="observatoryMemoryKeeperNote"
+      class="observatory-memory-keeper-note"
+      aria-labelledby="observatoryMemoryKeeperNoteTitle"
+      hidden
+    >
+      <button
+        type="button"
+        id="closeObservatoryMemoryKeeperNote"
+        class="observatory-memory-keeper-close"
+        aria-label="Close the Memory Keeper's note"
+      >
+        Close ×
+      </button>
+      <h2 id="observatoryMemoryKeeperNoteTitle">A Secret Among the Stars</h2>
+      <p>Psst... Mimi! 👀
+
+I've been watching the stars from up here. They're quite pretty, aren't they? Although, between you and me, I think the sky could use a tiny dragon or two.
+
+You know, stars don't all shine the same way. Some are bright, some are a little shy, and some take their time before you even notice them.
+
+I suppose that's what makes looking up so interesting. You never really know what little wonder you'll find next.
+
+Anyway, I should get back to stargazing. Very important dragon business, you see. HAHAHA. 🐉</p>
+    </article>
+  </section>
   <div class="observatory-exploration">
   <h2>Stories Written in the Stars</h2>
   <p>Choose a constellation and discover the little message it holds for you. ♡</p>
@@ -1244,16 +1367,16 @@
   <!-- SAGITTARIUS ARCHER'S STAR MAP -->
 <div class="archer-star-map">
   <!-- FLOATING CONSTELLATION MESSAGE -->
-  <div id="observatoryMessage" class="constellation-message" hidden>
+  <div id="archerObservatoryMessage" class="constellation-message" hidden>
     <button
       type="button"
-      id="closeObservatoryMessage"
+      id="closeArcherObservatoryMessage"
       class="close-reveal-button"
       aria-label="Close constellation message"
     >×</button>
-    <span id="observatorySymbol"></span>
-    <h3 id="observatoryTitle"></h3>
-    <p id="observatoryText"></p>
+    <span id="archerObservatorySymbol"></span>
+    <h3 id="archerObservatoryTitle"></h3>
+    <p id="archerObservatoryText"></p>
   </div>
 
   <h2>The Archer's Star Map</h2>
@@ -1292,8 +1415,1379 @@
 </div>
 </section>
 <!-- END THE STARLIGHT OBSERVATORY -->
+
+<!-- DRAGON'S DEN: ACADEMY OF MAGICAL MISHAPS -->
+<section
+  id="dragonsDen"
+  class="destination-screen dragons-den"
+  aria-labelledby="dragonsDenTitle"
+  hidden
+>
+  <svg class="academy-den-backdrop" viewBox="0 0 900 1200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="academyDenBarkGradient" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#171327" />
+        <stop offset="0.5" stop-color="#493353" />
+        <stop offset="1" stop-color="#19152A" />
+      </linearGradient>
+      <linearGradient id="academyDenCrystalGradient" x1="0" y1="0" x2="0.8" y2="1">
+        <stop offset="0" stop-color="#F4C9F3" stop-opacity="0.9" />
+        <stop offset="0.55" stop-color="#B28BD5" stop-opacity="0.72" />
+        <stop offset="1" stop-color="#7EE5C5" stop-opacity="0.4" />
+      </linearGradient>
+      <radialGradient id="academyDenLightGradient">
+        <stop offset="0" stop-color="#F3D890" stop-opacity="0.48" />
+        <stop offset="1" stop-color="#F3D890" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <ellipse cx="450" cy="365" rx="440" ry="520" fill="#674A79" opacity="0.1" />
+    <ellipse cx="450" cy="920" rx="400" ry="270" fill="#4E8B70" opacity="0.1" />
+    <path class="academy-den-root academy-den-root-left" d="M0 0 C105 108 65 206 125 295 C178 375 75 468 110 560 C153 673 71 750 92 862 C111 968 30 1052 0 1200 L0 0 Z" />
+    <path class="academy-den-root academy-den-root-right" d="M900 0 C802 112 842 214 783 302 C729 382 830 469 792 565 C752 669 830 755 810 864 C791 969 873 1061 900 1200 L900 0 Z" />
+    <path class="academy-den-root-ridge" d="M22 343 C83 381 82 427 120 464 M877 347 C817 389 816 430 780 470 M18 823 C86 788 96 751 113 714 M883 821 C814 785 808 747 790 715" />
+    <path class="academy-den-root-moss" d="M8 367 Q58 388 94 427 M892 378 Q841 398 808 433 M15 853 Q63 829 102 786 M884 855 Q832 825 797 783" />
+    <path class="academy-den-canopy" d="M0 0 H900 C845 72 798 85 751 61 C710 103 651 102 611 68 C551 116 493 100 455 69 C405 112 350 102 315 66 C257 106 205 95 170 62 C114 97 58 72 0 0 Z" />
+    <g class="academy-den-crystals">
+      <path d="M145 1010 L169 948 L193 1010 L185 1072 L153 1072 Z M169 948 L169 1070 M145 1010 L191 1010" />
+      <path d="M754 1000 L774 951 L795 1001 L788 1052 L761 1052 Z M774 951 L774 1052 M754 1000 L795 1000" />
+      <path d="M104 618 L119 581 L135 620 L130 657 L109 657 Z M119 581 L119 657 M104 618 L135 618" />
+    </g>
+    <g class="academy-den-plants">
+      <path d="M218 1087 Q238 1035 274 1020 M242 1061 Q208 1045 201 1015 M249 1051 Q277 1041 288 1011 M683 1090 Q661 1037 626 1023 M660 1064 Q692 1047 700 1018 M651 1054 Q624 1043 613 1015" />
+      <path d="M236 1040 Q214 1021 202 1026 Q214 1047 236 1040 M267 1027 Q276 1005 291 1009 Q289 1030 267 1027 M646 1040 Q668 1021 680 1026 Q668 1047 646 1040 M615 1028 Q606 1006 592 1010 Q593 1031 615 1028" />
+    </g>
+    <g class="academy-den-mushrooms">
+      <path d="M307 1092 V1121 M322 1087 V1121 M580 1091 V1121 M596 1085 V1121" />
+      <path d="M294 1093 Q307 1068 320 1093 Z M310 1088 Q322 1061 335 1088 Z M567 1092 Q580 1067 593 1092 Z M583 1087 Q596 1060 609 1087 Z" />
+      <circle cx="306" cy="1086" r="2" /><circle cx="320" cy="1080" r="2" /><circle cx="579" cy="1085" r="2" /><circle cx="594" cy="1079" r="2" />
+    </g>
+    <g class="academy-den-footprints">
+      <ellipse cx="250" cy="681" rx="5" ry="8" transform="rotate(-24 250 681)" /><circle cx="244" cy="672" r="2" /><circle cx="251" cy="670" r="2" /><circle cx="257" cy="673" r="2" />
+      <ellipse cx="266" cy="713" rx="5" ry="8" transform="rotate(22 266 713)" /><circle cx="260" cy="704" r="2" /><circle cx="267" cy="702" r="2" /><circle cx="273" cy="705" r="2" />
+      <ellipse cx="649" cy="672" rx="5" ry="8" transform="rotate(24 649 672)" /><circle cx="642" cy="664" r="2" /><circle cx="649" cy="661" r="2" /><circle cx="656" cy="664" r="2" />
+    </g>
+    <g class="academy-den-potion-bottles">
+      <path d="M72 744 H88 V758 L96 771 V801 Q80 811 64 801 V771 L72 758 Z M76 734 H84 V745 H76 Z M67 783 Q80 776 93 783" />
+      <path d="M814 685 H828 V699 L837 711 V740 Q821 750 805 740 V711 L814 699 Z M817 676 H825 V686 H817 Z M808 723 Q821 716 834 723" />
+    </g>
+    <g class="academy-den-treats">
+      <path d="M776 817 Q792 809 807 817 L802 829 Q791 835 780 829 Z M780 814 L775 809 M802 814 L808 809 M117 884 Q132 876 147 884 L142 896 Q132 902 122 896 Z M121 881 L116 876 M143 881 L148 876" />
+      <path d="M772 864 L798 864 L795 879 Q785 886 775 879 Z M779 864 V879 M789 864 V881" />
+    </g>
+    <g class="academy-den-treasures">
+      <path d="M831 903 Q848 882 865 903 L862 921 H834 Z M831 903 H865 M844 901 V921 M852 901 V921 M56 928 L63 915 L70 928 L63 940 M738 905 L743 896 L748 905 L743 914" />
+    </g>
+    <g class="academy-den-fireflies">
+      <circle cx="208" cy="252" r="38" /><circle cx="690" cy="284" r="48" /><circle cx="328" cy="594" r="30" /><circle cx="594" cy="543" r="35" />
+      <path d="M208 244 V260 M200 252 H216 M690 274 V294 M680 284 H700 M328 588 V600 M322 594 H334 M594 536 V550 M587 543 H601" />
+    </g>
+    <g class="academy-den-flowers">
+      <path d="M189 1092 V1115 M710 1093 V1115" />
+      <circle cx="189" cy="1088" r="5" /><circle cx="181" cy="1088" r="4" /><circle cx="197" cy="1088" r="4" /><circle cx="189" cy="1080" r="4" /><circle cx="189" cy="1096" r="4" />
+      <circle cx="710" cy="1089" r="5" /><circle cx="702" cy="1089" r="4" /><circle cx="718" cy="1089" r="4" /><circle cx="710" cy="1081" r="4" /><circle cx="710" cy="1097" r="4" />
+    </g>
+    <g class="academy-den-glows">
+      <circle cx="206" cy="250" r="74" /><circle cx="690" cy="284" r="90" /><circle cx="328" cy="594" r="56" />
+      <circle cx="594" cy="543" r="62" /><circle cx="169" cy="1000" r="72" /><circle cx="774" cy="1000" r="68" />
+    </g>
+  </svg>
+  <button class="back-to-garden" type="button">← Back to Garden</button>
+  <p class="academy-eyebrow">The Academy of Magical Mishaps</p>
+  <h2 id="dragonsDenTitle">Dragon's Den</h2>
+  <p class="academy-introduction">
+    The potion laboratory looks abandoned. Tiny footprints cross the dusty floor, ingredients are scattered everywhere, and a few chocolate wrappers seem very suspicious.
+  </p>
+
+  <div class="academy-clues" role="group" aria-label="Clues in the potion laboratory">
+    <article class="academy-clue">
+      <button
+        class="academy-clue-trigger"
+        type="button"
+        data-academy-clue="footprints"
+        aria-expanded="false"
+        aria-controls="academyFootprintsObservation"
+      >
+        <span class="academy-clue-icon" aria-hidden="true">👣</span>
+        <span class="academy-clue-art academy-clue-footprint-art" aria-hidden="true">
+          <svg viewBox="0 0 200 112" focusable="false">
+            <path class="academy-footprint-trail" d="M20 88 C62 54 85 105 119 70 S165 43 184 19" />
+            <g class="academy-footprint-mark">
+              <ellipse cx="39" cy="73" rx="8" ry="12" transform="rotate(-27 39 73)" />
+              <circle cx="30" cy="59" r="3.5" /><circle cx="38" cy="56" r="3.5" /><circle cx="46" cy="59" r="3.5" />
+              <ellipse cx="73" cy="88" rx="8" ry="12" transform="rotate(25 73 88)" />
+              <circle cx="65" cy="74" r="3.5" /><circle cx="73" cy="71" r="3.5" /><circle cx="81" cy="74" r="3.5" />
+              <ellipse cx="112" cy="70" rx="8" ry="12" transform="rotate(-24 112 70)" />
+              <circle cx="104" cy="56" r="3.5" /><circle cx="112" cy="53" r="3.5" /><circle cx="120" cy="56" r="3.5" />
+              <ellipse cx="151" cy="43" rx="8" ry="12" transform="rotate(24 151 43)" />
+              <circle cx="143" cy="29" r="3.5" /><circle cx="151" cy="26" r="3.5" /><circle cx="159" cy="29" r="3.5" />
+            </g>
+          </svg>
+        </span>
+        <span class="academy-clue-title">Tiny footprints</span>
+        <span class="academy-clue-prompt">Follow the little trail</span>
+      </button>
+      <p id="academyFootprintsObservation" class="academy-clue-observation" hidden>
+        The prints zigzag around the room, then stop beside a very small scorch mark. Someone has been busy.
+      </p>
+    </article>
+
+    <article class="academy-clue">
+      <button
+        class="academy-clue-trigger"
+        type="button"
+        data-academy-clue="ingredients"
+        aria-expanded="false"
+        aria-controls="academyIngredientsObservation"
+      >
+        <span class="academy-clue-icon" aria-hidden="true">🧪</span>
+        <span class="academy-clue-art academy-clue-ingredient-art" aria-hidden="true">
+          <svg viewBox="0 0 200 112" focusable="false">
+            <path class="academy-ingredient-shelf" d="M24 90 H176 M38 94 H162" />
+            <path class="academy-ingredient-vial" d="M49 34 H64 V44 L72 55 V81 Q57 88 42 81 V55 L49 44 Z M52 25 H61 V35 H52 Z" />
+            <path class="academy-ingredient-bottle" d="M117 42 H132 V52 L140 62 V82 Q125 89 110 82 V62 L117 52 Z M120 33 H129 V43 H120 Z" />
+            <path class="academy-ingredient-powder" d="M75 83 Q86 66 98 83 Q107 68 117 83 Z" />
+            <path class="academy-ingredient-herb" d="M85 67 Q79 49 64 47 Q65 62 85 67 M86 67 Q92 49 107 48 Q105 63 86 67 M85 68 V83" />
+            <circle class="academy-ingredient-sparkle" cx="91" cy="32" r="3" />
+            <path class="academy-ingredient-sparkle" d="M99 24 V40 M91 32 H107" />
+            <circle class="academy-ingredient-spill" cx="154" cy="82" r="3" /><circle class="academy-ingredient-spill" cx="164" cy="76" r="2" />
+          </svg>
+        </span>
+        <span class="academy-clue-title">Scattered ingredients</span>
+        <span class="academy-clue-prompt">Inspect the potion shelf</span>
+      </button>
+      <p id="academyIngredientsObservation" class="academy-clue-observation" hidden>
+        A pinch of stardust, three berries, and one suspiciously singed whisk. That recipe was probably improvised.
+      </p>
+    </article>
+
+    <article class="academy-clue">
+      <button
+        class="academy-clue-trigger"
+        type="button"
+        data-academy-clue="wrappers"
+        aria-expanded="false"
+        aria-controls="academyWrappersObservation"
+      >
+        <span class="academy-clue-icon" aria-hidden="true">🍫</span>
+        <span class="academy-clue-art academy-clue-wrapper-art" aria-hidden="true">
+          <svg viewBox="0 0 200 112" focusable="false">
+            <path class="academy-wrapper-crinkle" d="M22 56 L39 42 L55 48 L69 39 L84 47 L99 39 L114 48 L130 41 L146 50 L162 43 L179 56 L162 70 L146 63 L130 72 L114 64 L99 73 L84 65 L69 73 L55 64 L39 70 Z" />
+            <path class="academy-wrapper-fold" d="M22 56 L42 56 L55 48 L69 56 L84 47 L99 56 L114 48 L130 57 L146 50 L162 57 L179 56 M39 42 L42 56 L39 70 M162 43 L162 57 L162 70" />
+            <path class="academy-wrapper-seal" d="M75 49 Q100 42 125 50 L122 65 Q100 71 78 64 Z" />
+            <text class="academy-wrapper-word" x="100" y="61" text-anchor="middle">chocolate</text>
+            <path class="academy-wrapper-sparkle" d="M54 24 V36 M48 30 H60 M151 81 V92 M146 86 H156" />
+          </svg>
+        </span>
+        <span class="academy-clue-title">Chocolate wrappers</span>
+        <span class="academy-clue-prompt">Examine the evidence</span>
+      </button>
+      <p id="academyWrappersObservation" class="academy-clue-observation" hidden>
+        The wrappers are tiny. Whoever was here has excellent taste and absolutely no plan for hiding the evidence.
+      </p>
+    </article>
+  </div>
+
+  <p id="academyDiscoveryStatus" class="academy-discovery-status" aria-live="polite">
+    Three little clues are waiting to be noticed.
+  </p>
+
+  <section
+    id="academyBabyDragonReveal"
+    class="academy-baby-dragon-reveal"
+    aria-labelledby="academyBabyDragonTitle"
+    hidden
+  >
+    <div id="academyDragonPortrait" class="academy-dragon-portrait" data-expression="neutral">
+      <svg
+        class="academy-dragon-svg"
+        viewBox="0 0 280 280"
+        role="img"
+        aria-labelledby="academyDragonArtTitle academyDragonArtDescription"
+      >
+        <title id="academyDragonArtTitle">A tiny baby dragon</title>
+        <desc id="academyDragonArtDescription">A chibi baby dragon with a large lavender head, glossy violet eyes, tiny wings, a cream belly, and rosy cheeks, resting in a softly glowing garden nest.</desc>
+        <defs>
+          <linearGradient id="academyDragonScaleGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#E0C8F2" />
+            <stop offset="0.55" stop-color="#B28BD5" />
+            <stop offset="1" stop-color="#765094" />
+          </linearGradient>
+          <linearGradient id="academyDragonBellyGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFF4D9" />
+            <stop offset="1" stop-color="#EBD4A7" />
+          </linearGradient>
+          <linearGradient id="academyDragonWingGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#E7B9DB" />
+            <stop offset="1" stop-color="#9B70BB" />
+          </linearGradient>
+          <linearGradient id="academyDragonHornGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFF4D5" />
+            <stop offset="1" stop-color="#D7B879" />
+          </linearGradient>
+          <radialGradient id="academyDragonAuraGradient">
+            <stop offset="0" stop-color="#E7C9F4" stop-opacity="0.34" />
+            <stop offset="1" stop-color="#E7C9F4" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <ellipse class="academy-dragon-aura" cx="140" cy="140" rx="124" ry="126" />
+        <ellipse class="academy-dragon-ground" cx="140" cy="253" rx="104" ry="17" />
+        <path class="academy-dragon-nest-shadow" d="M31 236 Q43 214 66 215 Q82 204 101 218 Q119 207 140 218 Q162 205 180 218 Q202 204 218 218 Q241 214 249 237 Q226 269 140 273 Q55 269 31 236 Z" />
+        <path class="academy-dragon-nest-leaf academy-dragon-nest-leaf-deep" d="M45 238 Q28 222 40 207 Q61 205 76 227 Q66 242 45 238 Z M235 238 Q252 222 240 207 Q219 205 204 227 Q214 242 235 238 Z" />
+        <path class="academy-dragon-nest" d="M36 235 Q53 211 76 222 Q96 204 117 219 Q140 203 163 219 Q184 204 204 222 Q228 211 244 235 Q222 262 140 266 Q59 262 36 235 Z" />
+        <path class="academy-dragon-nest-bedding" d="M55 234 Q78 218 101 229 Q121 238 140 231 Q162 222 181 229 Q203 218 225 235 Q204 254 140 257 Q76 254 55 234 Z" />
+        <path class="academy-dragon-nest-leaf" d="M52 236 Q43 218 59 214 Q76 219 76 236 Q65 243 52 236 Z M228 236 Q237 218 221 214 Q204 219 204 236 Q215 243 228 236 Z" />
+        <path class="academy-dragon-nest-leaf academy-dragon-nest-leaf-lavender" d="M83 250 Q69 235 83 225 Q100 226 104 245 Q96 254 83 250 Z M197 250 Q211 235 197 225 Q180 226 176 245 Q184 254 197 250 Z" />
+        <path class="academy-dragon-nest-lining" d="M45 238 Q69 253 91 241 M188 241 Q211 253 235 238 M71 258 Q93 266 113 259 M167 259 Q188 266 209 258" />
+        <path class="academy-dragon-nest-fluff" d="M79 235 Q89 226 99 235 M105 239 Q116 229 127 239 M153 239 Q164 229 175 239 M181 235 Q191 226 201 235" />
+        <path class="academy-dragon-nest-detail" d="M53 244 Q69 251 84 246 M196 246 Q212 251 227 244" />
+        <g class="academy-dragon-nest-blossoms">
+          <circle cx="62" cy="222" r="4" /><circle cx="56" cy="222" r="2.5" /><circle cx="68" cy="222" r="2.5" /><circle cx="62" cy="216" r="2.5" /><circle cx="62" cy="228" r="2.5" />
+          <circle cx="218" cy="222" r="4" /><circle cx="212" cy="222" r="2.5" /><circle cx="224" cy="222" r="2.5" /><circle cx="218" cy="216" r="2.5" /><circle cx="218" cy="228" r="2.5" />
+          <circle cx="92" cy="254" r="3" /><circle cx="188" cy="254" r="3" />
+        </g>
+        <g class="academy-dragon-character">
+          <g class="academy-dragon-tail-movement">
+            <path class="academy-dragon-tail" d="M170 213 C207 226 226 206 215 187 C208 174 191 179 191 191 C191 201 204 204 210 196" />
+          </g>
+          <g class="academy-dragon-wing-movement academy-dragon-wing-left-group">
+            <path class="academy-dragon-wing academy-dragon-wing-left" d="M101 181 C79 151 49 153 48 177 C47 198 69 212 103 207 C87 195 83 184 85 174 C91 182 99 188 109 190 Z" />
+          </g>
+          <g class="academy-dragon-wing-movement academy-dragon-wing-right-group">
+            <path class="academy-dragon-wing academy-dragon-wing-right" d="M179 181 C201 151 231 153 232 177 C233 198 211 212 177 207 C193 195 197 184 195 174 C189 182 181 188 171 190 Z" />
+          </g>
+
+          <g class="academy-dragon-head-motion academy-dragon-head-accessories">
+            <path class="academy-dragon-frill" d="M78 87 C58 83 51 69 58 59 C76 62 88 70 94 82 Z" />
+            <path class="academy-dragon-frill" d="M202 87 C222 83 229 69 222 59 C204 62 192 70 186 82 Z" />
+            <path class="academy-dragon-horn" d="M92 76 C77 65 77 49 85 39 C99 45 108 57 108 73 C103 78 98 80 92 76 Z" />
+            <path class="academy-dragon-horn" d="M188 76 C203 65 203 49 195 39 C181 45 172 57 172 73 C177 78 182 80 188 76 Z" />
+          </g>
+
+          <g class="academy-dragon-body-movement">
+            <ellipse class="academy-dragon-body" cx="140" cy="211" rx="53" ry="44" />
+            <ellipse class="academy-dragon-belly" cx="140" cy="214" rx="32" ry="34" />
+            <path class="academy-dragon-belly-mark" d="M124 204 Q140 210 156 204 M121 216 Q140 223 159 216 M126 228 Q140 233 154 228" />
+            <g class="academy-dragon-foot-movement academy-dragon-foot-left-group">
+              <ellipse class="academy-dragon-foot" cx="108" cy="242" rx="21" ry="12" />
+              <path class="academy-dragon-claw" d="M99 245 Q103 251 108 246 M110 246 Q114 251 118 245" />
+            </g>
+            <g class="academy-dragon-foot-movement academy-dragon-foot-right-group">
+              <ellipse class="academy-dragon-foot" cx="172" cy="242" rx="21" ry="12" />
+              <path class="academy-dragon-claw" d="M163 245 Q167 251 171 246 M174 246 Q178 251 182 245" />
+            </g>
+          </g>
+
+          <g class="academy-dragon-head-motion academy-dragon-head-face">
+            <path class="academy-dragon-head" d="M56 125 C53 77 87 56 140 56 C193 56 227 77 224 125 C222 174 190 199 140 199 C90 199 58 174 56 125 Z" />
+            <path class="academy-dragon-head-shine" d="M79 107 C87 82 108 72 130 71" />
+            <path class="academy-dragon-brow" d="M92 104 Q109 95 124 104 M156 104 Q171 95 188 104" />
+
+            <g class="academy-dragon-eyes-open">
+              <ellipse class="academy-dragon-eye-white" cx="109" cy="124" rx="19" ry="24" />
+              <ellipse class="academy-dragon-eye-white" cx="171" cy="124" rx="19" ry="24" />
+              <ellipse class="academy-dragon-iris" cx="111" cy="128" rx="11" ry="15" />
+              <ellipse class="academy-dragon-iris" cx="169" cy="128" rx="11" ry="15" />
+              <ellipse class="academy-dragon-pupil" cx="112" cy="131" rx="6" ry="9" />
+              <ellipse class="academy-dragon-pupil" cx="168" cy="131" rx="6" ry="9" />
+              <circle class="academy-dragon-eye-glint" cx="105" cy="117" r="5" />
+              <circle class="academy-dragon-eye-glint" cx="165" cy="117" r="5" />
+              <circle class="academy-dragon-eye-glint-small" cx="116" cy="135" r="2.4" />
+              <circle class="academy-dragon-eye-glint-small" cx="174" cy="135" r="2.4" />
+            </g>
+
+            <g class="academy-dragon-eyes-closed">
+              <path class="academy-dragon-closed-eye" d="M89 124 Q109 143 129 124" />
+              <path class="academy-dragon-closed-eye" d="M151 124 Q171 143 191 124" />
+            </g>
+
+            <ellipse class="academy-dragon-blush" cx="79" cy="153" rx="14" ry="8" />
+            <ellipse class="academy-dragon-blush" cx="201" cy="153" rx="14" ry="8" />
+            <circle class="academy-dragon-nostril" cx="132" cy="156" r="2.6" />
+            <circle class="academy-dragon-nostril" cx="148" cy="156" r="2.6" />
+            <path class="academy-dragon-smile" d="M128 169 Q140 181 152 169" />
+            <ellipse class="academy-dragon-surprised-mouth" cx="140" cy="171" rx="7" ry="10" />
+            <text class="academy-dragon-sleep-mark" x="202" y="79">z</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <p class="academy-eyebrow">A very small laboratory assistant</p>
+    <h3 id="academyBabyDragonTitle">A tiny baby dragon!</h3>
+    <p id="academyDragonIntroduction" class="academy-dragon-introduction"></p>
+    <p id="academyDragonUnnamedMessage" class="academy-dragon-dialogue academy-dragon-dialogue-bubble" aria-live="polite" aria-atomic="true">
+      “Hi, Mimi. I was guarding the laboratory. And the chocolate. Mostly the chocolate.”
+    </p>
+
+    <form id="academyDragonNameForm" class="academy-dragon-name-form">
+      <label id="academyDragonNameLabel" for="academyDragonNameInput">I don't have a name yet. What would you like to call me?</label>
+      <div class="academy-dragon-name-controls">
+        <input
+          id="academyDragonNameInput"
+          name="dragonName"
+          class="academy-dragon-name-input"
+          type="text"
+          autocomplete="off"
+          aria-describedby="academyDragonNameHint"
+          required
+        >
+        <button id="academyDragonNameSubmitButton" class="academy-name-submit" type="submit">Choose this name</button>
+        <button id="academyDragonNameCancelButton" class="academy-name-cancel" type="button" hidden>Cancel</button>
+      </div>
+      <p id="academyDragonNameHint" class="academy-name-hint">Only Mimi gets to choose my name. ♡</p>
+    </form>
+    <p id="academyDragonNameStatus" class="academy-dragon-name-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+
+    <p id="academyDragonNamedMessage" class="academy-dragon-dialogue academy-dragon-dialogue-bubble" tabindex="-1" aria-live="polite" aria-atomic="true" hidden></p>
+    <button id="academyDragonRenameButton" class="academy-dragon-rename" type="button" hidden>Rename My Dragon</button>
+
+    <div class="academy-dragon-controls" role="group" aria-label="Interact with the baby dragon">
+      <button class="academy-dragon-control" type="button" data-academy-expression="petted">Pet My Little Dragon</button>
+      <button class="academy-dragon-control" type="button" data-academy-expression="startled">Poke My Little Dragon</button>
+      <button class="academy-dragon-control" type="button" data-academy-expression="happy">Talk to My Little Dragon</button>
+      <button id="academyDragonSleepButton" class="academy-dragon-control" type="button" data-academy-expression="sleeping">Let My Little Dragon nap</button>
+      <button id="academyDragonWakeButton" class="academy-dragon-control" type="button" data-academy-expression="neutral" hidden>Wake My Little Dragon</button>
+      <button id="academyDragonWanderButton" class="academy-dragon-control" type="button">Wander with My Little Dragon</button>
+    </div>
+    <p id="academyDragonExpressionStatus" class="academy-expression-status" aria-hidden="true"></p>
+  </section>
+
+  <div class="academy-potion-lab-entry">
+    <span class="academy-potion-lab-door-mark" aria-hidden="true">✧</span>
+    <button
+      id="academyPotionLaboratoryDoorway"
+      class="academy-potion-lab-doorway"
+      type="button"
+      aria-controls="academyPotionLaboratory"
+      aria-expanded="false"
+    >
+      Enter the Potion Laboratory
+    </button>
+    <span class="academy-potion-lab-door-hint">A warm golden light spills from the old root-arched doorway.</span>
+  </div>
+
+  <section
+    id="academyPotionLaboratory"
+    class="academy-potion-laboratory"
+    aria-labelledby="academyPotionLaboratoryTitle"
+    aria-describedby="academyPotionLaboratoryDescription"
+    hidden
+  >
+    <svg class="academy-potion-laboratory-scene" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="academyLabWallGradient" x1="0" y1="0" x2="0.1" y2="1">
+          <stop offset="0" stop-color="#392744" />
+          <stop offset="0.56" stop-color="#211b35" />
+          <stop offset="1" stop-color="#142b32" />
+        </linearGradient>
+        <linearGradient id="academyLabRootGradient" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#21182b" />
+          <stop offset="0.5" stop-color="#654c55" />
+          <stop offset="1" stop-color="#241b30" />
+        </linearGradient>
+        <linearGradient id="academyLabCauldronGradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#526c6a" />
+          <stop offset="0.55" stop-color="#263b47" />
+          <stop offset="1" stop-color="#172335" />
+        </linearGradient>
+        <radialGradient id="academyLabLanternGlow">
+          <stop offset="0" stop-color="#ffe6a2" stop-opacity="0.72" />
+          <stop offset="1" stop-color="#e8b85e" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="academyLabCauldronGlow">
+          <stop offset="0" stop-color="#8ce3c1" stop-opacity="0.72" />
+          <stop offset="1" stop-color="#8ce3c1" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <path class="academy-lab-wall" d="M0 0 H960 V600 H0 Z" />
+      <path class="academy-lab-arch" d="M44 600 V182 Q44 44 184 44 H776 Q916 44 916 182 V600" />
+      <path class="academy-lab-root academy-lab-root-left" d="M0 0 C114 68 72 155 126 222 C181 291 89 369 123 438 C151 494 91 548 65 600 H0 Z" />
+      <path class="academy-lab-root academy-lab-root-right" d="M960 0 C846 68 888 155 834 222 C779 291 871 369 837 438 C809 494 869 548 895 600 H960 Z" />
+      <path class="academy-lab-root-branch" d="M65 152 C205 142 222 185 319 196 M895 153 C755 143 738 185 641 196 M87 453 C206 424 230 451 296 492 M873 453 C754 424 730 451 664 492" />
+      <path class="academy-lab-moss" d="M37 260 Q84 246 119 270 M841 270 Q876 246 923 260 M50 505 Q88 484 124 500 M836 500 Q872 484 910 505" />
+      <g class="academy-lab-shelves">
+        <path d="M132 194 H355 M147 204 H340 M605 194 H828 M620 204 H813 M151 329 H344 M616 329 H809" />
+        <path class="academy-lab-shelf-brackets" d="M158 202 V238 M329 202 V238 M631 202 V238 M802 202 V238 M173 329 V359 M322 329 V359 M638 329 V359 M787 329 V359" />
+      </g>
+      <g class="academy-lab-lanterns">
+        <circle cx="240" cy="111" r="82" fill="url(#academyLabLanternGlow)" />
+        <circle cx="720" cy="111" r="82" fill="url(#academyLabLanternGlow)" />
+        <path d="M222 73 H258 L254 117 Q240 137 226 117 Z M702 73 H738 L734 117 Q720 137 706 117 Z" />
+        <path class="academy-lab-lantern-light" d="M231 83 H249 V112 Q240 123 231 112 Z M711 83 H729 V112 Q720 123 711 112 Z" />
+        <path class="academy-lab-lantern-hangers" d="M240 73 V47 M720 73 V47" />
+      </g>
+      <g class="academy-lab-bottles">
+        <path d="M169 158 H184 V170 L193 181 V190 H160 V181 L169 170 Z M174 149 H180 V159 H174 Z" />
+        <path d="M207 151 H222 V162 L230 174 V190 H199 V174 L207 162 Z M211 143 H218 V152 H211 Z" />
+        <path d="M264 159 H279 V170 L287 180 V190 H256 V180 L264 170 Z M268 149 H275 V160 H268 Z" />
+        <path d="M304 153 H319 V166 L328 177 V190 H295 V177 L304 166 Z M308 145 H315 V154 H308 Z" />
+        <path d="M641 158 H656 V170 L664 181 V190 H633 V181 L641 170 Z M646 149 H652 V159 H646 Z" />
+        <path d="M680 151 H695 V162 L703 174 V190 H672 V174 L680 162 Z M684 143 H691 V152 H684 Z" />
+        <path d="M737 159 H752 V170 L760 180 V190 H729 V180 L737 170 Z M741 149 H748 V160 H741 Z" />
+        <path d="M777 153 H792 V166 L801 177 V190 H768 V177 L777 166 Z M781 145 H788 V154 H781 Z" />
+      </g>
+      <g class="academy-lab-crystals">
+        <path d="M94 504 L119 441 L145 504 L137 557 H102 Z M119 441 V556 M94 504 H145 Z" />
+        <path d="M815 500 L838 447 L861 500 L855 546 H821 Z M838 447 V545 M815 500 H861 Z" />
+      </g>
+      <g class="academy-lab-mushrooms">
+        <path d="M187 520 V552 M213 514 V552 M751 522 V552 M778 515 V552" />
+        <path d="M173 522 Q187 492 201 522 Z M199 516 Q213 488 227 516 Z M737 524 Q751 494 765 524 Z M764 517 Q778 489 792 517 Z" />
+        <circle cx="187" cy="511" r="3" /><circle cx="213" cy="505" r="3" /><circle cx="751" cy="513" r="3" /><circle cx="778" cy="506" r="3" />
+      </g>
+      <path class="academy-lab-floor" d="M0 484 Q164 451 306 478 Q480 510 654 478 Q796 452 960 484 V600 H0 Z" />
+      <g class="academy-lab-cauldron">
+        <ellipse class="academy-lab-cauldron-glow" cx="480" cy="462" rx="142" ry="100" fill="url(#academyLabCauldronGlow)" />
+        <ellipse class="academy-lab-cauldron-shadow" cx="480" cy="535" rx="102" ry="19" />
+        <path class="academy-lab-cauldron-legs" d="M415 501 L400 548 M545 501 L560 548" />
+        <path class="academy-lab-cauldron-body" d="M391 425 Q480 405 569 425 L554 496 Q536 529 480 531 Q424 529 406 496 Z" />
+        <path class="academy-lab-cauldron-rim" d="M386 423 Q480 401 574 423 Q480 445 386 423 Z" />
+        <path class="academy-lab-cauldron-liquid" d="M407 423 Q480 408 553 423 Q480 437 407 423 Z" />
+        <path class="academy-lab-cauldron-handle" d="M390 438 Q359 438 369 472 Q374 485 399 482 M570 438 Q601 438 591 472 Q586 485 561 482" />
+        <circle class="academy-lab-cauldron-bubble" cx="450" cy="416" r="5" /><circle class="academy-lab-cauldron-bubble" cx="508" cy="412" r="3.5" />
+      </g>
+      <g class="academy-lab-sparkles">
+        <path d="M407 145 V165 M397 155 H417 M548 154 V170 M540 162 H556 M91 350 V366 M83 358 H99 M869 344 V360 M861 352 H877" />
+        <circle cx="389" cy="179" r="3" /><circle cx="573" cy="193" r="2.5" /><circle cx="88" cy="397" r="3" /><circle cx="872" cy="398" r="3" />
+      </g>
+    </svg>
+    <div class="academy-potion-laboratory-content">
+      <button
+        id="academyReturnToDragonDen"
+        class="academy-lab-return"
+        type="button"
+      >
+        <span aria-hidden="true">←</span> Return to Dragon's Den
+      </button>
+      <p class="academy-lab-eyebrow">A hidden room beneath the oldest roots</p>
+      <h2 id="academyPotionLaboratoryTitle" tabindex="-1">The Potion Laboratory</h2>
+      <p id="academyPotionLaboratoryDescription" class="academy-lab-description">
+        Lanternlight glows over old wooden shelves, curious little bottles, and a cauldron that seems to be quietly thinking.
+      </p>
+      <button
+        id="academyLabOpenJournalButton"
+        class="academy-lab-journal-open"
+        type="button"
+        aria-controls="academyPotionJournal"
+        aria-expanded="false"
+      >
+        Open Potion Journal
+      </button>
+      <section class="academy-lab-brewing" aria-label="Potion brewing">
+        <h3 class="academy-lab-section-title">Choose your ingredients</h3>
+        <p class="academy-lab-section-hint">Pick at least two. The cauldron promises to be only a little dramatic.</p>
+        <div id="academyLabIngredientChoices" class="academy-lab-ingredient-choices" role="group" aria-label="Available potion ingredients"></div>
+
+        <div class="academy-lab-workbench">
+          <section class="academy-lab-tray" aria-labelledby="academyLabTrayTitle">
+            <h4 id="academyLabTrayTitle">Ingredient tray</h4>
+            <p id="academyLabTrayEmpty" class="academy-lab-tray-empty">Your ingredients will wait here.</p>
+            <ul id="academyLabSelectedIngredients" class="academy-lab-selected-ingredients" aria-label="Selected ingredients"></ul>
+          </section>
+          <div class="academy-lab-brew-actions">
+            <button id="academyLabBrewButton" class="academy-lab-brew-button" type="button" disabled>
+              Brew the potion
+            </button>
+            <p id="academyLabBrewStatus" class="academy-lab-brew-status" role="status" aria-live="polite" aria-atomic="true">
+              Choose at least two ingredients to begin.
+            </p>
+          </div>
+        </div>
+
+        <section id="academyLabBrewResult" class="academy-lab-result" hidden>
+          <h4 id="academyLabBrewResultTitle"></h4>
+          <p id="academyLabBrewResultDescription"></p>
+          <p id="academyLabMimisaurBrewComment" class="academy-lab-mimisaur-comment" hidden></p>
+        </section>
+      </section>
+      <section
+        id="academyPotionJournal"
+        class="academy-lab-journal"
+        aria-labelledby="academyPotionJournalTitle"
+        tabindex="0"
+        hidden
+      >
+        <div class="academy-lab-journal-cover">
+          <div class="academy-lab-journal-page">
+            <button id="academyLabCloseJournalButton" class="academy-lab-journal-close" type="button">
+              Close Journal
+            </button>
+            <p class="academy-lab-journal-eyebrow">Notes from Mimi's little experiments</p>
+            <h3 id="academyPotionJournalTitle" tabindex="-1">Mimi's Potion Journal</h3>
+            <p class="academy-lab-journal-intro">A few careful notes, a little glitter, and absolutely no suspicious dragon pawprints.</p>
+
+            <section class="academy-lab-journal-section" aria-labelledby="academyLabDiscoveredPotionsHeading">
+              <h4 id="academyLabDiscoveredPotionsHeading">Discovered Potions</h4>
+              <p id="academyLabDiscoveredPotionsEmpty" class="academy-lab-journal-empty" hidden>No successful brews yet. The cauldron is ready when you are.</p>
+              <div id="academyLabJournalDiscoveredPotions" class="academy-lab-journal-entries"></div>
+            </section>
+
+            <section class="academy-lab-journal-section" aria-labelledby="academyLabMishapsHeading">
+              <h4 id="academyLabMishapsHeading">Magical Mishaps</h4>
+              <p id="academyLabMishapsEmpty" class="academy-lab-journal-empty" hidden>No mishaps recorded. A suspiciously tidy start.</p>
+              <div id="academyLabJournalMishaps" class="academy-lab-journal-entries"></div>
+            </section>
+
+            <section class="academy-lab-journal-section" aria-labelledby="academyLabUndiscoveredRecipesHeading">
+              <h4 id="academyLabUndiscoveredRecipesHeading">Undiscovered Recipes</h4>
+              <div id="academyLabJournalLockedRecipes" class="academy-lab-journal-entries"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</section>
+    <!-- ENCHANTED ART STUDIO — temporary single-layer drawing core -->
+    <section id="enchantedArtStudio" class="destination-screen art-studio-room" aria-labelledby="art-studio-title" hidden>
+      <header class="art-studio-header">
+        <button class="back-to-garden art-studio-back" type="button">← Back to Garden</button>
+        <p class="art-studio-eyebrow">Creative Quarter <span aria-hidden="true">· ✧ ·</span> A room for little wonders</p>
+        <h2 id="art-studio-title" tabindex="-1">Enchanted Art Studio</h2>
+        <p class="art-studio-welcome">Come in, Mimi. There's a quiet little corner here for every color of your imagination.</p>
+      </header>
+
+      <div class="art-studio-cottage">
+        <div class="art-studio-window" aria-hidden="true">
+          <span class="art-studio-moon"></span><span class="art-studio-window-stars">✧ · ✦</span>
+          <span class="art-studio-window-hill"></span>
+        </div>
+        <p class="art-studio-room-note">Moonlight at the window.<br>A little possibility on the desk.</p>
+
+        <div class="art-studio-workspace">
+          <section class="art-studio-tools" aria-labelledby="art-studio-tools-title">
+            <h3 id="art-studio-tools-title">The artist's little toolkit</h3>
+            <p class="art-studio-caption">A little color, a little possibility</p>
+            <ul class="art-studio-tool-list">
+              <li><button class="art-studio-tool" type="button" data-art-studio-tool="pencil" aria-pressed="true"><span aria-hidden="true">✎</span> Pencil</button></li>
+              <li><button class="art-studio-tool" type="button" data-art-studio-tool="brush" aria-pressed="false"><span aria-hidden="true">〰</span> Brush</button></li>
+              <li><button class="art-studio-tool" type="button" data-art-studio-tool="marker" aria-pressed="false"><span aria-hidden="true">▰</span> Marker</button></li>
+              <li><button class="art-studio-tool" type="button" data-art-studio-tool="eraser" aria-pressed="false"><span aria-hidden="true">▱</span> Eraser</button></li>
+              <li><button id="art-studio-undo" class="art-studio-tool" type="button" disabled><span aria-hidden="true">↶</span> Undo</button></li>
+              <li><button id="art-studio-redo" class="art-studio-tool" type="button" disabled><span aria-hidden="true">↷</span> Redo</button></li>
+              <li><button class="art-studio-tool" type="button" data-art-studio-tool="hand" aria-pressed="false">Hand / Pan</button></li>
+            </ul>
+            <div class="art-studio-tool-settings">
+              <label for="art-studio-color">Drawing color</label>
+              <input id="art-studio-color" type="color" value="#805a96">
+              <label for="art-studio-size">Brush size <output id="art-studio-size-value" for="art-studio-size">6 px</output></label>
+              <input id="art-studio-size" type="range" min="1" max="80" value="6" aria-describedby="art-studio-size-help">
+              <p id="art-studio-size-help" class="art-studio-caption">Size is measured on your 1024 × 1024 artwork.</p>
+              <button id="art-studio-clear" class="art-studio-tool" type="button">Clear Canvas</button>
+            </div>
+          </section>
+
+          <section class="art-studio-easel-area" aria-labelledby="art-studio-paper-title">
+            <div class="art-studio-easel">
+              <div class="art-studio-paper art-studio-drawing-paper">
+                <h3 id="art-studio-paper-title" class="art-studio-canvas-heading">A little space to create</h3>
+                <div id="art-studio-viewport" class="art-studio-viewport" role="group" aria-label="Artwork viewport" aria-describedby="art-studio-view-help">
+                  <canvas id="art-studio-canvas" class="art-studio-canvas" width="1024" height="1024" tabindex="0" role="img" aria-label="Mimi's temporary drawing, 1024 by 1024 pixels" aria-describedby="art-studio-drawing-help art-studio-temporary">Your browser needs Canvas 2D support for drawing.</canvas>
+                </div>
+              </div>
+            </div>
+            <div class="art-studio-view-controls" role="group" aria-label="Artwork view controls">
+              <button id="art-studio-zoom-out" class="art-studio-tool" type="button" aria-label="Zoom out">−</button>
+              <output id="art-studio-zoom-value" aria-live="polite" aria-label="Artwork zoom">100%</output>
+              <button id="art-studio-zoom-in" class="art-studio-tool" type="button" aria-label="Zoom in">+</button>
+              <button id="art-studio-reset-view" class="art-studio-tool" type="button">Reset View</button>
+              <button id="art-studio-fit-view" class="art-studio-tool" type="button">Fit to Easel</button>
+            </div>
+            <p id="art-studio-view-help" class="art-studio-caption">100% fits the easel. Zoom from 25% to 400%; choose Hand / Pan to drag, or use arrow keys on the paper. Ctrl / Cmd + wheel zooms only over the paper. Reset View centers the whole artwork.</p>
+            <p id="art-studio-drawing-help" class="art-studio-drawing-help">Choose a tool, then draw with a mouse, pen, or one finger. Scroll the page outside the paper. Freehand drawing needs a pointing device; tools are keyboard-accessible.</p>
+            <div class="art-studio-save-controls" role="group" aria-label="Save artwork">
+              <label for="art-studio-project-title">Artwork title</label>
+              <input id="art-studio-project-title" type="text" maxlength="80" value="A Little Daydream">
+              <button id="art-studio-save" class="art-studio-tool" type="button" disabled>Save</button>
+              <button id="art-studio-save-as" class="art-studio-tool" type="button" disabled>Save As New</button>
+            </div>
+            <section class="art-studio-transfer" aria-labelledby="art-studio-transfer-title">
+              <h3 id="art-studio-transfer-title">Keep a little copy</h3>
+              <div class="art-studio-transfer-options">
+                <div><p id="art-studio-png-help">A finished 1024 × 1024 image. Layers are flattened; transparency is preserved.</p><button id="art-studio-download-png" class="art-studio-tool" type="button" data-art-studio-transfer="png" aria-describedby="art-studio-png-help">Download PNG</button></div>
+                <div><p id="art-studio-backup-help">An editable .hsgart file with all layers and your background, including unsaved edits. This does not Save to the gallery.</p><button id="art-studio-export-backup" class="art-studio-tool" type="button" data-art-studio-transfer="backup" aria-describedby="art-studio-backup-help">Export Editable Backup</button></div>
+                <div><p id="art-studio-import-help">Choose a .hsgart backup (up to 40 MiB). Each import creates a new saved project; existing gallery artwork stays safe.</p><button id="art-studio-import-backup" class="art-studio-tool" type="button" data-art-studio-transfer="import" aria-describedby="art-studio-import-help" aria-controls="art-studio-import-file">Import Editable Backup</button><input id="art-studio-import-file" type="file" accept=".hsgart" aria-label="Choose an editable .hsgart backup" hidden></div>
+              </div>
+            </section>
+            <p id="art-studio-temporary" class="art-studio-temporary" role="status">This drawing has not been saved. Reloading or closing the page will lose it.</p>
+            <p id="art-studio-status" class="art-studio-drawing-status" role="status" aria-live="polite">Pencil selected. Your paper is ready.</p>
+            <div class="art-studio-desk" aria-hidden="true">
+              <span class="art-studio-brush-jar"><i></i><i></i><i></i></span>
+              <span class="art-studio-paint-jar"></span><span class="art-studio-paint-jar art-studio-paint-jar-pink"></span>
+              <span class="art-studio-desk-label">made of moonlight &amp; daydreams</span>
+            </div>
+          </section>
+
+          <aside class="art-studio-panels" aria-label="Studio panels">
+            <section class="art-studio-panel" aria-labelledby="art-studio-layers-title">
+              <p class="art-studio-panel-mark" aria-hidden="true">▱</p>
+              <h3 id="art-studio-layers-title">Layers</h3>
+              <p id="art-studio-layer-help">Paint on one layer at a time. Up to six little layers, listed from top to bottom.</p>
+              <button id="art-studio-add-layer" class="art-studio-tool" type="button" aria-describedby="art-studio-layer-limit">Add Layer</button>
+              <p id="art-studio-layer-limit">1 / 6 layers</p>
+              <ol id="art-studio-layer-list" class="art-studio-layer-list" aria-label="Drawing layers, top first"></ol>
+              <div class="art-studio-layer-settings">
+                <label for="art-studio-layer-name">Active layer name</label>
+                <input id="art-studio-layer-name" type="text" maxlength="40" value="Layer 1">
+                <button id="art-studio-rename-layer" class="art-studio-tool" type="button">Rename Layer</button>
+                <label for="art-studio-layer-opacity">Layer opacity <output id="art-studio-layer-opacity-value" for="art-studio-layer-opacity">100%</output></label>
+                <input id="art-studio-layer-opacity" type="range" min="0" max="100" value="100">
+                <div class="art-studio-layer-order">
+                  <button id="art-studio-layer-up" class="art-studio-tool" type="button">Move Up</button>
+                  <button id="art-studio-layer-down" class="art-studio-tool" type="button">Move Down</button>
+                </div>
+                <button id="art-studio-delete-layer" class="art-studio-tool" type="button">Delete Layer</button>
+              </div>
+              <p class="art-studio-caption">Undo remembers up to 50 actions within a limited memory budget. History lasts for this visit; Save keeps your artwork locally.</p>
+            </section>
+            <section class="art-studio-panel" aria-labelledby="art-studio-backgrounds-title">
+              <p class="art-studio-panel-mark" aria-hidden="true">☾</p>
+              <h3 id="art-studio-backgrounds-title">Backgrounds</h3>
+              <p id="art-studio-background-help">A setting beneath your layers. Changing it can be undone.</p>
+              <div class="art-studio-backgrounds" role="group" aria-label="Artwork background" aria-describedby="art-studio-background-help">
+                <button class="art-studio-tool" type="button" data-art-studio-background="parchment" aria-pressed="true">Warm Parchment</button>
+                <button class="art-studio-tool" type="button" data-art-studio-background="lavender" aria-pressed="false">Lavender Mist</button>
+                <button class="art-studio-tool" type="button" data-art-studio-background="midnight" aria-pressed="false">Midnight Stars</button>
+                <button class="art-studio-tool" type="button" data-art-studio-background="cottage" aria-pressed="false">Moonlit Cottage Window</button>
+                <button class="art-studio-tool" type="button" data-art-studio-background="meadow" aria-pressed="false">Soft Garden Meadow</button>
+                <button class="art-studio-tool" type="button" data-art-studio-background="transparent" aria-pressed="false">Transparent</button>
+              </div>
+              <p class="art-studio-caption">The checkerboard previews transparency; it is never painted into your artwork.</p>
+            </section>
+          </aside>
+        </div>
+
+        <section class="art-studio-gallery" aria-labelledby="art-studio-gallery-title">
+          <div class="art-studio-gallery-intro"><p class="art-studio-eyebrow">A shelf for your imagination</p><h3 id="art-studio-gallery-title">The Little Art Gallery</h3><p>Saved artwork lives only in this browser on this device. It does not sync or have a cloud backup. Clearing browser data may delete it; private browsing may not keep it. Browser storage is not guaranteed.</p></div>
+          <button id="art-studio-gallery-refresh" class="art-studio-tool" type="button">Refresh Gallery</button>
+          <p id="art-studio-gallery-status" role="status" aria-live="polite">Opening your little gallery…</p>
+          <div id="art-studio-gallery-list" class="art-studio-gallery-list" aria-label="Saved artwork"></div>
+        </section>
+      </div>
+      <p class="art-studio-footnote">No rush. Even a blank page is full of possibilities. ♡</p>
+    </section>
+
+    <!-- WHISPERING QUILL: STAGE 2 COTTAGE SHELL -->
+    <section id="whisperingQuill" class="destination-screen whispering-quill-room" aria-labelledby="whispering-quill-title" hidden>
+      <header class="whispering-quill-header">
+        <button class="back-to-garden whispering-quill-back" type="button">← Back to Garden</button>
+        <p class="whispering-quill-eyebrow">Creative Quarter <span aria-hidden="true">· ✧ ·</span> A quiet place for your words</p>
+        <h2 id="whispering-quill-title" tabindex="-1">Whispering Quill</h2>
+        <p class="whispering-quill-welcome">Come in, Mimi. Let the garden grow quiet around you. This little cottage is a gentle place to gather your thoughts.</p>
+      </header>
+
+      <dialog id="quill-restore-dialog" class="whispering-quill-guard" aria-labelledby="quill-restore-title" aria-describedby="quill-restore-summary">
+        <h3 id="quill-restore-title">Welcome your writing home</h3>
+        <p id="quill-restore-summary"></p>
+        <fieldset><legend>Incoming drafts</legend>
+          <label><input type="radio" name="quill-restore-drafts" value="skip" checked> Skip incoming drafts</label>
+          <label><input type="radio" name="quill-restore-drafts" value="library"> Add incoming drafts as new Library pages</label>
+        </fieldset>
+        <p>Existing Library pages and all current drafts stay unchanged. Imported pages get new IDs. This private backup is not encrypted.</p>
+        <p id="quill-restore-status" role="status" aria-live="polite"></p>
+        <div class="whispering-quill-backup-actions">
+          <button id="quill-restore-confirm" type="button">Add new Library pages</button>
+          <button id="quill-restore-cancel" type="button">Cancel</button>
+        </div>
+      </dialog>
+      <div class="whispering-quill-cottage">
+        <div class="whispering-quill-window" aria-hidden="true">
+          <span class="whispering-quill-moon"></span>
+          <span class="whispering-quill-window-stars">✧ · ✦</span>
+          <span class="whispering-quill-window-hill"></span>
+          <span class="whispering-quill-window-crossbar"></span>
+        </div>
+        <p class="whispering-quill-window-note">Moonlight rests on the windowsill.<br>Your words can take their time.</p>
+
+        <div class="whispering-quill-desk-scene" aria-hidden="true">
+          <span class="whispering-quill-pressed-flower">✿</span>
+          <span class="whispering-quill-ribbon">〰</span>
+          <div class="whispering-quill-writing-desk">
+            <div class="whispering-quill-parchment">
+              <span class="whispering-quill-parchment-mark">✧</span>
+              <span class="whispering-quill-parchment-lines"></span>
+            </div>
+            <span class="whispering-quill-pen">✒</span>
+            <span class="whispering-quill-inkwell"><i></i></span>
+            <span class="whispering-quill-candle"><i></i></span>
+          </div>
+        </div>
+
+        <p class="whispering-quill-invitation">A little parchment, a little quiet, and all the room you need.<span class="whispering-quill-invitation-flourish" aria-hidden="true">✧ &nbsp; ─── ♡ ─── &nbsp; ✧</span></p>
+
+        <section id="whispering-quill-spaces" class="whispering-quill-pages" aria-labelledby="whispering-quill-spaces-title">
+          <div class="whispering-quill-pages-heading">
+            <p class="whispering-quill-eyebrow">Three places for your thoughts</p>
+            <h3 id="whispering-quill-spaces-title">Where would your words like to wander?</h3>
+          </div>
+          <div class="whispering-quill-preview-grid">
+            <article class="whispering-quill-preview whispering-quill-journal">
+              <span class="whispering-quill-preview-icon" aria-hidden="true">❧</span>
+              <h4>Little Journal</h4>
+              <p id="quill-journal-description">Memories, reflections, and the small moments that make a day yours.</p>
+              <button class="whispering-quill-open" type="button" data-quill-open="journal" aria-describedby="quill-journal-description">Open Little Journal</button>
+            </article>
+            <article class="whispering-quill-preview whispering-quill-letters">
+              <span class="whispering-quill-preview-icon" aria-hidden="true">♡</span>
+              <h4>Unsent Letters</h4>
+              <p id="quill-letter-description">Private letters with no need to send, explain, or find perfect words.</p>
+              <button class="whispering-quill-open" type="button" data-quill-open="letter" aria-describedby="quill-letter-description">Open Unsent Letters</button>
+            </article>
+            <article class="whispering-quill-preview whispering-quill-open-pages">
+              <span class="whispering-quill-preview-icon" aria-hidden="true">✧</span>
+              <h4>Open Pages</h4>
+              <p id="quill-open-description">A blank little corner for poems, stories, ideas, and anything at all.</p>
+              <button class="whispering-quill-open" type="button" data-quill-open="open" aria-describedby="quill-open-description">Open a Page</button>
+            </article>
+          </div>
+          <button id="quill-open-library" class="whispering-quill-open-library" type="button">Open the Page Library <span aria-hidden="true">✧</span></button>
+          <p id="quill-selection-status" class="whispering-quill-selection-status" role="status" aria-live="polite" aria-atomic="true">Choose a quiet place for your words.</p>
+        </section>
+        <p class="whispering-quill-local-note">Drafts stay in this browser on this device. They do not automatically sync to the cloud, and browser storage is not encrypted or guaranteed.</p>
+
+        <section id="whispering-quill-library" class="whispering-quill-library" aria-labelledby="quill-library-title" hidden>
+          <div class="whispering-quill-library-heading">
+            <button id="quill-close-library" class="whispering-quill-back-to-spaces" type="button">← Writing spaces</button>
+            <div class="whispering-quill-library-flourish" aria-hidden="true">✧ &nbsp; ☾ &nbsp; ✧</div>
+            <p class="whispering-quill-eyebrow">A shelf for the words you keep</p>
+            <h3 id="quill-library-title" tabindex="-1">The Page Library</h3>
+            <p>Saved pages rest here until you are ready to visit them again.</p>
+          </div>
+          <div class="whispering-quill-library-filters">
+            <div class="whispering-quill-field"><label for="quill-library-search">Find a page</label><input id="quill-library-search" type="search" placeholder="Search titles and words" autocomplete="off"></div>
+            <div class="whispering-quill-field"><label for="quill-library-type">Writing space</label><select id="quill-library-type"><option value="all">All writing spaces</option><option value="journal">Little Journal</option><option value="letter">Unsent Letters</option><option value="open">Open Pages</option></select></div>
+          </div>
+          <details class="whispering-quill-backup-tools">
+            <summary>Backup &amp; Restore</summary>
+            <p>Export a private backup of saved writing, or restore pages from a backup. Restoring adds new Library pages and does not replace existing pages or drafts. Backup files are not encrypted; keep them somewhere secure.</p>
+            <div class="whispering-quill-backup-actions">
+              <button id="quill-backup-download" type="button">Export Backup</button>
+              <button id="quill-backup-restore" type="button">Import / Restore Backup</button>
+              <input id="quill-backup-file" type="file" accept=".quill-backup.json,application/json" hidden>
+            </div>
+            <p id="quill-backup-status" role="status" aria-live="polite">Only saved writing is included. Close the editor before exporting or restoring.</p>
+          </details>
+          <p id="quill-library-status" class="whispering-quill-library-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <div id="quill-library-list" class="whispering-quill-library-list" aria-live="polite"></div>
+        </section>
+
+        <section id="whispering-quill-reading" class="whispering-quill-reading" aria-labelledby="quill-reading-title" hidden>
+          <div class="whispering-quill-reading-actions">
+            <button id="quill-reading-back" class="whispering-quill-back-to-spaces" type="button">← Back to Library</button>
+            <button id="quill-reading-edit" class="whispering-quill-library-action" type="button">Edit Page</button>
+          </div>
+          <div class="whispering-quill-reading-envelope" aria-hidden="true"><span></span></div>
+          <article id="quill-reading-paper" class="whispering-quill-reading-paper" aria-labelledby="quill-reading-title">
+            <div class="whispering-quill-reading-ornaments" aria-hidden="true"><span>✿</span><span>☾ · ✧ · ☽</span></div>
+            <p id="quill-reading-kind" class="whispering-quill-eyebrow"></p>
+            <h3 id="quill-reading-title" tabindex="-1"></h3>
+            <p id="quill-reading-meta" class="whispering-quill-reading-meta"></p>
+            <p id="quill-reading-greeting" class="whispering-quill-reading-greeting" hidden></p>
+            <div id="quill-reading-body" class="whispering-quill-reading-body"></div>
+            <p id="quill-reading-tags" class="whispering-quill-reading-tags" hidden></p>
+            <p id="quill-reading-letter-note" class="whispering-quill-reading-letter-note" hidden>This is a private letter. It is never sent by the garden.</p>
+            <div class="whispering-quill-reading-closing" aria-hidden="true">✧ &nbsp; ♡ &nbsp; ✧</div>
+          </article>
+          <div class="whispering-quill-reading-export" role="group" aria-label="Export this saved page">
+            <button id="quill-reading-download-txt" type="button">Download TXT</button>
+            <button id="quill-reading-print-pdf" type="button">Print / Save as PDF</button>
+            <p id="quill-reading-export-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </section>
+
+        <section id="whispering-quill-editor" class="whispering-quill-editor" aria-labelledby="quill-editor-title" hidden>
+          <button id="quill-back-to-spaces" class="whispering-quill-back-to-spaces" type="button">← Back to writing spaces</button>
+          <div class="whispering-quill-page-ornament" aria-hidden="true"><span class="quill-ornament-flower">✿</span><span class="quill-ornament-star">✧</span></div>
+          <header class="whispering-quill-page-heading">
+            <p id="quill-editor-kind" class="whispering-quill-eyebrow">A quiet page</p>
+            <h3 id="quill-editor-title" tabindex="-1">A little space for your words</h3>
+            <p id="quill-editor-intro" class="whispering-quill-editor-intro"></p>
+          </header>
+          <div class="whispering-quill-date-ribbon" aria-hidden="true"><span>✧</span><span>Under the moonlit window</span><span>✧</span></div>
+          <fieldset class="whispering-quill-theme-picker">
+            <legend>Choose your paper</legend>
+            <div class="whispering-quill-theme-options">
+              <label class="whispering-quill-theme-option theme-moonlit"><input type="radio" name="quill-paper-theme" value="moonlit-lavender"><span class="whispering-quill-theme-swatch" aria-hidden="true">✧</span><span class="whispering-quill-theme-name">Moonlit Lavender</span></label>
+              <label class="whispering-quill-theme-option theme-flowers"><input type="radio" name="quill-paper-theme" value="pressed-flowers"><span class="whispering-quill-theme-swatch" aria-hidden="true">✿</span><span class="whispering-quill-theme-name">Pressed Flowers</span></label>
+              <label class="whispering-quill-theme-option theme-starlit"><input type="radio" name="quill-paper-theme" value="starlit-manuscript"><span class="whispering-quill-theme-swatch" aria-hidden="true">☾</span><span class="whispering-quill-theme-name">Starlit Manuscript</span></label>
+              <label class="whispering-quill-theme-option theme-rosewater"><input type="radio" name="quill-paper-theme" value="rosewater-letter"><span class="whispering-quill-theme-swatch" aria-hidden="true">♡</span><span class="whispering-quill-theme-name">Rosewater Letter</span></label>
+            </div>
+          </fieldset>
+          <form id="quill-draft-form" class="whispering-quill-draft-form" autocomplete="off">
+            <div class="whispering-quill-field whispering-quill-title-field">
+              <label for="quill-draft-title">Page title</label>
+              <input id="quill-draft-title" name="title" type="text" maxlength="120" placeholder="Give this page a little name">
+            </div>
+            <div id="quill-journal-date-field" class="whispering-quill-field" hidden>
+              <label for="quill-journal-date">Journal date</label>
+              <input id="quill-journal-date" name="journalDate" type="date" aria-describedby="quill-journal-date-help">
+              <p id="quill-journal-date-help" class="whispering-quill-field-help">This starts as today's local date. You can change it whenever you like.</p>
+            </div>
+            <div id="quill-recipient-field" class="whispering-quill-field" hidden>
+              <label for="quill-recipient">Recipient <span>(optional)</span></label>
+              <input id="quill-recipient" name="recipient" type="text" maxlength="120" placeholder="To someone special">
+            </div>
+            <div class="whispering-quill-writing-surface" id="quill-writing-surface">
+              <div class="whispering-quill-writing-content">
+                <div class="whispering-quill-field whispering-quill-body-field">
+                  <label for="quill-draft-body" id="quill-body-label">Your words</label>
+                  <textarea id="quill-draft-body" name="body" rows="8" maxlength="250000" placeholder="Let your thoughts find their own way onto the page…" spellcheck="true"></textarea>
+                </div>
+              </div>
+            </div>
+            <div class="whispering-quill-draft-footer">
+              <p id="quill-draft-status" class="whispering-quill-draft-status" role="status" aria-live="polite" aria-atomic="true">Your page is ready.</p>
+              <button id="quill-retry-save" class="whispering-quill-retry" type="button" hidden>Retry Save</button>
+            </div>
+          </form>
+          <div class="whispering-quill-library-editing">
+            <div id="quill-tags-field" class="whispering-quill-field"><label for="quill-page-tags">Page tags <span>(up to 12, comma separated)</span></label><input id="quill-page-tags" type="text" maxlength="300" placeholder="moonlight, home, brave"></div>
+            <div class="whispering-quill-save-actions">
+              <button id="quill-save-library" class="whispering-quill-library-action" type="button">Save to Library</button>
+              <button id="quill-save-new" class="whispering-quill-library-action" type="button">Save As New</button>
+              <p id="quill-library-save-status" role="status" aria-live="polite" aria-atomic="true">This working draft is separate from saved Library pages.</p>
+            </div>
+          </div>
+          <div class="whispering-quill-export-actions" role="group" aria-label="Export this writing">
+            <button id="quill-download-txt" type="button">Download TXT</button>
+            <button id="quill-print-pdf" type="button">Print / Save as PDF</button>
+            <p id="quill-export-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <p class="whispering-quill-privacy-note">Your drafts stay in this browser on this device. The website does not send them anywhere. Browser storage is not encrypted or guaranteed, and clearing browser data may erase drafts.</p>
+          <div class="whispering-quill-page-corner" aria-hidden="true">✦</div>
+        </section>
+        <dialog id="quill-switch-dialog" class="whispering-quill-guard" aria-labelledby="quill-switch-title" aria-describedby="quill-switch-message">
+          <div class="whispering-quill-guard-inner"><p class="whispering-quill-eyebrow">A moment for your words</p><h3 id="quill-switch-title">Keep this page safe?</h3><p id="quill-switch-message" role="status" aria-live="polite"></p><div class="whispering-quill-guard-actions"><button id="quill-switch-save" type="button">Save to Library</button><button id="quill-switch-new" type="button">Save As New</button><button id="quill-switch-discard" type="button">Discard edits</button><button id="quill-switch-stay" type="button">Stay Here</button></div></div>
+        </dialog>
+        <dialog id="quill-guard-dialog" class="whispering-quill-guard" aria-labelledby="quill-guard-title" aria-describedby="quill-guard-message">
+          <div class="whispering-quill-guard-inner">
+            <p class="whispering-quill-eyebrow">A moment for your words</p>
+            <h3 id="quill-guard-title">Your draft is still here</h3>
+            <p id="quill-guard-message" role="status" aria-live="polite">The latest changes could not be saved.</p>
+            <div class="whispering-quill-guard-actions">
+              <button id="quill-guard-retry" type="button">Retry Save</button>
+              <button id="quill-guard-stay" type="button">Stay Here</button>
+              <button id="quill-guard-discard" type="button">Discard Changes…</button>
+            </div>
+          </div>
+        </dialog>
+      </div>
+    </section>
+    <section id="eleventhHour" class="destination-screen eleventh-hour-realm" aria-labelledby="eleventh-hour-title" hidden>
+      <button class="back-to-garden eleventh-hour-back" type="button">← Back to Garden</button>
+      <div class="eleventh-hour-sky" aria-hidden="true"><span>✦</span><span>☄</span><span>✧</span><span>✦</span><span>☄</span><span>✧</span><span>✦</span><span>✧</span><i></i><i></i><i></i></div>
+      <header class="eleventh-hour-header">
+        <p class="eleventh-hour-eyebrow">Where Impossible Little Things Happen</p>
+        <h1 id="eleventh-hour-title" tabindex="-1">The Eleventh Hour</h1>
+        <p class="eleventh-hour-entrance">You've found a minute the world forgot.</p>
+      </header>
+      <div class="eleventh-hour-clock-stage" role="img" aria-label="An ornate antique golden clock showing eleven eleven, surrounded by four-leaf clovers and silver stars">
+        <div class="eleventh-hour-clock-halo"></div>
+        <div class="eleventh-hour-platform"></div>
+        <div class="eleventh-hour-clock">
+          <span class="hour-clock-gear gear-left">⚙</span><span class="hour-clock-gear gear-right">⚙</span>
+          <span class="eleventh-hour-clock-star">✦</span>
+          <span class="eleventh-hour-clock-numeral n12">XII</span><span class="eleventh-hour-clock-numeral n3">III</span>
+          <span class="eleventh-hour-clock-numeral n6">VI</span><span class="eleventh-hour-clock-numeral n9">IX</span>
+          <span class="eleventh-hour-clock-hand hand-hour"></span><span class="eleventh-hour-clock-hand hand-minute"></span><span class="eleventh-hour-clock-pin"></span>
+          <span class="eleventh-hour-clock-time">11:11</span>
+        </div>
+        <span class="eleventh-hour-clover clover-one" aria-hidden="true">☘</span>
+        <span class="eleventh-hour-clover clover-two" aria-hidden="true">☘</span>
+        <span class="eleventh-hour-star star-one" aria-hidden="true">✦</span>
+        <span class="eleventh-hour-star star-two" aria-hidden="true">✧</span>
+      </div>
+      <aside class="eleventh-hour-dragon" aria-label="A tiny dragon cameo">
+        <span class="eleventh-hour-dragon-art" aria-hidden="true">🐉</span>
+        <p><strong id="eleventh-hour-dragon-name">your little dragon</strong> says the chocolate was part of the clockwork. The crumbs disagree.</p>
+      </aside>
+      <p class="eleventh-hour-wish-note">A lovely place to imagine a wish. Nothing here can promise what tomorrow will bring.</p>
+      <section class="eleventh-hour-experiences" aria-label="Places to explore in future garden visits">
+        <article class="hour-experience minute"><button id="minute-that-doesnt-exist-open" class="hour-experience-trigger" type="button" aria-haspopup="dialog" aria-controls="minute-that-doesnt-exist-ritual"><div class="hour-artifact mini-clock" aria-hidden="true"><span class="mini-clock-face">◷</span><i></i><b></b></div><h2>The Minute That Doesn't Exist</h2><p>A small golden doorway between one tick and the next.</p></button></article>
+        <article class="hour-experience clover"><button id="clover-that-chose-you-open" class="hour-experience-trigger" type="button" aria-haspopup="dialog" aria-controls="clover-that-chose-you-dialog"><div class="hour-artifact clover-artifact" aria-hidden="true"><span>☘</span><i></i><b></b></div><h2>The Clover That Chose You</h2><p>One emerald leaf shines brighter than the rest.</p></button></article>
+        <article class="hour-experience star"><button id="star-that-fell-the-wrong-way-open" class="hour-experience-trigger" type="button" aria-haspopup="dialog" aria-controls="star-that-fell-the-wrong-way-dialog"><div class="hour-artifact star-artifact" aria-hidden="true"><span>✦</span><i></i><b></b></div><h2>The Star That Fell the Wrong Way</h2><p>A silver trail curls upward through a little sky.</p></button></article>
+        <article class="hour-experience wishes"><button id="almost-wishes-open" class="hour-experience-trigger" type="button" aria-haspopup="dialog" aria-controls="almost-wishes-dialog"><div class="hour-artifact wish-artifact" aria-hidden="true"><span>☆</span><i></i><b></b></div><h2>The Almost-Wishes</h2><p>Soft little thoughts, folded safe for another day.</p></button></article>
+        <article class="hour-experience machine"><button id="coincidence-machine-open" class="hour-experience-trigger" type="button" aria-haspopup="dialog" aria-controls="coincidence-machine-dialog"><div class="hour-artifact machine-artifact" aria-hidden="true"><span>⚙</span><i></i><b></b><em></em></div><h2>The Coincidence Machine</h2><p>A brass marvel humming around an impossible maybe.</p></button></article>
+      </section>
+      <footer class="eleventh-hour-footer" aria-hidden="true">✧ &nbsp; Between a tick and a wish, anything may glitter. &nbsp; ✧</footer>
+      <dialog id="minute-that-doesnt-exist-ritual" class="minute-ritual-dialog" aria-labelledby="minute-ritual-title" aria-describedby="minute-ritual-intro">
+        <div class="minute-ritual-frame">
+          <button class="minute-ritual-close" type="button" data-minute-close>Close ritual <span aria-hidden="true">×</span></button>
+          <p class="minute-ritual-eyebrow">A quiet moment beneath the clock</p>
+          <h2 id="minute-ritual-title" tabindex="-1">The Minute That Doesn't Exist</h2>
+          <p id="minute-ritual-intro" class="minute-ritual-intro">For one impossible minute, the universe has time to listen.</p>
+          <section class="minute-ritual-view minute-ritual-choices" data-minute-view="choices" aria-labelledby="minute-ritual-choices-title">
+            <h3 id="minute-ritual-choices-title" tabindex="-1">How would you like to make your wish?</h3>
+            <div class="minute-ritual-choice-list">
+              <button class="minute-choice-object silent-choice" type="button" data-minute-choice="silent">
+                <span class="minute-choice-art" aria-hidden="true">✧</span>
+                <span class="minute-choice-title">Make a Silent Wish</span>
+                <span class="minute-choice-caption">Keep it somewhere only your heart can hear.</span>
+              </button>
+              <button class="minute-choice-object written-choice" type="button" data-minute-choice="written">
+                <span class="minute-choice-art" aria-hidden="true">☆</span>
+                <span class="minute-choice-title">Write a Little Wish</span>
+                <span class="minute-choice-caption">Set a few words gently on the page.</span>
+              </button>
+            </div>
+          </section>
+          <section class="minute-ritual-view minute-silent-view" data-minute-view="silent" aria-labelledby="minute-silent-title" hidden>
+            <div class="minute-wish-vessel" aria-hidden="true"><span>✧</span></div>
+            <h3 id="minute-silent-title" tabindex="-1">Hold your wish somewhere only your heart can hear it.</h3>
+            <p>There is no hurry. Take all the time you need.</p>
+            <button class="minute-ritual-primary" type="button" data-minute-release="silent">Release My Wish</button>
+            <button class="minute-ritual-back" type="button" data-minute-back>Back to wish choices</button>
+          </section>
+          <section class="minute-ritual-view minute-written-view" data-minute-view="written" aria-labelledby="minute-ritual-title" hidden>
+            <label for="minute-written-wish">Write a wish you would like the stars to carry.</label>
+            <textarea id="minute-written-wish" maxlength="500" rows="5" placeholder="Let your words rest here for a moment…" aria-describedby="minute-written-privacy minute-written-counter"></textarea>
+            <div class="minute-written-details"><span id="minute-written-privacy">Your wish stays only in this open ritual and is never saved.</span><output id="minute-written-counter" for="minute-written-wish">0 / 500</output></div>
+            <button class="minute-ritual-primary" type="button" data-minute-release="written" disabled>Release My Wish</button>
+            <button class="minute-ritual-back" type="button" data-minute-back>Back to wish choices</button>
+          </section>
+          <section class="minute-ritual-view minute-completion-view" data-minute-view="complete" aria-live="polite" aria-atomic="true" hidden>
+            <span class="minute-release-star" aria-hidden="true">✦</span>
+            <h3 id="minute-completion-message" tabindex="-1"></h3>
+            <p>The clock keeps its gentle time at 11:11.</p>
+            <button class="minute-ritual-primary" type="button" data-minute-repeat>Make another wish</button>
+            <button class="minute-ritual-back" type="button" data-minute-close>Return to The Eleventh Hour</button>
+          </section>
+        </div>
+      </dialog>
+      <dialog id="clover-that-chose-you-dialog" class="minute-ritual-dialog clover-story-dialog" aria-labelledby="clover-story-title" aria-describedby="clover-story-opening">
+        <div class="minute-ritual-frame clover-story-frame">
+          <button class="minute-ritual-close" type="button" data-clover-close>Let the Clover Rest <span aria-hidden="true">×</span></button>
+          <p class="minute-ritual-eyebrow">A small green wonder, kept in gold</p>
+          <h2 id="clover-story-title" tabindex="-1">The Clover That Chose You</h2>
+          <p id="clover-story-opening" class="minute-ritual-intro">Of all the little clovers in the world, this one chose to find you.</p>
+          <div class="clover-botanical-frame">
+            <div class="clover-botanical-halo" aria-hidden="true"></div>
+            <div class="clover-botanical-vine" aria-hidden="true"></div>
+            <div class="clover-leaf-cluster" id="clover-leaf-cluster" role="group" aria-label="Four leaves to explore" hidden>
+              <button class="clover-leaf-control leaf-hope" type="button" data-clover-leaf="hope" aria-label="Hope leaf" disabled><span class="clover-leaf-vein" aria-hidden="true"></span><span class="clover-leaf-label">Hope</span></button>
+              <button class="clover-leaf-control leaf-courage" type="button" data-clover-leaf="courage" aria-label="Courage leaf" disabled><span class="clover-leaf-vein" aria-hidden="true"></span><span class="clover-leaf-label">Courage</span></button>
+              <button class="clover-leaf-control leaf-love" type="button" data-clover-leaf="love" aria-label="Love leaf" disabled><span class="clover-leaf-vein" aria-hidden="true"></span><span class="clover-leaf-label">Love</span></button>
+              <button class="clover-leaf-control leaf-surprise" type="button" data-clover-leaf="surprise" aria-label="Surprise leaf" disabled><span class="clover-leaf-vein" aria-hidden="true"></span><span class="clover-leaf-label">Surprise</span></button>
+            </div>
+            <span class="clover-bud" aria-hidden="true">✧</span>
+            <span class="clover-frame-sparkle sparkle-a" aria-hidden="true">✦</span>
+            <span class="clover-frame-sparkle sparkle-b" aria-hidden="true">✧</span>
+            <span class="clover-frame-sparkle sparkle-c" aria-hidden="true">✦</span>
+          </div>
+          <p id="clover-unfold-status" class="clover-unfold-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">A little emerald light waits beneath the gilded frame.</p>
+          <button id="clover-let-unfold" class="minute-ritual-primary clover-unfold-button" type="button">Let It Unfold</button>
+          <section id="clover-message-plaque" class="clover-message-plaque" aria-labelledby="clover-message-heading" aria-live="polite" aria-atomic="true" hidden>
+            <p id="clover-message-category" class="clover-message-category"></p>
+            <h3 id="clover-message-heading" tabindex="-1">A little message for you</h3>
+            <p id="clover-message-text" class="clover-message-text" aria-live="polite" aria-atomic="true"></p>
+            <div class="clover-message-actions">
+              <button class="minute-ritual-primary" id="clover-another-message" type="button">Another Little Message</button>
+              <button class="minute-ritual-back" id="clover-choose-another-leaf" type="button">Choose Another Leaf</button>
+            </div>
+          </section>
+        </div>
+      </dialog>
+      <dialog id="star-that-fell-the-wrong-way-dialog" class="minute-ritual-dialog star-story-dialog" aria-labelledby="star-story-title" aria-describedby="star-story-opening">
+        <div class="minute-ritual-frame star-story-frame">
+          <button class="minute-ritual-close" type="button" data-star-close>Return to The Eleventh Hour</button>
+          <p class="minute-ritual-eyebrow">A silver visitor with a curious sense of direction</p>
+          <h2 id="star-story-title" tabindex="-1">The Star That Fell the Wrong Way</h2>
+          <p id="star-story-opening" class="minute-ritual-intro">You've found a minute the world forgot. A little star has tumbled down from the sky and needs a gentle guide home.</p>
+          <div class="star-journey-sky" id="star-journey-sky">
+            <svg class="star-journey-map" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+              <path class="star-journey-trail" d="M120 448 C210 436 205 365 310 360 S395 300 470 292 S555 220 625 220 S715 145 800 140 S875 82 900 55"/>
+              <g class="star-constellation" data-constellation="key" hidden><path d="M750 115 Q790 70 830 115 Q790 160 750 115 M830 115 L885 115 M868 115 L868 132 M880 115 L880 127"/><circle cx="750" cy="115" r="7"/></g>
+              <g class="star-constellation" data-constellation="clover" hidden><path d="M800 90 C770 55 745 88 780 110 C744 132 774 162 800 126 C828 162 858 132 822 110 C858 88 828 55 800 90Z M800 124 L800 155"/></g>
+              <g class="star-constellation" data-constellation="dragon" hidden><path d="M745 120 Q770 80 805 105 L835 90 L828 116 Q860 130 840 148 L820 140 Q790 175 770 145 L745 150Z M770 145 L755 170 M810 145 L825 170"/></g>
+              <g class="star-constellation" data-constellation="hourglass" hidden><path d="M770 75 L830 75 L810 108 L830 145 L770 145 L790 108Z M782 84 L818 84 M782 136 L818 136"/></g>
+              <g class="star-constellation" data-constellation="lantern" hidden><path d="M778 86 Q800 63 822 86 L822 137 Q800 155 778 137Z M778 98 L822 98 M790 70 Q800 52 810 70 M800 137 L800 151"/></g>
+            </svg>
+            <span class="star-fixed-point point-one" aria-hidden="true">✧</span><span class="star-fixed-point point-two" aria-hidden="true">✦</span><span class="star-fixed-point point-three" aria-hidden="true">✧</span>
+            <span class="star-sky-cloud cloud-one" aria-hidden="true"></span><span class="star-sky-cloud cloud-two" aria-hidden="true"></span><span class="star-home-clock" aria-hidden="true"><span class="star-astrolabe-ring"></span><span class="star-astrolabe-center">✦</span><span class="star-astrolabe-orbit"></span></span>
+            <button id="star-journey-star" class="star-journey-star" type="button" aria-label="A little star is waiting to begin its journey" disabled><span aria-hidden="true">✦</span></button>
+          </div>
+          <p id="star-journey-status" class="star-journey-status" role="status" aria-live="polite" aria-atomic="true">The star is resting. When you are ready, invite it to begin.</p>
+          <div class="star-journey-actions"><button id="star-journey-start" class="minute-ritual-primary" type="button">Help the Star Rise</button><button id="star-journey-guide" class="minute-ritual-primary" type="button" hidden>Guide the Star Upward</button></div>
+          <section id="star-journey-completion" class="star-journey-completion" aria-live="polite" aria-atomic="true" hidden><p class="star-constellation-label">A constellation appeared</p><h3 id="star-constellation-name"></h3><p id="star-constellation-line"></p><p>Some little wonders find their way when someone offers a hand.</p><div class="star-journey-actions"><button id="star-journey-again" class="minute-ritual-primary" type="button">Guide Another Star</button><button class="minute-ritual-back" type="button" data-star-close>Return to The Eleventh Hour</button></div></section>
+        </div>
+      </dialog>
+      <dialog id="almost-wishes-dialog" class="minute-ritual-dialog almost-wishes-dialog" aria-labelledby="almost-wishes-title" aria-describedby="almost-wishes-intro">
+        <div class="minute-ritual-frame almost-wishes-frame">
+          <button class="minute-ritual-close" type="button" data-almost-close>Close this quiet place</button>
+          <p class="minute-ritual-eyebrow">A small sanctuary for tender maybes</p>
+          <h2 id="almost-wishes-title" tabindex="-1">The Almost-Wishes</h2>
+          <p id="almost-wishes-intro" class="minute-ritual-intro">Some wishes are too shy to become wishes just yet. You may fold one into a star, keep it close, or let the night carry it away.</p>
+          <div class="almost-wishes-desk" aria-hidden="true"><span class="almost-desk-mote mote-one"></span><span class="almost-desk-mote mote-two"></span><span class="almost-desk-mote mote-three"></span><span class="almost-desk-star">✧</span></div>
+          <p class="almost-wishes-note">This is a quiet creative ritual, not a promise that wishes will come true.</p>
+          <section class="almost-compose" aria-labelledby="almost-compose-heading">
+            <h3 id="almost-compose-heading">A thought, just for you</h3>
+            <label for="almost-wish-text">Write an almost-wish</label>
+            <textarea id="almost-wish-text" maxlength="500" placeholder="Perhaps, one day…" aria-describedby="almost-wish-counter almost-wish-draft-note"></textarea>
+            <div class="almost-wish-meta"><span id="almost-wish-draft-note">Your words stay here while this panel is open. A refresh may clear an unfinished thought.</span><output id="almost-wish-counter" for="almost-wish-text">0 / 500</output></div>
+            <button id="almost-wish-fold" class="minute-ritual-primary" type="button">Fold Into a Star</button>
+          </section>
+          <section id="almost-folding-stage" class="almost-folding-stage" aria-live="polite" aria-atomic="true" hidden>
+            <h3 class="almost-stage-message">A little paper star is taking shape</h3>
+            <div class="almost-folding-star" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 5 61 37 94 29 73 53 95 72 63 68 50 98 38 68 6 74 27 53 7 30 39 37Z"/><path class="fold-line" d="m50 5 1 45 23 3-24-3-12 18L50 50 95 72 50 50 6 74 50 50 7 30 50 50l44-21-33 8Z"/></svg></div>
+            <div class="almost-folded-actions"><button id="almost-wish-keep" class="minute-ritual-primary" type="button">Keep This Little Star</button><button id="almost-wish-release" class="minute-ritual-back" type="button">Release It Into the Night</button></div>
+          </section>
+          <p id="almost-wishes-status" class="almost-wishes-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <section class="almost-collection" aria-labelledby="almost-collection-heading">
+            <h3 id="almost-collection-heading" tabindex="-1">Your little constellation</h3>
+            <p class="almost-storage-note">Kept stars stay in this browser on this device; they are not backed up or synced automatically. Clearing browser or site data may erase them, and anyone using this browser profile may be able to read them.</p>
+            <p id="almost-collection-empty" class="almost-collection-empty">No stars are waiting here yet. You can keep one whenever you feel ready.</p>
+            <div id="almost-star-list" class="almost-star-list" role="list" aria-label="Kept almost-wishes"></div>
+            <div id="almost-wish-reading" class="almost-wish-reading" hidden>
+              <h4>A wish held close</h4><p id="almost-wish-reading-text" tabindex="-1"></p>
+              <div><button id="almost-wish-reading-close" class="minute-ritual-back" type="button">Close reading</button><button id="almost-wish-reading-release" class="minute-ritual-back" type="button">Release This Star…</button></div>
+            </div>
+          </section>
+        </div>
+      </dialog>
+      <dialog id="coincidence-machine-dialog" class="minute-ritual-dialog coincidence-machine-dialog" aria-labelledby="coincidence-machine-title" aria-describedby="coincidence-machine-intro">
+        <div class="minute-ritual-frame coincidence-machine-frame">
+          <button class="minute-ritual-close" type="button" data-machine-close>Return to The Eleventh Hour</button>
+          <p class="minute-ritual-eyebrow">A curiosity cabinet for misplaced marvels</p>
+          <h2 id="coincidence-machine-title" tabindex="-1">The Coincidence Machine</h2>
+          <p id="coincidence-machine-intro" class="minute-ritual-intro">Not everything wonderful arrives on purpose. Turn the crank. The universe may have misplaced something lovely.</p>
+          <div id="coincidence-machine-stage" class="coincidence-machine-stage" aria-busy="false">
+            <p class="machine-department-sign">Department of Unlikely Things</p>
+            <svg class="coincidence-machine-art" viewBox="0 0 620 390" role="img" aria-labelledby="machine-svg-title machine-svg-description">
+              <title id="machine-svg-title">An antique brass coincidence machine</title>
+              <desc id="machine-svg-description">A brass cabinet with an emerald glass window, small gears, a side crank, and a velvet output tray.</desc>
+              <defs>
+                <linearGradient id="machine-brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d78b"/><stop offset=".38" stop-color="#9d713a"/><stop offset=".7" stop-color="#d9b66a"/><stop offset="1" stop-color="#68482e"/></linearGradient>
+                <linearGradient id="machine-emerald" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#83d5a0" stop-opacity=".92"/><stop offset=".42" stop-color="#176e56" stop-opacity=".92"/><stop offset="1" stop-color="#102d37"/></linearGradient>
+                <linearGradient id="machine-velvet" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#62445f"/><stop offset="1" stop-color="#211a31"/></linearGradient>
+                <filter id="machine-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <g class="machine-decor" aria-hidden="true">
+                <path d="M128 91H93V62h28M492 91h35V62h-28M128 262H95v24h33M492 262h33v24h-33" fill="none" stroke="url(#machine-brass)" stroke-width="8" stroke-linecap="round"/>
+                <rect x="132" y="62" width="356" height="245" rx="28" fill="#251d30" stroke="url(#machine-brass)" stroke-width="10"/>
+                <rect x="145" y="75" width="330" height="219" rx="20" fill="#30263a" stroke="#f0d78b" stroke-opacity=".38" stroke-width="2"/>
+                <path d="M159 88h302" stroke="#f6e4ad" stroke-opacity=".58" stroke-width="2"/>
+                <rect class="machine-emerald-window" x="211" y="104" width="199" height="124" rx="52" fill="url(#machine-emerald)" stroke="url(#machine-brass)" stroke-width="7"/>
+                <path d="M234 133q24-24 51-18M373 193q-16 17-35 17" fill="none" stroke="#d8ffe2" stroke-opacity=".44" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="310" cy="166" r="41" fill="#143a39" fill-opacity=".45" stroke="#b5e4be" stroke-opacity=".45" stroke-width="2"/>
+                <g class="machine-gear machine-gear-left"><circle cx="175" cy="166" r="19" fill="#362a3c" stroke="url(#machine-brass)" stroke-width="5"/><circle cx="175" cy="166" r="5" fill="#e4cb83"/><path d="M175 151v30m-15-15h30m-25-11 21 21m0-21-21 21" stroke="#d6b86b" stroke-width="2"/></g>
+                <g class="machine-gear machine-gear-right"><circle cx="446" cy="165" r="17" fill="#362a3c" stroke="url(#machine-brass)" stroke-width="5"/><circle cx="446" cy="165" r="4" fill="#e4cb83"/><path d="M446 152v26m-13-13h26m-22-9 18 18m0-18-18 18" stroke="#d6b86b" stroke-width="2"/></g>
+                <path d="M240 246h140l17 17H223z" fill="url(#machine-brass)" stroke="#f2d993" stroke-width="2"/>
+                <rect x="235" y="262" width="150" height="25" rx="7" fill="url(#machine-velvet)" stroke="#d9bd70" stroke-width="3"/>
+                <path d="M250 274h120" stroke="#b8a1be" stroke-opacity=".34" stroke-width="2"/>
+                <g id="machine-tray-surprise" class="machine-tray-surprise" aria-hidden="true" hidden><circle cx="310" cy="274" r="14" fill="#35523f" stroke="#e5d18a" stroke-width="2"/><text id="machine-tray-symbol" x="310" y="280" text-anchor="middle" fill="#f4e8bd" font-family="Georgia,serif" font-size="17">✧</text></g>
+                <rect x="132" y="24" width="356" height="32" rx="8" fill="#2b2134" stroke="url(#machine-brass)" stroke-width="3"/>
+                <circle cx="92" cy="166" r="27" fill="#211b2c" stroke="url(#machine-brass)" stroke-width="7"/>
+                <circle cx="92" cy="166" r="7" fill="#e4cb83"/>
+                <path class="machine-crank-arm" d="M92 166 68 133" stroke="#e0c477" stroke-width="9" stroke-linecap="round"/>
+                <circle class="machine-crank-handle" cx="66" cy="130" r="11" fill="#633f4a" stroke="#f0d78b" stroke-width="4"/>
+                <circle cx="150" cy="91" r="4" fill="#f4e4b4"/><circle cx="469" cy="92" r="4" fill="#f4e4b4"/>
+              </g>
+              <g class="machine-window-sparkles" aria-hidden="true" filter="url(#machine-glow)"><path d="M307 140v13m-6-6h12M338 177v10m-5-5h10" stroke="#e7ffd9" stroke-width="2" stroke-linecap="round"/><circle cx="281" cy="186" r="3" fill="#d9f5a9"/></g>
+            </svg>
+            <button id="coincidence-machine-crank" class="machine-crank-control" type="button" aria-label="Turn the machine crank">Turn the Crank</button>
+          </div>
+          <button id="coincidence-machine-turn" class="minute-ritual-primary machine-turn-button" type="button">Turn the Crank</button>
+          <p id="coincidence-machine-status" class="coincidence-machine-status" role="status" aria-live="polite" aria-atomic="true">The machine is waiting for a curious hand.</p>
+          <section id="coincidence-machine-result" class="coincidence-machine-result" hidden>
+            <p id="machine-result-theme" class="machine-result-theme"></p>
+            <div id="machine-result-symbol" class="machine-result-symbol" aria-hidden="true"></div>
+            <h3 id="machine-result-name"></h3>
+            <p id="machine-result-description"></p>
+            <p id="machine-result-message" class="machine-result-message"></p>
+          </section>
+        </div>
+      </dialog>
+    </section>
+
+    <section id="bureauOfLostThings" class="destination-screen bureau-realm" aria-labelledby="bureau-title" hidden>
+      <div class="bureau-shell">
+        <button id="bureau-return-garden" class="bureau-return-garden" type="button">← Return to Garden</button>
+
+        <section id="bureau-entrance" class="bureau-entrance" aria-labelledby="bureau-title">
+          <p class="bureau-eyebrow">A door behind the map</p>
+          <div class="bureau-key-seal" aria-hidden="true"><span>🗝</span></div>
+          <h2 id="bureau-title" tabindex="-1">The Bureau of Lost Things</h2>
+          <p class="bureau-subtitle">Department of Things That Went Missing Without Permission</p>
+          <blockquote>“Not everything that disappears is meant to stay lost.”</blockquote>
+          <p class="bureau-office-hours">Office hours: Whenever a missing sock or wandering biscuit knocks politely.</p>
+          <button id="bureau-enter" class="bureau-primary" type="button">Enter the Bureau</button>
+        </section>
+
+        <section id="bureau-office" class="bureau-office" aria-labelledby="bureau-office-title" hidden>
+          <header class="bureau-office-heading">
+            <div>
+              <p class="bureau-eyebrow">Main Office · Wonder and misplaced things</p>
+              <h2 id="bureau-office-title" tabindex="-1">The Main Office</h2>
+            </div>
+            <button id="bureau-front-door" class="bureau-secondary" type="button">Return to entrance</button>
+          </header>
+
+          <div class="bureau-office-scene" role="group" aria-label="Illustrated office stations. Choose any labeled object or use the station directory below.">
+            <svg class="bureau-office-art" viewBox="0 0 800 640" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="bureau-wall" x2="0" y2="1"><stop stop-color="#254a40"/><stop offset="1" stop-color="#173E36"/></linearGradient>
+                <linearGradient id="bureau-walnut" x2="0" y2="1"><stop stop-color="#805b40"/><stop offset=".45" stop-color="#674A38"/><stop offset="1" stop-color="#3e2c28"/></linearGradient>
+                <linearGradient id="bureau-brass" x2="1" y2="1"><stop stop-color="#ead18b"/><stop offset=".5" stop-color="#B99355"/><stop offset="1" stop-color="#76512f"/></linearGradient>
+                <linearGradient id="bureau-velvet" x2="0" y2="1"><stop stop-color="#28634f"/><stop offset="1" stop-color="#10342f"/></linearGradient>
+                <radialGradient id="bureau-lamp-light"><stop stop-color="#ffe9ae" stop-opacity=".58"/><stop offset="1" stop-color="#ffe9ae" stop-opacity="0"/></radialGradient>
+                <radialGradient id="bureau-moonlight" cx="48%" cy="34%" r="65%"><stop stop-color="#A997C8" stop-opacity=".3"/><stop offset="1" stop-color="#A997C8" stop-opacity="0"/></radialGradient>
+                <filter id="bureau-cast-shadow" x="-18%" y="-18%" width="140%" height="150%"><feDropShadow dx="1" dy="7" stdDeviation="6" flood-color="#081411" flood-opacity=".48"/></filter>
+              </defs>
+              <rect width="800" height="640" fill="url(#bureau-wall)"/>
+              <path d="M28 0v640M772 0v640" stroke="#B99355" stroke-opacity=".35" stroke-width="5"/>
+              <path d="M68 0v640M732 0v640" stroke="#e9d6ac" stroke-opacity=".08" stroke-width="2"/>
+              <!-- Arched moonlit window -->
+              <path d="M286 250V116a114 114 0 0 1 228 0v134Z" fill="#171d36" stroke="url(#bureau-brass)" stroke-width="10"/>
+              <path d="M301 238V116a99 99 0 0 1 198 0v122Z" fill="#262848"/>
+              <path d="M301 238V116a99 99 0 0 1 198 0v122Z" fill="url(#bureau-moonlight)"/>
+              <circle cx="446" cy="105" r="35" fill="#e9d6ac" opacity=".95"/>
+              <circle cx="459" cy="95" r="34" fill="#262848"/>
+              <path d="M315 189 486 130M315 210 486 151" stroke="#A997C8" stroke-opacity=".2" stroke-width="3"/>
+              <g fill="#f3dfad"><circle cx="342" cy="94" r="3"/><circle cx="390" cy="63" r="2.5"/><circle cx="469" cy="187" r="3"/><circle cx="350" cy="151" r="2"/></g>
+              <path d="M400 18v18m-9-9h18" stroke="#e9d6ac" stroke-width="2"/>
+              <!-- Evidence corkboard and sealed notes -->
+              <rect x="82" y="166" width="181" height="166" rx="10" fill="#8b6548" stroke="url(#bureau-brass)" stroke-width="7" filter="url(#bureau-cast-shadow)"/>
+              <rect x="94" y="178" width="157" height="142" rx="5" fill="#b8835c"/>
+              <path d="M110 199h53v67h-53zM179 193h55v53h-55zM174 260h61v43h-61z" fill="#E9D6AC" stroke="#8b684d" stroke-width="3"/>
+              <path d="m116 210 39 0m-39 12 31 0m-31 12 35 0m35-28 39 0m-39 12 31 0m-29 62 45 0m-45 11 32 0" stroke="#7b614c" stroke-width="3" opacity=".7"/>
+              <circle cx="136" cy="193" r="5" fill="#B99355"/><circle cx="204" cy="188" r="5" fill="#B99355"/><circle cx="204" cy="255" r="5" fill="#B99355"/>
+              <!-- Brass archive cabinets -->
+              <rect x="562" y="166" width="164" height="260" rx="9" fill="url(#bureau-walnut)" stroke="url(#bureau-brass)" stroke-width="7" filter="url(#bureau-cast-shadow)"/>
+              <path d="M572 191h144v56H572zm0 67h144v56H572zm0 67h144v56H572z" fill="#31554a" stroke="#B99355" stroke-width="4"/>
+              <path d="M578 194v49m0 18v49m0 18v49" stroke="#f2d995" stroke-opacity=".42" stroke-width="2"/>
+              <path d="M590 205h45m-45 67h45m-45 67h45" stroke="#e9d6ac" stroke-opacity=".55" stroke-width="3"/>
+              <g fill="url(#bureau-brass)"><circle cx="685" cy="220" r="8"/><circle cx="685" cy="287" r="8"/><circle cx="685" cy="354" r="8"/></g>
+              <!-- Walnut desk, emerald runner, drawers -->
+              <ellipse cx="408" cy="567" rx="329" ry="25" fill="#07110f" opacity=".38"/>
+              <path d="M69 390h662l-30 174H99Z" fill="url(#bureau-walnut)" stroke="#3c2b27" stroke-width="8" filter="url(#bureau-cast-shadow)"/>
+              <path d="M94 381h612l-13 58H107Z" fill="#895f41" stroke="url(#bureau-brass)" stroke-width="7"/>
+              <path d="M106 388h588" stroke="#f1d99b" stroke-opacity=".52" stroke-width="3" stroke-linecap="round"/>
+              <path d="M242 389h314l-12 37H254Z" fill="url(#bureau-velvet)" stroke="#B99355" stroke-width="3"/>
+              <path d="M259 445h112v76H259zm145 0h138v76H404z" fill="#53392f" stroke="#B99355" stroke-width="4"/>
+              <path d="M265 450h99m46 0h125" stroke="#e6c982" stroke-opacity=".38" stroke-width="2"/>
+              <path d="M290 464h48m81 0h54" stroke="url(#bureau-brass)" stroke-width="8" stroke-linecap="round"/>
+              <!-- Incoming tray and sealed envelope -->
+              <path d="M126 384h117l-12 39h-93Z" fill="#31584a" stroke="url(#bureau-brass)" stroke-width="5"/>
+              <path d="M132 389h104" stroke="#f1d99b" stroke-opacity=".42" stroke-width="2"/>
+              <path d="M143 371h83v49h-83z" fill="#E9D6AC" stroke="#B99355" stroke-width="3"/>
+              <path d="m143 373 41 31 42-31" fill="none" stroke="#9b7654" stroke-width="3"/>
+              <path d="m185 396 9 10 17-20" fill="none" stroke="#9b7654" stroke-width="3"/>
+              <!-- Investigation papers -->
+              <path d="M338 378h94l-8 69h-94Z" fill="#cdbb94" stroke="#92744e" stroke-width="2"/>
+              <path d="M325 369h101l-9 72h-101Z" fill="#E9D6AC" stroke="#B99355" stroke-width="3"/>
+              <path d="M402 369h15l-2 15Z" fill="#d6c39c"/>
+              <path d="m342 388 57-1m-60 13 48-1m-50 13 55-1" stroke="#9b7654" stroke-width="3"/>
+              <circle cx="392" cy="430" r="13" fill="none" stroke="#A997C8" stroke-width="4"/>
+              <path d="m402 440 14 12" stroke="#A997C8" stroke-width="5" stroke-linecap="round"/>
+              <!-- Banker lamp and warm pool of light -->
+              <ellipse cx="626" cy="356" rx="105" ry="76" fill="url(#bureau-lamp-light)"/>
+              <path d="M626 362v-71m-31 71h62" stroke="#B99355" stroke-width="9" stroke-linecap="round"/>
+              <path d="M582 294q42-44 88 0l-13 24h-62Z" fill="#236451" stroke="url(#bureau-brass)" stroke-width="5"/>
+              <path d="M596 307h61" stroke="#f3d58e" stroke-width="3"/>
+              <g fill="#e9d6ac" opacity=".7"><circle cx="277" cy="291" r="3"/><circle cx="526" cy="281" r="2"/><circle cx="73" cy="365" r="2"/><circle cx="750" cy="135" r="3"/></g>
+            </svg>
+            <span class="bureau-dust bureau-dust-one" aria-hidden="true"></span>
+            <span class="bureau-dust bureau-dust-two" aria-hidden="true"></span>
+            <span class="bureau-dust bureau-dust-three" aria-hidden="true"></span>
+            <button class="bureau-hotspot bureau-hotspot-evidence" type="button" data-bureau-station="evidence-board">Evidence Board</button>
+            <button class="bureau-hotspot bureau-hotspot-archive" type="button" data-bureau-station="archive-cabinets">Archive Cabinets</button>
+            <button class="bureau-hotspot bureau-hotspot-tray" type="button" data-bureau-station="incoming-tray">Incoming Tray</button>
+            <button class="bureau-hotspot bureau-hotspot-desk" type="button" data-bureau-station="investigation-desk">Investigation Desk</button>
+            <button class="bureau-hotspot bureau-hotspot-counter" type="button" data-bureau-station="resolution-counter">Resolution Counter</button>
+          </div>
+
+          <nav class="bureau-directory" aria-label="Office station directory">
+            <h3>Choose a station</h3>
+            <div class="bureau-directory-grid">
+              <button type="button" data-bureau-station="incoming-tray">Incoming Tray</button>
+              <button type="button" data-bureau-station="investigation-desk">Investigation Desk</button>
+              <button type="button" data-bureau-station="evidence-board">Evidence Board</button>
+              <button type="button" data-bureau-station="resolution-counter">Resolution Counter</button>
+              <button type="button" data-bureau-station="archive-cabinets">Archive Cabinets</button>
+            </div>
+          </nav>
+
+          <aside class="bureau-dragon-note" aria-label="Bureau employee identification card">
+            <p class="bureau-dragon-card-label"><span aria-hidden="true">✦</span> Bureau Employee Record <span aria-hidden="true">✦</span></p>
+            <div class="bureau-dragon-card-body">
+              <svg viewBox="0 0 84 72" aria-hidden="true" focusable="false">
+              <path d="M15 55q1-20 17-24l-6-15q16 3 22 14 16-2 22 11l-7 8 6 12H25Z" fill="#A997C8" stroke="#624c78" stroke-width="3" stroke-linejoin="round"/>
+              <path d="m28 31-8-10 15 5m22 4 8-12 3 17" fill="#c7b5e4" stroke="#624c78" stroke-width="3" stroke-linejoin="round"/>
+              <ellipse cx="37" cy="43" rx="3" ry="4" fill="#30263f"/><ellipse cx="56" cy="43" rx="3" ry="4" fill="#30263f"/>
+              <path d="M42 51q6 5 12 0" fill="none" stroke="#624c78" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="m18 54-8 8m47 1 6 5" stroke="#A997C8" stroke-width="5" stroke-linecap="round"/>
+              <path d="M22 62h21" stroke="#B99355" stroke-width="4" stroke-linecap="round"/>
+              <path d="M30 59q8-11 16 0" fill="#563b2f" stroke="#B99355" stroke-width="2"/>
+              </svg>
+              <div class="bureau-dragon-copy">
+                <p class="bureau-dragon-name-line"><strong id="bureau-dragon-name">Your little dragon</strong></p>
+                <p><span class="bureau-card-field">Position</span>Assistant Keeper of Misplaced Chocolates</p>
+                <p><span class="bureau-card-field">Duties</span>Confidential</p>
+                <p><span class="bureau-card-field">Performance Review</span>Ate the review.</p>
+                <p class="bureau-dragon-chocolate-note">Permanently tiny, lavender, and very fond of chocolate.</p>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section id="bureau-station-panel" class="bureau-station-panel" aria-labelledby="bureau-station-title" hidden>
+          <button id="bureau-return-office" class="bureau-secondary" type="button">← Return to the office</button>
+          <p id="bureau-storage-notice" class="bureau-storage-notice" role="status" aria-live="polite" hidden></p>
+          <p class="bureau-eyebrow">A station at the Bureau</p>
+          <h2 id="bureau-station-title" tabindex="-1"></h2>
+          <p id="bureau-station-intro"></p>
+          <p id="bureau-station-placeholder" class="bureau-placeholder" role="status" aria-live="polite"></p>
+          <div id="bureau-case-experience" class="bureau-case-experience" hidden>
+            <section id="bureau-case-selection-view" class="bureau-case-section" aria-labelledby="bureau-case-selection-title" hidden>
+              <h3 id="bureau-case-selection-title" tabindex="-1">Four files await</h3>
+              <p>Choose the training mystery or one of Bellweather's official assignments. Investigation clues stay separate for this page session; verified official endings use the Archive.</p>
+              <div class="bureau-file-grid">
+                <article class="bureau-file-card bureau-file-training"><p class="bureau-case-badge">TRAINING FILE</p><h4>The Misplaced Teaspoon</h4><p>A gentle practice mystery for learning the Bureau's investigation tools.</p><button type="button" class="bureau-secondary" data-bureau-action="choose-case" data-case-id="training-misplaced-teaspoon-v1">Open training file</button></article>
+                <article class="bureau-file-card bureau-file-official"><p class="bureau-case-badge">CASE 001</p><svg class="bureau-case-bell" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M16 43h32l-4-6V26a12 12 0 0 0-24 0v11z"/><path d="M27 49a5 5 0 0 0 10 0"/><path d="M12 20q3-6 8-8m24 0q5 2 8 8"/></svg><h4>The Case of the Missing Morning</h4><p>Bellweather Village needs help discovering why its enchanted morning bell stayed silent.</p><button type="button" class="bureau-primary" data-bureau-action="choose-case" data-case-id="official-case-001-missing-morning-v1">Open official assignment</button></article>
+                <article class="bureau-file-card bureau-file-official bureau-file-laugh"><p class="bureau-case-badge">CASE 002</p><span class="bureau-laugh-ornament" aria-hidden="true">♬ 〰 ♫</span><h4>The Laugh That Never Arrived</h4><p>One laugh is missing from the Quiet Quarter, and even the goose finds the matter serious.</p><button type="button" class="bureau-primary" data-bureau-action="choose-case" data-case-id="official-case-002-laugh-never-arrived-v1">Open official assignment</button></article>
+                <article class="bureau-file-card bureau-file-official bureau-file-railway"><p class="bureau-case-badge">CASE 003</p><svg class="bureau-train-silhouette" viewBox="0 0 100 48" aria-hidden="true" focusable="false"><path d="M12 7h54a8 8 0 0 1 8 8v18H12z"/><path d="M74 20h12l9 11v2H74zM19 15h16v11H19zm23 0h16v11H42z"/><circle cx="28" cy="37" r="6"/><circle cx="68" cy="37" r="6"/><path d="M10 45h83"/></svg><h4>The Courage Left on a Train</h4><p>A parcel of courage traveled from the Railway of Almost-Places without its passenger.</p><button type="button" class="bureau-primary" data-bureau-action="choose-case" data-case-id="official-case-003-courage-left-on-train-v1">Open official assignment</button></article>
+              </div>
+            </section>
+            <section id="bureau-incoming-view" class="bureau-case-section bureau-sealed-file" aria-labelledby="bureau-incoming-title" hidden>
+              <p id="bureau-file-badge" class="bureau-case-badge"></p>
+              <p id="bureau-file-stamp" class="bureau-official-stamp" hidden></p>
+              <p id="bureau-file-location" class="bureau-file-location" hidden></p>
+              <div id="bureau-file-motif-002" class="bureau-file-motif" aria-hidden="true">🪶　♬ 〰 ♫　▤</div>
+              <div id="bureau-file-motif-003" class="bureau-file-motif bureau-railway-motif" aria-hidden="true">
+                <svg class="bureau-train-silhouette" viewBox="0 0 100 48" focusable="false"><path d="M12 7h54a8 8 0 0 1 8 8v18H12z"/><path d="M74 20h12l9 11v2H74zM19 15h16v11H19zm23 0h16v11H42z"/><circle cx="28" cy="37" r="6"/><circle cx="68" cy="37" r="6"/><path d="M10 45h83"/></svg>
+                <span>A BRASS-TAGGED PARCEL · PLATFORM 7½ · FARAWAY-ON-SEA</span>
+              </div>
+              <h3 id="bureau-incoming-title" tabindex="-1"></h3>
+              <button type="button" class="bureau-secondary" data-bureau-action="open-envelope">Open the sealed case file</button>
+              <div id="bureau-envelope-report" class="bureau-envelope-report" hidden>
+                <p id="bureau-case-report"></p>
+                <p id="bureau-case-premise" class="bureau-case-premise" hidden></p>
+                <p id="bureau-case-objective-text" class="bureau-case-objective"></p>
+                <p class="bureau-temporary-note">Investigation clues and hints are temporary. Verified official endings are kept in this browser's Archive.</p>
+                <button type="button" class="bureau-primary" data-bureau-action="begin-case">Begin or resume this investigation</button>
+              </div>
+              <button type="button" class="bureau-secondary" data-bureau-action="choose-another-case">Return to case selection</button>
+            </section>
+            <section id="bureau-investigation-view" class="bureau-case-section" aria-labelledby="bureau-investigation-title" hidden>
+              <p id="bureau-investigation-badge" class="bureau-case-badge"></p>
+              <h3 id="bureau-investigation-title" tabindex="-1">The Investigation Desk</h3>
+              <p id="bureau-investigation-case-title" class="bureau-current-case"></p>
+              <p class="bureau-case-objective">Inspect evidence and speak with witnesses in any order. Clues and hint progress are temporary; verified official ending milestones enter the Archive.</p>
+              <div id="bureau-investigation-content"></div>
+              <button type="button" class="bureau-primary" data-bureau-action="open-board">Visit the Evidence Board</button>
+            </section>
+            <section id="bureau-board-view" class="bureau-case-section" aria-labelledby="bureau-board-title" hidden>
+              <p id="bureau-board-badge" class="bureau-case-badge"></p>
+              <h3 id="bureau-board-title" tabindex="-1">The Evidence Board</h3>
+              <p id="bureau-board-case-title" class="bureau-current-case"></p>
+              <p>Only clues you have discovered appear here. Choose two clues, then connect them.</p>
+              <div id="bureau-clue-list" class="bureau-clue-list"></div>
+              <button type="button" class="bureau-primary" data-bureau-action="connect-clues">Connect the selected clues</button>
+              <p id="bureau-board-feedback" class="bureau-live-message" role="status" aria-live="polite"></p>
+              <div id="bureau-connection-success" hidden><h4>A connection emerges</h4><p id="bureau-connection-explanation"></p></div>
+              <div id="bureau-deduction-panel" hidden>
+                <h4>Make your deduction</h4><p id="bureau-deduction-prompt"></p>
+                <label id="bureau-deduction-label" for="bureau-deduction-choice">Choose the explanation best supported by the clues.</label>
+                <select id="bureau-deduction-choice"><option value="">Choose a theory</option></select>
+                <button type="button" class="bureau-primary" data-bureau-action="submit-deduction">Submit your theory</button>
+                <p id="bureau-deduction-feedback" class="bureau-live-message" role="status" aria-live="polite"></p>
+              </div>
+              <div id="bureau-completion" class="bureau-completion" hidden>
+                <h4 tabindex="-1">Case solved</h4><p id="bureau-completion-message"></p>
+                <p id="bureau-completion-note"></p>
+                <button type="button" class="bureau-secondary" data-bureau-action="reset-training">Begin this demonstration again</button>
+                <button type="button" class="bureau-primary" data-bureau-action="visit-resolution" hidden>Visit the Resolution Counter</button>
+              </div>
+              <details class="bureau-hints"><summary>Optional hints (only shown when requested)</summary><p id="bureau-hint-current" role="status" aria-live="polite">No hint has been revealed.</p><button type="button" class="bureau-secondary" data-bureau-action="request-hint">Reveal the next hint</button></details>
+              <button type="button" class="bureau-secondary" data-bureau-action="return-investigation">Return to the Investigation Desk</button>
+            </section>
+          </div>
+          <section id="bureau-resolution-view" class="bureau-case-section" aria-labelledby="bureau-resolution-title" hidden>
+            <h3 id="bureau-resolution-title" tabindex="-1">The Resolution Counter</h3>
+            <div id="bureau-resolution-locked"><p id="bureau-resolution-lock-copy">A factual deduction is required before the active case can be resolved.</p></div>
+            <div id="bureau-resolution-unlocked" hidden>
+              <p id="bureau-ending-intro"></p>
+              <div id="bureau-ending-scene" class="bureau-ending-scene" hidden><p id="bureau-ending-title" class="bureau-ending-title"></p><p id="bureau-ending-copy"></p><p id="bureau-ending-stamp" class="bureau-ending-stamp" hidden>OFFICIAL ENDING RECORDED FOR THIS SESSION</p></div>
+              <p id="bureau-resolution-badge" class="bureau-case-badge">CASE 001 - SOLVED IN THIS PAGE SESSION</p>
+              <div id="bureau-resolution-teaser-001" class="bureau-case-teaser" hidden><svg class="bureau-toothless-key" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="17" cy="32" r="10"/><circle cx="17" cy="32" r="3"/><path d="M27 32h28"/></svg><p>Under the official stamp, a second impression appears: a small brass key with no teeth.</p><p>Hootsworth peers at it. “How peculiar. We haven't used that stamp in years.” He straightens the file and quickly changes the subject.</p></div>
+              <div id="bureau-resolution-teaser-002" class="bureau-case-teaser bureau-forgotten-voice" hidden><p>A voice whispers from behind the oldest filing cabinet: “We used to know where everything belonged.”</p><p>When Mimi turns around, the cabinet is silent.</p></div>
+              <div id="bureau-resolution-teaser-003" class="bureau-case-teaser bureau-impossible-ticket" hidden><p>Among the completed paperwork, Hootsworth finds a ticket stamped for a station that appears on no railway map.</p><p>Its destination reads: <strong>“WHERE WE WERE MEANT TO BELONG.”</strong></p><p>The conductor insists the station was closed long before the Bureau opened.</p></div>
+              <div id="bureau-ending-actions" class="bureau-ending-actions"></div>
+              <div id="bureau-other-ending-actions" class="bureau-ending-actions" hidden></div>
+              <p id="bureau-ending-feedback" class="bureau-live-message" role="status" aria-live="polite"></p>
+              <button id="bureau-revisit-official" type="button" class="bureau-secondary" data-bureau-action="revisit-official-ending" hidden>Revisit Official Ending</button>
+              <button id="bureau-explore-endings" type="button" class="bureau-secondary" data-bureau-action="explore-endings" hidden>Explore Other Possibilities</button>
+              <button id="bureau-replay-case" type="button" class="bureau-secondary" data-bureau-action="replay-case">Replay Full Investigation</button>
+              <p class="bureau-temporary-note">A verified official ending and discovered possibilities stay in this browser's Archive. Investigation replay progress remains temporary.</p>
+            </div>
+          </section>
+          <section id="bureau-archive-preview" class="bureau-case-section" aria-labelledby="bureau-archive-title" hidden>
+            <h3 id="bureau-archive-title" tabindex="-1">Archive Cabinets</h3>
+            <section class="bureau-archive-record"><h4 id="bureau-archive-001-heading">CASE 001 - The Missing Morning</h4><p id="bureau-archive-001-status"></p><p id="bureau-archive-001-official"></p><h5>Alternate Possibilities</h5><ul id="bureau-archive-001-alternates"></ul><p id="bureau-archive-001-count"></p></section>
+            <section class="bureau-archive-record"><h4 id="bureau-archive-002-heading">CASE 002 - The Laugh That Never Arrived</h4><p id="bureau-archive-002-status"></p><p id="bureau-archive-002-official"></p><h5>Alternate Possibilities</h5><ul id="bureau-archive-002-alternates"></ul><p id="bureau-archive-002-count"></p></section>
+            <section class="bureau-archive-record"><h4 id="bureau-archive-003-heading">CASE 003 - The Courage Left on a Train</h4><p id="bureau-archive-003-status"></p><p id="bureau-archive-003-official"></p><h5>Alternate Possibilities</h5><ul id="bureau-archive-003-alternates"></ul><p id="bureau-archive-003-count"></p></section>
+            <div id="bureau-archive-anomaly-001" class="bureau-case-teaser" hidden><p>Under the Case 001 stamp: a small brass key with no teeth. Hootsworth says the stamp has not been used in years.</p></div>
+            <div id="bureau-archive-anomaly-002" class="bureau-case-teaser bureau-forgotten-voice" hidden><p>A voice whispers from behind the oldest filing cabinet: “We used to know where everything belonged.” When Mimi turns around, the cabinet is silent.</p></div>
+            <div id="bureau-archive-anomaly-003" class="bureau-case-teaser bureau-impossible-ticket" hidden><p>A ticket bears the impossible destination: <strong>“WHERE WE WERE MEANT TO BELONG.”</strong> The conductor insists that station was closed long before the Bureau opened.</p></div>
+            <p id="bureau-archive-record-status" class="bureau-storage-record-status"></p>
+            <p class="bureau-temporary-note">Only verified official ending milestones and unlocked Case 000 clues are kept in this browser's Archive. Clues and investigation progress reset when this page is refreshed.</p>
+          </section>
+        </section>
+      </div>
+    </section>
   </main>
 
+  <dialog
+    id="enchantedMapDialog"
+    class="enchanted-map-dialog"
+    aria-labelledby="enchantedMapTitle"
+  >
+    <button
+      id="closeEnchantedMap"
+      class="enchanted-map-dialog-close"
+      type="button"
+      aria-label="Close the enlarged enchanted map"
+    >
+      Close the map <span aria-hidden="true">✕</span>
+    </button>
+  </dialog>
+
+  <!-- THE SECRET KEEPER'S LETTER: independent from the Letters Cottage -->
+  <dialog id="secretKeeperLetterDialog" class="secret-keeper-letter" aria-labelledby="secretKeeperLetterTitle">
+    <button id="closeSecretKeeperLetter" class="secret-keeper-letter-close" type="button" aria-label="Close the Secret Keeper's letter">Close the letter <span aria-hidden="true">✕</span></button>
+    <div class="secret-keeper-letter-ornament" aria-hidden="true">✧ · ✦ · ✧</div>
+    <div class="secret-keeper-letter-seal" aria-hidden="true">✦</div>
+    <h2 id="secretKeeperLetterTitle" tabindex="-1">A Little Place Made Just for You</h2>
+    <div class="secret-keeper-letter-body">
+      <p>I don&#39;t think I&#39;ve ever properly explained why I made this place, so I wanted to leave these words here for you.</p>
+      <p>I made this garden because I wanted to give you something that you could call your own. Something beyond the usual gifts, something you could explore, enjoy, and maybe even find comfort in whenever you feel like visiting. I wanted to create a little world filled with things you might love, little surprises, silly moments, and pieces of my time and effort that I put together while thinking of you.</p>
+      <p>But there&#39;s another reason why I wanted to make this.</p>
+      <p>I know you have a lot going on most of the time. You&#39;re busy, you have responsibilities, and sometimes you have so many thoughts running through your head that you end up questioning yourself and your worth. I might not always know what&#39;s going on in your mind, and I won&#39;t pretend that a website or a few words can make all those thoughts disappear. But I do hope this place can remind you of something whenever you need it.</p>
+      <p>You&#39;re worth more than what you accomplish in a day. You&#39;re still enough even when you feel like you haven&#39;t done enough. You don&#39;t have to be productive, strong, cheerful, or have everything figured out just to deserve good things. You don&#39;t have to constantly prove that you&#39;re worth someone&#39;s time, care, or affection. You already are.</p>
+      <p>I hope you know that you don&#39;t have to earn your place here either. You can visit when you&#39;re happy, when you&#39;re tired, when you&#39;re overthinking, or when you simply have nothing better to do. You can explore every corner or just stay for a few minutes. You can come and go without feeling like you owe this place anything.</p>
+      <p>Every little detail was made with a reason, even the silly ones. Some are there to make you smile, some are there to keep you company, and some are simply things I thought you&#39;d enjoy. I wanted this to feel like a little world of its own, a place where you can take a break from everything outside, even if it&#39;s only for a little while.</p>
+      <p>I know it might seem like an unusual gift, but I wanted to make something that took time, effort, and imagination. Something I could build from scratch, learn along the way, and eventually share with you. It may not be perfect, and there might still be things I&#39;ll add or improve, but I hope you can see the thought and care behind it.</p>
+      <p>You don&#39;t have to visit every day, and you don&#39;t have to make this place part of your routine. I just hope that whenever you do come back, you&#39;ll remember that someone took the time to make this little world because they wanted you to have something special.</p>
+      <p>So, welcome to your garden. I hope it reminds you that you&#39;re loved, that you&#39;re worth the effort, and that you&#39;re more than enough even on the days when you can&#39;t see it yourself.</p>
+      <p>And if you ever forget, I hope this little place gives you a reason to remember.</p>
+    </div>
+    <div class="secret-keeper-letter-ornament" aria-hidden="true">☾ · ♡ · ☽</div>
+  </dialog>
+  <script src="art-studio-storage.js"></script>
+  <script src="art-studio-transfer.js"></script>
+  <script src="art-studio.js"></script>
+  <script src="whispering-quill-storage.js?v=quill-writing-20261112-a"></script>
+  <script src="whispering-quill.js?v=quill-writing-20261112-a"></script>
+  <script src="whispering-quill-transfer.js?v=quill-writing-20261112-a"></script>
+  <script src="eleventh-hour-ritual.js?v=stage2-20261112-a"></script>
+  <script src="eleventh-hour-clover.js?v=stage3-20261112-a"></script>
+  <script src="eleventh-hour-star.js?v=stage4-20261112-a"></script>
+  <script src="eleventh-hour-almost-wishes.js?v=stage5-20261112-a"></script>
+  <script src="eleventh-hour-machine.js?v=stage6-20261112-a"></script>
+  <script src="bureau-case-definitions.js?v=stage6-20261113-a"></script>
+  <script src="bureau-case-engine.js?v=stage6-20261113-a"></script>
+  <script src="bureau-archive-storage.js?v=stage6-20261113-a"></script>
+  <script src="bureau-of-lost-things.js?v=stage6-20261113-a"></script>
   <script src="script.js"></script>
 </body>
 </html>

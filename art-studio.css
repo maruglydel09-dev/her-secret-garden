@@ -1,0 +1,158 @@
+/* Enchanted Art Studio: cottage and Creative Quarter presentation. */
+.art-studio-quarter-group { flex: 1 0 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; min-width: 0; margin-top: 6px; padding-top: 14px; border-top: 1px solid #c7a45d44; }
+.art-studio-quarter-label { flex-basis: 100%; margin: 0 0 2px; font-size: 12px; letter-spacing: 0.12em; color: #ddc18c; }
+.art-studio-room { max-width: 1180px; min-width: 0; color: #eee3df; text-align: center; font-family: Georgia, serif; }
+.art-studio-room[hidden] { display: none !important; }
+.art-studio-header { max-width: 740px; margin: 0 auto 28px; }
+.art-studio-back { display: block; margin: 0 auto 24px; font-family: Georgia, serif; }
+.art-studio-back:focus-visible { outline: 3px solid #f1d28d; outline-offset: 4px; }
+.art-studio-eyebrow { margin: 10px 0; font-size: 11px; line-height: 1.8; letter-spacing: 0.14em; text-transform: uppercase; color: #d8bc86; }
+.art-studio-header h2 { margin: 14px 0; color: #f2e0f5; font-size: clamp(30px, 5vw, 52px); font-weight: normal; line-height: 1.15; }
+.art-studio-welcome { margin: 0 auto; max-width: 540px; font-size: 16px; line-height: 1.8; color: #d8cadf; }
+.art-studio-cottage { position: relative; isolation: isolate; padding: 26px; border: 1px solid #b59a7277; border-radius: 100px 100px 24px 24px / 40px 40px 24px 24px; background: radial-gradient(ellipse at 50% 0%, #b899c22b, transparent 60%), repeating-linear-gradient(90deg, transparent 0 86px, #ddc9ef05 86px 87px), linear-gradient(150deg, #45354c, #302337 70%); box-shadow: inset 0 0 50px #1c122744, 0 20px 45px #09051033; }
+.art-studio-window { position: relative; width: 112px; height: 135px; margin: 0 auto 14px; overflow: hidden; border: 6px solid #927059; border-radius: 60px 60px 6px 6px; background: radial-gradient(circle at 60% 30%, #8b7baa55, transparent 60%), #262b49; box-shadow: 0 0 24px #d5b9ed1c, 0 6px 0 #684c3e; }
+.art-studio-window::before { content: ""; position: absolute; z-index: 2; inset: 0; background: linear-gradient(90deg, transparent 47%, #927059 47% 53%, transparent 53%), linear-gradient(transparent 57%, #927059 57% 62%, transparent 62%); }
+.art-studio-moon { position: absolute; left: 59px; top: 20px; width: 23px; height: 23px; border-radius: 50%; background: #f1dfb2; box-shadow: 0 0 15px #efdfa64d; }
+.art-studio-window-stars { position: absolute; top: 47px; left: 10px; font-size: 16px; color: #ddcfed; }
+.art-studio-window-hill { position: absolute; bottom: -18px; left: -22px; width: 145px; height: 58px; border-radius: 50%; background: #687582; transform: rotate(-12deg); }
+.art-studio-room-note { margin: 0 0 26px; font-size: 13px; font-style: italic; line-height: 1.6; color: #d0bbd1; }
+.art-studio-workspace { display: grid; grid-template-columns: 150px minmax(0, 1fr) 190px; gap: 22px; align-items: start; }
+.art-studio-workspace > * { min-width: 0; }
+.art-studio-tools, .art-studio-panel { padding: 18px 14px; border: 1px solid #c5a2cc33; border-radius: 15px; background: #241b2d66; text-align: left; }
+.art-studio-tools h3, .art-studio-panel h3 { margin: 0 0 8px; color: #e7d3eb; font-size: 18px; font-weight: normal; line-height: 1.4; }
+.art-studio-caption { margin: 0 0 16px; color: #bda9c6; font-size: 12px; line-height: 1.6; }
+.art-studio-tool-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.art-studio-tool-list li { display: flex; align-items: center; gap: 10px; padding: 10px 8px; border-radius: 7px; background: #cdb0d40b; color: #dac9e0; font-size: 14px; line-height: 1.5; }
+.art-studio-tool-list li > span { min-width: 20px; color: #e1c391; text-align: center; }
+.art-studio-tool-list li > .art-studio-color-dots { font-size: 8px; letter-spacing: -1px; color: #ca9dc3; }
+.art-studio-easel-area { padding-top: 12px; }
+.art-studio-easel { position: relative; padding: 14px; border: 1px solid #b08a5e; border-radius: 6px; background: linear-gradient(100deg, #795440, #aa7f5c 45%, #805c45); box-shadow: 0 12px 26px #140c2144; }
+.art-studio-easel::before { content: ""; position: absolute; top: -10px; left: calc(50% - 26px); width: 52px; height: 16px; border: 1px solid #b99a6c; border-radius: 4px; background: #a57e58; }
+.art-studio-paper { min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 18px; background: radial-gradient(ellipse at top left, #fffbed, transparent 75%), #f0e5cf; color: #735b74; box-shadow: inset 0 0 24px #c8ae7e22; }
+.art-studio-paper-star { color: #ae8e55; font-size: 35px; }
+.art-studio-paper-eyebrow { margin: 20px 0 12px; font-size: 10px; line-height: 1.7; letter-spacing: 0.14em; text-transform: uppercase; color: #91724d; }
+.art-studio-paper h3 { margin: 0 0 18px; font-size: clamp(22px, 3vw, 30px); line-height: 1.35; font-weight: normal; color: #65506d; }
+.art-studio-paper p:last-of-type { margin: 0; font-size: 14px; line-height: 1.8; }
+.art-studio-paper-flourish { margin-top: 24px; color: #a78a5a; font-size: 30px; }
+.art-studio-desk { position: relative; height: 69px; margin: 21px -6px 0; border-top: 9px solid #aa7f5b; border-bottom: 6px solid #75523e; border-radius: 5px; background: linear-gradient(100deg, #624635, #8d654a, #624635); }
+.art-studio-brush-jar { position: absolute; width: 30px; height: 30px; left: 16px; top: -34px; border: 1px solid #bb9cba; border-radius: 3px 3px 8px 8px; background: #a38ba6; }
+.art-studio-brush-jar i { position: absolute; width: 3px; height: 34px; bottom: 20px; left: 6px; border-radius: 3px; background: linear-gradient(#dfcda9 0 24%, #715440 24%); transform: rotate(-12deg); }
+.art-studio-brush-jar i:nth-child(2) { left: 14px; height: 39px; transform: rotate(5deg); }
+.art-studio-brush-jar i:nth-child(3) { left: 21px; height: 29px; transform: rotate(17deg); }
+.art-studio-paint-jar { position: absolute; top: -25px; right: 22px; width: 23px; height: 22px; border-top: 5px solid #c4b1b0; border-radius: 3px 3px 6px 6px; background: #a9b8a3; }
+.art-studio-paint-jar-pink { right: 51px; height: 18px; top: -21px; background: #c28fa8; }
+.art-studio-desk-label { display: block; padding: 14px 5px; font-size: 11px; font-style: italic; line-height: 1.5; color: #ead6b5; }
+.art-studio-panels { display: grid; gap: 15px; }
+.art-studio-panel p { margin: 8px 0; font-size: 13px; line-height: 1.8; color: #cebad5; }
+.art-studio-panel .art-studio-panel-mark { margin: 0 0 10px; color: #d6b880; font-size: 25px; }
+.art-studio-gallery { margin-top: 30px; padding: 24px 8px 8px; border-top: 1px solid #c7a45d44; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; text-align: left; }
+.art-studio-gallery h3 { margin: 8px 0; color: #ead7ed; font-size: 25px; font-weight: normal; }
+.art-studio-gallery p:not(.art-studio-eyebrow) { max-width: 500px; margin: 10px 0; font-size: 14px; line-height: 1.8; color: #cbb9d2; }
+.art-studio-footnote { margin: 24px auto 0; color: #bda9c6; font-size: 14px; line-height: 1.8; font-style: italic; }
+.art-studio-room p, .art-studio-room h2, .art-studio-room h3, .art-studio-room li { overflow-wrap: anywhere; }
+@media (max-width: 950px) {
+  .art-studio-workspace { grid-template-columns: minmax(0, 1fr) 190px; }
+  .art-studio-tools { grid-column: 1 / -1; }
+  .art-studio-tool-list { grid-template-columns: repeat(auto-fit, minmax(85px, 1fr)); }
+  .art-studio-tools { text-align: center; }
+}
+@media (max-width: 650px) {
+  .art-studio-cottage { padding: 22px 14px; border-radius: 30px 30px 18px 18px; }
+  .art-studio-workspace { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .art-studio-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .art-studio-panel { padding: 15px 12px; }
+  .art-studio-paper { min-height: 330px; padding: 26px 12px; }
+  .art-studio-gallery { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) {
+  .art-studio-panels { grid-template-columns: minmax(0, 1fr); }
+  .art-studio-easel { padding: 9px; }
+  .art-studio-paper h3 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-studio-room { animation: none; }
+  .art-studio-back { transition: none; }
+  .art-studio-back:hover { transform: none; }
+}
+
+/* Drawing controls inside the approved cottage. */
+.art-studio-tool-list li:has(.art-studio-tool) { padding: 0; background: none; }
+.art-studio-tool { display: block; width: 100%; min-width: 0; min-height: 44px; padding: 10px 8px; border: 1px solid #c6a4ce44; border-radius: 8px; background: #35253f; color: #ead9ef; font: inherit; font-size: 14px; line-height: 1.5; white-space: normal; overflow-wrap: anywhere; box-shadow: none; }
+.art-studio-tool:hover { background: #594163; color: #fff0d7; border-color: #d8bb85; transform: none; box-shadow: none; }
+.art-studio-tool[aria-pressed="true"] { background: #71557d; color: #fff2d6; border-color: #e3c284; }
+.art-studio-tool:focus-visible, .art-studio-tool-settings input:focus-visible, .art-studio-canvas:focus-visible { outline: 3px solid #efd18f; outline-offset: 3px; }
+.art-studio-tool-settings { display: grid; gap: 10px; margin-top: 18px; min-width: 0; text-align: left; }
+.art-studio-tool-settings label { font-size: 14px; line-height: 1.6; color: #e9d8ed; }
+.art-studio-tool-settings output { display: inline-block; color: #efd4a0; }
+.art-studio-tool-settings input { min-width: 0; width: 100%; }
+.art-studio-tool-settings input[type="color"] { height: 44px; padding: 4px; border: 1px solid #c7a45d88; border-radius: 7px; background: #302039; }
+.art-studio-tool-settings input[type="range"] { min-height: 44px; accent-color: #d6b4df; }
+.art-studio-paper.art-studio-drawing-paper { display: block; min-height: 0; padding: 0; }
+.art-studio-drawing-paper .art-studio-canvas-heading { margin: 0; padding: 12px 8px; font-size: 17px; line-height: 1.5; }
+.art-studio-canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; touch-action: none; cursor: crosshair; }
+.art-studio-drawing-help, .art-studio-temporary, .art-studio-drawing-status { margin: 16px 0; font-size: 13px; line-height: 1.8; color: #dbcbe0; overflow-wrap: anywhere; }
+.art-studio-temporary { padding: 12px; border: 1px solid #c7a45d55; border-radius: 10px; color: #ecd7af; background: #2a2033; }
+.art-studio-drawing-status { min-height: 1.8em; color: #efd4a0; }
+@media (min-width: 651px) and (max-width: 950px) {
+  .art-studio-tool-settings { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+}
+@media (max-width: 650px) {
+  .art-studio-tool-settings { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #enchantedArtStudio .art-studio-tool { transition-duration: 0s !important; }
+}
+
+/* Stage 4: magical layers, using the cottage's existing palette. */
+.art-studio-tool:disabled { opacity: .45; cursor: not-allowed; background: #35253f; border-color: #c6a4ce44; }
+.art-studio-layer-list { display: grid; gap: 10px; margin: 14px 0; padding: 0; list-style: none; }
+.art-studio-layer-list li { display: grid; gap: 4px; padding: 5px; border: 1px solid #c6a4ce44; border-radius: 10px; }
+.art-studio-layer-list li:has([aria-pressed="true"]) { border-color: #efd18f; background: #71557d44; }
+.art-studio-layer-settings { display: grid; gap: 10px; min-width: 0; }
+.art-studio-layer-settings label { font-size: 14px; line-height: 1.6; }
+.art-studio-layer-settings input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; accent-color: #d6b4df; }
+.art-studio-layer-settings input[type="text"] { border: 1px solid #c6a4ce77; border-radius: 7px; padding: 8px; background: #302039; color: #ead9ef; font: inherit; }
+.art-studio-layer-settings input:focus-visible { outline: 3px solid #efd18f; outline-offset: 3px; }
+.art-studio-layer-order { display: grid; gap: 8px; }
+@media (max-width: 650px) { .art-studio-panels { grid-template-columns: minmax(0, 1fr); } }
+
+/* Stage 5: a clipped view of the same 1024px artwork. */
+.art-studio-viewport { position: relative; aspect-ratio: 1; overflow: hidden; isolation: isolate; touch-action: none; background: #292332; }
+.art-studio-viewport .art-studio-canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: center; }
+.art-studio-canvas[data-transparent="true"] { background-color: #eee8ef; background-image: conic-gradient(#c7bdcd 25%, transparent 0 50%, #c7bdcd 0 75%, transparent 0); background-size: 32px 32px; }
+.art-studio-viewport[data-hand="true"], .art-studio-viewport[data-hand="true"] .art-studio-canvas { cursor: grab; }
+.art-studio-viewport[data-panning="true"], .art-studio-viewport[data-panning="true"] .art-studio-canvas { cursor: grabbing; }
+.art-studio-viewport:has(.art-studio-canvas:focus-visible) { outline: 3px solid #efd18f; outline-offset: 3px; }
+.art-studio-view-controls { display: grid; grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr); gap: 8px; align-items: center; margin: 14px 0; }
+.art-studio-view-controls output { color: #efd4a0; padding: 0 4px; }
+.art-studio-view-controls > button:nth-last-child(-n+2) { grid-column: 1 / -1; }
+.art-studio-backgrounds { display: grid; gap: 8px; }
+@media (min-width: 651px) { .art-studio-view-controls > button:nth-last-child(-n+2) { grid-column: auto; } .art-studio-view-controls { grid-template-columns: 44px auto 44px minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* Stage 6: local saving and small wood-framed keepsakes. */
+.art-studio-save-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; text-align: left; }
+.art-studio-save-controls label, .art-studio-save-controls input { grid-column: 1 / -1; }
+.art-studio-save-controls input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 8px; border: 1px solid #c6a4ce77; border-radius: 7px; background: #302039; color: #ead9ef; font: inherit; }
+.art-studio-save-controls input:focus-visible { outline: 3px solid #efd18f; outline-offset: 3px; }
+.art-studio-gallery-intro { min-width: 0; }
+.art-studio-gallery > #art-studio-gallery-status, .art-studio-gallery-list { grid-column: 1 / -1; min-width: 0; }
+.art-studio-gallery-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; }
+.art-studio-gallery-card { min-width: 0; padding: 14px; border: 1px solid #b59a7277; border-radius: 12px; background: #2a2033; }
+.art-studio-gallery-card img { box-sizing: border-box; display: block; width: 100%; max-width: 240px; aspect-ratio: 1; object-fit: contain; margin: 0 auto 12px; border: 8px solid #a37b54; outline: 1px solid #d5b47d; background: repeating-conic-gradient(#eee8ef 0 25%, #c7bdcd 0 50%) 0 / 20px 20px; }
+.art-studio-gallery .art-studio-gallery-card h4 { margin: 12px 0 8px; font-size: 18px; font-weight: normal; color: #ead7ed; overflow-wrap: anywhere; }
+.art-studio-gallery-card time { display: block; margin-bottom: 12px; color: #ceb9d4; font-size: 12px; line-height: 1.6; }
+.art-studio-gallery-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.art-studio-gallery-actions button:first-child { grid-column: 1 / -1; }
+@media (max-width: 380px) { .art-studio-save-controls { grid-template-columns: minmax(0, 1fr); } }
+
+/* Stage 7: copies stay inside the existing cottage workspace. */
+.art-studio-transfer { margin-top: 20px; padding-top: 16px; border-top: 1px solid #c7a45d55; text-align: left; }
+.art-studio-transfer h3 { margin: 0 0 12px; font-size: 18px; font-weight: normal; color: #ead7ed; }
+.art-studio-transfer-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; }
+.art-studio-transfer-options > div { display: flex; flex-direction: column; min-width: 0; gap: 8px; }
+.art-studio-transfer-options p { margin: 0; font-size: 12px; line-height: 1.7; color: #cbb9d2; }
+.art-studio-transfer-options button { margin-top: auto; }
+
+/* Final integration: keyboard entry points retain the existing visual palette. */
+.art-studio-header h2:focus-visible, #gardenGuidePages:focus-visible { outline: 3px solid #efd18f; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { #gardenGuidePages { animation: none; } }

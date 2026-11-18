@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Mischievous masquerade mask">
+ <path d="M100 8 113 22 133 15 140 34 160 37 158 58 178 70 167 89 184 105 168 121 174 142 152 149 148 171 127 169 112 190 96 176 77 187 66 168 43 169 40 147 19 139 27 118 10 102 27 85 19 64 40 56 43 34 66 37 77 16 96 25Z" fill="#fffdf8" stroke="#fffdf8" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="100" cy="100" r="78" fill="#fbf7ef" stroke="#8957a7" stroke-width="4"/>
+ <path d="M34 70q66-40 132 0l-8 52q-18 26-53 5-35 21-53-5Z" fill="#8957a7"/><path d="M52 84q21-11 39 2-13 28-35 17Zm96 0q-21-11-39 2 13 28 35 17Z" fill="#fff0d8"/><circle cx="100" cy="68" r="9" fill="#f4d98c"/>
+ <circle cx="155" cy="43" r="11" fill="#f4d882" stroke="#fffaf0" stroke-width="4"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Cute candy skull">
+ <path d="M100 8 113 22 133 15 140 34 160 37 158 58 178 70 167 89 184 105 168 121 174 142 152 149 148 171 127 169 112 190 96 176 77 187 66 168 43 169 40 147 19 139 27 118 10 102 27 85 19 64 40 56 43 34 66 37 77 16 96 25Z" fill="#fffdf8" stroke="#fffdf8" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="100" cy="100" r="78" fill="#fbf7ef" stroke="#78549a" stroke-width="4"/>
+ <path d="M100 38c-40 0-61 29-55 65 3 18 15 27 24 35v22h62v-22c9-8 21-17 24-35 6-36-15-65-55-65Z" fill="#fff4e8" stroke="#78549a" stroke-width="9"/><circle cx="79" cy="94" r="12" fill="#78549a"/><circle cx="121" cy="94" r="12" fill="#78549a"/><path d="m100 106-8 13h16Z" fill="#d998b0"/><path d="M83 145v14m17-14v14m17-14v14" stroke="#78549a" stroke-width="7"/>
+ <circle cx="155" cy="43" r="11" fill="#f4d882" stroke="#fffaf0" stroke-width="4"/>
+</svg>

@@ -1,5 +1,8 @@
 const COOKIE_NAME = "garden_session";
 const SESSION_SECONDS = 60 * 60 * 24;
+const BIRTHDAY_UNLOCK_AT = "2026-11-21T16:00:00Z";
+import { BIRTHDAY_CONTENT } from "./_shared/birthday-content.js";
+import { BIRTHDAY_ASSETS } from "./_shared/birthday-assets.js";
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -12,11 +15,83 @@ export async function onRequest(context) {
 
   // Allow access only with a valid session.
   if (await hasValidSession(request, env)) {
+    if (url.pathname === "/api/birthday-content") {
+      return handleBirthdayContent(request, env);
+    }
+
+    if (url.pathname.startsWith("/api/birthday-assets/")) {
+      return handleBirthdayAsset(request, env, url.pathname);
+    }
+
     return context.next();
   }
 
   // Show the custom portal instead of the old Keeper prompt.
   return portalResponse();
+}
+
+function handleBirthdayContent(request, env) {
+  const denied = birthdayRouteDenial(request, env);
+  if (denied) return denied;
+
+  return jsonResponse(BIRTHDAY_CONTENT, 200);
+}
+
+function handleBirthdayAsset(request, env, pathname) {
+  const denied = birthdayRouteDenial(request, env);
+  if (denied) return denied;
+
+  const assetName = pathname.slice("/api/birthday-assets/".length);
+  const asset = BIRTHDAY_ASSETS[assetName];
+  if (!asset) {
+    return new Response("Not found.", {
+      status: 404,
+      headers: {
+        "Content-Type": "text/plain; charset=UTF-8",
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    });
+  }
+
+  const body = asset.body instanceof ArrayBuffer
+    ? asset.body.slice(0)
+    : asset.body;
+  return new Response(body, {
+    status: 200,
+    headers: {
+      "Content-Type": asset.contentType,
+      "Cache-Control": "no-store",
+      "X-Robots-Tag": "noindex, nofollow",
+      "X-Content-Type-Options": "nosniff"
+    }
+  });
+}
+
+function birthdayRouteDenial(request, env) {
+  if (request.method !== "GET") {
+    return jsonResponse({ ok: false, message: "Method not allowed." }, 405);
+  }
+
+  // Require an explicit, exact deployment setting so a missing or mistyped
+  // birthday date never grants access. Query parameters are ignored; timing
+  // is decided only by the Cloudflare Worker server clock.
+  if (env.GARDEN_BIRTHDAY_UNLOCK_AT !== BIRTHDAY_UNLOCK_AT) {
+    return jsonResponse(
+      { ok: false, message: "Birthday content is unavailable." },
+      503
+    );
+  }
+
+  const unlockTimestamp = Date.parse(env.GARDEN_BIRTHDAY_UNLOCK_AT);
+  if (!Number.isFinite(unlockTimestamp) || Date.now() < unlockTimestamp) {
+    return jsonResponse(
+      { ok: false, message: "Birthday content is not available yet." },
+      403
+    );
+  }
+
+  return null;
 }
 
 async function handleUnlock(request, env) {
@@ -205,7 +280,8 @@ function portalResponse() {
         radial-gradient(ellipse at 20% 15%, rgba(86, 52, 119, .45), transparent 45%),
         radial-gradient(ellipse at 85% 85%, rgba(37, 78, 67, .35), transparent 45%),
         linear-gradient(145deg, #101B35, #21152E 55%, #171226);
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
     }
 
     .stars {

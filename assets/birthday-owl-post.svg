@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" role="img" aria-labelledby="owl-title owl-description">
+  <title id="owl-title">A Little Birthday Delivery</title>
+  <desc id="owl-description">An original storybook owl with lavender-brown feathers, cream facial markings, bright eyes, and a golden beak carries a parchment envelope sealed with a purple wax star.</desc>
+  <!-- Hand-authored vector artwork; the unpainted canvas remains transparent. -->
+  <defs>
+    <linearGradient id="owl-feathers" x2="0.4" y2="1">
+      <stop stop-color="#b8a0bb"/><stop offset="1" stop-color="#85718f"/>
+    </linearGradient>
+    <linearGradient id="owl-paper" x2="0.6" y2="1">
+      <stop stop-color="#fff3d9"/><stop offset="1" stop-color="#e5cdab"/>
+    </linearGradient>
+    <linearGradient id="owl-wax" x2="0.5" y2="1">
+      <stop stop-color="#a07bb1"/><stop offset="1" stop-color="#674278"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#705e79" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Rounded body and soft ear tufts. -->
+    <path d="M133 246Q100 225 111 170L116 112L106 52Q134 57 151 76Q184 64 213 77Q235 53 252 51L243 114L249 180Q260 227 225 248Q180 270 133 246Z" fill="url(#owl-feathers)"/>
+    <path d="M151 167Q181 150 211 168Q241 202 216 241Q180 260 145 239Q124 201 151 167Z" fill="#e4d7d7" stroke="#9a849e"/>
+    <!-- Heart-like facial discs keep the expression warm and curious. -->
+    <path d="M180 105C156 72 119 86 122 123C119 158 155 177 180 162C206 179 241 157 238 124C242 88 206 73 180 105Z" fill="#fff0dc" stroke="#a58d9e"/>
+    <ellipse cx="151" cy="126" rx="17" ry="21" fill="#5d4a67"/>
+    <ellipse cx="210" cy="123" rx="17" ry="21" fill="#5d4a67"/>
+    <g fill="#fff9ec" stroke="none">
+      <ellipse cx="146" cy="119" rx="6" ry="7"/><circle cx="157" cy="133" r="3"/>
+      <ellipse cx="205" cy="116" rx="6" ry="7"/><circle cx="216" cy="130" r="3"/>
+    </g>
+    <path d="M172 145Q181 137 190 145L181 159Z" fill="#eac27a" stroke="#b38b56" stroke-width="2"/>
+    <path d="M135 96Q148 91 159 96M201 93Q214 87 226 92" fill="none" stroke="#bba4b5"/>
+    <ellipse cx="135" cy="150" rx="10" ry="4" fill="#e7b8c8" stroke="none"/>
+    <ellipse cx="225" cy="148" rx="10" ry="4" fill="#e7b8c8" stroke="none"/>
+    <path d="M153 186L160 193L167 186M179 181L186 188L193 181M202 189L209 196L216 189" fill="none" stroke="#baa5bc" stroke-width="2"/>
+    <!-- Letter, folds, and wax seal are separate editable groups. -->
+    <g id="owl-envelope" transform="rotate(-5 181 235)">
+      <path d="M87 193Q88 188 95 188H268Q276 189 276 197V278Q275 285 268 285H94Q87 284 87 278Z" fill="url(#owl-paper)" stroke="#b59a7c"/>
+      <path d="M89 278L159 226Q179 213 202 227L274 278" fill="#f6e4c5" stroke="#c3a88b"/>
+      <path d="M89 193L168 246Q180 254 192 245L274 193" fill="#fff1d6" stroke="#bfa186"/>
+      <path d="M101 198L169 240" fill="none" stroke="#fffaf0" stroke-width="3"/>
+      <g id="owl-wax-seal" transform="translate(181 246)">
+        <path d="M-18-8Q-15-22 0-19Q14-23 19-9Q26 4 15 14Q4 24-9 17Q-24 16-21 2Z" fill="url(#owl-wax)" stroke="#795289" stroke-width="2"/>
+        <circle r="13" fill="none" stroke="#c6a2d1" stroke-width="1.5"/>
+        <path d="M0-10L3-3L10-2L5 3L6 10L0 6L-6 10L-5 3L-10-2L-3-3Z" fill="#f0d18b" stroke="#c49c60" stroke-width="1"/>
+      </g>
+    </g>
+    <!-- Little wings clasp the envelope; feet peek beneath its lower edge. -->
+    <path d="M115 167C92 168 78 193 88 217Q96 233 118 225Q134 208 129 192" fill="#a58bad"/>
+    <path d="M99 198Q100 211 110 214M108 192Q109 203 118 207" fill="none" stroke="#d0bad6" stroke-width="2"/>
+    <path d="M245 165C266 165 282 190 274 214Q267 232 245 224Q230 210 232 192" fill="#a58bad"/>
+    <path d="M262 195Q263 207 252 214M252 190Q252 202 243 207" fill="none" stroke="#d0bad6" stroke-width="2"/>
+    <path d="M141 284Q137 295 146 296L153 291L158 297Q170 298 168 285M198 285Q194 297 204 296L210 291L216 296Q227 297 225 284" fill="#e4ba7c" stroke="#ad895b" stroke-width="2"/>
+  </g>
+  <!-- A few quiet stars, with generous transparent margins. -->
+  <g fill="#ecd39a" stroke="#c3a46d" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M77 96L80 104L88 107L80 110L77 118L74 110L66 107L74 104Z"/>
+    <path d="M282 131L285 137L291 140L285 142L282 149L279 142L273 140L279 137Z"/>
+    <circle cx="272" cy="81" r="3"/><circle cx="87" cy="151" r="2.5"/>
+  </g>
+</svg>

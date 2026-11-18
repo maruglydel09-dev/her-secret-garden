@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Tiny dragon watching a star">
+ <path d="M100 8 113 22 133 15 140 34 160 37 158 58 178 70 167 89 184 105 168 121 174 142 152 149 148 171 127 169 112 190 96 176 77 187 66 168 43 169 40 147 19 139 27 118 10 102 27 85 19 64 40 56 43 34 66 37 77 16 96 25Z" fill="#fffdf8" stroke="#fffdf8" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="100" cy="100" r="78" fill="#fbf7ef" stroke="#9d78c7" stroke-width="4"/>
+ <circle cx="100" cy="103" r="42" fill="#bda0de"/><path d="m61 77-20-19 29 8m49 1 20-18-4 30" fill="#e5d9f1" stroke="#8e73ae" stroke-width="4"/><circle cx="87" cy="99" r="5" fill="#44364f"/><circle cx="111" cy="99" r="5" fill="#44364f"/><path d="M91 113q8 8 16 0" fill="none" stroke="#73547b" stroke-width="4"/><path d="m100 33 9 24 25 1-19 15 7 24-22-14-22 14 7-24-19-15 25-1Z" fill="#f2d477" stroke="#fff4c9" stroke-width="4"/>
+ <circle cx="155" cy="43" r="11" fill="#f4d882" stroke="#fffaf0" stroke-width="4"/>
+</svg>

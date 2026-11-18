@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Tiny lavender dragon hugging a giant cookie">
+ <path d="M100 8 113 22 133 15 140 34 160 37 158 58 178 70 167 89 184 105 168 121 174 142 152 149 148 171 127 169 112 190 96 176 77 187 66 168 43 169 40 147 19 139 27 118 10 102 27 85 19 64 40 56 43 34 66 37 77 16 96 25Z" fill="#fffdf8" stroke="#fffdf8" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="100" cy="100" r="78" fill="#fbf7ef" stroke="#9d78c7" stroke-width="4"/>
+ <circle cx="118" cy="115" r="43" fill="#d9a266" stroke="#f5d7aa" stroke-width="7"/><circle cx="100" cy="100" r="4" fill="#674636"/><circle cx="130" cy="119" r="5" fill="#674636"/><circle cx="111" cy="139" r="4" fill="#674636"/><ellipse cx="78" cy="112" rx="39" ry="34" fill="#b99bdd"/><path d="m51 86-19-22 29 9m45 12 21-20-3 32" fill="#d7c5ef" stroke="#8567a7" stroke-width="5"/><circle cx="68" cy="108" r="5" fill="#382d4d"/><circle cx="89" cy="108" r="5" fill="#382d4d"/><path d="M72 122q8 9 16 0" fill="none" stroke="#805b84" stroke-width="4"/><path d="m57 137-12 8m54-8 12 8" stroke="#a788c6" stroke-width="9" stroke-linecap="round"/>
+ <circle cx="155" cy="43" r="11" fill="#f4d882" stroke="#fffaf0" stroke-width="4"/>
+</svg>

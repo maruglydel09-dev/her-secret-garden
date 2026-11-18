@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360" role="img" aria-labelledby="bottle-title bottle-desc">
+  <title id="bottle-title">A Little Memory, Just for You</title>
+  <desc id="bottle-desc">A lavender glass bottle with a cork, a rolled parchment, purple ribbon, and little golden stars.</desc>
+  <!-- Original hand-authored vectors on an unpainted transparent canvas. -->
+  <defs>
+    <linearGradient id="bottle-glass" x2="1" y2="0.7"><stop stop-color="#ede6fa" stop-opacity="0.8"/><stop offset="0.5" stop-color="#bba4d6" stop-opacity="0.55"/><stop offset="1" stop-color="#9276b3" stop-opacity="0.8"/></linearGradient>
+    <linearGradient id="bottle-paper" x2="1" y2="0.5"><stop stop-color="#fff4d9"/><stop offset="1" stop-color="#dbc09c"/></linearGradient>
+  </defs>
+  <g stroke="#80658d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M123 75L119 109C116 127 77 128 68 165C54 204 62 281 81 301Q150 326 218 301C236 270 239 198 230 169C220 130 183 127 181 109L177 75Z" fill="url(#bottle-glass)"/>
+    <path d="M127 74L124 43Q149 34 174 43L171 74Z" fill="#c5a080" stroke="#94765e"/>
+    <ellipse cx="149" cy="43" rx="25" ry="7" fill="#e0bea0" stroke="#94765e"/>
+    <path d="M137 51L135 62M160 51L162 65" fill="none" stroke="#a38367" stroke-width="2"/>
+    <path d="M116 73Q149 65 182 73L183 89Q149 98 115 89Z" fill="#d4c4e6"/>
+    <!-- Scroll is rotated slightly inside the glass. -->
+    <g transform="rotate(-12 150 216)" stroke="#b59a79" stroke-width="2">
+      <path d="M112 158Q123 147 188 155L186 273Q149 267 113 276Z" fill="url(#bottle-paper)"/>
+      <ellipse cx="150" cy="156" rx="38" ry="9" fill="#fff3da"/>
+      <path d="M122 158Q149 150 177 157M130 189H171M129 202H165M129 215H172M129 228H158" fill="none" stroke="#bd9e82"/>
+      <path d="M111 267Q146 258 187 266L186 277Q146 269 113 283Z" fill="#edd8b6"/>
+      <path d="M108 239Q149 247 190 235" fill="none" stroke="#94729f" stroke-width="5"/>
+    </g>
+    <path d="M82 179Q72 211 79 250M89 161L92 155" fill="none" stroke="#fff7fc" stroke-width="7" opacity="0.75"/>
+    <path d="M89 292Q149 308 208 290" fill="none" stroke="#e6d9f0" stroke-width="3"/>
+    <!-- Purple ribbon tied below the neck. -->
+    <g fill="#8e6ca4" stroke="#6c4c80" stroke-width="2">
+      <path d="M153 106Q124 83 112 96Q107 115 149 117Q177 87 189 101Q197 121 157 118Z"/>
+      <path d="M147 115L130 149L145 144L151 153L158 117L176 145L177 131L188 133L162 112Z"/>
+      <ellipse cx="155" cy="112" rx="8" ry="7" fill="#b294c4"/>
+    </g>
+  </g>
+  <g fill="#efd392" stroke="#bd9b62" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M204 202L208 212L219 214L211 221L213 232L204 226L194 232L197 221L189 214L200 212Z"/>
+    <path d="M74 112L77 120L85 123L77 126L74 134L71 126L63 123L71 120Z"/>
+    <path d="M239 143L242 150L249 152L242 155L239 162L236 155L229 152L236 150Z"/>
+    <circle cx="99" cy="68" r="3"/><circle cx="218" cy="105" r="2.5"/><circle cx="49" cy="243" r="3"/>
+  </g>
+</svg>

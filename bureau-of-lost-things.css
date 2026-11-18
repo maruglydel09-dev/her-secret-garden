@@ -1,0 +1,525 @@
+/* Stage 1: a welcoming, storage-free office shell for the Bureau. */
+.bureau-realm {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 1120px;
+  margin: 20px auto;
+  padding: clamp(12px, 3vw, 28px);
+  color: #E9D6AC;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.bureau-realm[hidden],
+.bureau-entrance[hidden],
+.bureau-office[hidden],
+.bureau-station-panel[hidden] {
+  display: none !important;
+}
+
+.bureau-shell {
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid #B99355;
+  border-radius: 24px 8px 24px 8px;
+  background:
+    radial-gradient(ellipse at 50% 0, #A997C82a, transparent 48%),
+    linear-gradient(145deg, #173E36, #102d2a 58%, #201b2c);
+  box-shadow: inset 0 0 32px #e9d6ac12, 0 16px 38px #080d11aa;
+}
+
+.bureau-return-garden,
+.bureau-primary,
+.bureau-secondary,
+.bureau-directory button,
+.bureau-hotspot {
+  min-height: 50px;
+  border: 1px solid #B99355;
+  border-radius: 999px;
+  color: #F6EBD1;
+  font: 600 17px/1.4 Georgia, "Times New Roman", serif;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.bureau-return-garden,
+.bureau-secondary {
+  padding: 11px 17px;
+  background: #173E36;
+}
+
+.bureau-return-garden:hover,
+.bureau-secondary:hover {
+  border-color: #e9d6ac;
+  background: #285b4c;
+}
+
+.bureau-entrance {
+  max-width: 720px;
+  margin: 8px auto 10px;
+  padding: clamp(22px, 5vw, 48px);
+  border: 1px solid #B993557a;
+  border-radius: 180px 180px 18px 18px;
+  background:
+    radial-gradient(ellipse at 50% 8%, #A997C83b, transparent 45%),
+    linear-gradient(160deg, #204b40, #172e31 72%, #211b2e);
+  box-shadow: inset 0 0 34px #e9d6ac12, 0 10px 30px #090c12aa;
+  text-align: center;
+}
+
+.bureau-eyebrow {
+  margin: 8px 0 10px;
+  color: #d6bf8f;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 1.6px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.bureau-key-seal {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 16px auto;
+  border: 1px solid #B99355;
+  border-radius: 50%;
+  background: radial-gradient(circle, #B9935533, #173E36 72%);
+  box-shadow: 0 0 0 6px #B9935515, 0 0 28px #B9935544;
+}
+
+.bureau-key-seal span {
+  color: #e9d6ac;
+  font-size: 38px;
+  filter: drop-shadow(0 0 7px #e9d6ac77);
+}
+
+.bureau-entrance h2,
+.bureau-office-heading h2,
+.bureau-station-panel h2 {
+  margin: 12px 0;
+  color: #f2dfba;
+  font: 500 clamp(27px, 4vw, 42px)/1.15 Georgia, "Times New Roman", serif;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.bureau-subtitle {
+  margin: 0 auto;
+  max-width: 540px;
+  color: #ddc69a;
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.6;
+}
+
+.bureau-entrance blockquote {
+  margin: 24px auto 14px;
+  color: #d8c9e9;
+  font-size: clamp(17px, 2.4vw, 22px);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.bureau-office-hours {
+  max-width: 520px;
+  margin: 0 auto 12px;
+  color: #e4d7bd;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.bureau-primary {
+  margin-top: 12px;
+  padding: 13px 25px;
+  background: linear-gradient(135deg, #997443, #674a38);
+  box-shadow: 0 0 20px #B9935533;
+}
+
+.bureau-primary:hover {
+  border-color: #f1d99b;
+  background: linear-gradient(135deg, #ad8953, #77503c);
+  box-shadow: 0 0 24px #B9935566;
+  transform: translateY(-2px);
+}
+
+.bureau-office-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 8px auto 18px;
+}
+
+.bureau-office-heading h2 {
+  margin: 4px 0 10px;
+  text-align: left;
+}
+
+.bureau-office-heading .bureau-eyebrow {
+  text-align: left;
+}
+
+.bureau-office-scene {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border: 2px solid #B99355;
+  border-radius: 22px 8px 22px 8px;
+  background: #173E36;
+  box-shadow: 0 16px 34px #080c0dcc, inset 0 0 34px #e9d6ac2a, inset 0 0 0 5px #e9d6ac0d;
+}
+
+.bureau-office-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bureau-hotspot {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 17%;
+  min-width: 126px;
+  min-height: 60px;
+  padding: 10px 12px;
+  border-color: #d3b56d;
+  background: linear-gradient(145deg, #173e36ed, #30243beF);
+  box-shadow: inset 0 0 13px #B9935524, 0 5px 14px #090c12aa;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.35;
+  text-wrap: balance;
+  pointer-events: auto;
+}
+
+.bureau-hotspot:hover {
+  border-color: #fff0bf;
+  background: linear-gradient(145deg, #285b4c, #47324f);
+  box-shadow: 0 0 18px #e9d6ac66;
+  transform: translateY(-2px);
+}
+
+.bureau-hotspot-evidence { left: 19%; top: 28%; }
+.bureau-hotspot-archive { right: 4%; top: 42%; }
+.bureau-hotspot-tray { left: 18%; bottom: 8%; }
+.bureau-hotspot-desk { left: 41%; bottom: 8%; }
+.bureau-hotspot-counter { right: 13%; bottom: 8%; }
+
+.bureau-dust {
+  position: absolute;
+  z-index: 1;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f4dda0;
+  box-shadow: 0 0 12px 3px #f4dda077;
+  pointer-events: none;
+  animation: bureau-drift 5s ease-in-out infinite alternate;
+}
+
+.bureau-dust-one { left: 49%; top: 19%; }
+.bureau-dust-two { left: 78%; top: 31%; animation-delay: -2s; }
+.bureau-dust-three { left: 11%; top: 53%; animation-delay: -3.5s; }
+
+@keyframes bureau-drift {
+  to { opacity: .35; transform: translate3d(0, -9px, 0); }
+}
+
+.bureau-directory {
+  margin: 22px 0;
+  padding: 16px;
+  border: 1px solid #B9935570;
+  border-radius: 16px 6px 16px 6px;
+  background: #102b2a;
+}
+
+.bureau-directory h3 {
+  margin: 0 0 12px;
+  color: #e9d6ac;
+  font: 500 23px/1.3 Georgia, "Times New Roman", serif;
+  text-align: center;
+}
+
+.bureau-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 10px;
+}
+
+.bureau-directory button {
+  padding: 10px 13px;
+  min-height: 58px;
+  font-size: 16px;
+  line-height: 1.4;
+  background: linear-gradient(135deg, #214b40, #28223b);
+}
+
+.bureau-directory button:hover {
+  border-color: #ead79f;
+  background: linear-gradient(135deg, #31614f, #443253);
+}
+
+.bureau-dragon-note {
+  max-width: 740px;
+  margin: 24px auto 6px;
+  padding: 15px 19px 18px;
+  border: 2px solid #9f7b42;
+  border-radius: 12px 5px 15px 5px;
+  outline: 1px solid #e9d6ac75;
+  outline-offset: -6px;
+  background:
+    radial-gradient(ellipse at 50% 0, #fff4d96b, transparent 68%),
+    linear-gradient(145deg, #f0dfbd, #ddc69a 62%, #d2b783);
+  color: #34332f;
+  box-shadow: inset 0 0 24px #fff7df99, 0 10px 24px #080d11a8;
+}
+
+.bureau-dragon-card-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 12px;
+  padding: 0 0 9px;
+  border-bottom: 1px solid #8f7145a8;
+  color: #345044;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.bureau-dragon-card-label span {
+  color: #8a672f;
+  font-size: 14px;
+}
+
+.bureau-dragon-card-body {
+  display: grid;
+  grid-template-columns: minmax(112px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.bureau-dragon-note svg {
+  display: block;
+  width: 104px;
+  height: 92px;
+  filter: drop-shadow(0 4px 3px #40324635);
+  pointer-events: none;
+}
+
+.bureau-dragon-copy p {
+  margin: 0;
+  color: #36342f;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.bureau-dragon-copy .bureau-dragon-name-line {
+  margin-bottom: 6px;
+  color: #3b3047;
+  font: 600 23px/1.2 Georgia, "Times New Roman", serif;
+  overflow-wrap: anywhere;
+}
+
+.bureau-dragon-copy .bureau-card-field {
+  display: inline-block;
+  width: 190px;
+  max-width: 100%;
+  margin-right: 10px;
+  color: #3c5749;
+  font-weight: 700;
+}
+
+.bureau-dragon-copy .bureau-dragon-chocolate-note {
+  margin-top: 7px;
+  color: #58476a;
+  font-size: 15px;
+  font-style: italic;
+}
+
+.bureau-station-panel {
+  max-width: 760px;
+  min-height: 300px;
+  box-sizing: border-box;
+  margin: 18px auto;
+  padding: clamp(20px, 4vw, 42px);
+  border: 1px solid #B99355;
+  border-radius: 20px 7px 20px 7px;
+  background:
+    radial-gradient(ellipse at 50% 0, #A997C82d, transparent 48%),
+    linear-gradient(145deg, #20463c, #172b2c 70%, #241c32);
+  box-shadow: inset 0 0 28px #e9d6ac12, 0 10px 26px #080d11aa;
+}
+
+.bureau-station-panel h2 { margin-top: 25px; }
+.bureau-station-panel > p:not(.bureau-eyebrow) { color: #e4d8c0; font-size: 17px; line-height: 1.7; text-align: center; }
+.bureau-placeholder { color: #d5c5e8 !important; font-style: italic; }
+
+.bureau-realm :focus-visible {
+  outline: 3px solid #f2dc91;
+  outline-offset: 4px;
+}
+
+.bureau-realm [tabindex="-1"]:focus {
+  outline: 3px solid #f2dc91;
+  outline-offset: 4px;
+}
+
+/* Stage 2 training case: parchment cards within the existing Bureau palette. */
+.bureau-case-experience { margin-top: 22px; color: #f1e9d7; }
+.bureau-case-section { padding: clamp(16px, 3vw, 26px); border: 1px solid #b9935575; border-radius: 14px 5px 14px 5px; background: #101d1ed9; }
+.bureau-case-section { min-width: 0; overflow-wrap: anywhere; }
+.bureau-case-section h3, .bureau-case-section h4, .bureau-case-section h5 { color: #f0d9a4; font-family: Georgia, "Times New Roman", serif; }
+.bureau-case-section h3 { font-size: clamp(25px, 4vw, 34px); text-align: center; }
+.bureau-case-section h4 { margin: 24px 0 12px; }
+.bureau-case-section p { line-height: 1.65; }
+.bureau-case-badge { width: fit-content; max-width: 100%; margin: 0 auto 12px; padding: 6px 10px; border: 1px solid #c9a665; border-radius: 3px; color: #f3dfad !important; font-size: 12px !important; font-weight: 700; letter-spacing: .08em; text-align: center !important; }
+.bureau-case-objective { color: #dfd1ea; text-align: center; }
+.bureau-envelope-report { margin-top: 20px; padding: 16px; border-left: 3px solid #c6a265; background: #fff6df0d; }
+.bureau-evidence-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+.bureau-evidence-card, .bureau-witness { padding: 14px; border: 1px solid #b993554d; border-radius: 10px; background: #fff8e907; }
+.bureau-witness { margin-top: 14px; }
+.bureau-witness h5 { margin: 0 0 6px; }
+.bureau-clue-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; margin: 18px 0; }
+.bureau-case-section .bureau-clue-card { display: block; width: 100%; min-height: 104px; padding: 14px; border: 1px solid #b99355; border-radius: 10px; background: linear-gradient(145deg, #413752, #293c38); color: #fff3d7; text-align: left; }
+.bureau-clue-summary { display: block; margin-top: 8px; color: #e1d5e8; font-size: 14px; font-weight: 400; line-height: 1.5; }
+.bureau-clue-note { color: #e9d8a7; font-size: 14px; }
+.bureau-live-message { min-height: 1.4em; color: #f0dda9 !important; }
+.bureau-hints { margin: 22px 0 12px; padding: 12px; border: 1px solid #b9935555; border-radius: 8px; color: #eadfcb; }
+.bureau-hints summary { display: flex; min-height: 44px; align-items: center; cursor: pointer; font-weight: 700; }
+.bureau-case-section select { display: block; width: 100%; max-width: 520px; min-height: 46px; margin: 10px 0; padding: 9px; border-radius: 6px; }
+.bureau-case-section [data-bureau-action] { margin: 7px 7px 7px 0; }
+.bureau-completion { margin: 22px 0; padding: 18px; border: 1px solid #dfc27e; border-radius: 12px; background: radial-gradient(ellipse at top, #b9913928, transparent 75%); }
+.bureau-completion h4 { margin-top: 0; }
+.bureau-file-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; margin-top: 18px; }
+.bureau-file-card { min-width: 0; padding: 16px; border: 1px solid #b9935580; border-radius: 12px 5px 12px 5px; background: linear-gradient(145deg, #263f39, #1b292c); }
+.bureau-file-card h4 { margin: 12px 0; }
+.bureau-file-card p { line-height: 1.55; }
+.bureau-file-training { border-color: #a997c87d; }
+.bureau-file-official { background: radial-gradient(ellipse at top right, #d2ad5b22, transparent 55%), linear-gradient(145deg, #263f39, #1b292c); }
+.bureau-file-laugh { background: radial-gradient(ellipse at 85% 5%, #d8c5a622, transparent 44%), linear-gradient(145deg, #2b443d, #222b31); }
+.bureau-file-railway { background: radial-gradient(ellipse at 80% 0, #a997c82b, transparent 48%), linear-gradient(155deg, #293b3e, #20272e 58%, #3c302c); }
+.bureau-train-silhouette { display: block; width: min(100px, 45%); height: 48px; margin: 8px auto 4px; fill: #a997c844; stroke: #e3ca89; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bureau-file-motif.bureau-railway-motif { display: grid; width: min(100%, 360px); gap: 4px; border-radius: 6px; border-style: double; background: linear-gradient(180deg, #a997c81b, transparent), repeating-linear-gradient(90deg, transparent 0 28px, #a997c811 28px 30px); color: #e7d6ab; letter-spacing: .08em; font-size: 12px; }
+.bureau-railway-motif .bureau-train-silhouette { width: 100px; }
+.bureau-railway-motif[hidden] { display: none !important; }
+.bureau-file-motif-002[hidden] { display: none !important; }
+.bureau-sealed-file.bureau-railway-file { background: radial-gradient(ellipse at 85% 0, #a997c82b, transparent 45%), linear-gradient(145deg, #1d3a3a, #202832 65%, #302a36); }
+.bureau-laugh-ornament, .bureau-file-motif { display: block; margin: 8px auto; color: #e1c886; text-align: center; letter-spacing: .22em; font-size: 24px; }
+.bureau-file-motif { width: fit-content; padding: 9px 20px; border: 1px dashed #c2a35d80; border-radius: 50%; }
+.bureau-file-motif[hidden] { display: none !important; }
+.bureau-case-bell { display: block; width: 44px; height: 44px; margin: 8px auto 4px; overflow: visible; pointer-events: none; }
+.bureau-case-bell path { fill: #c7a45d; stroke: #f2d899; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.bureau-case-bell path:nth-child(2) { fill: none; }
+.bureau-case-bell path:nth-child(3) { fill: none; stroke: #d6bd82; stroke-width: 1.8; }
+.bureau-case-bell-large { width: 56px; height: 56px; margin: 6px auto 12px; filter: drop-shadow(0 0 8px #e4c56a40); }
+.bureau-official-stamp { display: table; margin: 10px auto; padding: 7px 12px; border: 2px double #d2ad5b; color: #f3db9e !important; font-size: 13px !important; font-weight: 800; letter-spacing: .11em; text-align: center !important; transform: rotate(-1deg); }
+.bureau-file-location { color: #e3cf9f !important; font-weight: 700; text-align: center !important; }
+.bureau-case-premise { padding: 12px 14px; border-left: 3px solid #b99355; background: #fff8e908; }
+.bureau-current-case { color: #edd9a7 !important; font-size: 16px !important; font-weight: 700; }
+.bureau-temporary-note { color: #d9cde5 !important; font-size: 14px !important; font-style: italic; }
+.bureau-ending-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; margin: 18px 0; }
+.bureau-ending-actions button { min-height: 58px; }
+.bureau-ending-scene { margin: 18px 0; padding: 18px; border: 1px solid #d2ad5b; border-radius: 12px 5px 12px 5px; background: radial-gradient(ellipse at top, #d1ad5b25, transparent 65%), #fff8e90d; box-shadow: inset 0 0 22px #e2c16c12; }
+.bureau-ending-title { margin: 0 0 8px; color: #f3dda6 !important; font: 700 23px/1.3 Georgia, "Times New Roman", serif; }
+.bureau-ending-stamp { display: table; margin: 14px auto 0; padding: 6px 10px; border: 2px double #d2ad5b; color: #f3dda6 !important; font-size: 12px !important; font-weight: 800; letter-spacing: .1em; text-align: center; transform: rotate(-1deg); }
+.bureau-case-teaser { margin: 16px 0; padding: 13px 16px; border: 1px dashed #c2a35d; border-radius: 8px; background: #b9935510; }
+.bureau-case-teaser p:last-child { margin-bottom: 0; }
+.bureau-forgotten-voice { border-color: #a997c8; background: radial-gradient(ellipse at 10% 0, #a997c81d, transparent 60%), #b9935510; }
+.bureau-impossible-ticket { border-color: #a997c8; background: radial-gradient(ellipse at 90% 0, #a997c825, transparent 55%), #b9935510; }
+.bureau-impossible-ticket strong { color: #f1dca7; letter-spacing: .04em; }
+.bureau-archive-record { margin: 16px 0; padding: 14px; border: 1px solid #b9935566; border-radius: 8px; background: #fff8e908; }
+.bureau-archive-record h4:first-child { margin-top: 0; }
+.bureau-toothless-key { float: right; width: 42px; height: 42px; margin: 0 0 8px 12px; fill: none; stroke: #d1b36a; stroke-width: 3; stroke-linecap: round; pointer-events: none; }
+.bureau-archive-history { margin: 16px 0; padding: 14px; border: 1px solid #b9935566; border-radius: 8px; background: #fff8e908; }
+.bureau-archive-history h4:first-child { margin-top: 0; }
+.bureau-archive-history ul { margin: 8px 0 16px; padding-left: 23px; color: #e5d8c3; line-height: 1.7; }
+.bureau-sealed-file { background: radial-gradient(ellipse at 90% 0, #d7b86312, transparent 42%), linear-gradient(145deg, #1c3e37, #172b2c 70%, #241c32); }
+.bureau-storage-notice, .bureau-storage-record-status { padding: 10px 13px; border: 1px solid #b9935580; border-radius: 8px; color: #f0dda9 !important; background: #111d1bcc; font-size: 14px !important; line-height: 1.5; }
+.bureau-storage-notice[hidden] { display: none !important; }
+.bureau-storage-notice[data-mode="pending"] { border-style: dashed; }
+.bureau-storage-record-status { margin-top: 18px; font-style: italic; }
+[data-evidence-id="cloud-silver-object"] { border-color: #c7c4d2; background: radial-gradient(ellipse at 90% 0, #d9d8e322, transparent 52%), #fff8e907; }
+[data-evidence-id="golden-bell-dust"] { background: radial-gradient(ellipse at 90% 0, #d7b86318, transparent 52%), #fff8e907; }
+[data-bureau-action]:disabled { opacity: .58; cursor: not-allowed; }
+
+@media (max-width: 520px) {
+  .bureau-case-section { padding: 14px; }
+  .bureau-evidence-list, .bureau-clue-list { grid-template-columns: minmax(0, 1fr); }
+  .bureau-case-section [data-bureau-action] { min-height: 44px; }
+  .bureau-file-grid { grid-template-columns: minmax(0, 1fr); }
+  .bureau-ending-scene { padding: 14px; }
+}
+
+@media (max-width: 760px) {
+  .bureau-office-scene {
+    height: clamp(440px, 132vw, 560px);
+    aspect-ratio: auto;
+  }
+
+  .bureau-hotspot {
+    width: calc(50% - 20px);
+    min-width: 0;
+    min-height: 64px;
+    padding: 10px 9px;
+    font-size: 16px;
+  }
+
+  .bureau-hotspot-evidence { left: 4%; top: 8%; }
+  .bureau-hotspot-archive { right: 4%; top: 8%; }
+  .bureau-hotspot-tray { left: 4%; top: 37%; bottom: auto; }
+  .bureau-hotspot-desk { right: 4%; left: auto; top: 37%; bottom: auto; }
+  .bureau-hotspot-counter { right: auto; bottom: 6%; left: 25%; width: 50%; }
+}
+
+@media (max-width: 520px) {
+  .bureau-shell { padding: 13px; }
+  .bureau-office-heading { align-items: flex-start; flex-direction: column; }
+  .bureau-office-heading .bureau-secondary { width: 100%; }
+  .bureau-hotspot { font-size: 15px; }
+  .bureau-dragon-note { padding: 13px 12px 15px; }
+  .bureau-dragon-card-label { gap: 7px; font-size: 12px; letter-spacing: 1.5px; }
+  .bureau-dragon-card-body { grid-template-columns: minmax(88px, 0.8fr) minmax(0, 1.2fr); gap: 10px; }
+  .bureau-dragon-note svg { width: min(100%, 88px); height: 84px; margin-inline: auto; }
+  .bureau-dragon-copy p { font-size: 14px; line-height: 1.55; }
+  .bureau-dragon-copy .bureau-dragon-name-line { font-size: 20px; }
+  .bureau-dragon-copy .bureau-card-field { display: block; width: auto; margin: 5px 0 0; }
+  .bureau-dragon-copy .bureau-dragon-chocolate-note { font-size: 14px; }
+}
+
+@media (max-width: 400px) {
+  .bureau-office-scene {
+    height: 500px;
+  }
+
+  .bureau-hotspot {
+    left: 8%;
+    right: auto;
+    width: 84%;
+    min-height: 56px;
+    padding: 8px 10px;
+  }
+
+  .bureau-hotspot-evidence { top: 5%; }
+  .bureau-hotspot-archive { top: 23%; }
+  .bureau-hotspot-tray { top: 41%; bottom: auto; }
+  .bureau-hotspot-desk { top: 59%; bottom: auto; }
+  .bureau-hotspot-counter { top: 77%; bottom: auto; left: 8%; width: 84%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bureau-realm button { transition: none; }
+  .bureau-realm button:hover { transform: none; }
+  .bureau-dust { animation: none; }
+}

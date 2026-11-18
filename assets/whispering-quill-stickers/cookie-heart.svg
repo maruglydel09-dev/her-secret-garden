@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Heart-shaped cookie">
+ <path d="M100 8 113 22 133 15 140 34 160 37 158 58 178 70 167 89 184 105 168 121 174 142 152 149 148 171 127 169 112 190 96 176 77 187 66 168 43 169 40 147 19 139 27 118 10 102 27 85 19 64 40 56 43 34 66 37 77 16 96 25Z" fill="#fffdf8" stroke="#fffdf8" stroke-width="8" stroke-linejoin="round"/>
+ <circle cx="100" cy="100" r="78" fill="#fbf7ef" stroke="#bf8a5d" stroke-width="4"/>
+ <path d="M100 151 47 99C15 61 66 36 100 76c34-40 85-15 53 23Z" fill="#bf8a5d" stroke="#9c6842" stroke-width="7"/><circle cx="77" cy="91" r="6" fill="#604432"/><circle cx="120" cy="91" r="6" fill="#604432"/><circle cx="98" cy="124" r="6" fill="#604432"/><path d="M62 83q-4-15 11-18" fill="none" stroke="#f5dfbd" stroke-width="6"/>
+ <circle cx="155" cy="43" r="11" fill="#f4d882" stroke="#fffaf0" stroke-width="4"/>
+</svg>

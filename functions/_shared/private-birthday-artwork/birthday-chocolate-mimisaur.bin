@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 370" role="img" aria-labelledby="choc-title choc-desc">
+  <title id="choc-title">The Legendary Chocolate Dragon's birthday chocolate box</title>
+  <desc id="choc-desc">A tiny chocolate dragon with a rounded head, curled tail, little wings, bright eyes and a mischievous smile sits in a purple and gold box beside a plainly labelled Cadbury bar.</desc>
+  <!-- Original hand-authored illustration, preserving Mimisaur's established silhouette. -->
+  <defs>
+    <linearGradient id="choc-cocoa" x2="0.6" y2="1"><stop stop-color="#bb8765"/><stop offset="1" stop-color="#734936"/></linearGradient>
+    <linearGradient id="choc-cream" x2="0.7" y2="1"><stop stop-color="#fff0d3"/><stop offset="1" stop-color="#d9b387"/></linearGradient>
+    <linearGradient id="choc-box" x2="1" y2="1"><stop stop-color="#9c79b3"/><stop offset="1" stop-color="#57376e"/></linearGradient>
+  </defs>
+  <style>
+    #birthdayChocolateMimisaurCharacter { transform-box: fill-box; transform-origin: 50% 80%; }
+    #birthdayChocolateMimisaurCharacter.birthday-chocolate-dragon-hopping { animation: birthday-chocolate-dragon-hop 1.2s ease-in-out 1; }
+    @keyframes birthday-chocolate-dragon-hop {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      35% { transform: translateY(-22px) rotate(-3deg); }
+      65% { transform: translateY(0) rotate(2deg); }
+      82% { transform: translateY(-5px) rotate(-1deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #birthdayChocolateMimisaurCharacter.birthday-chocolate-dragon-hopping { animation: none; }
+    }
+  </style>
+  <!-- Open lid, lined with lavender confectionery paper. -->
+  <g stroke="#674b7b" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M49 157L39 76Q39 67 49 65L301 59Q311 59 312 69L321 156Z" fill="url(#choc-box)"/>
+    <path d="M56 144L50 80L301 73L307 144Z" fill="#d9c4e7" stroke="#d4b675"/>
+    <path d="M42 255L69 223H292L321 256L303 330H60Z" fill="#ead5e7"/>
+  </g>
+  <!-- Chocolate dragon: original character proportions, frills and curved horns. -->
+  <g id="birthdayChocolateMimisaurCharacter">
+  <g transform="translate(40 22)" stroke="#654333" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 213C207 226 226 206 215 187C208 174 191 179 191 191C191 201 204 204 210 196" fill="none" stroke="#8c5d42" stroke-width="13"/>
+    <path d="M101 181C79 151 49 153 48 177C47 198 69 212 103 207C87 195 83 184 85 174C91 182 99 188 109 190Z" fill="#b78a72"/>
+    <path d="M179 181C201 151 231 153 232 177C233 198 211 212 177 207C193 195 197 184 195 174C189 182 181 188 171 190Z" fill="#b78a72"/>
+    <path d="M78 87C58 83 51 69 58 59C76 62 88 70 94 82ZM202 87C222 83 229 69 222 59C204 62 192 70 186 82Z" fill="#cba1ae" stroke="#9b6e80"/>
+    <path d="M92 76C77 65 77 49 85 39C99 45 108 57 108 73C103 78 98 80 92 76ZM188 76C203 65 203 49 195 39C181 45 172 57 172 73C177 78 182 80 188 76Z" fill="url(#choc-cream)" stroke="#a58157"/>
+    <ellipse cx="140" cy="211" rx="53" ry="44" fill="url(#choc-cocoa)"/>
+    <ellipse cx="140" cy="214" rx="32" ry="34" fill="url(#choc-cream)" stroke="#b58a62"/>
+    <path d="M124 204Q140 210 156 204M121 216Q140 223 159 216M126 228Q140 233 154 228" fill="none" stroke="#c59e78" stroke-width="2"/>
+    <ellipse cx="108" cy="242" rx="21" ry="12" fill="url(#choc-cocoa)"/>
+    <ellipse cx="172" cy="242" rx="21" ry="12" fill="url(#choc-cocoa)"/>
+    <path d="M99 245Q103 251 108 246M110 246Q114 251 118 245M163 245Q167 251 171 246M174 246Q178 251 182 245" fill="none" stroke="#efd6b6" stroke-width="2"/>
+    <path d="M56 125C53 77 87 56 140 56C193 56 227 77 224 125C222 174 190 199 140 199C90 199 58 174 56 125Z" fill="url(#choc-cocoa)"/>
+    <path d="M79 107C87 82 108 72 130 71" fill="none" stroke="#e5be9d" stroke-width="4" opacity="0.65"/>
+    <path d="M92 104Q109 95 124 104M156 104Q171 95 188 104" fill="none" stroke="#714b3d" stroke-width="3"/>
+    <g fill="#fff3df"><ellipse cx="109" cy="124" rx="19" ry="24"/><ellipse cx="171" cy="124" rx="19" ry="24"/></g>
+    <g fill="#9272a6" stroke="none"><ellipse cx="111" cy="128" rx="11" ry="15"/><ellipse cx="169" cy="128" rx="11" ry="15"/></g>
+    <g fill="#392535" stroke="none"><ellipse cx="112" cy="131" rx="6" ry="9"/><ellipse cx="168" cy="131" rx="6" ry="9"/></g>
+    <g fill="#fffaf0" stroke="none"><circle cx="105" cy="117" r="5"/><circle cx="165" cy="117" r="5"/><circle cx="116" cy="135" r="2.4"/><circle cx="174" cy="135" r="2.4"/></g>
+    <g fill="#d99d9b" stroke="none"><ellipse cx="79" cy="153" rx="14" ry="8"/><ellipse cx="201" cy="153" rx="14" ry="8"/></g>
+    <g fill="#654333" stroke="none"><circle cx="132" cy="156" r="2.6"/><circle cx="148" cy="156" r="2.6"/></g>
+    <path d="M128 169Q140 181 154 167" fill="none" stroke-width="3"/>
+  </g>
+  </g>
+  <!-- Box front and gold ribbon; generous transparent canvas margins. -->
+  <g stroke="#654777" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M44 263L320 263L303 331Q180 349 61 331Z" fill="url(#choc-box)"/>
+    <path d="M44 263L53 279Q179 294 314 279L320 263Z" fill="#bca1d1" stroke="#d3b16f"/>
+    <path d="M169 285L169 340L192 340L192 285" fill="#d7b576" stroke="#b88b50"/>
+    <path d="M179 309Q147 278 142 298Q143 317 179 319Q211 290 219 305Q218 323 185 319" fill="#e6cc95" stroke="#b88b50" stroke-width="2"/>
+  </g>
+  <!-- Plain-text brand reference on an original wrapper, not an official logo. -->
+  <g transform="translate(255 240) rotate(12)" stroke="#624536" stroke-width="2">
+    <path d="M-28-39H27V51H-28Z" fill="#8e5d42"/>
+    <path d="M-25-37H24V-8H-25ZM-1-37V-8M-25-23H24" fill="none"/>
+    <path d="M-32-9H31V53H-32Z" fill="#74508f" stroke="#d9bd7b"/>
+    <text x="0" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#fff1d1" stroke="none">Cadbury</text>
+  </g>
+  <g aria-hidden="true" fill="#efd594" stroke="#bf9a60" stroke-width="1.2"><path d="M46 188L49 196L57 199L49 202L46 210L43 202L35 199L43 196ZM316 176L319 182L325 185L319 188L316 194L313 188L307 185L313 182Z"/><circle cx="285" cy="42" r="3"/></g>
+</svg>
