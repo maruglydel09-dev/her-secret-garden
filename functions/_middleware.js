@@ -8,6 +8,15 @@ export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
 
+  // Public PWA resources must load before the garden session is unlocked.
+  if (request.method === "GET" && (
+    url.pathname === "/sw.js" ||
+    url.pathname === "/assets/mimisaur-secret-garden.webmanifest" ||
+    url.pathname === "/assets/mimisaur-secret-garden-icon.svg"
+  )) {
+    return context.next();
+  }
+
   // Handle the date submission.
   if (url.pathname === "/api/unlock" && request.method === "POST") {
     return handleUnlock(request, env);
@@ -260,6 +269,11 @@ function portalResponse() {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#21152E">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mimisaur Secret Garden">
+  <link rel="manifest" href="/assets/mimisaur-secret-garden.webmanifest">
+  <link rel="icon" href="/assets/mimisaur-secret-garden-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/mimisaur-secret-garden-icon.svg">
   <title>Our Beginning | Her Secret Garden</title>
 
   <style>
@@ -666,6 +680,13 @@ function portalResponse() {
       button.disabled = false;
       button.textContent = "Unlock our little world ✨";
     });
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>`;
