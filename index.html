@@ -1882,6 +1882,64 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
     </div>
   </section>
 </section>
+
+  <section class="dragon-keepsake-hall" aria-labelledby="dragonKeepsakeTitle">
+    <p class="dragon-keepsake-eyebrow">A little something from the nest</p>
+    <h3 id="dragonKeepsakeTitle">The Dragon's Keepsake Chest</h3>
+    <p class="dragon-keepsake-intro">Sometimes your little dragon wanders off and comes back with something they thought you might like.</p>
+    <div class="dragon-keepsake-actions">
+      <button type="button" data-dragon-keepsake-action="delivery">🐉 Check the little delivery</button>
+      <button type="button" data-dragon-keepsake-action="trail">✧ Follow a secret dragon trail</button>
+    </div>
+    <p id="dragonKeepsakeMessage" class="dragon-keepsake-message" role="status" aria-live="polite">A tiny pawprint is pressed into the dust beside the chest.</p>
+    <div class="dragon-keepsake-chest">
+      <h4>Collected keepsakes <span id="dragonKeepsakeCount">0</span></h4>
+      <div id="dragonKeepsakeItems" class="dragon-keepsake-items"><p class="dragon-keepsake-empty">The chest is waiting for its first little treasure.</p></div>
+    </div>
+    <p id="dragonGrowthNote" class="dragon-growth-note">Your dragon's adventures will leave little signs of growing confidence.</p>
+  </section>
+
+
+<section id="somewhereBetween" class="destination-screen somewhere-between" aria-labelledby="somewhereBetweenTitle" hidden>
+  <header class="between-header">
+    <button class="back-to-garden" type="button">← Back to Garden</button>
+    <p class="between-eyebrow">A place between one thought and the next</p>
+    <h2 id="somewhereBetweenTitle" tabindex="-1">The Somewhere Between</h2>
+    <p>Here, paths do not stay still. The sky turns slowly, and the islands remember which way you came.</p>
+  </header>
+  <div class="between-sky" aria-hidden="true"><span>☾</span><i>✦</i><i>✧</i><i>·</i><i>✦</i></div>
+  <section class="between-compass" aria-labelledby="betweenCompassTitle">
+    <h3 id="betweenCompassTitle">The Turning Sky</h3>
+    <p id="betweenSkyState" aria-live="polite">The sky is resting in its lavender hour.</p>
+    <button id="betweenTurnSky" type="button">Turn the sky ✧</button>
+  </section>
+  <div class="between-islands" aria-label="Floating islands">
+    <article class="between-island" data-between-island="hush">
+      <span class="between-island-mark">Ⅰ · ☁</span><h3>The Hush Isles</h3>
+      <p>An island of quiet bells and drifting paper birds.</p>
+      <button type="button" data-between-explore="hush">Step onto the island</button>
+      <p class="between-island-result" id="betweenResultHush" aria-live="polite">A small bell waits beneath the cloud grass.</p>
+    </article>
+    <article class="between-island" data-between-island="stair">
+      <span class="between-island-mark">Ⅱ · ↟</span><h3>The Unfinished Stair</h3>
+      <p>Stairs climb into open air, then remember a different direction.</p>
+      <button type="button" data-between-explore="stair">Find the next step</button>
+      <p class="between-island-result" id="betweenResultStair" aria-live="polite">The first step is warm, as if someone just left.</p>
+    </article>
+    <article class="between-island" data-between-island="glass">
+      <span class="between-island-mark">Ⅲ · ◇</span><h3>The Glass Orchard</h3>
+      <p>Transparent leaves catch reflections from places you have not visited yet.</p>
+      <button type="button" data-between-explore="glass">Look between the leaves</button>
+      <p class="between-island-result" id="betweenResultGlass" aria-live="polite">The orchard is waiting for the sky to turn twice.</p>
+    </article>
+  </div>
+  <section class="between-keepsake-record" aria-labelledby="betweenRecordTitle">
+    <h3 id="betweenRecordTitle">What the islands remember</h3>
+    <p id="betweenProgress" role="status" aria-live="polite">No keepsakes gathered yet. There is no hurry.</p>
+    <div id="betweenKeepsakes" class="between-keepsake-list"><span>◇ The little record is still empty.</span></div>
+  </section>
+</section>
+
     <!-- ENCHANTED ART STUDIO — temporary single-layer drawing core -->
     <section id="enchantedArtStudio" class="destination-screen art-studio-room" aria-labelledby="art-studio-title" hidden>
       <header class="art-studio-header">
