@@ -1361,6 +1361,77 @@ button:hover {
   display: none !important;
 }
 
+/* LITTLE WONDERS — isolated same-origin storybook experience */
+.little-wonders-destination {
+  width: min(1180px, 100%);
+  margin: 18px auto 34px;
+  padding: 0 clamp(8px, 2vw, 18px);
+  box-sizing: border-box;
+}
+.little-wonders-shell {
+  overflow: hidden;
+  border: 1px solid rgba(214, 185, 111, .48);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #21152f, #30203e 58%, #1c172d);
+  box-shadow: 0 18px 48px rgba(10, 7, 18, .24);
+}
+.little-wonders-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 17px clamp(14px, 3vw, 26px);
+  color: #f6effb;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.little-wonders-heading > div { min-width: 0; }
+.little-wonders-back {
+  flex: 0 0 auto;
+  border: 1px solid rgba(216,185,120,.58);
+  border-radius: 24px;
+  padding: 10px 15px;
+  background: rgba(255,255,255,.08);
+  color: #f6effb;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.little-wonders-back:hover { background: rgba(255,255,255,.15); }
+.little-wonders-eyebrow {
+  margin: 0 0 4px;
+  color: #d8b978;
+  font-size: 9px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.little-wonders-heading h2 {
+  margin: 0;
+  color: #fff8ff;
+  font: 600 clamp(22px, 4vw, 31px)/1.1 Georgia, serif;
+}
+.little-wonders-heading p:last-child {
+  margin: 5px 0 0;
+  color: #d9c7ef;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.little-wonders-frame {
+  display: block;
+  width: 100%;
+  height: min(82vh, 1020px);
+  min-height: 690px;
+  border: 0;
+  background: #21152f;
+}
+@media (max-width: 600px) {
+  .little-wonders-destination { margin-top: 10px; padding: 0 2px; }
+  .little-wonders-shell { border-radius: 15px; }
+  .little-wonders-heading { align-items: flex-start; flex-direction: column; gap: 10px; padding: 13px; }
+  .little-wonders-frame { height: 78vh; min-height: 620px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .little-wonders-back { transition: none; }
+}
+
 /* DRAGON'S DEN: ACADEMY OF MAGICAL MISHAPS */
 .dragons-den {
   position: relative;
