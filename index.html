@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#241633">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mimisaur Secret Garden">
+  <link rel="manifest" href="/assets/mimisaur-secret-garden.webmanifest">
+  <link rel="icon" href="/assets/mimisaur-secret-garden-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/mimisaur-secret-garden-icon.svg">
   <title>Her Secret Garden</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="art-studio.css">
@@ -2733,5 +2739,12 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
   <script src="bureau-archive-storage.js?v=stage6-20261113-a"></script>
   <script src="bureau-of-lost-things.js?v=stage6-20261113-a"></script>
   <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
