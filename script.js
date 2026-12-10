@@ -18,6 +18,7 @@ const solacewoodRoom = document.getElementById("solacewood");
 const fairyMazeRoom = document.getElementById("fairyMaze");
 const starlightObservatoryRoom = document.getElementById("starlightObservatory");
 const dragonsDen = document.getElementById("dragonsDen");
+const somewhereBetween = document.getElementById("somewhereBetween");
 const enchantedArtStudio = document.getElementById("enchantedArtStudio");
 const whisperingQuill = document.getElementById("whisperingQuill");
 const eleventhHour = document.getElementById("eleventhHour");
@@ -35,6 +36,7 @@ const DESTINATION_DISCOVERY_REGISTRY = [
   { id: "fairyMaze", name: "The Lost Fairy's Maze", icon: "🧚" },
   { id: "starlightObservatory", name: "The Starlight Observatory", icon: "🔭" },
   { id: "dragonsDen", name: "Dragon's Den", icon: "🐉" },
+  { id: "somewhereBetween", name: "The Somewhere Between", icon: "☁" },
   { id: "enchantedArtStudio", name: "Enchanted Art Studio", icon: "🎨", quarter: "Creative Quarter" },
   { id: "whisperingQuill", name: "Whispering Quill", icon: "✒️", quarter: "Creative Quarter" },
   { id: "eleventhHour", name: "The Eleventh Hour", icon: "🍀" },
@@ -169,6 +171,151 @@ function refreshEnchantedMap() {
   syncDiscoveredDestinationIds();
   renderEnchantedMapLandmarks();
 }
+
+
+/* ADDITIVE DRAGON KEEPSAKES — separate storage; never rewrites Academy progress. */
+const DRAGON_KEEPSAKE_STORAGE_KEY = "herSecretGardenDragonKeepsakes_v1";
+const DRAGON_DELIVERIES = [
+  { id: "moonbutton", title: "A moon-shaped button", note: "Your dragon found it tucked beneath a fern. It is cool to the touch and shines when held up to the moon." },
+  { id: "ribbon", title: "A little violet ribbon", note: "A ribbon from somewhere between the trees. Your dragon insists it looked lonely without a home." },
+  { id: "bellseed", title: "A silver bell-seed", note: "It gives one tiny chime whenever someone remembers a kind moment." }
+];
+const DRAGON_TRAILS = [
+  { id: "pawprints", title: "The pawprints by the old roots", note: "The prints lead to a smooth pebble, warm with a little stored sunlight." },
+  { id: "feather", title: "The feather caught in a crystal", note: "Behind it, your dragon left a folded note: 'I was exploring. I brought you back a piece of the sky.'" },
+  { id: "stardust", title: "The glittering trail", note: "The last sparkles gather around a tiny star-shaped keepsake. Your dragon looks very proud." }
+];
+function loadDragonKeepsakes() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(DRAGON_KEEPSAKE_STORAGE_KEY) || "null");
+    if (!saved || saved.version !== 1) return { version: 1, deliveries: [], trails: [], chest: [] };
+    return {
+      version: 1,
+      deliveries: Array.isArray(saved.deliveries) ? saved.deliveries.filter(id => DRAGON_DELIVERIES.some(item => item.id === id)) : [],
+      trails: Array.isArray(saved.trails) ? saved.trails.filter(id => DRAGON_TRAILS.some(item => item.id === id)) : [],
+      chest: Array.isArray(saved.chest) ? saved.chest.filter(item => item && typeof item.id === "string" && typeof item.title === "string" && typeof item.note === "string").slice(0, 12) : []
+    };
+  } catch (error) {
+    console.warn("Could not load dragon keepsakes:", error);
+    return { version: 1, deliveries: [], trails: [], chest: [] };
+  }
+}
+const dragonKeepsakeProgress = loadDragonKeepsakes();
+function saveDragonKeepsakes() {
+  try { localStorage.setItem(DRAGON_KEEPSAKE_STORAGE_KEY, JSON.stringify(dragonKeepsakeProgress)); return true; }
+  catch (error) { console.warn("Could not save dragon keepsakes:", error); return false; }
+}
+function renderDragonKeepsakes(message = "") {
+  const list = document.getElementById("dragonKeepsakeItems");
+  const count = document.getElementById("dragonKeepsakeCount");
+  const status = document.getElementById("dragonKeepsakeMessage");
+  const growth = document.getElementById("dragonGrowthNote");
+  if (!list || !count || !status) return;
+  count.textContent = String(dragonKeepsakeProgress.chest.length);
+  list.replaceChildren();
+  if (!dragonKeepsakeProgress.chest.length) {
+    const empty = document.createElement("p"); empty.className = "dragon-keepsake-empty";
+    empty.textContent = "The chest is waiting for its first little treasure."; list.appendChild(empty);
+  } else {
+    dragonKeepsakeProgress.chest.forEach(item => {
+      const card = document.createElement("article"); card.className = "dragon-keepsake-item";
+      const title = document.createElement("h5"); title.textContent = item.title;
+      const note = document.createElement("p"); note.textContent = item.note;
+      card.append(title, note); list.appendChild(card);
+    });
+  }
+  const stage = Math.min(3, Math.floor(dragonKeepsakeProgress.chest.length / 2));
+  const character = document.querySelector("#academyDragonPortrait .academy-dragon-character");
+  if (character) character.dataset.keepsakeGrowth = String(stage);
+  if (growth) growth.textContent = ["Your dragon is still a tiny explorer, collecting courage one little adventure at a time.", "Your dragon has started carrying a tiny satchel. A few new places feel less mysterious now.", "Your dragon moves with a little more confidence. Their keepsake chest is becoming a treasured collection.", "Your dragon has become a well-practised little wanderer, with a sparkle of adventure in every step."][stage];
+  status.textContent = message || (dragonKeepsakeProgress.chest.length ? "Your dragon has been busy. Every object has a little story." : "A tiny pawprint is pressed into the dust beside the chest.");
+}
+function addDragonKeepsake(item) {
+  if (dragonKeepsakeProgress.chest.some(saved => saved.id === item.id)) return false;
+  dragonKeepsakeProgress.chest.push(item);
+  saveDragonKeepsakes();
+  return true;
+}
+document.getElementById("dragonsDen")?.addEventListener("click", event => {
+  const button = event.target instanceof Element ? event.target.closest("[data-dragon-keepsake-action]") : null;
+  if (!button) return;
+  const action = button.dataset.dragonKeepsakeAction;
+  if (action === "delivery") {
+    const item = DRAGON_DELIVERIES.find(entry => !dragonKeepsakeProgress.deliveries.includes(entry.id));
+    if (!item) { renderDragonKeepsakes("Your dragon has already delivered every little parcel they found. They are now investigating the snack cupboard."); return; }
+    dragonKeepsakeProgress.deliveries.push(item.id); addDragonKeepsake(item);
+    renderDragonKeepsakes("A soft thump at the chest! Your dragon has left you " + item.title + ".");
+  } else if (action === "trail") {
+    const item = DRAGON_TRAILS.find(entry => !dragonKeepsakeProgress.trails.includes(entry.id));
+    if (!item) { renderDragonKeepsakes("All three trails have been followed. Your dragon is curled up beside the chest, pleased with the adventure."); return; }
+    dragonKeepsakeProgress.trails.push(item.id); addDragonKeepsake(item);
+    renderDragonKeepsakes(item.note);
+  }
+});
+renderDragonKeepsakes();
+
+/* THE SOMEWHERE BETWEEN — a small persistent exploration, separate from maze progress. */
+const BETWEEN_STORAGE_KEY = "herSecretGardenSomewhereBetween_v1";
+const BETWEEN_SKIES = [
+  { name: "Lavender Hour", line: "The sky is resting in its lavender hour." },
+  { name: "The Gold Drift", line: "Gold light slides beneath the floating islands." },
+  { name: "Blueglass Night", line: "The clouds turn blueglass; hidden reflections begin to wake." }
+];
+const BETWEEN_ISLANDS = {
+  hush: { title: "A bell from the Hush Isles", note: "A tiny bell that rings only when the world is quiet." },
+  stair: { title: "A step from the Unfinished Stair", note: "A smooth stone step, small enough to keep in a pocket." },
+  glass: { title: "A leaf from the Glass Orchard", note: "A transparent leaf holding a reflection of a place not yet visited." }
+};
+function loadBetweenProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(BETWEEN_STORAGE_KEY) || "null");
+    return { version: 1, sky: Number.isInteger(saved?.sky) ? ((saved.sky % 3) + 3) % 3 : 0,
+      found: Array.isArray(saved?.found) ? [...new Set(saved.found.filter(id => Object.prototype.hasOwnProperty.call(BETWEEN_ISLANDS, id)))] : [] };
+  } catch (error) { console.warn("Could not load Somewhere Between progress:", error); return { version: 1, sky: 0, found: [] }; }
+}
+const betweenProgress = loadBetweenProgress();
+function saveBetweenProgress() {
+  try { localStorage.setItem(BETWEEN_STORAGE_KEY, JSON.stringify(betweenProgress)); return true; }
+  catch (error) { console.warn("Could not save Somewhere Between progress:", error); return false; }
+}
+function renderSomewhereBetween(message = "") {
+  const sky = BETWEEN_SKIES[betweenProgress.sky];
+  const skyText = document.getElementById("betweenSkyState");
+  const progressText = document.getElementById("betweenProgress");
+  const keepsakes = document.getElementById("betweenKeepsakes");
+  if (skyText) skyText.textContent = sky.line;
+  if (progressText) progressText.textContent = message || (betweenProgress.found.length === 3 ? "All three islands have shared their keepsakes with you." : betweenProgress.found.length + " of 3 island keepsakes found. The paths will wait.");
+  if (keepsakes) {
+    keepsakes.replaceChildren();
+    betweenProgress.found.forEach(id => {
+      const item = BETWEEN_ISLANDS[id]; const chip = document.createElement("span");
+      chip.textContent = "◇ " + item.title; keepsakes.appendChild(chip);
+    });
+    if (!betweenProgress.found.length) { const empty = document.createElement("span"); empty.textContent = "◇ The little record is still empty."; keepsakes.appendChild(empty); }
+  }
+  const glassButton = document.querySelector('[data-between-explore="glass"]');
+  if (glassButton) glassButton.disabled = betweenProgress.sky < 2 && !betweenProgress.found.includes("glass");
+  const glassResult = document.getElementById("betweenResultGlass");
+  if (glassResult && !betweenProgress.found.includes("glass")) glassResult.textContent = betweenProgress.sky < 2 ? "The orchard is waiting for Blueglass Night." : "The glass leaves are beginning to shimmer.";
+}
+document.getElementById("betweenTurnSky")?.addEventListener("click", () => {
+  betweenProgress.sky = (betweenProgress.sky + 1) % BETWEEN_SKIES.length; saveBetweenProgress(); renderSomewhereBetween("The islands shift gently as the sky turns to " + BETWEEN_SKIES[betweenProgress.sky].name + ".");
+});
+document.getElementById("somewhereBetween")?.addEventListener("click", event => {
+  const button = event.target instanceof Element ? event.target.closest("[data-between-explore]") : null;
+  if (!button) return;
+  const id = button.dataset.betweenExplore;
+  if (id === "glass" && betweenProgress.sky < 2 && !betweenProgress.found.includes("glass")) {
+    renderSomewhereBetween("The Glass Orchard is still reflecting another sky. Turn the sky twice to reach Blueglass Night."); return;
+  }
+  if (betweenProgress.found.includes(id)) { renderSomewhereBetween("You return to a familiar little place. The island seems glad to remember you."); return; }
+  betweenProgress.found.push(id); saveBetweenProgress();
+  const item = BETWEEN_ISLANDS[id];
+  const result = document.getElementById("betweenResult" + id[0].toUpperCase() + id.slice(1));
+  if (result) result.textContent = item.note;
+  renderSomewhereBetween("You found " + item.title.toLowerCase() + ". It has been added to the little record.");
+});
+renderSomewhereBetween();
 
 function renderWelcomeDestinationNavigation() {
   if (!welcomeDestinationNavigation) return;
@@ -321,6 +468,7 @@ function hideDestinationScreens(onQuillLeaveReady) {
   if (fairyMazeRoom) fairyMazeRoom.hidden = true;
   if (starlightObservatoryRoom) starlightObservatoryRoom.hidden = true;
   if (dragonsDen) dragonsDen.hidden = true;
+  if (somewhereBetween) somewhereBetween.hidden = true;
   if (enchantedArtStudio) enchantedArtStudio.hidden = true;
   if (whisperingQuill) whisperingQuill.hidden = true;
   if (eleventhHour) eleventhHour.hidden = true;
@@ -419,6 +567,11 @@ function openDestination(destination, trigger = null) {
   }
   else if (destination === "starlightObservatory" && starlightObservatoryRoom) {
     starlightObservatoryRoom.hidden = false;
+  }
+  else if (destination === "somewhereBetween" && somewhereBetween) {
+    somewhereBetween.hidden = false;
+    renderSomewhereBetween();
+    document.getElementById("somewhereBetweenTitle")?.focus({ preventScroll: true });
   }
   else if (destination === "dragonsDen" && dragonsDen) {
     dragonsDen.hidden = false;
