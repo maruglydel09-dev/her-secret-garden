@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#241b3d">
+<meta name="robots" content="noindex,nofollow">
+<title>Mimi's Living Storybook · Secret Garden</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap');
+:root{color-scheme:dark;--ink:#E9DFC6;--muted:#D5C7DC;--plum:#21152E;--violet:#563477;--lilac:#E8DDF5;--rose:#D85B9B;--gold:#C7A45D;--line:rgba(199,164,93,.42)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Lora",Georgia,serif;background:radial-gradient(ellipse at 15% 15%,#563477 0,transparent 40%),radial-gradient(ellipse at 85% 78%,#254E43 0,transparent 38%),#21152E}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid #F3D890;outline-offset:3px}
+.shell{width:min(940px,100%);margin:auto;padding:18px 18px 46px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.eyebrow{font:600 10px/1.5 "Lora",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.brand{font-size:12px;color:var(--muted);margin-top:3px}
+.save{font:11px "Lora",Georgia,serif;color:var(--ink);border:1px solid var(--line);padding:7px 10px;border-radius:99px;background:#21152E}
+.hero{text-align:center;padding:24px 14px 20px;position:relative}
+.moon{font-size:25px;color:var(--gold);margin-bottom:8px}
+.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(32px,6vw,48px);font-weight:500;line-height:1.05;margin:0 0 9px}
+.hero h1 em{color:var(--lilac);font-style:italic}
+.hero p{max-width:540px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.75}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:2px 0 20px}
+.progress-wrap{max-width:650px;margin:0 auto 22px}
+.progress-label{display:flex;justify-content:space-between;gap:12px;font:11px "Lora",Georgia,serif;color:var(--muted);margin-bottom:8px}
+.track{height:5px;background:#ffffff18;border-radius:10px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--rose),var(--gold));border-radius:10px;transition:width .4s}
+.layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:16px;align-items:start}
+.panel{background:linear-gradient(145deg,rgba(86,52,119,.48),rgba(16,27,53,.88));border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 10px 28px #08061135}
+.panel h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;font-weight:500;margin:0 0 4px;color:var(--lilac)}
+.sub{font:11px/1.55 "Lora",Georgia,serif;color:var(--muted);margin-bottom:13px}
+.chapters{display:grid;gap:7px}
+.chapter{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:10px;border-radius:12px;border:1px solid transparent;background:#ffffff08;cursor:pointer;transition:background .2s,border-color .2s}
+.chapter:hover:not(:disabled),.chapter.active{background:#56347770;border-color:#C7A45D80;transform:none}
+.chapter:disabled{opacity:.42;cursor:not-allowed}
+.chapter .num{width:32px;height:32px;display:grid;place-items:center;flex:0 0 auto;border-radius:10px;background:#E8DDF51a;font-size:16px}
+.chapter strong{display:block;font:500 13px/1.35 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.chapter small{display:block;margin-top:3px;font:10px "Lora",Georgia,serif;color:var(--muted)}
+.chapter .state{margin-left:auto;font:9px "Lora",Georgia,serif;color:#E8DDF5;white-space:nowrap}
+.story-panel{min-height:0;display:flex;flex-direction:column}
+.chapter-kicker{font:600 9px "Lora",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.story-title{font:500 clamp(24px,4vw,32px)/1.12 "Cormorant Garamond",Georgia,serif;color:var(--lilac);margin:0 0 10px}
+.story-copy{font:13px/1.85 "Lora",Georgia,serif;color:#F0E8F0;white-space:pre-line}
+.story-copy p{margin:0 0 11px}
+.story-ornament{text-align:center;font-size:17px;color:var(--gold);margin:4px 0 12px}
+.choices{display:grid;gap:8px;margin-top:12px;padding-top:12px}
+.choice{border:1px solid #C7A45D75;background:#56347755;border-radius:11px;padding:10px 12px;text-align:left;cursor:pointer;font:12px/1.5 "Lora",Georgia,serif;transition:background .2s}
+.choice:hover{background:#563477aa;border-color:var(--gold)}
+.choice:disabled{opacity:.58;cursor:default}
+.feedback{margin-top:12px;padding:11px;border-radius:11px;background:#C7A45D16;border:1px solid #C7A45D60;color:#F3E8C9;font-size:12px;line-height:1.65}
+.next-row{display:flex;justify-content:space-between;gap:9px;margin-top:13px}
+.next,.restart{border:1px solid var(--gold);border-radius:99px;padding:9px 13px;background:linear-gradient(100deg,#563477,#352344);color:var(--ink);font:11px "Lora",Georgia,serif;cursor:pointer}
+.next:disabled{opacity:.35;cursor:not-allowed}
+.restart{background:transparent;color:var(--muted);border-color:var(--line)}
+.cluebox{margin-top:14px;padding:12px;border:1px dashed #C7A45D75;border-radius:12px;background:#101B354d}
+.cluebox button{margin-top:8px;border:1px solid #C7A45D80;background:#56347766;border-radius:99px;padding:8px 11px;cursor:pointer;font:11px "Lora",Georgia,serif;color:var(--ink)}
+.cluebox button:disabled{opacity:.45}
+.clue-result{margin-top:8px;color:#F3D890;font-size:12px;line-height:1.6}
+.companions{margin:17px 0 0}
+.companions>.panel{padding:15px 17px}
+.companion-grid{display:grid;grid-template-columns:1fr;gap:7px}
+.companion{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:3px 10px;min-width:0;padding:9px 10px;border:1px solid #C7A45D35;border-radius:12px;background:#101B3559}
+.companion .face{grid-row:1 / span 3;font-size:25px;align-self:center}
+.companion h3{font:500 18px "Cormorant Garamond",Georgia,serif;color:var(--lilac);margin:0}
+.companion p{font:10px/1.45 "Lora",Georgia,serif;color:var(--muted);margin:1px 0 0}
+.companion button{grid-column:3;grid-row:1 / span 2;align-self:center;border:1px solid #C7A45D70;background:#56347755;border-radius:99px;padding:8px 10px;cursor:pointer;font:10px "Lora",Georgia,serif;color:var(--ink);white-space:nowrap}
+.companion button:hover{background:#563477}
+.companion .memory{grid-column:2 / 4;font:9px "Lora",Georgia,serif;color:var(--gold);margin-top:3px;min-height:12px}
+.companion-talk{margin-top:10px;padding:11px 13px;border-left:2px solid var(--rose);border-radius:0 10px 10px 0;background:#D85B9B12;color:#F0E4EF;font:12px/1.65 "Lora",Georgia,serif;min-height:48px}
+.secret-page,.ending-page{margin-top:16px;border:1px solid #C7A45D80;background:linear-gradient(135deg,#56347766,#101B35dd);border-radius:17px;padding:18px}
+.secret-page h2,.ending-page h2{font:500 25px "Cormorant Garamond",Georgia,serif;color:var(--lilac);margin:5px 0 8px}
+.secret-page p,.ending-page p{color:#F0E8F0;font:12px/1.8 "Lora",Georgia,serif}
+.ending-page{border-color:#D85B9B90}
+.note{margin-top:18px;text-align:center;color:var(--muted);font-size:10px;line-height:1.7}
+.note span{color:var(--rose)}
+.hidden{display:none!important}
+@media(max-width:720px){.shell{padding:13px 12px 34px}.hero{padding:20px 5px 17px}.hero p{font-size:12px}.layout{grid-template-columns:1fr;gap:12px}.panel{padding:14px;border-radius:15px}.panel h2{font-size:23px}.story-panel{min-height:0}.chapters{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.chapter{padding:8px;gap:7px}.chapter .num{width:28px;height:28px;font-size:14px}.chapter strong{font-size:12px}.chapter small{font-size:9px}.chapter .state{font-size:8px}.companions>.panel{padding:13px}.top{align-items:flex-start}.save{font-size:10px;padding:6px 8px}}
+@media(max-width:380px){.chapter{align-items:flex-start}.chapter .state{display:none}.companion{grid-template-columns:32px minmax(0,1fr);gap:2px 8px}.companion .face{grid-row:1 / span 3;font-size:22px}.companion button{grid-column:2;grid-row:auto;justify-self:start;margin-top:5px}.companion .memory{grid-column:2}.next-row{align-items:center}.next{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div><div class="eyebrow">A little world made for Mimi</div><div class="brand">Mimisaur Secret Garden · The Living Storybook</div></div><div class="save" id="saveStatus">♡ Your pages stay here</div></header>
+<section class="hero"><div class="moon">☾ ✧</div><div class="eyebrow">Some stories bloom slowly</div><h1>Mimi's <em>Living Storybook</em></h1><p>Somewhere inside the garden, a book has been waiting. It remembers every little wonder, every brave step, and every lovely bit of chaos.</p></section>
+<div class="rule"></div>
+<section class="progress-wrap"><div class="progress-label"><span>Your story so far</span><span id="progressText">0 of 5 chapters discovered</span></div><div class="track"><div class="fill" id="progressFill"></div></div></section>
+<div class="layout">
+<section class="panel"><h2>The chapter shelf</h2><div class="sub">A story that opens one little page at a time.</div><div class="chapters" id="chapterList"></div></section>
+<section class="panel story-panel" aria-live="polite"><div class="chapter-kicker" id="kicker">Prologue · The beginning</div><h2 class="story-title" id="storyTitle">The Book That Waited</h2><div class="story-ornament">✧ ❀ ✧</div><div class="story-copy" id="storyCopy"><p>At the quietest corner of a certain garden, beneath a lavender tree, sat a book with a tiny golden lock.</p><p>It had no title. No owner written on its cover. Just one little note: <em>For the person who makes ordinary days feel a little more magical.</em></p><p>Tonight, the lock clicked open.</p></div><div class="cluebox"><div class="chapter-kicker">A tiny thing in the margin</div><div class="sub" id="clueCount">0 of 5 little marks found</div><button id="clueButton" type="button">Look a little closer ✧</button><div class="clue-result" id="clueResult" aria-live="polite"></div></div><div class="choices" id="choices"></div><div class="feedback hidden" id="feedback"></div><div class="next-row"><button class="restart" id="restart">Start over</button><button class="next" id="next" disabled>Continue the story →</button></div></section>
+</div>
+<section class="companions"><div class="panel"><div class="eyebrow">Your little companions</div><h2>Friends Along the Way</h2><div class="sub">They remember the moments you share. Come say hello whenever you like.</div><div class="companion-grid"><article class="companion"><div class="face">🐉</div><h3>Brindle</h3><p>Keeper of little treasures. Serious about memories, not so serious about snacks.</p><button type="button" data-friend="dragon">Talk to Brindle</button><div class="memory" id="memory-dragon">Still getting to know you</div></article><article class="companion"><div class="face">🏮</div><h3>Glim</h3><p>A tiny lantern guide who only lights the next few steps. Very proud of its glow.</p><button type="button" data-friend="lantern">Talk to Glim</button><div class="memory" id="memory-lantern">Waiting to wander with you</div></article><article class="companion"><div class="face">🪶</div><h3>The Invisible Artist</h3><p>A quiet storyteller leaving sketches and notes in places you might overlook.</p><button type="button" data-friend="artist">Look for a note</button><div class="memory" id="memory-artist">A mystery in the margins</div></article></div><div class="companion-talk" id="companionTalk" aria-live="polite">A little rustle comes from the chapter shelf. Your companions are here if you want to say hello.</div></div></section>
+<section class="secret-page hidden" id="secretPage"><div class="eyebrow">A page between the pages</div><h2>The Invisible Artist</h2><p id="secretText">Three tiny marks have appeared in the margins. Someone has been leaving little reminders throughout the story—not to be found quickly, but to be noticed whenever you are ready.</p><p><em>“I leave these here so the garden knows it was loved, even on the quiet days.”</em></p><div class="story-ornament">✧ 🪻 ✧</div></section>
+<section class="ending-page hidden" id="endingPage"><div class="eyebrow">A hidden ending · Only for the curious</div><h2>The Artist Was Here All Along</h2><p id="endingCopy">The little marks finally connect. The artist was never trying to lead you to a prize. They were leaving proof that the garden had been paying attention to every small choice.</p><p>Inside the last cover is a note: “Mimi, some people make a place feel more like itself just by being in it. This garden is one of those places because it was made with you in mind.”</p><div class="story-ornament">✧ 🪻 🐉 ☾ ✧</div></section>
+<p class="note">No deadlines, no daily check-ins, no need to finish anything.<br><span>This little book will be right here whenever you feel like visiting.</span></p>
+</main>
+<script>
+(() => {
+ const KEY='mimisaur_storybook_preview_v1';
+ const chapters=[
+ {id:'prologue',icon:'📖',label:'The Book That Waited',place:'Prologue · The beginning',title:'The Book That Waited',body:['At the quietest corner of a certain garden, beneath a lavender tree, sat a book with a tiny golden lock.','It had no title. No owner written on its cover. Just one little note: “For the person who makes ordinary days feel a little more magical.”','Tonight, the lock clicked open. A warm little light slipped from its pages, and a voice—small as a firefly—whispered: “Oh! You found it. I was starting to think the book had terrible directions.”'],choices:[['Open the book carefully','The pages fluttered like sleepy butterfly wings. Somewhere far away, a bell answered. The story had been waiting for a gentle hand.'],['Give the book a tiny tap','A puff of glitter popped out. The book sneezed. “EXCUSE ME,” it seemed to say. Honestly, dramatic little thing.'] ]},
+ {id:'garden',icon:'🌷',label:'A Garden That Remembers',place:'Chapter I · Flower Meadow',title:'A Garden That Remembers',body:['The first page smelled faintly of rain and purple flowers. It showed a meadow that changed with the smallest things: a kind thought, a silly laugh, a moment of rest.','At its centre grew a flower that did not bloom for sunlight. It bloomed whenever someone noticed a little beauty and chose to keep it.','A tiny tag hung from its stem: “Not every lovely thing has to be big to matter.”'],choices:[['Leave the flower where it is','The flower glowed softly. The meadow kept the moment, not as a trophy, but as a warm little memory.'],['Draw the flower in the margin','Your sketch gained a tiny star in its corner. The book quietly added a new symbol to its collection.']]},
+ {id:'dragon',icon:'🐉',label:'The Dragon’s Quiet Secret',place:'Chapter II · Dragon’s Den',title:'The Dragon’s Quiet Secret',body:['Beyond the meadow was a cave lined with moonstone. A dragon curled around a chest—not guarding gold, but small things people might overlook.','A ribbon from a happy afternoon. A note that arrived at the right time. A tiny paper star. The dragon looked terribly serious for someone sitting on a cushion shaped like a strawberry.','“People think I collect treasures,” the dragon said. “I collect reasons to remember.”'],choices:[['Ask the dragon about the chest','The dragon nudged it open. “The best treasures,” it said, “are the ones that remind you that you were here, and that the moment mattered.”'],['Offer the dragon a little drawing','The dragon studied it very carefully, then tucked it beside the chest. “A new treasure,” it decided. “Excellent. I shall be unbearable about this.”']]},
+ {id:'between',icon:'☁️',label:'Somewhere Between',place:'Chapter III · The in-between',title:'Somewhere Between',body:['The next page unfolded into floating islands, soft clouds, and a staircase that seemed to be going somewhere and nowhere at once.','A little lantern drifted beside you. It did not show the whole path. It only lit the next few steps—which, the book suggested, was sometimes enough.','On the far island, a glass tree held tiny lights like captured wishes. One branch was left empty, waiting without rushing.'],choices:[['Follow the lantern','The lantern bobbed happily. “Good choice,” it seemed to glow. “I only know this much of the way, but we can discover the rest.”'],['Rest beneath the glass tree','The leaves chimed softly. Nothing asked you to hurry. Even the stars seemed content to wait.']]},
+ {id:'unwritten',icon:'✨',label:'A Page Kept Open',place:'Final chapter · Still unfolding',title:'A Page Kept Open',body:['At the end of the path, the book revealed one final page. It was not blank because something was missing. It was blank because some stories are allowed to keep growing.','The dragon had left a tiny scale in the corner. The flower had pressed a petal between the lines. The lantern left a dot of warm gold.','At the bottom, in careful handwriting, was one last note: “There is no correct ending for a story that is still becoming.”'],choices:[['Keep the page open','The book settled into your hands. Somewhere in the garden, a new chapter quietly began growing.'],['Write a little wish in the margin','The ink shimmered, then became a tiny star. The book did not ask what the wish was. Some things can stay yours.']]}
+ ];
+ let state={unlocked:1,completed:[],answers:{},discoveries:[],decisions:{},friendVisits:{}};
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&saved.version===1)state={...state,...saved,discoveries:Array.isArray(saved.discoveries)?saved.discoveries:[],decisions:saved.decisions&&typeof saved.decisions==="object"?saved.decisions:{},friendVisits:saved.friendVisits&&typeof saved.friendVisits==="object"?saved.friendVisits:{}}}catch{}
+ let current=0,choiceDone=false;
+ const $=id=>document.getElementById(id);
+ function save(){try{localStorage.setItem(KEY,JSON.stringify({version:1,unlocked:state.unlocked,completed:state.completed,answers:state.answers,discoveries:state.discoveries,decisions:state.decisions,friendVisits:state.friendVisits}));$('saveStatus').textContent='♡ Saved on this device'}catch{$('saveStatus').textContent='♡ Session only'}}
+ function decision(id){if(Number.isInteger(state.decisions[id]))return state.decisions[id];const c=chapters.find(x=>x.id===id),answer=state.answers[id];return c&&answer?Math.max(0,c.choices.findIndex(x=>x[1]===answer)):-1}
+ function storyBody(i){const c=chapters[i],body=[...c.body];if(c.id==="dragon"){body.push(decision("garden")===1?"A small pencil sketch was tucked beneath the chest. The dragon recognised the careful lines from the meadow and looked rather pleased.":"The dragon noticed the flower petal you had carried from the meadow. “You kept a little thing,” it said. “That counts.”")}if(c.id==="between"){body.push(decision("dragon")===1?"The dragon’s drawing had left a faint trail of gold. The lantern followed it, as if it remembered the dragon’s kindness.":"A tiny scale from the dragon’s chest warmed your pocket. The lantern gave it a curious little glow.")}if(c.id==="unwritten"){const gentle=decision("prologue")===0&&decision("garden")===0&&decision("dragon")===0&&decision("between")===0;body.push(gentle?"The book remembered how carefully you had handled every little thing. Its final line shimmered: “Gentleness can be its own kind of magic.”":"The book remembered your playful choices and brave curiosity. Its final line shimmered: “A little chaos can leave beautiful things behind.”")}return body}
+ function renderShelf(){ $('chapterList').innerHTML='';chapters.forEach((c,i)=>{const b=document.createElement('button');b.className='chapter'+(i===current?' active':'');b.disabled=i>=state.unlocked;b.innerHTML='<span class="num">'+c.icon+'</span><span><strong>'+c.label+'</strong><small>'+c.place+'</small></span><span class="state">'+(state.completed.includes(c.id)?'✓ Read':i<state.unlocked?'Open':'Locked')+'</span>';b.addEventListener('click',()=>show(i));$('chapterList').appendChild(b)});$('progressText').textContent=state.completed.length+' of 5 chapters discovered';$('progressFill').style.width=(state.completed.length/5*100)+'%'}
+ function show(i){current=i;choiceDone=!!state.answers[chapters[i].id];const c=chapters[i];$('kicker').textContent=c.place;$('storyTitle').textContent=c.title;$('storyCopy').innerHTML=storyBody(i).map(p=>'<p>'+p+'</p>').join('');$('choices').innerHTML='';$('feedback').classList.add('hidden');$('clueResult').textContent=state.discoveries.includes(c.id)?'You already found this little mark. It is safely tucked into the book.':'';$('clueButton').disabled=state.discoveries.includes(c.id);$('clueCount').textContent=state.discoveries.length+' of 5 little marks found';c.choices.forEach((v,n)=>{const b=document.createElement('button');b.className='choice';b.textContent='✧ '+v[0];b.disabled=choiceDone;b.addEventListener('click',()=>choose(n));$('choices').appendChild(b)});if(choiceDone){$('feedback').textContent=state.answers[c.id];$('feedback').classList.remove('hidden')}$('next').disabled=!choiceDone;$('secretPage').classList.toggle('hidden',state.discoveries.length<3);const secretReady=state.completed.includes('unwritten')&&state.discoveries.length>=3&&decision('garden')===1&&decision('dragon')===1;$('endingPage').classList.toggle('hidden',!secretReady);$('next').textContent=i===chapters.length-1?'Return to the beginning ↺':'Continue the story →';renderShelf()}
+ function choose(n){if(choiceDone)return;const c=chapters[current];choiceDone=true;state.answers[c.id]=c.choices[n][1];state.decisions[c.id]=n;if(!state.completed.includes(c.id))state.completed.push(c.id);state.unlocked=Math.max(state.unlocked,Math.min(chapters.length,current+2));$('feedback').textContent=state.answers[c.id];$('feedback').classList.remove('hidden');[...$('choices').children].forEach(b=>b.disabled=true);$('next').disabled=false;save();renderShelf();updateFriendMemories()}
+ $('clueButton').addEventListener('click',()=>{const c=chapters[current];if(state.discoveries.includes(c.id))return;state.discoveries.push(c.id);$('clueButton').disabled=true;$('clueResult').textContent=['A tiny lavender ink mark. It matches the flower pressed between the pages.','A little golden scale, warm as a memory. The dragon must have left it.','A glassy star, almost invisible until the light catches it.','A small lantern sketch, drawn in the margin.','A handwritten initial: M. The artist was thinking of someone special.'][current];$('clueCount').textContent=state.discoveries.length+' of 5 little marks found';updateFriendMemories();if(state.discoveries.length>=3)$('secretPage').classList.remove('hidden');save()});
+ function companionLine(friend){const visits=state.friendVisits[friend]||0;const garden=decision('garden'),dragon=decision('dragon'),between=decision('between');const lines={dragon:[garden===1?'You drew that flower so carefully. I put the sketch somewhere safe.':'I kept the little flower petal. It looked lonely on its own, so I gave it a very important place.',dragon===1?'Your drawing is officially in my treasure chest. I have inspected it seventeen times.':'You asked about my chest. Most people only ask about the shiny things. I like that you asked about the stories.','I am not saying I missed you. I am saying the strawberry cushion was less interesting without someone to show my treasures to.'],lantern:[between===0?'You followed my light! I tried to look mysterious, but I was mostly excited.':'You rested under the glass tree. Good choice. Even lanterns need a little pause sometimes.',dragon===1?'That drawing left a warm little trail. I can follow it whenever you want.':'I found a tiny golden scale near the path. Brindle says it is not lost. Brindle says many things.','I cannot show you the whole way. But I can make the next step feel a little less dark.'],artist:[state.discoveries.length>=3?'You found three marks. I wondered when you would notice. The garden looks different when someone pays attention.':'I left a small mark near the edge of this page. Not a test. Just a hello.',state.completed.length>=3?'You have wandered further than you think. I have been collecting the little moments between your choices.':'Some sketches are unfinished on purpose. They leave room for the person who finds them.','I did not want to be a mystery forever. I only wanted the garden to have a quiet way of saying: this was made with you in mind.']};return lines[friend][Math.min(visits,2)]}
+ function updateFriendMemories(){const d=state.decisions;const labels={dragon:d.dragon===1?'Your drawing is in the chest':d.garden===1?'Keeps your flower sketch safe':'Collecting little memories',lantern:d.between===0?'Remembers you followed its light':d.between===1?'Remembers your quiet pause':'Ready to guide your next step',artist:state.discoveries.length>=3?'Three marks connected':state.discoveries.length+' little marks noticed'};Object.keys(labels).forEach(k=>{const el=$('memory-'+k);if(el)el.textContent=labels[k]})}
+ document.querySelectorAll('[data-friend]').forEach(btn=>btn.addEventListener('click',()=>{const friend=btn.dataset.friend;const line=companionLine(friend);state.friendVisits[friend]=(state.friendVisits[friend]||0)+1;$('companionTalk').textContent=line;updateFriendMemories();save()}));
+ $('next').addEventListener('click',()=>{if(current===chapters.length-1){show(0)}else show(Math.min(current+1,state.unlocked-1))});
+ $('restart').addEventListener('click',()=>{if(!confirm('Start the story again? This only resets this Storybook preview’s choices and chapter progress.'))return;state={unlocked:1,completed:[],answers:{},discoveries:[],decisions:{},friendVisits:{}};current=0;save();show(0)});
+ updateFriendMemories();show(0);save();
+})();
+</script>
+</body>
+</html>
