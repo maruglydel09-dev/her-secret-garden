@@ -379,38 +379,7 @@ secretKeeperLetterDialog?.addEventListener("close", () => {
 });
 
 refreshEnchantedMap();
-  enchantedMapOpeningTrigger = event.currentTarget;
-  enchantedMapDialog.appendChild(enchantedMapInterface);
-  enchantedMapInterface.hidden = false;
-  enchantedMapDialog.showModal();
-  enchantedMapDialogCloseButton.focus();
-}
 
-function closeEnchantedMapInterface(restoreFocus = true) {
-  if (!enchantedMapDialog || !enchantedMapInterface || !enchantedMapPlaceholder) return;
-
-  if (enchantedMapDialog.open) enchantedMapDialog.close();
-  enchantedMapPlaceholder.after(enchantedMapInterface);
-  enchantedMapInterface.hidden = true;
-
-  if (restoreFocus && enchantedMapOpeningTrigger?.isConnected) {
-    enchantedMapOpeningTrigger.focus({ preventScroll: true });
-  }
-  enchantedMapOpeningTrigger = null;
-}
-
-physicalEnchantedMap?.addEventListener("click", openEnchantedMapDialog);
-
-enchantedMapDialogCloseButton?.addEventListener("click", () => {
-  closeEnchantedMapInterface();
-});
-
-enchantedMapDialog?.addEventListener("cancel", (event) => {
-  event.preventDefault();
-  closeEnchantedMapInterface();
-});
-
-refreshEnchantedMap();
 recordDestinationDiscovery("dragonsDen");
 recordDestinationDiscovery("eleventhHour");
 
