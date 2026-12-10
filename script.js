@@ -101,12 +101,6 @@ function recordDestinationDiscovery(id) {
 const enchantedMapInterface = document.getElementById("enchantedMapInterface");
 const enchantedMapLandmarks = document.getElementById("enchantedMapLandmarks");
 const welcomeDestinationNavigation = document.getElementById("welcomeDestinationNavigation");
-const enchantedMapTitle = document.getElementById("enchantedMapTitle");
-const enchantedMapPlaceholder = document.getElementById("enchantedMapPlaceholder");
-const enchantedMapDialog = document.getElementById("enchantedMapDialog");
-const enchantedMapDialogCloseButton = document.getElementById("closeEnchantedMap");
-const physicalEnchantedMap = document.getElementById("physicalEnchantedMap");
-let enchantedMapOpeningTrigger = null;
 
 function syncDiscoveredDestinationIds() {
   const latestDiscoveredIds = loadDiscoveredDestinationIds();
@@ -384,18 +378,7 @@ secretKeeperLetterDialog?.addEventListener("close", () => {
   secretKeeperLetterButton?.focus({ preventScroll: true });
 });
 
-function openEnchantedMapDialog(event) {
-  if (
-    !enchantedMapDialog ||
-    !enchantedMapDialogCloseButton ||
-    !enchantedMapInterface ||
-    !enchantedMapPlaceholder ||
-    enchantedMapDialog.open
-  ) {
-    return;
-  }
-
-  refreshEnchantedMap();
+refreshEnchantedMap();
   enchantedMapOpeningTrigger = event.currentTarget;
   enchantedMapDialog.appendChild(enchantedMapInterface);
   enchantedMapInterface.hidden = false;
@@ -425,32 +408,6 @@ enchantedMapDialogCloseButton?.addEventListener("click", () => {
 enchantedMapDialog?.addEventListener("cancel", (event) => {
   event.preventDefault();
   closeEnchantedMapInterface();
-});
-
-enchantedMapLandmarks?.addEventListener("click", (event) => {
-  const landmark = event.target instanceof Element
-    ? event.target.closest("button[data-map-destination]")
-    : null;
-  if (!landmark) return;
-
-  const destinationId = landmark.dataset.mapDestination;
-  const destinationScreen = document.getElementById(destinationId);
-  if (
-    !destinationDiscoveryIds.has(destinationId) ||
-    !discoveredDestinationIds.has(destinationId) ||
-    !destinationScreen?.classList.contains("destination-screen")
-  ) return;
-
-  if (openDestination(destinationId, landmark) === false) return;
-  if (enchantedMapDialog?.open) {
-    closeEnchantedMapInterface(false);
-  }
-  // A modal makes the destination inert until it closes; focus it afterwards.
-  if (destinationId === "whisperingQuill") {
-    document.getElementById("whispering-quill-title")?.focus({ preventScroll: true });
-  } else if (destinationId === "bureauOfLostThings") {
-    window.HerSecretGardenBureau?.focusCurrent();
-  }
 });
 
 refreshEnchantedMap();
