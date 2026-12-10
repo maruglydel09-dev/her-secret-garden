@@ -23,6 +23,7 @@ const enchantedArtStudio = document.getElementById("enchantedArtStudio");
 const whisperingQuill = document.getElementById("whisperingQuill");
 const eleventhHour = document.getElementById("eleventhHour");
 const bureauOfLostThings = document.getElementById("bureauOfLostThings");
+const livingStorybook = document.getElementById("livingStorybook");
 const birthdayTarget = new Date("2026-11-21T16:00:00Z");
 
 const DESTINATION_DISCOVERIES_KEY = "herSecretGardenDiscoveredDestinations";
@@ -40,7 +41,8 @@ const DESTINATION_DISCOVERY_REGISTRY = [
   { id: "enchantedArtStudio", name: "Enchanted Art Studio", icon: "🎨", quarter: "Creative Quarter" },
   { id: "whisperingQuill", name: "Whispering Quill", icon: "✒️", quarter: "Creative Quarter" },
   { id: "eleventhHour", name: "The Eleventh Hour", icon: "🍀" },
-  { id: "bureauOfLostThings", name: "The Bureau of Lost Things", icon: "🗝️", quarter: "Creative Quarter" }
+  { id: "bureauOfLostThings", name: "The Bureau of Lost Things", icon: "🗝️", quarter: "Creative Quarter" },
+  { id: "livingStorybook", name: "Mimi’s Living Storybook", icon: "📖", quarter: "Creative Quarter" }
 ];
 const destinationDiscoveryIds = new Set(
   DESTINATION_DISCOVERY_REGISTRY.map((destination) => destination.id)
@@ -66,6 +68,7 @@ function loadDiscoveredDestinationIds() {
 const discoveredDestinationIds = loadDiscoveredDestinationIds();
 // Keep the Bureau visitable on every visit without persisting its discovery.
 discoveredDestinationIds.add("bureauOfLostThings");
+discoveredDestinationIds.add("livingStorybook");
 
 function saveDiscoveredDestinationIds() {
   try {
@@ -473,6 +476,7 @@ function hideDestinationScreens(onQuillLeaveReady) {
   if (whisperingQuill) whisperingQuill.hidden = true;
   if (eleventhHour) eleventhHour.hidden = true;
   if (bureauOfLostThings) bureauOfLostThings.hidden = true;
+  if (livingStorybook) livingStorybook.hidden = true;
   closeAcademyPotionLaboratory(false);
   return true;
 }
@@ -591,6 +595,10 @@ function openDestination(destination, trigger = null) {
   else if (destination === "bureauOfLostThings" && bureauOfLostThings) {
     bureauOfLostThings.hidden = false;
     window.HerSecretGardenBureau?.open(destinationTrigger);
+  }
+  else if (destination === "livingStorybook" && livingStorybook) {
+    livingStorybook.hidden = false;
+    document.getElementById("storybookTitle")?.focus({ preventScroll: true });
   }
 
   if (destination === "enchantedArtStudio" && enchantedArtStudio) {
