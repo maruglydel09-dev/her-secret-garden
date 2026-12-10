@@ -398,6 +398,7 @@ function openEnchantedMapDialog(event) {
   refreshEnchantedMap();
   enchantedMapOpeningTrigger = event.currentTarget;
   enchantedMapDialog.appendChild(enchantedMapInterface);
+  enchantedMapInterface.hidden = false;
   enchantedMapDialog.showModal();
   enchantedMapDialogCloseButton.focus();
 }
@@ -407,6 +408,7 @@ function closeEnchantedMapInterface(restoreFocus = true) {
 
   if (enchantedMapDialog.open) enchantedMapDialog.close();
   enchantedMapPlaceholder.after(enchantedMapInterface);
+  enchantedMapInterface.hidden = true;
 
   if (restoreFocus && enchantedMapOpeningTrigger?.isConnected) {
     enchantedMapOpeningTrigger.focus({ preventScroll: true });
