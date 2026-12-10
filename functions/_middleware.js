@@ -8,6 +8,14 @@ export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
 
+  // Temporary preview-only diagnostic: report binding presence, never values.
+  if (url.pathname === "/api/portal-status" && request.method === "GET") {
+    return jsonResponse({
+      hasUnlockDate: Boolean(env.GARDEN_UNLOCK_DATE),
+      hasSessionSecret: Boolean(env.GARDEN_SESSION_SECRET)
+    }, 200);
+  }
+
   // Handle the date submission.
   if (url.pathname === "/api/unlock" && request.method === "POST") {
     return handleUnlock(request, env);
