@@ -258,10 +258,16 @@ $("villageStoryTitle").textContent=resident.emoji+" "+item[0];
 $("villageStoryText").textContent=item[1];
 $("villageStoryActions").innerHTML='<button class="action" id="villageAdvance">'+item[2]+' →</button>';
 $("villageAdvance").addEventListener("click",()=>{
-if(stage<2){state.villageProgress[id]=stage+1;const next=resident.stages[stage+1];$("villageStoryTitle").textContent=resident.emoji+" "+next[0];$("villageStoryText").textContent=next[1];$("villageStoryActions").innerHTML='<button class="action" id="villageAdvance">'+next[2]+' →</button>'; // rebind the next story beat
+if(stage<2){
+state.villageProgress[id]=stage+1;
+const next=resident.stages[stage+1];
+$("villageStoryTitle").textContent=resident.emoji+" "+next[0];
+$("villageStoryText").textContent=next[1];
+$("villageStoryActions").innerHTML='<button class="action" id="villageAdvance">'+next[2]+' →</button>';
 $("villageAdvance").addEventListener("click",()=>completeVillageStage(id,stage+1),{once:true});
+renderVillage();save();
 }else completeVillageStage(id,stage);
-});
+},{once:true});
 renderVillage();save();
 }
 function completeVillageStage(id,stage){
