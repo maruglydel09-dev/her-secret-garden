@@ -24,6 +24,8 @@ const whisperingQuill = document.getElementById("whisperingQuill");
 const eleventhHour = document.getElementById("eleventhHour");
 const bureauOfLostThings = document.getElementById("bureauOfLostThings");
 const livingStorybook = document.getElementById("livingStorybook");
+const littleWonders = document.getElementById("littleWonders");
+const littleWondersBack = document.getElementById("littleWondersBack");
 const birthdayTarget = new Date("2026-11-21T16:00:00Z");
 
 const DESTINATION_DISCOVERIES_KEY = "herSecretGardenDiscoveredDestinations";
@@ -42,7 +44,8 @@ const DESTINATION_DISCOVERY_REGISTRY = [
   { id: "whisperingQuill", name: "Whispering Quill", icon: "✒️", quarter: "Creative Quarter" },
   { id: "eleventhHour", name: "The Eleventh Hour", icon: "🍀" },
   { id: "bureauOfLostThings", name: "The Bureau of Lost Things", icon: "🗝️", quarter: "Creative Quarter" },
-  { id: "livingStorybook", name: "Mimi’s Living Storybook", icon: "📖", quarter: "Creative Quarter" }
+  { id: "livingStorybook", name: "Mimi’s Living Storybook", icon: "📖", quarter: "Creative Quarter" },
+  { id: "littleWonders", name: "Mimi’s Little Wonders", icon: "✨", quarter: "Creative Quarter" }
 ];
 const destinationDiscoveryIds = new Set(
   DESTINATION_DISCOVERY_REGISTRY.map((destination) => destination.id)
@@ -405,9 +408,12 @@ function hideDestinationScreens(onQuillLeaveReady) {
   if (eleventhHour) eleventhHour.hidden = true;
   if (bureauOfLostThings) bureauOfLostThings.hidden = true;
   if (livingStorybook) livingStorybook.hidden = true;
+  if (littleWonders) littleWonders.hidden = true;
   closeAcademyPotionLaboratory(false);
   return true;
 }
+
+littleWondersBack?.addEventListener("click", () => showWelcome());
 
 function showWelcome(scrollBehavior = "smooth") {
   const returningFromQuill = Boolean(whisperingQuill && !whisperingQuill.hidden);
@@ -527,6 +533,10 @@ function openDestination(destination, trigger = null) {
   else if (destination === "livingStorybook" && livingStorybook) {
     livingStorybook.hidden = false;
     document.getElementById("storybookTitle")?.focus({ preventScroll: true });
+  }
+  else if (destination === "littleWonders" && littleWonders) {
+    littleWonders.hidden = false;
+    document.getElementById("littleWondersHeading")?.focus({ preventScroll: true });
   }
 
   if (destination === "enchantedArtStudio" && enchantedArtStudio) {
