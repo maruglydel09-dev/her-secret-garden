@@ -5276,6 +5276,11 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
   const tuneButton = document.getElementById("radioTuneButton");
   const djNote = document.getElementById("radioDjNote");
   const memoryText = document.getElementById("radioMemoryText");
+  const stardustButton = document.getElementById("radioStardustButton");
+  const surpriseMessage = document.getElementById("radioSurpriseMessage");
+  const surpriseText = document.getElementById("radioSurpriseText");
+  const frequencyButton = document.getElementById("radioFrequencyButton");
+  const secretFrequency = document.getElementById("radioSecretFrequency");
   if (!tuneButton || !djNote || !memoryText) return;
 
   const djNotes = [
@@ -5314,10 +5319,61 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
       : "Some memories are still waiting to be gathered. No hurry; the garden keeps the lights on. ♡";
   }
 
+  const littleGifts = [
+    "A pocket-sized blessing: may your next ordinary day contain one ridiculously lovely little surprise. ♡",
+    "Official garden announcement: you are someone's favourite plot twist. Please accept this imaginary crown. 👑",
+    "A tiny poem, delivered by moon-mail: “Soft heart, bright spark / little star in the dark / wherever you roam / may kindness feel like home.”",
+    "Your personal dragon has filed a report: you are 100% precious, 0% available for nonsense (unless it's funny). 🐉",
+    "A wish just for you: may your worries grow smaller, your snacks grow bigger, and your happy moments arrive unannounced.",
+    "A secret compliment from the flowers: the world is a little more colourful because you are in it. 🌷",
+    "You have been awarded one imaginary unlimited hug, three sparkles, and a lifetime supply of main-character lighting. ✨",
+    "A little reminder: you don't have to earn rest, kindness, or a soft place to land. They're yours, too."
+  ];
+  const rareGifts = [
+    "✧ RARE BROADCAST ✧ The stars have briefly rearranged themselves to spell: “You are loved in all your wonderfully ordinary and extraordinary ways.”",
+    "✧ MOONLIT POSTCARD ✧ Somewhere, a tiny lantern is glowing just for you. It asks for nothing. It simply wants you to know that you matter. ♡"
+  ];
+  const surpriseBroadcasts = [
+    "The garden weather report: scattered sparkles, warm moonlight, and a 99% chance of being an absolute delight.",
+    "Attention, lovely listener! The Department of Tiny Miracles has approved an unscheduled dose of happiness. No paperwork required.",
+    "A tiny fairy just tripped over a star and accidentally delivered this message: you deserve good things. That is all. Carry on. 🧚",
+    "This is your reminder from the midnight frequency: take a breath, unclench your shoulders, and be gentle with yourself."
+  ];
+
   tuneButton.addEventListener("click", () => {
     djNote.textContent = djNotes[noteIndex];
     noteIndex = (noteIndex + 1) % djNotes.length;
+    if (Math.random() < 0.24) {
+      const message = surpriseBroadcasts[Math.floor(Math.random() * surpriseBroadcasts.length)];
+      djNote.textContent = "✧ UNEXPECTED BROADCAST ✧ " + message;
+      if (surpriseMessage && surpriseText) {
+        surpriseText.textContent = message;
+        surpriseMessage.hidden = false;
+        surpriseMessage.classList.remove("is-rare");
+      }
+    }
     refreshMemoryBroadcast();
   });
+
+  if (stardustButton && surpriseMessage && surpriseText) {
+    stardustButton.addEventListener("click", () => {
+      const isRare = Math.random() < 0.12;
+      const gifts = isRare ? rareGifts : littleGifts;
+      surpriseText.textContent = gifts[Math.floor(Math.random() * gifts.length)];
+      surpriseMessage.hidden = false;
+      surpriseMessage.classList.toggle("is-rare", isRare);
+      stardustButton.textContent = isRare ? "✧ A rare little wonder! ✧" : "✦ Another little surprise";
+    });
+  }
+
+  if (frequencyButton && secretFrequency) {
+    frequencyButton.addEventListener("click", () => {
+      const opening = secretFrequency.hidden;
+      secretFrequency.hidden = !opening;
+      frequencyButton.setAttribute("aria-expanded", String(opening));
+      frequencyButton.textContent = opening ? "FM  ✧  SECRET FOUND" : "FM  ✧  11:11";
+    });
+  }
+
   refreshMemoryBroadcast();
 })();
