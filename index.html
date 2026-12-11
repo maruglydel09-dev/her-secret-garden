@@ -1101,14 +1101,21 @@ Anyway, don't tell anyone I'm being sentimental. I have a reputation to maintain
     </div>
 
     <div class="fairy-maze-game">
-      <div class="fairy-maze-status">
+      <div class="fairy-maze-status" aria-live="polite">
         <span id="fairyMazeLevel">Level 1: The Whispering Garden</span>
         <span id="fairyMazeProgress">Find the way home ✧</span>
+        <span class="fairy-maze-moves">Steps taken: <strong id="fairyMazeMoves">0</strong></span>
       </div>
 
       <div id="fairyMazeBoard" class="fairy-maze-board"
            role="grid" aria-label="Fairy maze">
       </div>
+
+      <div class="fairy-maze-tools">
+        <button type="button" id="fairyMazeHint" class="fairy-maze-tool-button">✨ Show a tiny hint</button>
+        <button type="button" id="fairyMazeRestart" class="fairy-maze-tool-button fairy-maze-restart">↻ Restart this path</button>
+      </div>
+      <p id="fairyMazeHintText" class="fairy-maze-hint-text" aria-live="polite">The sparkle can point you one step in the right direction. No penalties, promise. ♡</p>
 
       <div class="fairy-maze-controls">
         <button type="button" id="mazeUp" aria-label="Move up">↑</button>
