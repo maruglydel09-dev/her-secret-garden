@@ -12282,3 +12282,100 @@ button:focus-visible {
     margin-right: -5px;
   }
 }
+
+
+/* LETTERS COTTAGE — COMFORTABLE READING AND CLEAR ENVELOPE STATES */
+#lettersCottage .letter-shelf {
+  align-items: stretch;
+}
+#lettersCottage .letter-envelope {
+  box-sizing: border-box;
+  min-height: 148px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+#lettersCottage .letter-envelope.letter-selected {
+  position: relative;
+  z-index: 1;
+  transform: translateY(-3px) scale(1.02);
+  border-color: #D8B86E;
+}
+#lettersCottage .letter-paper {
+  box-sizing: border-box;
+  width: min(100%, 680px);
+  margin: 26px auto 0;
+  scroll-margin-block: 18px;
+  overflow-x: clip;
+  overflow-y: visible;
+  overflow-wrap: anywhere;
+}
+#lettersCottage .letter-paper .close-letter-top {
+  position: sticky;
+  top: 8px;
+  margin-top: -44px;
+}
+#lettersCottage .letter-body {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.85;
+}
+#lettersCottage .letter-paper h3 {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+@media (max-width: 600px) {
+  #lettersCottage .letter-shelf {
+    gap: 10px;
+  }
+  #lettersCottage .letter-envelope {
+    min-height: 132px;
+    padding: 14px 9px;
+  }
+  #lettersCottage .envelope-title {
+    font-size: clamp(15px, 4vw, 17px);
+  }
+  #lettersCottage .letter-paper {
+    padding: 56px 16px 22px;
+    margin-top: 20px;
+    border-radius: 5px 12px 5px 12px;
+  }
+  #lettersCottage .letter-paper .letter-greeting {
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  #lettersCottage .letter-paper h3 {
+    font-size: clamp(24px, 7vw, 29px);
+    line-height: 1.15;
+  }
+  #lettersCottage .letter-body {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  #lettersCottage .letter-signoff {
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  #lettersCottage .letter-paper .close-letter-top {
+    margin-right: -4px;
+  }
+}
+@media (max-width: 380px) {
+  #lettersCottage .letter-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #lettersCottage .letter-envelope {
+    min-height: 126px;
+  }
+  #lettersCottage .letter-paper {
+    padding-inline: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #lettersCottage .letter-envelope,
+  #lettersCottage .letter-paper,
+  #lettersCottage .close-letter-top {
+    scroll-behavior: auto;
+    transition: none;
+    animation: none;
+  }
+}
