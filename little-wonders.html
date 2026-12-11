@@ -561,7 +561,7 @@ document.querySelectorAll(".sign-mood").forEach(button=>button.addEventListener(
  document.querySelectorAll(".sign-mood").forEach(x=>{const active=x===button;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});
  $("signMoodHint").textContent=moodCopy[currentMood];
 }));
-$("keptCount").textContent=state.kept.length?state.kept.length+" little note"+(state.kept.length===1?"":"s")+" tucked safely away.":"No notes saved yet. You can keep any note you like, or simply leave it here."; $("keptNotes").innerHTML=state.kept.map((s,i)=>'<div class="guest-note">'+s+' <button class="action secondary" data-remove="'+i+'" style="margin-left:8px">Unkeep</button></div>').join("");document.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{state.kept.splice(Number(b.dataset.remove),1);renderKept();renderSign();save()}))}
+function renderKept(){$("keptCount").textContent=state.kept.length?state.kept.length+" little note"+(state.kept.length===1?"":"s")+" tucked safely away.":"No notes saved yet. You can keep any note you like, or simply leave it here."; $("keptNotes").innerHTML=state.kept.map((s,i)=>'<div class="guest-note">'+s+' <button class="action secondary" data-remove="'+i+'" style="margin-left:8px">Unkeep</button></div>').join("");document.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{state.kept.splice(Number(b.dataset.remove),1);renderKept();renderSign();save()}))}
 $("newSign").addEventListener("click",deliverSign);
 $("keepSign").addEventListener("click",()=>{const message=signs[currentSign][2];if(!state.kept.includes(message))state.kept.push(message);renderKept();renderSign();save()});
 renderSign();renderKept();
