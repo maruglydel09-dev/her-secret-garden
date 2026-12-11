@@ -5636,3 +5636,230 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
 
   refreshMemoryBroadcast();
 })();
+
+
+/* SITE-WIDE WANDERERS — firefly, message bottle, and tiny garden dragon */
+(() => {
+  if (window.__hsgWanderersInstalled) return;
+  window.__hsgWanderersInstalled = true;
+
+  const STORAGE_KEY = "herSecretGardenWanderers_v1";
+  const notes = [
+    "A tiny reminder from the garden: you are allowed to take the scenic route. ♡",
+    "A firefly told me a secret. It says your laugh would make an excellent constellation.",
+    "Official dragon report: the snacks are missing. The dragon is not answering questions. 🐉",
+    "Somewhere, a little flower is having its very first bloom. It wanted you to know.",
+    "Tiny quest for today: stretch your shoulders, take a sip of water, and accept this imaginary cookie. 🍪",
+    "The moon asked me to tell you that even the quiet days belong in a lovely story.",
+    "A very small dragon has decided that you look like someone who deserves extra sparkles.",
+    "Psst. The garden has no deadlines. You can wander, pause, or leave a little wonder for later."
+  ];
+  const bottleMessages = [
+    "A note from Somewhere: You don't have to turn every little moment into something productive. Some moments can simply be yours. ♡",
+    "Dragon Department memo: chocolate crumbs are not evidence. They are a lifestyle.",
+    "If today feels a little tangled, you can leave the knot here for a while. No rush.",
+    "A tiny forecast: a 73% chance of finding something cute, and a 100% chance that the garden is happy you wandered in.",
+    "Somewhere between the stars, a little light is cheering for you. Very quietly. It has tiny manners.",
+    "Reminder from the firefly post office: being a work in progress is still being wonderful."
+  ];
+  const dragonReactions = [
+    "Mrrp! The dragon accepts your affection and offers one (1) imaginary cookie.",
+    "The tiny dragon rolls over. This is apparently a very serious sign of trust.",
+    "A happy sneeze! Three little stars and one suspicious chocolate crumb appear.",
+    "The dragon has chosen your lap as its official cloud. Please do not disturb the cloud.",
+    "It gives your finger a gentle boop, then pretends that was not affectionate."
+  ];
+
+  function readState() {
+    try {
+      const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      return {
+        found: Array.isArray(value.found) ? value.found.slice(-40) : [],
+        dragonPats: Number.isFinite(value.dragonPats) ? value.dragonPats : 0
+      };
+    } catch (_) {
+      return { found: [], dragonPats: 0 };
+    }
+  }
+  let state = readState();
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+  function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+  function remember(kind, message) {
+    state.found.push({ kind, message, at: Date.now() });
+    state.found = state.found.slice(-40);
+    saveState();
+  }
+
+  const host = document.createElement("aside");
+  host.className = "hsg-wanderers";
+  host.setAttribute("aria-label", "Little garden visitors");
+  host.innerHTML = [
+    '<button class="hsg-wanderer-peek" type="button" aria-label="A little garden visitor has appeared" aria-expanded="false">',
+    '<span class="hsg-wanderer-sparkles" aria-hidden="true">✧</span>',
+    '<span class="hsg-wanderer-face" aria-hidden="true">🪲</span>',
+    '<span class="hsg-wanderer-ping" aria-hidden="true"></span>',
+    '</button>',
+    '<section class="hsg-wanderer-card" hidden aria-label="A little garden surprise">',
+    '<button class="hsg-wanderer-close" type="button" aria-label="Close surprise">×</button>',
+    '<p class="hsg-wanderer-kicker">A LITTLE VISITOR</p>',
+    '<h3 class="hsg-wanderer-title">A tiny hello!</h3>',
+    '<p class="hsg-wanderer-copy"></p>',
+    '<div class="hsg-wanderer-actions">',
+    '<button class="hsg-wanderer-action" type="button">Say hello</button>',
+    '<button class="hsg-wanderer-collection" type="button">Little keepsakes ♡</button>',
+    '</div>',
+    '<div class="hsg-wanderer-archive" hidden></div>',
+    '</section>'
+  ].join("");
+  document.body.appendChild(host);
+
+  const peek = host.querySelector(".hsg-wanderer-peek");
+  const face = host.querySelector(".hsg-wanderer-face");
+  const card = host.querySelector(".hsg-wanderer-card");
+  const title = host.querySelector(".hsg-wanderer-title");
+  const copy = host.querySelector(".hsg-wanderer-copy");
+  const action = host.querySelector(".hsg-wanderer-action");
+  const close = host.querySelector(".hsg-wanderer-close");
+  const collection = host.querySelector(".hsg-wanderer-collection");
+  const archive = host.querySelector(".hsg-wanderer-archive");
+  let current = null;
+  let scheduleHandle = null;
+  let active = false;
+
+  const visitors = [
+    { id: "firefly", icon: "✨", title: "The Wandering Firefly", teaser: "Psst... a little light found you.", action: "Follow the glow" },
+    { id: "bottle", icon: "💌", title: "A Message from Somewhere", teaser: "A tiny message floated all the way here.", action: "Open the little letter" },
+    { id: "dragon", icon: "🐲", title: "The Sleepy Garden Dragon", teaser: "A tiny dragon has wandered over. It looks very boopable.", action: "Give a gentle boop" }
+  ];
+
+  function gardenIsOpen() {
+    const entrance = document.getElementById("entrance");
+    const loading = document.getElementById("gardenLoading");
+    if (entrance && !entrance.hidden) return false;
+    if (loading && !loading.hidden) return false;
+    return true;
+  }
+  function openCard() {
+    card.hidden = false;
+    peek.setAttribute("aria-expanded", "true");
+    host.classList.add("is-open");
+  }
+  function closeCard() {
+    card.hidden = true;
+    archive.hidden = true;
+    peek.setAttribute("aria-expanded", "false");
+    host.classList.remove("is-open");
+  }
+  function showVisitor() {
+    if (!gardenIsOpen() || !document.visibilityState || document.visibilityState === "hidden") {
+      scheduleNext(18000);
+      return;
+    }
+    current = pick(visitors);
+    host.dataset.visitor = current.id;
+    face.textContent = current.icon;
+    title.textContent = current.title;
+    copy.textContent = current.teaser;
+    action.textContent = current.action;
+    archive.hidden = true;
+    card.hidden = true;
+    peek.hidden = false;
+    peek.setAttribute("aria-label", current.title + " has appeared. Tap to interact.");
+    host.classList.add("is-arriving");
+    window.setTimeout(() => host.classList.remove("is-arriving"), 850);
+  }
+  function scheduleNext(delay) {
+    window.clearTimeout(scheduleHandle);
+    scheduleHandle = window.setTimeout(() => {
+      if (card.hidden) showVisitor();
+      else scheduleNext(22000);
+    }, delay || (52000 + Math.floor(Math.random() * 52000)));
+  }
+  function start() {
+    if (active) return;
+    active = true;
+    scheduleNext(13000);
+  }
+
+  peek.addEventListener("click", openCard);
+  close.addEventListener("click", () => {
+    closeCard();
+    peek.hidden = true;
+    scheduleNext(36000 + Math.floor(Math.random() * 36000));
+  });
+
+  action.addEventListener("click", () => {
+    if (!current) return;
+    let message = "";
+    if (current.id === "firefly") {
+      message = pick(notes);
+      title.textContent = "You caught a little glow!";
+      action.textContent = "Keep this tiny note";
+      action.onclick = () => {
+        remember("Firefly", message);
+        copy.textContent = "Tucked safely into your little keepsakes. " + message;
+        action.textContent = "Aww, thank you ♡";
+        action.disabled = true;
+      };
+      copy.textContent = "The firefly does a tiny loop-de-loop and leaves a note: " + message;
+      return;
+    }
+    if (current.id === "bottle") {
+      message = pick(bottleMessages);
+      title.textContent = "A letter just for this moment";
+      copy.textContent = message;
+      action.textContent = "Keep this message";
+      action.onclick = () => {
+        remember("Message", message);
+        copy.textContent = "Saved in your little keepsakes. Come back whenever you like. ♡";
+        action.textContent = "Kept with care ♡";
+        action.disabled = true;
+      };
+      return;
+    }
+    state.dragonPats += 1;
+    saveState();
+    message = pick(dragonReactions);
+    title.textContent = state.dragonPats % 4 === 0 ? "The dragon's favourite human!" : "Boop received!";
+    copy.textContent = message + " (Boops: " + state.dragonPats + ")";
+    action.textContent = "Give another gentle boop";
+    action.onclick = () => {
+      state.dragonPats += 1;
+      saveState();
+      copy.textContent = pick(dragonReactions) + " (Boops: " + state.dragonPats + ")";
+    };
+  });
+
+  collection.addEventListener("click", () => {
+    archive.replaceChildren();
+    const heading = document.createElement("p");
+    heading.className = "hsg-wanderer-archive-heading";
+    heading.textContent = "Little things the garden saved ♡";
+    archive.appendChild(heading);
+    if (!state.found.length && !state.dragonPats) {
+      const empty = document.createElement("p");
+      empty.textContent = "Your keepsake pouch is waiting for its first little wonder.";
+      archive.appendChild(empty);
+    }
+    state.found.slice().reverse().forEach((item) => {
+      const entry = document.createElement("p");
+      entry.className = "hsg-wanderer-archive-entry";
+      entry.textContent = (item.kind === "Firefly" ? "✨ " : "💌 ") + item.message;
+      archive.appendChild(entry);
+    });
+    if (state.dragonPats) {
+      const dragon = document.createElement("p");
+      dragon.className = "hsg-wanderer-archive-entry";
+      dragon.textContent = "🐲 The little dragon has received " + state.dragonPats + " gentle boops.";
+      archive.appendChild(dragon);
+    }
+    archive.hidden = false;
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && !current && active) scheduleNext(18000);
+  });
+  start();
+})();
