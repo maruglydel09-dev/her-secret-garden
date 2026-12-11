@@ -10982,3 +10982,33 @@ z-index: 6;
     transform: none;
   }
 }
+
+/* Eleventh Hour welcome card: force the same horizontal three-part layout as its siblings. */
+.welcome-destination-button[data-welcome-destination="eleventhHour"],
+.welcome-destination-button[data-welcome-destination="eleventhHour"] * {
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+}
+.welcome-destination-button[data-welcome-destination="eleventhHour"] {
+  display: grid !important;
+  grid-template-columns: 34px minmax(0, 1fr) 16px !important;
+  align-items: center !important;
+  gap: 9px !important;
+  box-sizing: border-box !important;
+  text-align: left !important;
+}
+.welcome-destination-button[data-welcome-destination="eleventhHour"] .welcome-destination-name {
+  display: block !important;
+  width: auto !important;
+  min-width: 0 !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  text-align: left !important;
+}
+@media (max-width: 560px) {
+  .welcome-destination-button[data-welcome-destination="eleventhHour"] {
+    grid-template-columns: 32px minmax(0, 1fr) 16px !important;
+  }
+}
+
