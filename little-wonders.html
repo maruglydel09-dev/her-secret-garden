@@ -250,6 +250,13 @@ button:focus-visible{outline-offset:4px}
  #specimens .tile.found .emoji,.result-spark{animation:none!important}
 }
 
+
+/* THE FEAST — interactive royal kitchen mini-game */
+.feast-game{margin:18px 0 8px;padding:19px;border-radius:19px;background:radial-gradient(circle at 95% 0%,#8c6a9b55,transparent 33%),linear-gradient(135deg,#30213f,#50395f 60%,#3c344f);color:#fff8ff;border:1px solid #d8bd8c66;box-shadow:0 12px 30px #2b1c3b20;position:relative;overflow:hidden}
+.feast-game:after{content:"✦  ·  ✧  ·  ✦";position:absolute;right:15px;bottom:10px;color:#f2d99e66;letter-spacing:.4em;pointer-events:none}
+.feast-game-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.feast-game .eyebrow{color:#f0d69b}.feast-game h3{font:600 27px/1.05 "Cormorant Garamond",serif;margin:5px 0;color:#fff8ff}.feast-game-top p{font-size:11px;line-height:1.65;color:#e7dced;max-width:560px;margin:0}.game-stamp{flex:0 0 66px;width:66px;height:66px;border:1px solid #e8cf9b88;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:24px;background:#ffffff0c;transform:rotate(8deg)}.game-stamp span{font-size:7px;line-height:1.05;letter-spacing:.13em;text-align:center;color:#f5dfad;font-weight:700}.feast-progress{display:flex;gap:7px;margin:15px 0 10px}.feast-progress-dot{height:5px;flex:1;border-radius:8px;background:#ffffff28}.feast-progress-dot.done{background:#e9ca88;box-shadow:0 0 12px #f3dca066}.feast-order{padding:13px 14px;border-radius:13px;background:#ffffff12;border:1px solid #ffffff20;color:#fff5df;font:italic 15px/1.6 "Playfair Display",serif;min-height:54px}.feast-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.feast-answer{border:1px solid #e7d6ee55;background:#ffffff10;color:#fff8ff;border-radius:12px;padding:11px 8px;font-size:11px;font-weight:700;min-height:48px;transition:background .2s,border-color .2s,transform .2s}.feast-answer:hover:not(:disabled){background:#ffffff22;border-color:#f1d89c;transform:translateY(-2px)}.feast-answer:disabled{opacity:.75;cursor:default}.feast-answer.correct{background:#d7e9d5;color:#34523a;border-color:#d7e9d5}.feast-answer.wrong{background:#f1d9dc;color:#6b3540;border-color:#f1d9dc}.feast-feedback{margin-top:10px;min-height:42px;padding:10px 12px;border-radius:11px;background:#21152f88;color:#f0e5f4;font-size:11px;line-height:1.65}.feast-game.is-finished{background:radial-gradient(circle at 50% 0%,#9672a5 0,transparent 45%),linear-gradient(135deg,#30213f,#59456b)}
+@media(max-width:700px){.feast-game{padding:15px}.feast-game h3{font-size:24px}.game-stamp{width:55px;height:55px;flex-basis:55px;font-size:20px}.feast-answers{grid-template-columns:1fr}.feast-answer{min-height:44px;text-align:left;padding:12px}}
+@media(prefers-reduced-motion:reduce){.feast-answer{transition:none!important}}
 </style>
 </head>
 <body>
@@ -282,6 +289,13 @@ button:focus-visible{outline-offset:4px}
 <article class="tile"><div class="emoji">🍫</div><h4>Dragon's Chocolate Fondue</h4><p>Chocolate warm enough to make even a tiny dragon emotional. Please supervise the dragon.</p><span class="pill">Highly guarded</span><button class="action secondary add-dish" data-dish="🍫 Dragon's Chocolate Fondue" style="margin-top:9px">Add to plate +</button></article>
 <article class="tile"><div class="emoji">🧁</div><h4>Lavender Stardust Cupcake</h4><p>A fluffy little cupcake with edible stars. One star is probably just sugar. Probably.</p><span class="pill">A tiny celebration</span><button class="action secondary add-dish" data-dish="🧁 Lavender Stardust Cupcake" style="margin-top:9px">Add to plate +</button></article>
 </div>
+<section class="feast-game" id="feastGame" aria-labelledby="feastGameTitle">
+  <div class="feast-game-top"><div><span class="eyebrow">A tiny kitchen challenge</span><h3 id="feastGameTitle">The Dragon Ate the Order Book</h3><p>Chef Marzipan needs help decoding three very dramatic royal orders. Match the clue to the right treat before the dragon "quality tests" everything.</p></div><div class="game-stamp" aria-hidden="true">🐉<span>ORDER<br>UP!</span></div></div>
+  <div class="feast-progress" aria-label="Order progress"><span class="feast-progress-dot"></span><span class="feast-progress-dot"></span><span class="feast-progress-dot"></span></div>
+  <div class="feast-order" id="feastOrder" aria-live="polite"></div>
+  <div class="feast-answers" id="feastAnswers"></div>
+  <div class="feast-feedback" id="feastFeedback" aria-live="polite">The kitchen is waiting for its first clue. No pressure, chef-in-training. ♡</div>
+</section>
 <div class="plate-summary"><div><strong>🍽 Mimi's little plate</strong><div class="muted" id="plateHint">Pick anything that looks yummy. You can change your mind anytime.</div></div><div class="plate-items" id="plateItems"></div></div>
 <h3 class="subhead">Set the table for Mimi</h3>
 <div class="setting-row"><div><strong>Choose the table flowers</strong><small>The royal florist is waiting. Very patiently. Mostly.</small></div><div class="chips" id="flowers"><button class="chip" data-flower="🪻 Lavender" aria-pressed="true">🪻 Lavender</button><button class="chip" data-flower="🌷 Tulips" aria-pressed="false">🌷 Tulips</button><button class="chip" data-flower="🌹 Roses" aria-pressed="false">🌹 Roses</button></div></div>
@@ -374,9 +388,9 @@ button:focus-visible{outline-offset:4px}
 <script>
 (()=>{
 const KEY="herSecretGardenLittleWonders_v1";
-const defaults={theme:"Moonflower Supper",flower:"🪻 Lavender",candle:"Golden glow",inspected:[],kept:[],seenSigns:[],plate:[],starsFound:[],constellation:[],museumSeen:[],museumSecrets:false,villageSeen:[],villageProgress:{},villageKeepsakes:[],experiments:[]};
+const defaults={theme:"Moonflower Supper",flower:"🪻 Lavender",candle:"Golden glow",inspected:[],kept:[],seenSigns:[],plate:[],feastGame:{round:0,score:0,answered:false,finished:false},starsFound:[],constellation:[],museumSeen:[],museumSecrets:false,villageSeen:[],villageProgress:{},villageKeepsakes:[],experiments:[]};
 let state={...defaults};
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.version===1)state={...defaults,...s,inspected:Array.isArray(s.inspected)?s.inspected:[],kept:Array.isArray(s.kept)?s.kept:[],seenSigns:Array.isArray(s.seenSigns)?s.seenSigns:[],plate:Array.isArray(s.plate)?s.plate:[],starsFound:Array.isArray(s.starsFound)?s.starsFound:[],constellation:Array.isArray(s.constellation)?s.constellation:[],museumSeen:Array.isArray(s.museumSeen)?s.museumSeen:[],museumSecrets:!!s.museumSecrets,villageSeen:Array.isArray(s.villageSeen)?s.villageSeen:[],villageProgress:s.villageProgress&&typeof s.villageProgress==="object"?s.villageProgress:{},villageKeepsakes:Array.isArray(s.villageKeepsakes)?s.villageKeepsakes:[],experiments:Array.isArray(s.experiments)?s.experiments:[]}}catch{}
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.version===1)state={...defaults,...s,inspected:Array.isArray(s.inspected)?s.inspected:[],kept:Array.isArray(s.kept)?s.kept:[],seenSigns:Array.isArray(s.seenSigns)?s.seenSigns:[],plate:Array.isArray(s.plate)?s.plate:[],feastGame:s.feastGame&&typeof s.feastGame==="object"?{round:Math.max(0,Math.min(3,Number(s.feastGame.round)||0)),score:Math.max(0,Math.min(3,Number(s.feastGame.score)||0)),answered:!!s.feastGame.answered,finished:!!s.feastGame.finished}:{...defaults.feastGame},starsFound:Array.isArray(s.starsFound)?s.starsFound:[],constellation:Array.isArray(s.constellation)?s.constellation:[],museumSeen:Array.isArray(s.museumSeen)?s.museumSeen:[],museumSecrets:!!s.museumSecrets,villageSeen:Array.isArray(s.villageSeen)?s.villageSeen:[],villageProgress:s.villageProgress&&typeof s.villageProgress==="object"?s.villageProgress:{},villageKeepsakes:Array.isArray(s.villageKeepsakes)?s.villageKeepsakes:[],experiments:Array.isArray(s.experiments)?s.experiments:[]}}catch{}
 const $=id=>document.getElementById(id);
 let meaningReturnFocus=null;
 function openMeaningDialog(){
@@ -440,11 +454,54 @@ document.querySelectorAll("#feastThemes .chip").forEach(b=>b.setAttribute("aria-
 }
 function bindChips(id,key){document.querySelectorAll("#"+id+" .chip").forEach(b=>b.addEventListener("click",()=>{state[key]=b.dataset[key];if(key==="theme")applyFeastTheme();else document.querySelectorAll("#"+id+" .chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));save()}))}
 bindChips("feastThemes","theme");bindChips("flowers","flower");bindChips("candles","candle");applyFeastTheme();
+const feastOrders=[
+ {clue:"The royal guest requests something berry-sweet, soft, and cloud-like. The dragon has been warned not to inhale the whipped cream.",answer:"🍓 Moonberry Cloud Tart",why:"Correct! The tart has been plated. The dragon is staring at it with the intensity of a tiny food critic."},
+ {clue:"A suspiciously tiny dragon is feeling chilly and demands something warm, chocolatey, and suitable for dipping. It insists this is a medical requirement.",answer:"🍫 Dragon's Chocolate Fondue",why:"Excellent! The dragon has accepted the fondue and is now wearing a marshmallow as a hat. Nobody knows why."},
+ {clue:"The final order is for a little celebration: fluffy, lavender-scented, and decorated with edible stars. One star has already tried to resign.",answer:"🧁 Lavender Stardust Cupcake",why:"Perfect! The cupcake is sparkling. The sugar star has withdrawn its resignation and requested a tiny office."}
+];
+const feastOptions=feastOrders.map(x=>x.answer);
+function renderFeastGame(){
+ const game=state.feastGame||{...defaults.feastGame},round=Math.min(game.round,3);
+ document.querySelectorAll(".feast-progress-dot").forEach((dot,i)=>dot.classList.toggle("done",i<round||(game.answered&&i===round)));
+ const order=$("feastOrder"),answers=$("feastAnswers"),feedback=$("feastFeedback");
+ $("feastGame").classList.toggle("is-finished",game.finished);
+ if(game.finished){
+  order.textContent="The three royal orders have been delivered. Chef Marzipan has awarded you the Extremely Official Golden Spoon.";
+  answers.innerHTML='<div class="feast-finish-score">✦ '+game.score+' / 3 orders matched ✦</div><button class="action gold" id="replayFeastGame" type="button">Cause more kitchen chaos ↻</button>';
+  feedback.textContent=game.score===3?"Flawless service! The dragon has nominated you for Head of Dessert Affairs.":game.score===2?"Very respectable! The dragon only ate one corner of the paperwork.":"The kitchen survived. The dragon ate the paperwork, but your effort has been entered into the royal records.";
+  return;
+ }
+ const current=feastOrders[round];
+ order.textContent="ORDER "+(round+1)+" OF 3 — "+current.clue;
+ answers.innerHTML=feastOptions.map((option,i)=>'<button class="feast-answer" type="button" data-feast-answer="'+i+'" '+(game.answered?"disabled":"")+'>'+option+'</button>').join("");
+ if(game.answered){
+  const correct=game.lastCorrect;
+  answers.querySelectorAll(".feast-answer").forEach((button,i)=>{if(feastOptions[i]===current.answer)button.classList.add("correct");else if(i===game.lastChoice&&!correct)button.classList.add("wrong")});
+  feedback.innerHTML=(correct?"<strong>✧ Correct order!</strong> ":"<strong>Not quite, chef!</strong> ")+current.why+'<br><button class="action gold" id="nextFeastOrder" type="button">'+(round===2?"See the kitchen verdict":"Next royal order →")+'</button>';
+ }else feedback.textContent="Choose the treat that belongs with this very serious royal request.";
+}
+$("feastAnswers").addEventListener("click",event=>{
+ const button=event.target.closest("[data-feast-answer]");if(!button||state.feastGame.answered||state.feastGame.finished)return;
+ const choice=Number(button.dataset.feastAnswer),current=feastOrders[state.feastGame.round],correct=feastOptions[choice]===current.answer;
+ state.feastGame={...state.feastGame,answered:true,lastChoice:choice,lastCorrect:correct,score:state.feastGame.score+(correct?1:0)};
+ renderFeastGame();save();
+});
+$("feastFeedback").addEventListener("click",event=>{
+ if(!event.target.closest("#nextFeastOrder"))return;
+ const next=state.feastGame.round+1;
+ state.feastGame={...state.feastGame,round:next,answered:false,finished:next>=3};
+ renderFeastGame();save();
+});
+$("feastAnswers").addEventListener("click",event=>{
+ if(!event.target.closest("#replayFeastGame"))return;
+ state.feastGame={...defaults.feastGame};renderFeastGame();save();
+});
+renderFeastGame();
 function renderPlate(){$("plateItems").innerHTML=state.plate.map(x=>'<span class="plate-item">'+x+'</span>').join("");$("plateHint").textContent=state.plate.length?state.plate.length+" little treat"+(state.plate.length===1?"":"s")+" chosen. The chef approves.":"Pick anything that looks yummy. You can change your mind anytime.";document.querySelectorAll(".add-dish").forEach(b=>{const on=state.plate.includes(b.dataset.dish);b.textContent=on?"Added ✓":"Add to plate +";b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on))})}
 document.querySelectorAll(".add-dish").forEach(b=>b.addEventListener("click",()=>{state.plate=state.plate.includes(b.dataset.dish)?state.plate.filter(x=>x!==b.dataset.dish):[...state.plate,b.dataset.dish];renderPlate();save()}));renderPlate();
-$("setTable").addEventListener("click",()=>{$("tableResult").textContent="The "+state.theme+" table is ready, with "+state.flower.toLowerCase()+" and "+state.candle.toLowerCase()+" candlelight. A little gold place card says: “Reserved for our favorite Mimisaur.” The tiny dragon has been politely relocated to the dessert trolley. Mimi's plate has "+state.plate.length+" selected treat(s).";save()});
+$("setTable").addEventListener("click",()=>{$("tableResult").textContent="✧ The "+state.theme+" table is set with "+state.flower.toLowerCase()+" and "+state.candle.toLowerCase()+" candlelight. "+(state.plate.length?"The kitchen is serving "+state.plate.join(", ")+". ":"The plate is waiting for whatever looks good. ")+"A gold place card reads: “Reserved for our favorite Mimisaur.” The tiny dragon has been moved to the dessert trolley after attempting to eat the napkin. ♡";save()});
 const chef=["Your Highness, the tart is ready. I have taste-tested it seven times. For quality assurance. Obviously.","Bebi, the chocolate fondue is guarded by a dragon. I would advise diplomacy. Or bring marshmallows.","The royal kitchen has one rule: if it makes Mimi smile, it goes on the menu. Also, no eating the decorative spoon. Again.","I made an extra cupcake in case the first one feels lonely. It happens. We are a very considerate kitchen."];
-let chefIndex=0;$("askChef").addEventListener("click",()=>{$("chefLine").textContent=chef[chefIndex++%chef.length]});
+let chefIndex=0;$("askChef").addEventListener("click",()=>{$("chefLine").textContent=chef[chefIndex++%chef.length]+" "+(state.plate.length?"I see you have chosen "+state.plate.length+" treat(s). Your excellent taste has been noted.":"Psst... there is a tiny order challenge above if you fancy helping me.")});
 const data=[["moonfern","Moonwhisper Fern","Its leaves shimmer when someone nearby is having a quiet, thoughtful moment.","🌿"],["sugarbell","Sugarbell Bloom","Rings like a tiny bell when the breeze carries a particularly good joke.","🔔"],["cometmoss","Comet Moss","Grows in little star shapes. It is very proud of its celestial achievements.","☄️"],["pocketcactus","Pocket Cactus","A tiny cactus with a huge personality. It has decided you seem trustworthy. Please do not tell it that.","🌵"],["cloudberry","Cloudberry Vine","Produces floating berries that taste faintly like a peaceful Sunday morning.","🫐"],["starlily","Little Starlily","Opens at dusk and reflects the color of the nearest person's favorite sky.","🌟"]];
 const combos={"moonfern+sugarbell":["A Hushsong Chime","A little bell that rings only when the room feels peaceful. The greenhouse has named it after Mimi's quiet magic."],"cometmoss+starlily":["Pocket Constellation","A tiny constellation that follows its owner around. It has excellent taste in company."],"cloudberry+pocketcactus":["The Bravery Berry","A berry with a soft glow and a surprisingly confident attitude. The cactus insists it invented confidence."],"moonfern+starlily":["Moonlit Keepsake","A little glowing leaf that remembers the gentlest light in the room."],"sugarbell+cloudberry":["Sunday Spritz","A floating bubble that smells like a slow, happy afternoon. The greenhouse recommends absolutely no productivity."],"cometmoss+pocketcactus":["The Tiny Meteor","A very small meteor with a very large opinion. It has requested its own tiny helmet."]};
 function renderJournal(){const found=data.filter(x=>state.inspected.includes(x[0]));$("journalCount").textContent=found.length+" of "+data.length+" specimens discovered. "+(found.length===data.length?"The whole greenhouse is in your journal! The plants are celebrating quietly.":"Every little discovery has a place here.");$("foundList").innerHTML=found.map(x=>'<span class="found-tag">'+x[3]+" "+x[1]+"</span>").join("");document.querySelectorAll(".inspect").forEach(b=>{b.disabled=false;b.textContent=state.inspected.includes(b.dataset.id)?"Read discovery ↗":"Inspect specimen";b.closest(".tile").classList.toggle("found",state.inspected.includes(b.dataset.id))});["ingredientA","ingredientB"].forEach(id=>{const sel=$(id),old=sel.value;sel.innerHTML='<option value="">Choose a specimen</option>'+found.map(x=>'<option value="'+x[0]+'">'+x[1]+"</option>").join("");if(found.some(x=>x[0]===old))sel.value=old});const known=Object.keys(combos),done=known.filter(key=>state.experiments.includes(key));$("recipeProgress").textContent=done.length+" of "+known.length+" special recipes discovered · "+state.experiments.length+" experiment"+(state.experiments.length===1?"":"s")+" recorded. "+(done.length===known.length?"The recipe book is glowing with pride.":"There are still curious combinations waiting to happen.");$("recipeDiscoveries").innerHTML=done.length?done.map(key=>'<span class="recipe-found">✧ '+combos[key][0]+"</span>").join(""):'<span class="recipe-empty">No secret recipes found yet. Mix two different discovered plants to begin. ♡</span>'}
