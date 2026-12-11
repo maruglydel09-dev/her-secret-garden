@@ -11952,3 +11952,96 @@ button:focus-visible {
 @media (prefers-reduced-motion:reduce) {
   .observatory-constellation-sky::before, .sky-star, .archer-star.discovered, .portrait-star, .archer-constellation-portrait { animation: none !important; transition: none !important; }
 }
+
+/* MEMORY KEEPER — A LITTLE DRAGON REVEAL */
+.observatory-memory-keeper-trigger {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.observatory-memory-keeper-trigger::after {
+  content: "✧";
+  position: absolute;
+  right: 12px;
+  top: 4px;
+  color: #FFF0B8;
+  opacity: 0;
+  transform: translate(5px, 5px) scale(.4);
+  pointer-events: none;
+}
+.observatory-memory-keeper-trigger.dragon-awake {
+  background: linear-gradient(135deg, #563477, #302044);
+  box-shadow: 0 0 0 1px rgba(255,240,184,.18), 0 0 22px rgba(199,164,93,.22);
+}
+.observatory-memory-keeper-trigger.dragon-awake::after {
+  animation: keeperTriggerSparkle 1.3s ease-out both;
+}
+@keyframes keeperTriggerSparkle {
+  0% { opacity: 0; transform: translate(5px,5px) scale(.4); }
+  35% { opacity: 1; transform: translate(-2px,-2px) scale(1.25); }
+  100% { opacity: 0; transform: translate(-8px,-8px) scale(.7); }
+}
+.observatory-memory-keeper-note.is-open {
+  transform-origin: 50% 0;
+  animation: keeperParchmentOpen .62s cubic-bezier(.2,.78,.22,1) both;
+}
+@keyframes keeperParchmentOpen {
+  0% { opacity: 0; transform: perspective(900px) rotateX(-9deg) translateY(-12px) scale(.975); clip-path: inset(0 0 92% 0 round 18px); }
+  65% { opacity: 1; clip-path: inset(0 0 0 0 round 18px); }
+  100% { opacity: 1; transform: perspective(900px) rotateX(0) translateY(0) scale(1); clip-path: inset(0 0 0 0 round 18px); }
+}
+.observatory-dragon-companion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  margin: 0 auto 8px;
+  color: #563477;
+}
+.observatory-dragon-companion .dragon-friend {
+  display: inline-block;
+  font-size: 2rem;
+  line-height: 1;
+  filter: drop-shadow(0 3px 5px rgba(86,52,119,.22));
+  transform-origin: 50% 80%;
+  animation: keeperDragonPeek 2.8s ease-in-out infinite;
+}
+.observatory-dragon-companion .dragon-sparkle {
+  color: #B58A42;
+  font-size: 1.2rem;
+  animation: keeperDragonTwinkle 1.8s ease-in-out infinite alternate;
+}
+@keyframes keeperDragonPeek {
+  0%,100% { transform: translateY(2px) rotate(-4deg); }
+  50% { transform: translateY(-5px) rotate(4deg); }
+}
+@keyframes keeperDragonTwinkle {
+  from { opacity: .45; transform: scale(.8) rotate(-12deg); }
+  to { opacity: 1; transform: scale(1.18) rotate(12deg); }
+}
+.observatory-memory-keeper-note.is-open .dragon-friend {
+  animation: keeperDragonHello .8s ease-out both, keeperDragonPeek 2.8s 0.8s ease-in-out infinite;
+}
+@keyframes keeperDragonHello {
+  0% { transform: translateY(14px) scale(.6) rotate(-18deg); opacity: 0; }
+  65% { transform: translateY(-4px) scale(1.16) rotate(8deg); opacity: 1; }
+  100% { transform: translateY(0) scale(1) rotate(0); opacity: 1; }
+}
+.observatory-memory-keeper-note.is-open .dragon-sparkle {
+  animation: keeperDragonTwinkle .8s ease-in-out 2;
+}
+@media (max-width:600px) {
+  .observatory-dragon-companion { min-height: 36px; margin-bottom: 6px; }
+  .observatory-dragon-companion .dragon-friend { font-size: 1.8rem; }
+  .observatory-memory-keeper-note.is-open { animation-duration: .48s; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .observatory-memory-keeper-trigger.dragon-awake::after,
+  .observatory-memory-keeper-note.is-open,
+  .observatory-dragon-companion .dragon-friend,
+  .observatory-dragon-companion .dragon-sparkle {
+    animation: none !important;
+  }
+  .observatory-memory-keeper-note.is-open { transform: none; clip-path: none; }
+}
