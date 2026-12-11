@@ -12207,3 +12207,50 @@ button:focus-visible {
     animation: none;
   }
 }
+
+/* LETTER COTTAGE — ALWAYS-VISIBLE TOP CLOSE CONTROL */
+.letter-paper {
+  padding-top: 58px;
+}
+.close-letter-top {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 82px;
+  min-height: 40px;
+  margin: -44px -8px 12px 12px;
+  padding: 8px 12px;
+  border: 1px solid #C7A45D;
+  border-radius: 999px;
+  background: #21152E;
+  color: #FFF4DE;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 3px 12px rgba(33,21,46,.22);
+  cursor: pointer;
+}
+.close-letter-top span {
+  font-size: 19px;
+  line-height: 1;
+}
+.close-letter-top:hover,
+.close-letter-top:focus-visible {
+  background: #563477;
+  color: #F3C1DD;
+  outline: 2px solid #D85B9B;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .letter-paper {
+    padding-top: 56px;
+  }
+  .close-letter-top {
+    min-height: 42px;
+    margin-right: -5px;
+  }
+}
