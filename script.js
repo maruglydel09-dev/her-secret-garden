@@ -280,6 +280,8 @@ function saveBetweenProgress() {
 }
 function renderSomewhereBetween(message = "") {
   const sky = BETWEEN_SKIES[betweenProgress.sky];
+  const betweenScreen = document.getElementById("somewhereBetween");
+  if (betweenScreen) betweenScreen.dataset.sky = ["lavender", "gold", "blueglass"][betweenProgress.sky];
   const skyText = document.getElementById("betweenSkyState");
   const progressText = document.getElementById("betweenProgress");
   const keepsakes = document.getElementById("betweenKeepsakes");
