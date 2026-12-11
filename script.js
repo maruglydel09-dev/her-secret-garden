@@ -5201,6 +5201,7 @@ document.querySelectorAll(".archer-star").forEach((star) => {
 
     recordLittleCollectionDiscovery(`archer:${star.dataset.star}`);
     discoveredArcherStars.add(star.dataset.star);
+    syncArcherStarMap();
 
     document.getElementById("archerStarTitle").textContent = blessing.title;
     document.getElementById("archerStarText").textContent = blessing.text;
@@ -5232,6 +5233,35 @@ document.querySelectorAll(".archer-star").forEach((star) => {
     }
   });
 });
+
+function syncArcherStarMap() {
+  document.querySelectorAll(".archer-star").forEach((star) => {
+    const found = discoveredArcherStars.has(star.dataset.star);
+    star.classList.toggle("discovered", found);
+    star.setAttribute("aria-pressed", String(found));
+  });
+
+  document.querySelectorAll(".archer-line").forEach((line, index) => {
+    const connection = starConnections[index] || [];
+    line.classList.toggle(
+      "revealed",
+      connection.length === 2 && connection.every((name) => discoveredArcherStars.has(name))
+    );
+  });
+
+  const progress = document.getElementById("archerStarProgress");
+  if (progress) progress.textContent = `Stars discovered: ${discoveredArcherStars.size} / 5 ✦`;
+  const completion = document.getElementById("archerStarCompletion");
+  if (completion) completion.hidden = discoveredArcherStars.size < 5;
+  renderArcherConstellationPortrait();
+}
+
+// Restore discoveries from the existing Little Collection Book.
+// No new storage key is created, and previously found stars stay found after refresh.
+Object.keys(archerStarMessages).forEach((name) => {
+  if (littleCollectionDiscoveryIds.has(`archer:${name}`)) discoveredArcherStars.add(name);
+});
+syncArcherStarMap();
 
 // END STAR DISCOVERY TRACKER
 
