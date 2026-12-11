@@ -290,6 +290,20 @@ button:focus-visible{outline-offset:4px}
 @keyframes starBreath{0%,100%{filter:drop-shadow(0 0 5px #ffe6a8)}50%{filter:drop-shadow(0 0 12px #ffe6a8)}}
 @media(max-width:700px){.sky-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.star-point{min-height:126px;padding:13px 8px}.star-point strong{font-size:18px}.star-detail{padding:16px}.wish-slot{flex:1 1 28%;min-width:0}}
 @media(prefers-reduced-motion:reduce){.star-point.is-discovered .star-glyph{animation:none}}
+/* Observatory — the sky responds as its little stars are chosen */
+.constellation-canvas{position:relative;margin:13px 0 15px;padding:10px 12px 7px;border:1px solid #e4d5ec;border-radius:16px;background:radial-gradient(ellipse at 50% 45%,#fff 0,#faf5fd 58%,#f2eaf7 100%);overflow:hidden}
+.constellation-canvas:before,.constellation-canvas:after{content:"✧";position:absolute;color:#b69ac7;opacity:.55;pointer-events:none}
+.constellation-canvas:before{left:13%;top:18%;font-size:12px}.constellation-canvas:after{right:12%;bottom:18%;font-size:15px}
+.constellation-canvas svg{display:block;width:100%;height:auto;max-height:190px;overflow:visible}
+.constellation-canvas .sky-link{fill:none;stroke:#b49acb;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:5 6;opacity:.72;transition:stroke-dasharray .4s,opacity .3s}
+.constellation-canvas.is-woven .sky-link{stroke:#b18a54;stroke-dasharray:none;opacity:1;filter:drop-shadow(0 0 4px #e4c98b)}
+.constellation-canvas .sky-star{fill:#bba9c9;stroke:#fff;stroke-width:1.5;transition:fill .25s,r .25s,filter .25s}
+.constellation-canvas .sky-star.discovered{fill:#9b80b5}
+.constellation-canvas .sky-star.chosen{fill:#d4a94f;filter:drop-shadow(0 0 5px #d9b76f)}
+.constellation-canvas .sky-label{font:10px "DM Sans",sans-serif;fill:#786487;text-anchor:middle}
+.constellation-caption{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;color:#806d8d;font-size:10px;margin:0 2px 3px}
+.constellation-caption strong{color:#674783;font-weight:700}
+@media(max-width:480px){.constellation-canvas{padding:7px 5px}.constellation-canvas svg{max-height:155px}.constellation-caption{font-size:9px}}
 </style>
 </head>
 <body>
@@ -386,7 +400,7 @@ button:focus-visible{outline-offset:4px}
 <button class="star-point" data-star="bloom" aria-pressed="false"><span class="star-glyph">❋</span><strong>Bloomstar</strong><small>The becoming</small><em>Tap to listen</em></button>
 </div>
 <div class="star-detail" id="starDetail" aria-live="polite"><h4>Choose a star, baby</h4><p>It has been waiting very politely. Unlike the tiny dragon, who has no concept of personal space.</p></div>
-<div class="wish-builder"><div class="eyebrow">Draw your own little constellation</div><h4>Three stars, one tiny sky</h4><p class="muted">Choose any three stars. They will form a little constellation with a message made from your choices. You can make another whenever you like.</p><div class="wish-slots" id="wishSlots"><span class="wish-slot">☆ Choose a star</span><span class="wish-slot">☆ Choose a star</span><span class="wish-slot">☆ Choose a star</span></div><button class="action" id="makeConstellation">Connect my stars ✨</button> <button class="action secondary" id="clearConstellation">Start again</button><div class="wish-result" id="wishResult" aria-live="polite">The sky is yours to arrange. Take your time.</div></div>
+<div class="wish-builder"><div class="eyebrow">Draw your own little constellation</div><h4>Three stars, one tiny sky</h4><p class="muted">Choose any three stars. They will form a little constellation with a message made from your choices. You can make another whenever you like.</p><div class="constellation-caption"><strong>THE SKY WEAVER</strong><span>Watch your chosen stars find one another ✧</span></div><div class="constellation-canvas" id="constellationCanvas"><svg viewBox="0 0 320 150" role="img" aria-label="An empty star map waiting for three chosen stars"><text x="160" y="76" text-anchor="middle" fill="#927da1" font-size="11">Your little sky is waiting…</text><text x="160" y="94" text-anchor="middle" fill="#b19fc0" font-size="9">Choose a star above to begin</text></svg></div><div class="wish-slots" id="wishSlots"><span class="wish-slot">☆ Choose a star</span><span class="wish-slot">☆ Choose a star</span><span class="wish-slot">☆ Choose a star</span></div><button class="action" id="makeConstellation">Connect my stars ✨</button> <button class="action secondary" id="clearConstellation">Start again</button><div class="wish-result" id="wishResult" aria-live="polite">The sky is yours to arrange. Take your time.</div></div>
 </section>
 <section class="section" id="signs" role="tabpanel" aria-labelledby="tab-signs" tabindex="0">
 <div class="signs"><div class="eyebrow">A little something tucked between the pages</div><h3>The Little Signs of Being Loved</h3><p>Some surprises don't need a reason or a reward. They're simply little reminders that someone thought of you while making this place. Find them whenever you happen to wander by, baby. Nothing expires, and nothing is owed.</p></div>
@@ -698,6 +712,18 @@ renderVillage();save();
 document.querySelectorAll(".village-visit").forEach(b=>b.addEventListener("click",()=>openVillageResident(b.dataset.resident)));
 renderVillage();
 const starLore={lullaby:["Hushlight","A star for the moments when the world gets too loud. It says you are allowed to pause, breathe, and take up space gently. You do not have to explain your quiet."],brave:["Bravebean","Courage is not always a grand adventure. Sometimes it is getting through a weird day, trying again, or being honest about what you feel. This tiny star is cheering for you."],wonder:["Wonderbell","For the curious little soul who notices odd details, asks unexpected questions, and makes ordinary things feel like tiny adventures. Please continue being wonderfully you."],home:["Homeglow","A reminder that home can be a feeling: a safe laugh, a familiar song, a soft place to land. May you find little pockets of that feeling wherever you go."],laughter:["Gigglelight","This star has one job: remind you that being silly is a perfectly respectable life skill. It has already submitted three applications to the clown department."],bloom:["Bloomstar","You are allowed to grow at your own pace. Some flowers take their time, some bloom unexpectedly, and none of them need to apologise for their season."]};
+const skyCoordinates={lullaby:[48,35],brave:[126,24],wonder:[214,38],home:[274,82],laughter:[184,116],bloom:[82,105]};
+function renderSkyMap(){
+ const canvas=$("constellationCanvas");if(!canvas)return;
+ const chosen=state.constellation,points=chosen.map(id=>skyCoordinates[id]).filter(Boolean);
+ const links=points.length>1?'<polyline class="sky-link" points="'+points.map(p=>p.join(",")).join(" ")+'"></polyline>':"";
+ const stars=Object.keys(starLore).map(id=>{
+  const [x,y]=skyCoordinates[id],found=state.starsFound.includes(id),selected=chosen.includes(id);
+  return '<g><circle class="sky-star'+(found?' discovered':'')+(selected?' chosen':'')+'" cx="'+x+'" cy="'+y+'" r="'+(selected?6:found?4.5:3.5)+'"></circle><text class="sky-label" x="'+x+'" y="'+(y+17)+'">'+starLore[id][0]+'</text></g>';
+ }).join("");
+ canvas.innerHTML='<svg viewBox="0 0 320 150" role="img" aria-label="'+(chosen.length?chosen.length+' of 3 stars connected in your constellation':'An empty star map waiting for three chosen stars')+'"><defs><filter id="skyGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+links+stars+'</svg>';
+ canvas.classList.toggle("has-stars",chosen.length>0);
+}
 function renderConstellation(){
  const chosen=state.constellation;
  document.querySelectorAll(".star-point").forEach(button=>{
@@ -710,10 +736,11 @@ function renderConstellation(){
  });
  $("wishSlots").innerHTML=[0,1,2].map(i=>'<span class="wish-slot">'+(chosen[i]?starLore[chosen[i]][0]:"☆ Choose a star")+'</span>').join("");
  $("skyProgress").textContent=state.starsFound.length+" of 6 star stories discovered · "+chosen.length+" of 3 constellation places filled.";
+  renderSkyMap();
 }
-document.querySelectorAll(".star-point").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.star,story=starLore[id];if(!state.starsFound.includes(id))state.starsFound.push(id);if(state.constellation.includes(id))state.constellation=state.constellation.filter(x=>x!==id);else if(state.constellation.length<3)state.constellation.push(id);else state.constellation=[...state.constellation.slice(1),id];$("starDetail").innerHTML='<h4>'+story[0]+'</h4><p>'+story[1]+'</p>';$("starMeaningTitle").textContent=story[0];$("starMeaningText").textContent=story[1];$("starMeaningSymbol").textContent=b.querySelector(".star-glyph").textContent;openMeaningDialog();renderConstellation();save()}));
-$("makeConstellation").addEventListener("click",()=>{if(state.constellation.length!==3){$("wishResult").textContent="Choose three different stars first. The sky artist is ready when you are.";return}const words=state.constellation.map(x=>starLore[x][0]);const lines=["A little sky named "+words.join(" · ")+" has appeared just for you, Mimi. May you always have room for quiet, courage, and wonder — in whatever order your heart needs them.","The stars you chose have made a tiny promise: you can rest, you can begin again, and you can still be wonderfully silly along the way. This sky belongs to you, babi.","Three little lights, one very Mimi-shaped constellation. It says: keep your softness, keep your spark, and never rush your own blooming."];$("wishResult").textContent=lines[(state.starsFound.length+state.constellation.reduce((n,x)=>n+x.length,0))%lines.length];save()});
-$("clearConstellation").addEventListener("click",()=>{state.constellation=[];renderConstellation();$("wishResult").textContent="A fresh little sky. Pick any three stars you like.";save()});renderConstellation();save();
+document.querySelectorAll(".star-point").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.star,story=starLore[id];$("constellationCanvas").classList.remove("is-woven");if(!state.starsFound.includes(id))state.starsFound.push(id);if(state.constellation.includes(id))state.constellation=state.constellation.filter(x=>x!==id);else if(state.constellation.length<3)state.constellation.push(id);else state.constellation=[...state.constellation.slice(1),id];$("starDetail").innerHTML='<h4>'+story[0]+'</h4><p>'+story[1]+'</p>';$("starMeaningTitle").textContent=story[0];$("starMeaningText").textContent=story[1];$("starMeaningSymbol").textContent=b.querySelector(".star-glyph").textContent;openMeaningDialog();renderConstellation();save()}));
+$("makeConstellation").addEventListener("click",()=>{if(state.constellation.length!==3){$("wishResult").textContent="Choose three different stars first. The sky artist is ready when you are.";return}const words=state.constellation.map(x=>starLore[x][0]);const lines=["A little sky named "+words.join(" · ")+" has appeared just for you, Mimi. May you always have room for quiet, courage, and wonder — in whatever order your heart needs them.","The stars you chose have made a tiny promise: you can rest, you can begin again, and you can still be wonderfully silly along the way. This sky belongs to you, babi.","Three little lights, one very Mimi-shaped constellation. It says: keep your softness, keep your spark, and never rush your own blooming."];$("constellationCanvas").classList.add("is-woven");$("wishResult").textContent="✧ "+words.join(" · ")+" ✧\\n"+lines[(state.starsFound.length+state.constellation.reduce((n,x)=>n+x.length,0))%lines.length];save()});
+$("clearConstellation").addEventListener("click",()=>{state.constellation=[];$("constellationCanvas").classList.remove("is-woven");renderConstellation();$("wishResult").textContent="A fresh little sky. Pick any three stars you like.";save()});renderConstellation();save();
 
 /* LITTLE WONDERS — small, tactile reveal moments */
 const wonderSparkTargets = ".add-dish,.inspect,.museum-open,.village-visit,.star-point,#villageNotice,#villageAdvance,#villageReturn,#newSign,#setTable,#mix,#askChef,#askCurator,#revealMuseumSecrets";
