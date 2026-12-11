@@ -12698,3 +12698,137 @@ button:focus-visible {
 }
 .garden-radio .radio-sound-toggle:hover { background: rgba(255,255,255,.12); }
 .garden-radio .radio-sound-toggle:focus-visible { outline: 2px solid #FFF; outline-offset: 3px; }
+
+
+/* RESPONSIVE SOUNDTRACK + RADIO STATION */
+.soundtrack {
+  width: 100%;
+  box-sizing: border-box;
+}
+.soundtrack-station-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, .88fr) minmax(0, 1.12fr);
+  align-items: stretch;
+  gap: clamp(18px, 2.5vw, 30px);
+  width: min(100%, 1160px);
+  margin: 28px auto 0;
+}
+.soundtrack-station-grid > .soundtrack-player,
+.soundtrack-station-grid > .garden-radio {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+.soundtrack-player {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.soundtrack-player .spotify-player {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+  border-radius: 12px;
+}
+.garden-radio {
+  min-width: 0;
+}
+.radio-topline > span:nth-child(2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.radio-track-title,
+.radio-dj-note,
+.radio-surprise-message,
+.radio-secret-frequency,
+.radio-memory-broadcast {
+  overflow-wrap: anywhere;
+}
+.radio-tune-button,
+.radio-stardust-button,
+.radio-frequency {
+  max-width: 100%;
+  white-space: normal;
+}
+.radio-surprise-message.is-rare {
+  animation: radioRareReveal .65s ease both;
+}
+@keyframes radioRareReveal {
+  0% { opacity: .65; transform: translateY(7px) scale(.985); }
+  55% { box-shadow: 0 0 30px rgba(239, 211, 143, .3); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.soundtrack-station-grid button:focus-visible {
+  outline: 3px solid #F4DDAA;
+  outline-offset: 3px;
+}
+@media (max-width: 820px) {
+  .soundtrack-station-grid {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 620px);
+    gap: 18px;
+  }
+  .soundtrack-player {
+    padding: clamp(17px, 3.5vw, 25px);
+  }
+  .garden-radio {
+    padding: clamp(18px, 3.5vw, 26px);
+  }
+}
+@media (min-width: 821px) {
+  .soundtrack-station-grid > .soundtrack-player,
+  .soundtrack-station-grid > .garden-radio {
+    height: 100%;
+  }
+  .garden-radio {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .radio-footnote {
+    margin-top: auto;
+    padding-top: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .soundtrack {
+    padding: 25px 14px 42px;
+  }
+  .soundtrack-station-grid {
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .soundtrack-station-grid > .soundtrack-player {
+    padding: 17px 14px;
+    border-radius: 17px;
+  }
+  .soundtrack-station-grid > .garden-radio {
+    padding: 18px 14px;
+  }
+  .radio-topline {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 9px;
+    text-align: center;
+  }
+  .radio-dj-note {
+    min-height: 0;
+  }
+  .radio-memory-broadcast {
+    gap: 9px;
+    align-items: flex-start;
+  }
+  .radio-tune-button,
+  .radio-stardust-button {
+    width: 100%;
+    min-height: 46px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radio-surprise-message.is-rare {
+    animation: none !important;
+  }
+}
