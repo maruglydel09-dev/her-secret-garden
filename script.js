@@ -5269,3 +5269,55 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
     }
   });
 }
+
+
+/* SECRET GARDEN RADIO: LITTLE DJ NOTES + MEMORY BROADCAST */
+(() => {
+  const tuneButton = document.getElementById("radioTuneButton");
+  const djNote = document.getElementById("radioDjNote");
+  const memoryText = document.getElementById("radioMemoryText");
+  if (!tuneButton || !djNote || !memoryText) return;
+
+  const djNotes = [
+    "“Breaking news: a tiny dragon has been appointed your personal hype creature. Salary: one biscuit and unlimited compliments.”",
+    "“Today's forecast: 80% chance of unexpected magic, 20% chance of needing a snack. Please prepare accordingly.”",
+    "“Reminder from your garden DJ: you don't have to be productive to be precious. Existing is already a whole thing.”",
+    "“If life gets too loud, lower the volume, find a soft corner, and let the universe wait a minute.”",
+    "“This song is sponsored by the Department of Little Joys. Their official advice: romanticize your merienda.”",
+    "“To the listener wandering through the garden: may something kind surprise you today. No plot twist required.”"
+  ];
+  let noteIndex = 0;
+
+  function readKeepsakeCount() {
+    const keys = [
+      "herSecretGardenLittleCollectionBook",
+      "herSecretGardenDragonKeepsakes_v1",
+      "herSecretGardenMemoryKeeperNotes",
+      "herSecretGardenSomewhereBetween_v1",
+      "herSecretGardenCollectedWishes"
+    ];
+    let total = 0;
+    for (const key of keys) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || "null");
+        if (Array.isArray(value)) total += value.length;
+        else if (value && typeof value === "object") total += Object.keys(value).length;
+      } catch (_) {}
+    }
+    return total;
+  }
+
+  function refreshMemoryBroadcast() {
+    const count = readKeepsakeCount();
+    memoryText.textContent = count
+      ? `The garden is holding at least ${count} little keepsake entries from discoveries, wishes, and saved moments. Every one has its own tiny story. ♡`
+      : "Some memories are still waiting to be gathered. No hurry; the garden keeps the lights on. ♡";
+  }
+
+  tuneButton.addEventListener("click", () => {
+    djNote.textContent = djNotes[noteIndex];
+    noteIndex = (noteIndex + 1) % djNotes.length;
+    refreshMemoryBroadcast();
+  });
+  refreshMemoryBroadcast();
+})();
