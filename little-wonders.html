@@ -510,7 +510,7 @@ $("makeConstellation").addEventListener("click",()=>{if(state.constellation.leng
 $("clearConstellation").addEventListener("click",()=>{state.constellation=[];renderConstellation();$("wishResult").textContent="A fresh little sky. Pick any three stars you like.";save()});renderConstellation();save();
 
 /* LITTLE WONDERS — small, tactile reveal moments */
-#const wonderSparkTargets = ".add-dish,.inspect,.museum-open,.village-visit,.star-point,#villageNotice,#villageAdvance,#villageReturn,#newSign,#setTable,#mix,#askChef,#askCurator,#revealMuseumSecrets";
+const wonderSparkTargets = ".add-dish,.inspect,.museum-open,.village-visit,.star-point,#villageNotice,#villageAdvance,#villageReturn,#newSign,#setTable,#mix,#askChef,#askCurator,#revealMuseumSecrets";
 document.addEventListener("click", (event) => {
   const target = event.target.closest(wonderSparkTargets);
   if (!target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
