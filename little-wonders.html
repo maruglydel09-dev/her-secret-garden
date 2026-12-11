@@ -191,6 +191,65 @@ button:focus-visible{outline-offset:4px}
   .village-scene,.village-resident,.village-story-panel{scroll-behavior:auto}
 }
 
+
+/* GREENHOUSE — moonlit conservatory and alchemy ledger */
+.greenhouse-scene{
+ background:
+  radial-gradient(circle at 12% 92%,rgba(192,222,169,.24),transparent 32%),
+  radial-gradient(circle at 88% 8%,rgba(228,207,161,.25),transparent 27%),
+  linear-gradient(145deg,#203d37 0%,#426957 52%,#283f49 100%);
+ border:1px solid rgba(235,224,185,.25);
+ box-shadow:0 15px 34px rgba(28,54,43,.16),inset 0 1px 0 rgba(255,255,255,.13);
+}
+.greenhouse-scene:after{
+ content:"☾  ·  ✧  ·  ❀  ·  ✧";position:absolute;right:18px;bottom:12px;
+ color:rgba(244,225,178,.62);font-size:11px;letter-spacing:.4em;pointer-events:none;
+}
+.greenhouse-scene:before{color:#e8d8a9;text-shadow:0 0 13px rgba(237,221,168,.5)}
+#specimens .tile{
+ background:radial-gradient(circle at 100% 0%,rgba(214,231,205,.36),transparent 42%),linear-gradient(145deg,#fffefa,#f4f8ef);
+ border-color:#dce7d8;box-shadow:0 8px 20px rgba(51,78,57,.07);
+}
+#specimens .tile.found{
+ border-color:#a9c5a4;background:linear-gradient(145deg,#f4fbf1,#fffdf5);
+ box-shadow:inset 0 0 0 1px rgba(153,190,147,.25),0 9px 22px rgba(51,78,57,.09);
+}
+#specimens .tile .emoji{filter:drop-shadow(0 4px 7px rgba(68,101,66,.16));}
+#specimens .tile.found .emoji{animation:specimenGlow 3s ease-in-out infinite}
+@keyframes specimenGlow{0%,100%{filter:drop-shadow(0 2px 4px rgba(113,151,103,.12))}50%{filter:drop-shadow(0 0 10px rgba(166,198,131,.55))}}
+#specimens .discovery-detail{background:linear-gradient(120deg,#edf5e9,#f8f2df);border-color:#d6e4cb;color:#4d694d}
+.greenhouse-scene+.subhead{margin-top:22px}
+.greenhouse-result{
+ background:radial-gradient(circle at 100% 0%,rgba(218,201,150,.22),transparent 40%),linear-gradient(125deg,#edf4e9,#f7f0df);
+ border:1px solid #dce5ce;color:#4b6047;min-height:82px;
+}
+.greenhouse-result strong{font:600 19px "Cormorant Garamond",serif;color:#435c43}
+.result-spark{display:inline-block;color:#aa8b4c;font-size:18px;margin-right:6px;animation:resultTwinkle 1.6s ease-in-out infinite}
+.result-footnote{display:block;margin-top:8px;color:#7d896e;font-size:10px;line-height:1.5}
+@keyframes resultTwinkle{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+.greenhouse-recipe-book{
+ margin-top:13px;padding:17px;border-radius:16px;
+ background:radial-gradient(circle at 100% 0%,rgba(228,213,166,.28),transparent 36%),linear-gradient(140deg,#f9f6e9,#f2f6ec 55%,#f7eff8);
+ border:1px solid #d9dfc9;box-shadow:0 9px 24px rgba(54,78,54,.07),inset 0 1px 0 #fff;
+}
+.recipe-book-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.recipe-book-heading h4{font:600 23px "Cormorant Garamond",serif;color:#496047;margin:3px 0 4px}
+.recipe-book-heading p{font-size:11px;line-height:1.6;color:#73816b;margin:0}
+.recipe-book-seal{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e8dfbd,#f6f0d9);border:1px solid #d6c89c;color:#9d8247;font-size:22px;box-shadow:0 3px 10px rgba(124,105,59,.12)}
+.recipe-discoveries{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.recipe-found{padding:7px 10px;border-radius:20px;background:#fffdf2;border:1px solid #e2d9b7;color:#5d704f;font-size:10px;box-shadow:0 3px 8px rgba(77,91,62,.06)}
+.recipe-empty{font-size:11px;line-height:1.65;color:#7b806d;padding:8px 0}
+@media(max-width:700px){
+ .greenhouse-scene{padding:19px}
+ .greenhouse-scene h3{font-size:28px}
+ .greenhouse-recipe-book{padding:14px}
+ .recipe-book-heading h4{font-size:21px}
+ #specimens .tile{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ #specimens .tile.found .emoji,.result-spark{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -248,7 +307,11 @@ button:focus-visible{outline-offset:4px}
 <h3 class="subhead">The little experiment bench</h3><p class="muted">Combine two discovered specimens to see what kind of curious result appears. No wrong answers; the greenhouse has seen stranger.</p>
 <div class="experiment"><select id="ingredientA" aria-label="First specimen"><option value="">Choose a specimen</option></select><div class="plus">+</div><select id="ingredientB" aria-label="Second specimen"><option value="">Choose another</option></select></div>
 <button class="action" id="mix" style="margin-top:12px">Try a little experiment 🧪</button>
-<div class="result" id="experimentResult" aria-live="polite">Your experiment notes will appear here. Please wear imaginary safety goggles.</div>
+<div class="result greenhouse-result" id="experimentResult" aria-live="polite" aria-atomic="true">Your experiment notes will appear here. Please wear imaginary safety goggles.</div>
+<div class="greenhouse-recipe-book" aria-live="polite">
+  <div class="recipe-book-heading"><div><div class="eyebrow">The conservatory's secret recipes</div><h4>Mimi's Little Alchemy Ledger</h4><p id="recipeProgress">No experiments recorded yet. The greenhouse is quietly curious.</p></div><span class="recipe-book-seal" aria-hidden="true">✧</span></div>
+  <div class="recipe-discoveries" id="recipeDiscoveries"><span class="recipe-empty">Your curious creations will be kept here. Try any two different specimens. ♡</span></div>
+</div>
 </section>
 <section class="section" id="village" role="tabpanel" aria-labelledby="tab-village" tabindex="0">
 <div class="village-scene"><div class="eyebrow">A little village tucked behind the foxgloves</div><h3>Welcome to Thimblewick</h3><p>A tiny village with crooked rooftops, warm windows, and residents who have very important tiny problems. Mimi, you are officially the village's honorary big person. Please use this power responsibly. The mayor is a mushroom.</p><div class="village-stats" id="villageStats">0 of 4 residents met · 0 keepsakes collected</div></div>
@@ -311,9 +374,9 @@ button:focus-visible{outline-offset:4px}
 <script>
 (()=>{
 const KEY="herSecretGardenLittleWonders_v1";
-const defaults={theme:"Moonflower Supper",flower:"🪻 Lavender",candle:"Golden glow",inspected:[],kept:[],seenSigns:[],plate:[],starsFound:[],constellation:[],museumSeen:[],museumSecrets:false,villageSeen:[],villageProgress:{},villageKeepsakes:[]};
+const defaults={theme:"Moonflower Supper",flower:"🪻 Lavender",candle:"Golden glow",inspected:[],kept:[],seenSigns:[],plate:[],starsFound:[],constellation:[],museumSeen:[],museumSecrets:false,villageSeen:[],villageProgress:{},villageKeepsakes:[],experiments:[]};
 let state={...defaults};
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.version===1)state={...defaults,...s,inspected:Array.isArray(s.inspected)?s.inspected:[],kept:Array.isArray(s.kept)?s.kept:[],seenSigns:Array.isArray(s.seenSigns)?s.seenSigns:[],plate:Array.isArray(s.plate)?s.plate:[],starsFound:Array.isArray(s.starsFound)?s.starsFound:[],constellation:Array.isArray(s.constellation)?s.constellation:[],museumSeen:Array.isArray(s.museumSeen)?s.museumSeen:[],museumSecrets:!!s.museumSecrets,villageSeen:Array.isArray(s.villageSeen)?s.villageSeen:[],villageProgress:s.villageProgress&&typeof s.villageProgress==="object"?s.villageProgress:{},villageKeepsakes:Array.isArray(s.villageKeepsakes)?s.villageKeepsakes:[]}}catch{}
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.version===1)state={...defaults,...s,inspected:Array.isArray(s.inspected)?s.inspected:[],kept:Array.isArray(s.kept)?s.kept:[],seenSigns:Array.isArray(s.seenSigns)?s.seenSigns:[],plate:Array.isArray(s.plate)?s.plate:[],starsFound:Array.isArray(s.starsFound)?s.starsFound:[],constellation:Array.isArray(s.constellation)?s.constellation:[],museumSeen:Array.isArray(s.museumSeen)?s.museumSeen:[],museumSecrets:!!s.museumSecrets,villageSeen:Array.isArray(s.villageSeen)?s.villageSeen:[],villageProgress:s.villageProgress&&typeof s.villageProgress==="object"?s.villageProgress:{},villageKeepsakes:Array.isArray(s.villageKeepsakes)?s.villageKeepsakes:[],experiments:Array.isArray(s.experiments)?s.experiments:[]}}catch{}
 const $=id=>document.getElementById(id);
 let meaningReturnFocus=null;
 function openMeaningDialog(){
@@ -384,9 +447,9 @@ const chef=["Your Highness, the tart is ready. I have taste-tested it seven time
 let chefIndex=0;$("askChef").addEventListener("click",()=>{$("chefLine").textContent=chef[chefIndex++%chef.length]});
 const data=[["moonfern","Moonwhisper Fern","Its leaves shimmer when someone nearby is having a quiet, thoughtful moment.","🌿"],["sugarbell","Sugarbell Bloom","Rings like a tiny bell when the breeze carries a particularly good joke.","🔔"],["cometmoss","Comet Moss","Grows in little star shapes. It is very proud of its celestial achievements.","☄️"],["pocketcactus","Pocket Cactus","A tiny cactus with a huge personality. It has decided you seem trustworthy. Please do not tell it that.","🌵"],["cloudberry","Cloudberry Vine","Produces floating berries that taste faintly like a peaceful Sunday morning.","🫐"],["starlily","Little Starlily","Opens at dusk and reflects the color of the nearest person's favorite sky.","🌟"]];
 const combos={"moonfern+sugarbell":["A Hushsong Chime","A little bell that rings only when the room feels peaceful. The greenhouse has named it after Mimi's quiet magic."],"cometmoss+starlily":["Pocket Constellation","A tiny constellation that follows its owner around. It has excellent taste in company."],"cloudberry+pocketcactus":["The Bravery Berry","A berry with a soft glow and a surprisingly confident attitude. The cactus insists it invented confidence."],"moonfern+starlily":["Moonlit Keepsake","A little glowing leaf that remembers the gentlest light in the room."],"sugarbell+cloudberry":["Sunday Spritz","A floating bubble that smells like a slow, happy afternoon. The greenhouse recommends absolutely no productivity."],"cometmoss+pocketcactus":["The Tiny Meteor","A very small meteor with a very large opinion. It has requested its own tiny helmet."]};
-function renderJournal(){const found=data.filter(x=>state.inspected.includes(x[0]));$("journalCount").textContent=found.length+" of "+data.length+" specimens discovered. "+(found.length===data.length?"The whole greenhouse is in your journal! The plants are celebrating quietly.":"Every little discovery has a place here.");$("foundList").innerHTML=found.map(x=>'<span class="found-tag">'+x[3]+" "+x[1]+"</span>").join("");document.querySelectorAll(".inspect").forEach(b=>{b.disabled=false;b.textContent=state.inspected.includes(b.dataset.id)?"Read discovery ↗":"Inspect specimen";b.closest(".tile").classList.toggle("found",state.inspected.includes(b.dataset.id))});["ingredientA","ingredientB"].forEach(id=>{const sel=$(id),old=sel.value;sel.innerHTML='<option value="">Choose a specimen</option>'+found.map(x=>'<option value="'+x[0]+'">'+x[1]+"</option>").join("");if(found.some(x=>x[0]===old))sel.value=old})}
-document.querySelectorAll(".inspect").forEach(b=>b.addEventListener("click",()=>{const x=data.find(y=>y[0]===b.dataset.id);if(!state.inspected.includes(x[0]))state.inspected.push(x[0]);const detail=b.parentElement.querySelector(".discovery-detail");detail.textContent=x[3]+" "+x[1]+" — "+x[2]+" Added to your field journal, mimisaur. Nicely done.";detail.classList.toggle("hidden");renderJournal();$("experimentResult").textContent="Field note added: "+x[1]+". Try pairing it with another discovery at the experiment bench.";save()}));
-$("mix").addEventListener("click",()=>{const a=$("ingredientA").value,b=$("ingredientB").value;if(!a||!b||a===b){$("experimentResult").textContent="Choose two different discovered specimens first. The science department requests at least a tiny amount of variety. 😭";return}const key=[a,b].sort().join("+");const result=combos[key];$("experimentResult").textContent=result?result[0]+": "+result[1]:"A Curious Little Cloud: The specimens made a harmless puff of lavender glitter. No new species, but the greenhouse looks fabulous. The experiment is recorded as a happy accident.";save()});
+function renderJournal(){const found=data.filter(x=>state.inspected.includes(x[0]));$("journalCount").textContent=found.length+" of "+data.length+" specimens discovered. "+(found.length===data.length?"The whole greenhouse is in your journal! The plants are celebrating quietly.":"Every little discovery has a place here.");$("foundList").innerHTML=found.map(x=>'<span class="found-tag">'+x[3]+" "+x[1]+"</span>").join("");document.querySelectorAll(".inspect").forEach(b=>{b.disabled=false;b.textContent=state.inspected.includes(b.dataset.id)?"Read discovery ↗":"Inspect specimen";b.closest(".tile").classList.toggle("found",state.inspected.includes(b.dataset.id))});["ingredientA","ingredientB"].forEach(id=>{const sel=$(id),old=sel.value;sel.innerHTML='<option value="">Choose a specimen</option>'+found.map(x=>'<option value="'+x[0]+'">'+x[1]+"</option>").join("");if(found.some(x=>x[0]===old))sel.value=old})const known=Object.keys(combos),done=known.filter(key=>state.experiments.includes(key));$("recipeProgress").textContent=done.length+" of "+known.length+" special recipes discovered · "+state.experiments.length+" experiment"+(state.experiments.length===1?"":"s")+" recorded. "+(done.length===known.length?"The recipe book is glowing with pride.":"There are still curious combinations waiting to happen.");$("recipeDiscoveries").innerHTML=done.length?done.map(key=>'<span class="recipe-found">✧ '+combos[key][0]+"</span>").join(""):'<span class="recipe-empty">No secret recipes found yet. Mix two different discovered plants to begin. ♡</span>'}
+document.querySelectorAll(".inspect").forEach(b=>b.addEventListener("click",()=>{const x=data.find(y=>y[0]===b.dataset.id);if(!state.inspected.includes(x[0]))state.inspected.push(x[0]);const detail=b.parentElement.querySelector(".discovery-detail");detail.textContent=x[3]+" "+x[1]+" — "+x[2]+" Added to your field journal, mimisaur. Nicely done.";detail.classList.remove("hidden");renderJournal();$("experimentResult").textContent="Field note added: "+x[1]+". Try pairing it with another discovery at the experiment bench.";save()}));
+$("mix").addEventListener("click",()=>{const a=$("ingredientA").value,b=$("ingredientB").value;if(!a||!b||a===b){$("experimentResult").textContent="Choose two different discovered specimens first. The science department requests at least a tiny amount of variety. 😭";return}const key=[a,b].sort().join("+");const result=combos[key];const known=data.filter(x=>x[0]===a||x[0]===b);const label=result?result[0]:"A Curious Little Cloud";const message=result?result[1]:"The specimens made a harmless puff of lavender glitter. No new species, but the greenhouse looks fabulous. The experiment is recorded as a happy accident.";if(!state.experiments.includes(key))state.experiments.push(key);$("experimentResult").innerHTML='<span class="result-spark" aria-hidden="true">✧</span><strong>'+label+"</strong><br>"+message+'<small class="result-footnote">Made with '+known.map(x=>x[1]).join(" + ")+". Safely tucked into your alchemy ledger. ♡</small>";renderJournal();save()});
 renderJournal();
 const signs=[["🪻","A small reminder","You don't have to do anything extraordinary to deserve a little gentleness. Ordinary you is already someone worth being kind to."],["🍰","A tiny celebration","In case nobody said it today: making it through an ordinary day is still something. Please accept this imaginary cupcake. It has excellent frosting."],["🐉","A dragon-approved fact","Brindle has reviewed the evidence and concluded that you are, in fact, a treasure. The dragon is rarely wrong about treasure. Frequently wrong about snack portions."],["🌙","A quiet little wish","May something unexpectedly lovely find its way into your day. Maybe a good song, a delicious snack, or a moment when everything feels a little lighter."],["🪄","Official magical announcement","Mimi has been granted unlimited permission to rest, laugh loudly, change her mind, and be a little silly. This decree is permanent. Signed, The Department of Being Human."],["💜","Just because","Someone thought this little corner should have a soft light in it, and thought of you while placing it there. That's all. No hidden assignment."],["🧁","A very serious report","The Committee for Cute Things has met. The meeting lasted three hours because someone brought snacks. Final decision: babi deserves nice things."],["✨","A little piece of appreciation","The world is full of people, but there is only one Mimi-shaped version of you. That makes you wonderfully irreplaceable."]];let currentSign=0;
 function renderSign(){const s=signs[currentSign];$("signSymbol").textContent=s[0];$("signCategory").textContent=s[1];$("signMessage").textContent=s[2];$("signAttribution").textContent="A quiet note, left especially for Mimi ♡";$("keepSign").disabled=state.kept.some(x=>x===s[2]);}
