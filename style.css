@@ -13330,17 +13330,15 @@ button:focus-visible {
     content: "";
     position: absolute;
     z-index: 0;
-    top: calc(43% - 3px);
-    left: 18%;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #fff0bd;
-    box-shadow: 0 0 9px 3px rgba(255, 230, 174, .55),
-      32vw 8px 0 -1px #f7e7bd,
-      32vw 8px 8px 1px rgba(255, 230, 174, .35),
-      61vw -2px 0 -1px #e7d5ff,
-      61vw -2px 8px 1px rgba(215, 190, 255, .35);
+    top: calc(43% - 6px);
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background:
+      radial-gradient(circle at 18% 50%, #fff0bd 0 3px, transparent 4px),
+      radial-gradient(circle at 50% 50%, #f7e7bd 0 3px, transparent 4px),
+      radial-gradient(circle at 82% 50%, #e7d5ff 0 3px, transparent 4px);
+    filter: drop-shadow(0 0 5px rgba(255, 230, 174, .65));
     pointer-events: none;
   }
   .between-island {
