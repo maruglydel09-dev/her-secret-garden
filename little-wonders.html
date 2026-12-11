@@ -267,6 +267,29 @@ button:focus-visible{outline-offset:4px}
 @keyframes signStamp{0%{transform:rotate(-16deg) scale(.7)}55%{transform:rotate(9deg) scale(1.2)}100%{transform:rotate(0) scale(1)}}
 @media(max-width:480px){.sign-postbox{padding:13px}.sign-moods{grid-template-columns:1fr}.sign-mood{text-align:left;padding:11px 12px}.surprise-card{padding:17px 14px}}
 @media(prefers-reduced-motion:reduce){.surprise-card.delivering,.surprise-card.delivering .surprise-symbol{animation:none!important}}
+
+/* Observatory: six little stars, six distinct personalities */
+.star-point{isolation:isolate;min-height:132px;padding:14px 10px 12px;gap:6px;border-color:#c9b6e577;background:linear-gradient(150deg,#302a50,#24223f 72%)}
+.star-point:after{content:"";position:absolute;width:72px;height:72px;border-radius:50%;right:-28px;top:-30px;background:radial-gradient(circle,#f6e5a922,transparent 70%);opacity:.7;pointer-events:none;z-index:-1}
+.star-point strong{font:600 19px/1.05 "Cormorant Garamond",serif;letter-spacing:.015em}
+.star-point small{font-size:10px;letter-spacing:.04em}
+.star-point em{font-size:9px;font-style:normal;letter-spacing:.025em;color:#d6c8e8;min-height:13px}
+.star-point:nth-child(1){background:linear-gradient(145deg,#35466a,#252440)}
+.star-point:nth-child(2){background:linear-gradient(145deg,#59436c,#29233f)}
+.star-point:nth-child(3){background:linear-gradient(145deg,#405b69,#252440)}
+.star-point:nth-child(4){background:linear-gradient(145deg,#55466f,#24223f)}
+.star-point:nth-child(5){background:linear-gradient(145deg,#68465f,#29223f)}
+.star-point:nth-child(6){background:linear-gradient(145deg,#3e665e,#252440)}
+.star-point.is-discovered{border-color:#e6d39a99;box-shadow:inset 0 0 18px #f2dfa51a}
+.star-point.is-discovered .star-glyph{filter:drop-shadow(0 0 8px #ffe6a8);animation:starBreath 3.8s ease-in-out infinite}
+.star-point.is-chosen{border-color:#ffe6a8;background:linear-gradient(145deg,#76639a,#39345f);box-shadow:0 0 0 2px #f5dfaa38,0 9px 24px #09081755,inset 0 0 24px #ffe8b52b}
+.star-point.is-chosen:after{content:"✧";width:auto;height:auto;right:10px;top:7px;background:none;color:#ffe8b5;font-size:13px;opacity:1}
+.star-detail{position:relative;padding:20px 20px 18px;border-color:#d1bce0;box-shadow:0 9px 25px #47325710}
+.star-detail:before{content:"✧  A LITTLE STAR LETTER  ✧";display:block;color:#987bab;font-size:9px;font-weight:700;letter-spacing:.16em;margin-bottom:9px}
+.wish-slot{min-width:112px;text-align:center}
+@keyframes starBreath{0%,100%{filter:drop-shadow(0 0 5px #ffe6a8)}50%{filter:drop-shadow(0 0 12px #ffe6a8)}}
+@media(max-width:700px){.sky-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.star-point{min-height:126px;padding:13px 8px}.star-point strong{font-size:18px}.star-detail{padding:16px}.wish-slot{flex:1 1 28%;min-width:0}}
+@media(prefers-reduced-motion:reduce){.star-point.is-discovered .star-glyph{animation:none}}
 </style>
 </head>
 <body>
@@ -675,7 +698,19 @@ renderVillage();save();
 document.querySelectorAll(".village-visit").forEach(b=>b.addEventListener("click",()=>openVillageResident(b.dataset.resident)));
 renderVillage();
 const starLore={lullaby:["Hushlight","A star for the moments when the world gets too loud. It says you are allowed to pause, breathe, and take up space gently. You do not have to explain your quiet."],brave:["Bravebean","Courage is not always a grand adventure. Sometimes it is getting through a weird day, trying again, or being honest about what you feel. This tiny star is cheering for you."],wonder:["Wonderbell","For the curious little soul who notices odd details, asks unexpected questions, and makes ordinary things feel like tiny adventures. Please continue being wonderfully you."],home:["Homeglow","A reminder that home can be a feeling: a safe laugh, a familiar song, a soft place to land. May you find little pockets of that feeling wherever you go."],laughter:["Gigglelight","This star has one job: remind you that being silly is a perfectly respectable life skill. It has already submitted three applications to the clown department."],bloom:["Bloomstar","You are allowed to grow at your own pace. Some flowers take their time, some bloom unexpectedly, and none of them need to apologise for their season."]};
-function renderConstellation(){const chosen=state.constellation;document.querySelectorAll(".star-point").forEach(b=>b.setAttribute("aria-pressed",String(chosen.includes(b.dataset.star))));$("wishSlots").innerHTML=[0,1,2].map(i=>'<span class="wish-slot">'+(chosen[i]?starLore[chosen[i]][0]:"☆ Choose a star")+'</span>').join("");$("skyProgress").textContent=state.starsFound.length+" of 6 stars have shared their stories with you."}
+function renderConstellation(){
+ const chosen=state.constellation;
+ document.querySelectorAll(".star-point").forEach(button=>{
+  const id=button.dataset.star,found=state.starsFound.includes(id),selected=chosen.includes(id),status=button.querySelector("em");
+  button.setAttribute("aria-pressed",String(selected));
+  button.classList.toggle("is-discovered",found);
+  button.classList.toggle("is-chosen",selected);
+  button.setAttribute("aria-label",starLore[id][0]+". "+(selected?"Part of your constellation. ":found?"Story discovered. ":"Not yet discovered. ")+"Activate to "+(selected?"remove it from":"add it to")+" your constellation.");
+  if(status)status.textContent=selected?"✦ In your constellation":found?"✧ Story discovered":"Tap to discover";
+ });
+ $("wishSlots").innerHTML=[0,1,2].map(i=>'<span class="wish-slot">'+(chosen[i]?starLore[chosen[i]][0]:"☆ Choose a star")+'</span>').join("");
+ $("skyProgress").textContent=state.starsFound.length+" of 6 star stories discovered · "+chosen.length+" of 3 constellation places filled.";
+}
 document.querySelectorAll(".star-point").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.star,story=starLore[id];if(!state.starsFound.includes(id))state.starsFound.push(id);if(state.constellation.includes(id))state.constellation=state.constellation.filter(x=>x!==id);else if(state.constellation.length<3)state.constellation.push(id);else state.constellation=[...state.constellation.slice(1),id];$("starDetail").innerHTML='<h4>'+story[0]+'</h4><p>'+story[1]+'</p>';$("starMeaningTitle").textContent=story[0];$("starMeaningText").textContent=story[1];$("starMeaningSymbol").textContent=b.querySelector(".star-glyph").textContent;openMeaningDialog();renderConstellation();save()}));
 $("makeConstellation").addEventListener("click",()=>{if(state.constellation.length!==3){$("wishResult").textContent="Choose three different stars first. The sky artist is ready when you are.";return}const words=state.constellation.map(x=>starLore[x][0]);const lines=["A little sky named "+words.join(" · ")+" has appeared just for you, Mimi. May you always have room for quiet, courage, and wonder — in whatever order your heart needs them.","The stars you chose have made a tiny promise: you can rest, you can begin again, and you can still be wonderfully silly along the way. This sky belongs to you, babi.","Three little lights, one very Mimi-shaped constellation. It says: keep your softness, keep your spark, and never rush your own blooming."];$("wishResult").textContent=lines[(state.starsFound.length+state.constellation.reduce((n,x)=>n+x.length,0))%lines.length];save()});
 $("clearConstellation").addEventListener("click",()=>{state.constellation=[];renderConstellation();$("wishResult").textContent="A fresh little sky. Pick any three stars you like.";save()});renderConstellation();save();
