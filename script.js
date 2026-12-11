@@ -354,7 +354,18 @@ function revealBetweenSecret(id) {
   const trigger = document.querySelector('[data-between-secret="' + id + '"]');
   if (!note || !trigger) return;
   note.textContent = BETWEEN_SECRET_NOTES[id];
-  note.hidden = false;
+  note.hidden = true;
+  let toast = document.getElementById("betweenSecretToast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "betweenSecretToast";
+    toast.className = "between-secret-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    document.getElementById("somewhereBetween")?.appendChild(toast);
+  }
+  toast.textContent = BETWEEN_SECRET_NOTES[id];
+  toast.hidden = false;
   trigger.classList.add("is-discovered");
   trigger.setAttribute("aria-label", "Hidden note discovered");
   if (!betweenSecretsFound.includes(id)) {
