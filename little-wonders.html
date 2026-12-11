@@ -295,8 +295,12 @@ button:focus-visible{outline-offset:4px}
 .constellation-canvas:before,.constellation-canvas:after{content:"✧";position:absolute;color:#b69ac7;opacity:.55;pointer-events:none}
 .constellation-canvas:before{left:13%;top:18%;font-size:12px}.constellation-canvas:after{right:12%;bottom:18%;font-size:15px}
 .constellation-canvas svg{display:block;width:100%;height:auto;max-height:190px;overflow:visible}
-.constellation-canvas .sky-link{fill:none;stroke:#b49acb;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:5 6;opacity:.72;transition:stroke-dasharray .4s,opacity .3s}
-.constellation-canvas.is-woven .sky-link{stroke:#b18a54;stroke-dasharray:none;opacity:1;filter:drop-shadow(0 0 4px #e4c98b)}
+.constellation-canvas .sky-link{fill:none;stroke:#b49acb;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:220;stroke-dashoffset:220;opacity:.82;animation:skyThreadDraw 1.05s cubic-bezier(.2,.7,.25,1) forwards}
+.constellation-canvas.is-woven .sky-link{stroke:#b18a54;stroke-dasharray:220;stroke-dashoffset:220;opacity:1;filter:drop-shadow(0 0 4px #e4c98b);animation:skyThreadGold 1.25s cubic-bezier(.18,.72,.2,1) forwards}
+@keyframes skyThreadDraw{to{stroke-dashoffset:0}}
+@keyframes skyThreadGold{0%{stroke-dashoffset:220;filter:drop-shadow(0 0 0 #e4c98b)}65%{filter:drop-shadow(0 0 8px #e4c98b)}100%{stroke-dashoffset:0;filter:drop-shadow(0 0 4px #e4c98b)}}
+.constellation-canvas .sky-star.chosen{animation:skyStarChosen 2.8s ease-in-out infinite alternate}
+@keyframes skyStarChosen{from{filter:drop-shadow(0 0 3px #d9b76f)}to{filter:drop-shadow(0 0 8px #f0d99a)}}
 .constellation-canvas .sky-star{fill:#bba9c9;stroke:#fff;stroke-width:1.5;transition:fill .25s,r .25s,filter .25s}
 .constellation-canvas .sky-star.discovered{fill:#9b80b5}
 .constellation-canvas .sky-star.chosen{fill:#d4a94f;filter:drop-shadow(0 0 5px #d9b76f)}
@@ -304,6 +308,7 @@ button:focus-visible{outline-offset:4px}
 .constellation-caption{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;color:#806d8d;font-size:10px;margin:0 2px 3px}
 .constellation-caption strong{color:#674783;font-weight:700}
 @media(max-width:480px){.constellation-canvas{padding:7px 5px}.constellation-canvas svg{max-height:155px}.constellation-caption{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.constellation-canvas .sky-link{animation:none;stroke-dashoffset:0}.constellation-canvas .sky-star.chosen{animation:none}.constellation-canvas.is-woven .sky-link{filter:none}}
 
 /* Named constellation keepsake */
 .named-sky-keepsake{margin-top:14px;padding:19px 16px 17px;text-align:center;border:1px solid #d9c5e8;border-radius:17px;background:radial-gradient(circle at 50% 0%,#fff 0,#fbf6ff 48%,#f0e7f8 100%);box-shadow:inset 0 0 0 4px #ffffff8a,0 10px 26px #37224d12;animation:appear .45s ease;position:relative;overflow:hidden}
