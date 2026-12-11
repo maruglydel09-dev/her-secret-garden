@@ -11673,3 +11673,67 @@ button:focus-visible {
     transition: none !important;
   }
 }
+
+/* Keep the little garden guide visually smaller than the entrance gate. */
+@media (min-width: 760px) {
+  #entrance .garden-guide-container {
+    max-width: 230px;
+    padding: 16px 12px;
+    border-radius: 20px;
+  }
+
+  #entrance .garden-guide-book {
+    width: 150px;
+    min-height: 172px;
+    padding: 14px 10px;
+  }
+
+  #entrance .guide-book-icon {
+    font-size: 2.15rem;
+  }
+
+  #entrance .guide-book-title {
+    margin-top: 7px;
+    font-size: 1rem;
+  }
+
+  #entrance .guide-book-subtitle {
+    font-size: .74rem;
+  }
+
+  #entrance .guide-book-invitation {
+    margin-top: 8px;
+    font-size: .62rem;
+  }
+}
+
+@media (max-width: 759px) {
+  #entrance .garden-guide-container {
+    width: min(100%, 230px);
+    padding: 14px 10px;
+  }
+
+  #entrance .garden-guide-book {
+    width: 145px;
+    min-height: 165px;
+    padding: 13px 10px;
+  }
+
+  #entrance .guide-book-icon {
+    font-size: 2rem;
+  }
+
+  #entrance .guide-book-title {
+    margin-top: 6px;
+    font-size: .98rem;
+  }
+
+  #entrance .guide-book-subtitle {
+    font-size: .72rem;
+  }
+
+  #entrance .guide-book-invitation {
+    margin-top: 7px;
+    font-size: .6rem;
+  }
+}
