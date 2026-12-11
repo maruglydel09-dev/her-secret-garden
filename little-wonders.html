@@ -101,6 +101,96 @@ button:focus-visible{outline-offset:4px}
   .section.active .feast-banner,.section.active .greenhouse-scene,.section.active .signs,.section.active .star-observatory,.section.active .museum-scene,.section.active .village-scene{animation:none!important}
 }
 
+
+/* THIMBLEWICK — moonlit village polish */
+.village-scene{
+  background:
+    radial-gradient(ellipse at 12% 105%,rgba(245,215,164,.20),transparent 35%),
+    radial-gradient(circle at 82% 8%,rgba(202,175,231,.40),transparent 29%),
+    linear-gradient(145deg,#304b49 0%,#526b62 48%,#44334f 100%);
+  border:1px solid rgba(246,224,183,.28);
+  box-shadow:0 16px 38px rgba(37,39,48,.17),inset 0 1px 0 rgba(255,255,255,.13);
+}
+.village-scene:before{
+  content:"✧  ·  ✦  ·  ✧";
+  position:absolute;left:20px;bottom:13px;
+  color:rgba(255,232,190,.62);font-size:12px;letter-spacing:.65em;
+  pointer-events:none;
+}
+.village-scene:after{color:#f6dfb4;text-shadow:0 0 14px rgba(255,227,172,.42)}
+.village-welcome{
+  background:linear-gradient(115deg,#fffaf1,#f7eff9 72%,#f1edf8);
+  border-color:#e6d6e9;
+  box-shadow:0 8px 22px rgba(70,48,83,.07);
+}
+.village-resident{
+  background:
+    radial-gradient(circle at 100% 0%,rgba(223,208,238,.28),transparent 38%),
+    linear-gradient(145deg,#fffefa,#f9f4fb);
+  box-shadow:0 9px 22px rgba(64,45,77,.065);
+}
+.village-resident:after{
+  content:"✧";position:absolute;right:13px;top:10px;
+  color:#c5a76e;font-size:13px;opacity:.58;
+}
+.village-resident.story-complete{
+  border-color:#c7b18a;
+  background:linear-gradient(145deg,#fffdf4,#f7f1fb);
+  box-shadow:inset 0 0 0 1px rgba(199,177,138,.24),0 10px 24px rgba(64,45,77,.08);
+}
+.village-resident.story-complete:after{content:"✦";color:#a8864c;opacity:.95}
+.resident-status{color:#675577;background:linear-gradient(90deg,#f3edf8,#f4f5ec);border:1px solid #e8deed;line-height:1.45}
+.village-resident.story-complete .resident-status{color:#65502f;background:#f7f0df;border-color:#e9d9b5}
+.village-story-panel{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(220,197,236,.35),transparent 45%),
+    linear-gradient(135deg,#fbf5fc 0%,#fffaf0 100%);
+  border-color:#dfcde7;
+  box-shadow:0 12px 30px rgba(69,47,82,.08),inset 0 1px 0 #fff;
+}
+.village-story-panel:after{
+  content:"❀";position:absolute;right:13px;top:2px;
+  color:rgba(174,139,183,.17);font-size:76px;line-height:1;
+  pointer-events:none;transform:rotate(14deg);
+}
+.village-story-panel>*{position:relative;z-index:1}
+.village-chapter-progress{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+.chapter-dot{width:8px;height:8px;border-radius:50%;background:#e4d8e8;border:1px solid #cdbbd5}
+.chapter-dot.is-lit{background:#b28bc0;border-color:#9c75ac;box-shadow:0 0 0 3px rgba(178,139,192,.16),0 0 10px rgba(178,139,192,.35)}
+.chapter-caption{margin-left:4px;color:#826c8d;font-size:10px;font-weight:700;letter-spacing:.04em}
+.village-keepsake-reveal{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:11px 13px;border-radius:13px;
+  background:linear-gradient(110deg,#f7efd9,#f8effa);
+  border:1px solid #e7d8b8;color:#604b68;font-size:11px;
+}
+.village-keepsake-reveal>span:first-child{color:#b18b4f;font-size:18px}
+.village-keepsake-reveal>span:last-child{font-weight:700}
+.village-story-actions .action{min-height:42px}
+.village-keepsake{
+  border:1px solid #e1d3e9;
+  background:linear-gradient(135deg,#f4edf8,#fffaf0);
+  box-shadow:0 3px 10px rgba(73,51,86,.06);
+}
+.village-journal{
+  background:
+    radial-gradient(circle at 100% 0%,rgba(223,204,235,.25),transparent 42%),
+    #fbf7fc;
+  border-color:#cbb7d5;
+  box-shadow:inset 0 1px 0 #fff;
+}
+@media(max-width:700px){
+  .village-resident p{min-height:0;flex:1}
+  .village-resident{min-height:100%;gap:2px}
+  .village-resident .action{width:100%;justify-content:center;min-height:42px;padding-inline:7px}
+  .village-story-panel{padding:16px}
+  .village-keepsake-reveal{align-items:flex-start;flex-direction:column;gap:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .village-scene,.village-resident,.village-story-panel{scroll-behavior:auto}
+}
+
 </style>
 </head>
 <body>
@@ -170,7 +260,7 @@ button:focus-visible{outline-offset:4px}
 <article class="village-resident"><div class="resident-art">🐉</div><div class="resident-role">LIBRARIAN · PART-TIME DRAGON</div><h4>Juniper Emberquill</h4><p>Looks after the tiny library. Breathes a small puff of smoke whenever a book has a plot twist. Very committed to the craft.</p><div class="resident-status" id="status-juniper">A little hello is waiting.</div><button class="action secondary village-visit" data-resident="juniper">Visit Juniper ↗</button></article>
 <article class="village-resident"><div class="resident-art">🍄</div><div class="resident-role">TINKERER · MAYOR'S ASSISTANT</div><h4>Tumble Buttoncap</h4><p>Builds helpful inventions from buttons, acorns, and things nobody remembers ordering. Currently mayor. Don't ask how.</p><div class="resident-status" id="status-tumble">A little hello is waiting.</div><button class="action secondary village-visit" data-resident="tumble">Visit Tumble ↗</button></article>
 </div>
-<div class="village-story-panel"><div class="eyebrow">A little corner of the village</div><h3 id="villageStoryTitle">The town square is waiting</h3><p id="villageStoryText">The fountain burbles. A tiny flag waves. Somewhere, a mouse is late for an appointment with a very important envelope.</p><div class="village-story-actions" id="villageStoryActions"><span class="muted">Choose a resident above to begin a little story.</span></div></div>
+<div class="village-story-panel" id="villageStoryPanel" aria-live="polite" aria-atomic="true"><div class="eyebrow">A little corner of the village</div><h3 id="villageStoryTitle">The town square is waiting</h3><p id="villageStoryText">The fountain burbles. A tiny flag waves. Somewhere, a mouse is late for an appointment with a very important envelope.</p><div class="village-story-actions" id="villageStoryActions"><span class="muted">Choose a resident above to begin a little story.</span></div></div>
 <div class="village-journal"><div><div class="eyebrow">Keepsakes from Thimblewick</div><h3>Your village pocket journal</h3><p class="muted" id="villageJournalText">No keepsakes yet. The village is happy to meet you either way.</p></div><div class="village-keepsakes" id="villageKeepsakes"></div></div>
 <div class="guest-note">A note from the village: “You don't have to fix every little problem, Mimi. Sometimes visiting, listening, or sharing a laugh is already a lovely thing.”</div>
 </section>
@@ -357,41 +447,58 @@ let villageNoticeIndex=0;
 $("villageNotice").addEventListener("click",()=>{$("mayorNotice").textContent=villageNoticeLines[villageNoticeIndex++%villageNoticeLines.length]});
 function renderVillage(){
 const ids=Object.keys(villageResidents),done=ids.filter(id=>(state.villageProgress[id]||0)>=3);
-$("villageStats").textContent=(state.villageSeen||[]).length+" of 4 residents met · "+(state.villageKeepsakes||[]).length+" keepsakes collected";
-ids.forEach(id=>{const p=state.villageProgress[id]||0;const status=$( "status-"+id );if(status)status.textContent=p>=3?"Story complete · keepsake tucked away":p===0?"A little hello is waiting.":"Story continued · "+p+" of 3 moments"});
-$("villageJournalText").textContent=state.villageKeepsakes.length?state.villageKeepsakes.length+" little keepsake"+(state.villageKeepsakes.length===1?"":"s")+" from the neighbors. "+(done.length===4?"The whole village has shared its stories with you.":"There are more little stories whenever you feel like wandering."):"No keepsakes yet. The village is happy to meet you either way.";
-$("villageKeepsakes").innerHTML=state.villageKeepsakes.map(x=>'<span class="village-keepsake">'+x+'</span>').join("");
-document.querySelectorAll(".village-visit").forEach(b=>{const id=b.dataset.resident;b.textContent=(state.villageProgress[id]||0)>=3?"Visit "+villageResidents[id].name.split(" ")[0]+" again ↗":"Visit "+villageResidents[id].name.split(" ")[0]+" ↗"});
+$("villageStats").textContent=(state.villageSeen||[]).length+" of 4 neighbors met · "+(state.villageKeepsakes||[]).length+" keepsakes tucked away";
+ids.forEach(id=>{
+  const p=Math.min(state.villageProgress[id]||0,3),status=$("status-"+id);
+  if(status)status.textContent=p>=3?"✧ Story complete · keepsake safe":p===0?"A little hello is waiting.": "Story unfolding · "+p+" of 3 chapters";
+  const card=status?.closest(".village-resident");
+  if(card)card.classList.toggle("story-complete",p>=3);
+});
+$("villageJournalText").textContent=state.villageKeepsakes.length
+  ?state.villageKeepsakes.length+" little keepsake"+(state.villageKeepsakes.length===1?"":"s")+" from the neighbors. "+(done.length===4?"Every neighbor has shared a story with you. The village feels wonderfully full.":"Each one holds a tiny piece of Thimblewick. More stories can wait until another wander.")
+  :"Your pocket journal is still waiting for its first little treasure. The village is happy to meet you either way.";
+$("villageKeepsakes").innerHTML=state.villageKeepsakes.map(x=>'<span class="village-keepsake" role="listitem">'+x+'</span>').join("");
+$("villageKeepsakes").setAttribute("role","list");
+document.querySelectorAll(".village-visit").forEach(b=>{
+  const id=b.dataset.resident,p=Math.min(state.villageProgress[id]||0,3);
+  b.textContent=p>=3?"Visit "+villageResidents[id].name.split(" ")[0]+" again ↗":"Visit "+villageResidents[id].name.split(" ")[0]+" ↗";
+  b.setAttribute("aria-label",(p>=3?"Revisit ":"Meet ")+villageResidents[id].name);
+});
+}
+function renderVillageStory(id,stage){
+const resident=villageResidents[id],item=resident.stages[stage];
+$("villageStoryTitle").textContent=resident.emoji+" "+item[0];
+$("villageStoryText").textContent=item[1];
+$("villageStoryActions").innerHTML='<div class="village-chapter-progress" role="group" aria-label="Story progress">'+[0,1,2].map(i=>'<span class="chapter-dot'+(i<=stage?" is-lit":"")+'" aria-hidden="true"></span>').join("")+'<span class="chapter-caption">Chapter '+(stage+1)+' of 3</span></div><button class="action" id="villageAdvance" type="button">'+item[2]+' →</button>';
+$("villageAdvance").addEventListener("click",()=>{
+  if(stage<2){
+    state.villageProgress[id]=stage+1;
+    renderVillageStory(id,stage+1);
+    renderVillage();save();
+  }else completeVillageStage(id,stage);
+},{once:true});
+animateWonderReveal($("villageStoryPanel"));
 }
 function openVillageResident(id){
 const resident=villageResidents[id];if(!resident)return;
 if(!state.villageSeen.includes(id))state.villageSeen.push(id);
-const stage=Math.min(state.villageProgress[id]||0,2),item=resident.stages[stage];
-$("villageStoryTitle").textContent=resident.emoji+" "+item[0];
-$("villageStoryText").textContent=item[1];
-$("villageStoryActions").innerHTML='<button class="action" id="villageAdvance">'+item[2]+' →</button>';
-$("villageAdvance").addEventListener("click",()=>{
-if(stage<2){
-state.villageProgress[id]=stage+1;
-const next=resident.stages[stage+1];
-$("villageStoryTitle").textContent=resident.emoji+" "+next[0];
-$("villageStoryText").textContent=next[1];
-$("villageStoryActions").innerHTML='<button class="action" id="villageAdvance">'+next[2]+' →</button>';
-$("villageAdvance").addEventListener("click",()=>completeVillageStage(id,stage+1),{once:true});
-renderVillage();save();
-}else completeVillageStage(id,stage);
-},{once:true});
+const stage=Math.min(state.villageProgress[id]||0,2);
+renderVillageStory(id,stage);
 renderVillage();save();
 }
 function completeVillageStage(id,stage){
-const resident=villageResidents[id];
-if(stage<2){state.villageProgress[id]=stage+1;openVillageResident(id);return}
+const resident=villageResidents[id];if(!resident)return;
 state.villageProgress[id]=3;
 if(!state.villageKeepsakes.includes(resident.keepsake))state.villageKeepsakes.push(resident.emoji+" "+resident.keepsake);
 $("villageStoryTitle").textContent="A little story, safely kept ♡";
 $("villageStoryText").textContent=resident.stages[2][3];
-$("villageStoryActions").innerHTML='<span class="pill">Keepsake collected · '+resident.keepsake+'</span> <button class="action secondary" id="villageReturn">Visit another neighbor</button>';
-$("villageReturn").addEventListener("click",()=>{$("villageStoryTitle").textContent="The town square is waiting";$("villageStoryText").textContent="The fountain burbles. A tiny flag waves. Somewhere, a mouse is late for an appointment with a very important envelope.";$("villageStoryActions").innerHTML='<span class="muted">Choose another resident above whenever you like.</span>'});
+$("villageStoryActions").innerHTML='<div class="village-keepsake-reveal" role="status"><span aria-hidden="true">✧</span><strong>Keepsake tucked into your journal</strong><span>'+resident.emoji+" "+resident.keepsake+'</span></div><button class="action secondary" id="villageReturn" type="button">Wander around the village ↗</button>';
+$("villageReturn").addEventListener("click",()=>{
+  $("villageStoryTitle").textContent="The town square is waiting";
+  $("villageStoryText").textContent="The fountain burbles. A tiny flag waves. Somewhere, a mouse is late for an appointment with a very important envelope. The village will keep your place.";
+  $("villageStoryActions").innerHTML='<span class="muted">Choose another neighbor whenever you like. Your stories are safe here. ♡</span>';
+});
+animateWonderReveal($("villageStoryPanel"));
 renderVillage();save();
 }
 document.querySelectorAll(".village-visit").forEach(b=>b.addEventListener("click",()=>openVillageResident(b.dataset.resident)));
@@ -403,7 +510,7 @@ $("makeConstellation").addEventListener("click",()=>{if(state.constellation.leng
 $("clearConstellation").addEventListener("click",()=>{state.constellation=[];renderConstellation();$("wishResult").textContent="A fresh little sky. Pick any three stars you like.";save()});renderConstellation();save();
 
 /* LITTLE WONDERS — small, tactile reveal moments */
-const wonderSparkTargets = ".add-dish,.inspect,.museum-open,.village-visit,.star-point,#newSign,#setTable,#mix,#askChef,#askCurator,#revealMuseumSecrets";
+#const wonderSparkTargets = ".add-dish,.inspect,.museum-open,.village-visit,.star-point,#villageNotice,#villageAdvance,#villageReturn,#newSign,#setTable,#mix,#askChef,#askCurator,#revealMuseumSecrets";
 document.addEventListener("click", (event) => {
   const target = event.target.closest(wonderSparkTargets);
   if (!target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
