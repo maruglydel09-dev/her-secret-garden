@@ -10744,17 +10744,17 @@ z-index: 6;
 
 /* SOMEWHERE BETWEEN — tiny hidden island discoveries */
 .between-secret-trigger {
-  position:absolute;z-index:4;top:10px;right:12px;width:38px;height:38px;min-height:38px;
-  display:grid;place-items:center;padding:0;border:1px solid #fff2c988;border-radius:50%;
-  background:radial-gradient(circle,#fff4c944,#6c578caa);color:#fff4c4;font-size:21px;
-  line-height:1;box-shadow:0 0 15px #fff0b966;cursor:pointer;
+  position:absolute;z-index:4;top:13px;right:15px;width:28px;height:28px;min-height:28px;
+  display:grid;place-items:center;padding:0;border:0;border-radius:50%;
+  background:transparent;color:#fff0b8;font-size:18px;line-height:1;
+  text-shadow:0 0 7px #fff0b8,0 0 15px #e8c8ff;box-shadow:none;cursor:pointer;
   animation:betweenSecretPulse 2.8s ease-in-out infinite alternate;
 }
-.between-secret-trigger:hover,.between-secret-trigger:focus-visible { transform:scale(1.12);outline:2px solid #fff0bd;outline-offset:3px; }
-.between-secret-trigger.is-discovered { color:#f7e8b6;background:#8d76a8d9;box-shadow:0 0 18px #f5dfa977;animation:none; }
+.between-secret-trigger:hover,.between-secret-trigger:focus-visible { transform:scale(1.15);outline:2px solid #fff0bd;outline-offset:2px; }
+.between-secret-trigger.is-discovered { color:#f7e8b6;text-shadow:0 0 9px #f5dfa9,0 0 17px #f5dfa9;animation:none; }
 .between-secret-note { margin:10px 0 12px!important;padding:11px 13px;border:1px dashed #e8d49a99;border-radius:12px;background:linear-gradient(120deg,#75618b88,#343b5caa);color:#fff0c9!important;font-size:12px;line-height:1.7;animation:betweenVisitBloom .4s ease both; }
 .between-secret-note[hidden] { display:none; }
-@keyframes betweenSecretPulse { from { opacity:.72;box-shadow:0 0 8px #fff0b944; } to { opacity:1;box-shadow:0 0 19px #fff0bbaa; } }
+@keyframes betweenSecretPulse { from { opacity:.68;text-shadow:0 0 5px #fff0b8; } to { opacity:1;text-shadow:0 0 9px #fff0b8,0 0 18px #e8c8ff; } }
 @media(prefers-reduced-motion:reduce) { .between-secret-trigger { animation:none; } }
 
 /* Lost Fairy's Maze — clearer game controls, guidance and mobile fit */
