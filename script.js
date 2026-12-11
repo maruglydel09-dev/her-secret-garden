@@ -5340,13 +5340,70 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
     "This is your reminder from the midnight frequency: take a breath, unclench your shoulders, and be gentle with yourself."
   ];
 
+  // Original radio-only sound effects. The shared Garden sound toggle controls these.
+  function playRadioEffect(kind) {
+    if (typeof magicSoundsEnabled === "undefined" || !magicSoundsEnabled) return;
+    const audio = getMagicAudio();
+    if (!audio) return;
+    if (audio.state === "suspended") audio.resume();
+
+    const now = audio.currentTime;
+    const notes = {
+      tune: [523.25, 659.25, 783.99],
+      sparkle: [783.99, 987.77, 1174.66],
+      rare: [523.25, 659.25, 783.99, 1046.5, 1318.51],
+      secret: [659.25, 880, 1174.66]
+    };
+    const sequence = notes[kind] || notes.sparkle;
+
+    if (kind === "tune") {
+      const length = Math.floor(audio.sampleRate * 0.22);
+      const buffer = audio.createBuffer(1, length, audio.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+      const staticSound = audio.createBufferSource();
+      const filter = audio.createBiquadFilter();
+      const staticGain = audio.createGain();
+      staticSound.buffer = buffer;
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(1700, now);
+      filter.frequency.exponentialRampToValueAtTime(420, now + 0.22);
+      filter.Q.value = 0.7;
+      staticGain.gain.setValueAtTime(0.0001, now);
+      staticGain.gain.exponentialRampToValueAtTime(0.035, now + 0.035);
+      staticGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.23);
+      staticSound.connect(filter);
+      filter.connect(staticGain);
+      staticGain.connect(audio.destination);
+      staticSound.start(now);
+      staticSound.stop(now + 0.24);
+    }
+
+    sequence.forEach((frequency, index) => {
+      const start = now + (kind === "rare" ? index * 0.105 : index * 0.085) + (kind === "tune" ? 0.18 : 0);
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      oscillator.type = kind === "rare" ? "sine" : "triangle";
+      oscillator.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(kind === "rare" ? 0.045 : 0.035, start + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + (kind === "rare" ? 0.72 : 0.48));
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+      oscillator.start(start);
+      oscillator.stop(start + (kind === "rare" ? 0.75 : 0.5));
+    });
+  }
+
   tuneButton.addEventListener("click", () => {
+    playRadioEffect("tune");
     djNote.textContent = djNotes[noteIndex];
     noteIndex = (noteIndex + 1) % djNotes.length;
     if (Math.random() < 0.24) {
       const message = surpriseBroadcasts[Math.floor(Math.random() * surpriseBroadcasts.length)];
       djNote.textContent = "✧ UNEXPECTED BROADCAST ✧ " + message;
       if (surpriseMessage && surpriseText) {
+        playRadioEffect("sparkle");
         surpriseText.textContent = message;
         surpriseMessage.hidden = false;
         surpriseMessage.classList.remove("is-rare");
@@ -5360,6 +5417,7 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
       const isRare = Math.random() < 0.12;
       const gifts = isRare ? rareGifts : littleGifts;
       surpriseText.textContent = gifts[Math.floor(Math.random() * gifts.length)];
+      playRadioEffect(isRare ? "rare" : "sparkle");
       surpriseMessage.hidden = false;
       surpriseMessage.classList.toggle("is-rare", isRare);
       stardustButton.textContent = isRare ? "✧ A rare little wonder! ✧" : "✦ Another little surprise";
@@ -5370,6 +5428,7 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
     frequencyButton.addEventListener("click", () => {
       const opening = secretFrequency.hidden;
       secretFrequency.hidden = !opening;
+      if (opening) playRadioEffect("secret");
       frequencyButton.setAttribute("aria-expanded", String(opening));
       frequencyButton.textContent = opening ? "FM  ✧  SECRET FOUND" : "FM  ✧  11:11";
     });
