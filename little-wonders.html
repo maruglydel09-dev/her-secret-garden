@@ -455,12 +455,11 @@ document.querySelectorAll("#feastThemes .chip").forEach(b=>b.setAttribute("aria-
 function bindChips(id,key){document.querySelectorAll("#"+id+" .chip").forEach(b=>b.addEventListener("click",()=>{state[key]=b.dataset[key];if(key==="theme")applyFeastTheme();else document.querySelectorAll("#"+id+" .chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));save()}))}
 bindChips("feastThemes","theme");bindChips("flowers","flower");bindChips("candles","candle");applyFeastTheme();
 const feastOrders=[
- {clue:"The royal guest requests something berry-sweet, soft, and cloud-like. The dragon has been warned not to inhale the whipped cream.",answer:"🍓 Moonberry Cloud Tart",why:"Correct! The tart has been plated. The dragon is staring at it with the intensity of a tiny food critic."},
- {clue:"A suspiciously tiny dragon is feeling chilly and demands something warm, chocolatey, and suitable for dipping. It insists this is a medical requirement.",answer:"🍫 Dragon's Chocolate Fondue",why:"Excellent! The dragon has accepted the fondue and is now wearing a marshmallow as a hat. Nobody knows why."},
- {clue:"The final order is for a little celebration: fluffy, lavender-scented, and decorated with edible stars. One star has already tried to resign.",answer:"🧁 Lavender Stardust Cupcake",why:"Perfect! The cupcake is sparkling. The sugar star has withdrawn its resignation and requested a tiny office."}
+ {clue:"The royal guest requests something berry-sweet, soft, and cloud-like. The dragon has been warned not to inhale the whipped cream.",answer:"🍓 Moonberry Cloud Tart",options:["🍫 Dragon's Chocolate Fondue","🧁 Lavender Stardust Cupcake","🍓 Moonberry Cloud Tart"],why:"Correct! The tart has been plated. The dragon is staring at it with the intensity of a tiny food critic."},
+ {clue:"A suspiciously tiny dragon is feeling chilly and demands something warm, chocolatey, and suitable for dipping. It insists this is a medical requirement.",answer:"🍫 Dragon's Chocolate Fondue",options:["🧁 Lavender Stardust Cupcake","🍫 Dragon's Chocolate Fondue","🍓 Moonberry Cloud Tart"],why:"Excellent! The dragon has accepted the fondue and is now wearing a marshmallow as a hat. Nobody knows why."},
+ {clue:"The final order is for a little celebration: fluffy, lavender-scented, and decorated with edible stars. One star has already tried to resign.",answer:"🧁 Lavender Stardust Cupcake",options:["🍓 Moonberry Cloud Tart","🧁 Lavender Stardust Cupcake","🍫 Dragon's Chocolate Fondue"],why:"Perfect! The cupcake is sparkling. The sugar star has withdrawn its resignation and requested a tiny office."}
 ];
-const feastOptions=feastOrders.map(x=>x.answer);
-function renderFeastGame(){
+ function renderFeastGame(){
  const game=state.feastGame||{...defaults.feastGame},round=Math.min(game.round,3);
  document.querySelectorAll(".feast-progress-dot").forEach((dot,i)=>dot.classList.toggle("done",i<round||(game.answered&&i===round)));
  const order=$("feastOrder"),answers=$("feastAnswers"),feedback=$("feastFeedback");
@@ -473,16 +472,16 @@ function renderFeastGame(){
  }
  const current=feastOrders[round];
  order.textContent="ORDER "+(round+1)+" OF 3 — "+current.clue;
- answers.innerHTML=feastOptions.map((option,i)=>'<button class="feast-answer" type="button" data-feast-answer="'+i+'" '+(game.answered?"disabled":"")+'>'+option+'</button>').join("");
+ answers.innerHTML=current.options.map((option,i)=>'<button class="feast-answer" type="button" data-feast-answer="'+i+'" '+(game.answered?"disabled":"")+'>'+option+'</button>').join("");
  if(game.answered){
   const correct=game.lastCorrect;
-  answers.querySelectorAll(".feast-answer").forEach((button,i)=>{if(feastOptions[i]===current.answer)button.classList.add("correct");else if(i===game.lastChoice&&!correct)button.classList.add("wrong")});
+  answers.querySelectorAll(".feast-answer").forEach((button,i)=>{if(current.options[i]===current.answer)button.classList.add("correct");else if(i===game.lastChoice&&!correct)button.classList.add("wrong")});
   feedback.innerHTML=(correct?"<strong>✧ Correct order!</strong> ":"<strong>Not quite, chef!</strong> ")+current.why+'<br><button class="action gold" id="nextFeastOrder" type="button">'+(round===2?"See the kitchen verdict":"Next royal order →")+'</button>';
  }else feedback.textContent="Choose the treat that belongs with this very serious royal request.";
 }
 $("feastAnswers").addEventListener("click",event=>{
  const button=event.target.closest("[data-feast-answer]");if(!button||state.feastGame.answered||state.feastGame.finished)return;
- const choice=Number(button.dataset.feastAnswer),current=feastOrders[state.feastGame.round],correct=feastOptions[choice]===current.answer;
+ const choice=Number(button.dataset.feastAnswer),current=feastOrders[state.feastGame.round],correct=current.options[choice]===current.answer;
  state.feastGame={...state.feastGame,answered:true,lastChoice:choice,lastCorrect:correct,score:state.feastGame.score+(correct?1:0)};
  renderFeastGame();save();
 });
