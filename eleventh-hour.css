@@ -1001,3 +1001,93 @@
     align-items: flex-start;
   }
 }
+
+
+/* FINAL LAYOUT GUARD — keep The Eleventh Hour as a full-width vertical page */
+.eleventh-hour-realm {
+  display: block !important;
+  width: 100%;
+  max-width: 1160px;
+  min-width: 0;
+  flex: 0 0 100%;
+  align-self: stretch;
+  writing-mode: horizontal-tb;
+  direction: ltr;
+}
+
+.eleventh-hour-realm > .eleventh-hour-header,
+.eleventh-hour-realm > .eleventh-hour-clock-stage,
+.eleventh-hour-realm > .eleventh-hour-dragon,
+.eleventh-hour-realm > .eleventh-hour-wish-note,
+.eleventh-hour-realm > .eleventh-hour-experiences,
+.eleventh-hour-realm > .eleventh-hour-footer {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.eleventh-hour-header,
+.eleventh-hour-header h1,
+.eleventh-hour-header p,
+.eleventh-hour-dragon p,
+.eleventh-hour-wish-note,
+.eleventh-hour-footer {
+  max-width: 100%;
+  writing-mode: horizontal-tb;
+  word-break: normal;
+  overflow-wrap: normal;
+  white-space: normal;
+}
+
+.hour-experience {
+  min-width: 0;
+}
+
+.hour-experience-trigger {
+  display: flex !important;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  white-space: normal;
+  writing-mode: horizontal-tb;
+  word-break: normal;
+  overflow-wrap: normal;
+  text-align: center;
+}
+
+.hour-experience-trigger h2,
+.hour-experience-trigger p {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  writing-mode: horizontal-tb;
+}
+
+@media (max-width: 560px) {
+  .eleventh-hour-realm {
+    width: 100%;
+    max-width: 100%;
+    flex-basis: 100%;
+    padding: 18px 14px 24px;
+  }
+
+  .eleventh-hour-experiences {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hour-experience,
+  .hour-experience:nth-child(4),
+  .hour-experience:nth-child(5),
+  .hour-experience:last-child {
+    width: 100%;
+    max-width: 100%;
+  }
+}
