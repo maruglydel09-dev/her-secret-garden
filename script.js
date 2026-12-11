@@ -2511,29 +2511,33 @@ document.querySelectorAll(".letter-envelope").forEach((envelope) => {
     void letterPaper.offsetWidth;
     letterPaper.classList.add("letter-opening");
 
-    // Create floating sparkles around the letter
-    const sparkleSymbols = ["✧", "✦", "⋆", "✧", "♡"];
+    // Keep the reveal gentle and avoid leaving static sparkles for reduced-motion visitors.
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    for (let i = 0; i < 9; i++) {
-      const sparkle = document.createElement("span");
+    if (!reduceMotion) {
+      const sparkleSymbols = ["✧", "✦", "⋆", "✧", "♡"];
 
-      sparkle.className = "magic-sparkle";
-      sparkle.textContent =
-        sparkleSymbols[Math.floor(Math.random() * sparkleSymbols.length)];
+      for (let i = 0; i < 9; i++) {
+        const sparkle = document.createElement("span");
 
-      sparkle.style.left = `${8 + Math.random() * 84}%`;
-      sparkle.style.top = `${15 + Math.random() * 70}%`;
-      sparkle.style.animationDelay = `${Math.random() * 0.35}s`;
+        sparkle.className = "magic-sparkle";
+        sparkle.textContent =
+          sparkleSymbols[Math.floor(Math.random() * sparkleSymbols.length)];
 
-      letterPaper.appendChild(sparkle);
+        sparkle.style.left = `${8 + Math.random() * 84}%`;
+        sparkle.style.top = `${15 + Math.random() * 70}%`;
+        sparkle.style.animationDelay = `${Math.random() * 0.35}s`;
 
-      sparkle.addEventListener("animationend", () => {
-        sparkle.remove();
-      });
+        letterPaper.appendChild(sparkle);
+
+        sparkle.addEventListener("animationend", () => {
+          sparkle.remove();
+        }, { once: true });
+      }
     }
 
     letterPaper.scrollIntoView({
-      behavior: "smooth",
+      behavior: reduceMotion ? "auto" : "smooth",
       block: "nearest"
     });
   });
