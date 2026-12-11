@@ -317,35 +317,106 @@ document.getElementById("somewhereBetween")?.addEventListener("click", event => 
 });
 renderSomewhereBetween();
 
+const WELCOME_DESTINATION_GROUPS = [
+  {
+    id: "gentle-corners",
+    title: "The Gentle Corners",
+    icon: "🌷",
+    description: "For quiet moments, little comforts, and places to simply be.",
+    destinations: ["flowerMeadow", "fireflyWishes", "lettersCottage", "soundtrack", "solacewood", "somewhereBetween"]
+  },
+  {
+    id: "adventures-mysteries",
+    title: "Adventures & Mysteries",
+    icon: "🗝️",
+    description: "For curious hearts, hidden clues, and delightfully unexpected paths.",
+    destinations: ["fairyMaze", "starlightObservatory", "dragonsDen", "eleventhHour", "bureauOfLostThings"]
+  },
+  {
+    id: "stories-treasures",
+    title: "Stories & Little Treasures",
+    icon: "📖",
+    description: "For memories, surprises, and discoveries worth keeping.",
+    destinations: ["livingStorybook", "littleWonders", "birthdaySurprise"]
+  },
+  {
+    id: "creative-quarter",
+    title: "The Creative Quarter",
+    icon: "🎨",
+    description: "A little room for making, writing, and imagining.",
+    destinations: ["enchantedArtStudio", "whisperingQuill"]
+  }
+];
+
 function renderWelcomeDestinationNavigation() {
   if (!welcomeDestinationNavigation) return;
 
   welcomeDestinationNavigation.replaceChildren();
-  const quarterGroups = new Map();
-  DESTINATION_DISCOVERY_REGISTRY.forEach((destination) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "welcome-destination-button";
-    button.dataset.welcomeDestination = destination.id;
-    button.textContent = destination.name;
-    if (destination.quarter) {
-      let group = quarterGroups.get(destination.quarter);
-      if (!group) {
-        group = document.createElement("div");
-        group.className = "art-studio-quarter-group";
-        group.setAttribute("role", "group");
-        group.setAttribute("aria-label", destination.quarter);
-        const label = document.createElement("p");
-        label.className = "art-studio-quarter-label";
-        label.textContent = destination.quarter;
-        group.appendChild(label);
-        quarterGroups.set(destination.quarter, group);
-        welcomeDestinationNavigation.appendChild(group);
-      }
-      group.appendChild(button);
-    } else {
-      welcomeDestinationNavigation.appendChild(button);
-    }
+
+  const destinationsById = new Map(
+    DESTINATION_DISCOVERY_REGISTRY.map((destination) => [destination.id, destination])
+  );
+
+  WELCOME_DESTINATION_GROUPS.forEach((category) => {
+    const section = document.createElement("section");
+    section.className = "welcome-destination-group";
+    section.dataset.destinationGroup = category.id;
+    section.setAttribute("aria-labelledby", `welcomeGroup-${category.id}`);
+
+    const heading = document.createElement("div");
+    heading.className = "welcome-destination-group-heading";
+
+    const symbol = document.createElement("span");
+    symbol.className = "welcome-destination-group-icon";
+    symbol.setAttribute("aria-hidden", "true");
+    symbol.textContent = category.icon;
+
+    const headingCopy = document.createElement("div");
+    headingCopy.className = "welcome-destination-group-copy";
+
+    const title = document.createElement("h3");
+    title.id = `welcomeGroup-${category.id}`;
+    title.textContent = category.title;
+
+    const description = document.createElement("p");
+    description.textContent = category.description;
+
+    headingCopy.append(title, description);
+    heading.append(symbol, headingCopy);
+
+    const grid = document.createElement("div");
+    grid.className = "welcome-destination-grid";
+
+    category.destinations.forEach((destinationId) => {
+      const destination = destinationsById.get(destinationId);
+      if (!destination) return;
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "welcome-destination-button";
+      button.dataset.welcomeDestination = destination.id;
+      button.setAttribute("aria-label", `Visit ${destination.name}`);
+
+      const icon = document.createElement("span");
+      icon.className = "welcome-destination-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = destination.icon;
+
+      const name = document.createElement("span");
+      name.className = "welcome-destination-name";
+      name.textContent = destination.name;
+
+      const arrow = document.createElement("span");
+      arrow.className = "welcome-destination-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↗";
+
+      button.append(icon, name, arrow);
+      grid.appendChild(button);
+    });
+
+    section.append(heading, grid);
+    welcomeDestinationNavigation.appendChild(section);
   });
 }
 
