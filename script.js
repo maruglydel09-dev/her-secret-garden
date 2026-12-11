@@ -317,6 +317,22 @@ document.getElementById("somewhereBetween")?.addEventListener("click", event => 
   if (result) result.textContent = item.note;
   renderSomewhereBetween("You found " + item.title.toLowerCase() + ". It has been added to the little record.");
 });
+document.getElementById("somewhereBetween")?.addEventListener("click", event => {
+  const button = event.target instanceof Element ? event.target.closest("[data-between-moment]") : null;
+  if (!button) return;
+  const action = button.dataset.betweenMoment;
+  const messages = {
+    hush: "Ding—one soft note drifts over the clouds. The paper bird unfolds its wings and carries the quiet somewhere kind. ♡",
+    "stair-up": "You follow the lantern. At the top, the sky opens into a little balcony with room for another beginning.",
+    "stair-away": "You take the quieter turn. The steps lead to a sheltered nook where nothing is asking you to hurry.",
+    glass: "For one second, the leaf reflects a little garden under a different sky. Maybe a place you will find someday."
+  };
+  const key = action.startsWith("stair") ? "Stair" : action === "hush" ? "Hush" : "Glass";
+  const note = document.getElementById("betweenMoment" + key);
+  if (note) note.textContent = messages[action];
+  const visit = document.getElementById("betweenVisit" + key);
+  if (visit) visit.classList.add("is-awake");
+});
 renderSomewhereBetween();
 
 const WELCOME_DESTINATION_GROUPS = [
