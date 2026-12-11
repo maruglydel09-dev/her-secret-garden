@@ -10743,13 +10743,16 @@ z-index: 6;
 @media(prefers-reduced-motion:reduce) { .between-island-visit { animation:none; } }
 
 /* SOMEWHERE BETWEEN — tiny hidden island discoveries */
-.between-secret-trigger {
-  width:28px!important;height:28px!important;min-width:28px;min-height:28px!important;max-width:28px!important;
-  flex:0 0 28px;margin:0!important;padding:0!important;box-sizing:border-box;
-  position:absolute;z-index:4;top:13px;right:15px;width:28px;height:28px;min-height:28px;
-  display:grid;place-items:center;padding:0;border:0;border-radius:50%;
-  background:transparent;color:#fff0b8;font-size:18px;line-height:1;
-  text-shadow:0 0 7px #fff0b8,0 0 15px #e8c8ff;box-shadow:none;cursor:pointer;
+.between-island .between-secret-trigger {
+  position:absolute!important;z-index:10!important;top:13px!important;right:15px!important;
+  display:grid!important;place-items:center!important;
+  width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;max-width:28px!important;
+  flex:0 0 28px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
+  border:1px solid #fff0bd!important;border-radius:50%!important;
+  background:radial-gradient(circle,#fff1c9 0%,#d8b4ed 38%,#65527f 100%)!important;
+  color:#39264f!important;font-family:Georgia,serif!important;font-size:19px!important;font-weight:700!important;line-height:1!important;
+  text-shadow:0 1px 2px #fff!important;box-shadow:0 0 8px #fff0bd,0 0 15px #cda9ee99!important;
+  opacity:1!important;visibility:visible!important;cursor:pointer!important;
   animation:betweenSecretPulse 2.8s ease-in-out infinite alternate;
 }
 .between-secret-trigger:hover,.between-secret-trigger:focus-visible { transform:scale(1.15);outline:2px solid #fff0bd;outline-offset:2px; }
