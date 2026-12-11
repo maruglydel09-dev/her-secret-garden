@@ -11737,3 +11737,135 @@ button:focus-visible {
     font-size: .6rem;
   }
 }
+
+/* Lost Fairy's Maze — hidden discoveries and level atmosphere */
+.fairy-maze-screen {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(225, 196, 255, .13) 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 28%, rgba(255, 225, 160, .15) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 68% 78%, rgba(188, 235, 207, .12) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 25%, #563477 0%, transparent 55%),
+    linear-gradient(180deg, #101B35 0%, #21152E 65%, #142B27 100%);
+}
+
+.fairy-maze-game {
+  position: relative;
+  isolation: isolate;
+  backdrop-filter: blur(7px);
+  background: linear-gradient(145deg, rgba(49, 34, 66, .92), rgba(25, 31, 48, .88));
+}
+
+.fairy-maze-board {
+  box-shadow: inset 0 0 24px rgba(16, 27, 53, .18), 0 0 28px rgba(216, 182, 232, .12);
+}
+
+.maze-wall {
+  background-image: linear-gradient(135deg, rgba(255,255,255,.055), transparent 55%);
+}
+
+.maze-path {
+  background-image: radial-gradient(circle at 28% 25%, rgba(255,255,255,.38), transparent 60%);
+}
+
+.maze-secret {
+  position: relative;
+  z-index: 2;
+  color: #563477;
+  font-size: clamp(13px, 2.8vw, 23px);
+  background: linear-gradient(145deg, #FFF6D9, #E9D9FF) !important;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.88), 0 0 12px rgba(255,220,147,.8);
+  animation: mazeSecretShimmer 2.4s ease-in-out infinite;
+}
+
+@keyframes mazeSecretShimmer {
+  0%, 100% { filter: brightness(1); transform: scale(.94); }
+  50% { filter: brightness(1.18); transform: scale(1.08); }
+}
+
+.fairy-maze-discovery {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  width: min(100%, 500px);
+  margin: 15px auto 2px;
+  padding: 14px 16px;
+  border: 1px solid rgba(244, 217, 138, .72);
+  border-radius: 16px;
+  color: #F6EEDC;
+  background: linear-gradient(135deg, rgba(73, 49, 91, .96), rgba(31, 52, 49, .96));
+  box-shadow: 0 8px 24px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.1);
+}
+
+.fairy-maze-discovery[hidden] {
+  display: none;
+}
+
+.fairy-maze-discovery-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: rgba(244, 217, 138, .14);
+  font-size: 1.65rem;
+}
+
+.fairy-maze-discovery-copy h3 {
+  margin: 1px 0 5px;
+  color: #F4D98A;
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.fairy-maze-discovery-copy p {
+  margin: 0;
+  color: #F2E9F8;
+  font-size: .88rem;
+  line-height: 1.6;
+}
+
+.fairy-maze-discovery.is-revealing {
+  animation: mazeDiscoveryReveal .55s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes mazeDiscoveryReveal {
+  from { opacity: 0; transform: translateY(9px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.fairy-maze-board[data-level="1"] .maze-secret {
+  box-shadow: inset 0 0 0 2px #fff, 0 0 14px #D8B6E8;
+}
+
+.fairy-maze-board[data-level="2"] .maze-secret {
+  background: linear-gradient(145deg, #F2F6D7, #CBE7C9) !important;
+  box-shadow: inset 0 0 0 2px #fff, 0 0 14px #8BBF91;
+}
+
+.fairy-maze-board[data-level="3"] .maze-secret {
+  background: linear-gradient(145deg, #FFF4C8, #E9D4FF) !important;
+  box-shadow: inset 0 0 0 2px #fff, 0 0 17px #C7A45D;
+}
+
+@media (max-width: 600px) {
+  .fairy-maze-discovery {
+    gap: 10px;
+    padding: 12px;
+  }
+  .fairy-maze-discovery-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.4rem;
+  }
+  .fairy-maze-discovery-copy p {
+    font-size: .82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maze-secret,
+  .fairy-maze-discovery.is-revealing {
+    animation: none !important;
+  }
+}
