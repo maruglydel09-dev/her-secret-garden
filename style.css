@@ -13305,3 +13305,51 @@ button:focus-visible {
     transform: none !important;
   }
 }
+
+
+/* SOMEWHERE BETWEEN — a tiny firefly path linking the floating islands */
+@media (min-width: 761px) {
+  .between-islands {
+    position: relative;
+    isolation: isolate;
+  }
+  .between-islands::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 43%;
+    left: 9%;
+    right: 9%;
+    height: 42px;
+    border-top: 1px dashed rgba(245, 224, 177, .42);
+    border-radius: 50%;
+    filter: drop-shadow(0 0 5px rgba(232, 204, 255, .5));
+    pointer-events: none;
+  }
+  .between-islands::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: calc(43% - 3px);
+    left: 18%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff0bd;
+    box-shadow: 0 0 9px 3px rgba(255, 230, 174, .55),
+      32vw 8px 0 -1px #f7e7bd,
+      32vw 8px 8px 1px rgba(255, 230, 174, .35),
+      61vw -2px 0 -1px #e7d5ff,
+      61vw -2px 8px 1px rgba(215, 190, 255, .35);
+    pointer-events: none;
+  }
+  .between-island {
+    z-index: 1;
+  }
+}
+@media (max-width: 760px) {
+  .between-islands::before,
+  .between-islands::after {
+    content: none;
+  }
+}
