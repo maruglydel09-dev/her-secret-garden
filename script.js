@@ -2543,8 +2543,6 @@ document.querySelectorAll(".letter-envelope").forEach((envelope) => {
   });
 });
 
-const closeLetterTop = document.getElementById("closeLetterTop");
-
 function foldLetterAway() {
     if (letterPaper) {
       letterPaper.hidden = true;
@@ -2567,7 +2565,6 @@ function foldLetterAway() {
 }
 
 if (closeLetter) closeLetter.addEventListener("click", foldLetterAway);
-if (closeLetterTop) closeLetterTop.addEventListener("click", foldLetterAway);
 
 /* HER SECRET GARDEN: MAGICAL SOUND ENGINE */
 
