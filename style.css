@@ -11375,3 +11375,18 @@ button:focus-visible {
     animation: none !important;
   }
 }
+
+
+/* CENTER THE OPENING WELCOME SCENE IN THE VIEWPORT */
+#entrance {
+  width: calc(100% + 40px);
+  min-height: 100svh;
+  margin: -50px -20px -60px;
+}
+
+@media (max-width: 480px) {
+  #entrance {
+    width: calc(100% + 32px);
+    margin: -35px -16px -45px;
+  }
+}
