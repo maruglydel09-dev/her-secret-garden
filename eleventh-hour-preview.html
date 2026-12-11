@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Eleventh Hour — Layout Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://raw.githack.com/maruglydel09-dev/her-secret-garden/main/style.css?v=preview">
+<link rel="stylesheet" href="https://raw.githack.com/maruglydel09-dev/her-secret-garden/main/eleventh-hour.css?v=layout-guard-20261211">
+<style>
+html,body{min-height:100%;margin:0;background:#100d1d}
+body{display:block!important;padding:14px;box-sizing:border-box}
+#eleventhHour{display:block!important;margin:0 auto!important}
+.preview-note{max-width:1160px;margin:0 auto 10px;color:#e9dff2;font:14px/1.5 system-ui,sans-serif;text-align:center}
+@media(max-width:560px){body{padding:8px}.preview-note{font-size:12px}}
+</style>
+</head><body>
+<p class="preview-note">Standalone layout preview · separate from the live Garden and its saved progress</p>
+<section id="eleventhHour" class="destination-screen eleventh-hour-realm" aria-labelledby="eleventh-hour-title">
+      <button class="back-to-garden eleventh-hour-back" type="button">← Back to Garden</button>
+      <div class="eleventh-hour-sky" aria-hidden="true"><span>✦</span><span>☄</span><span>✧</span><span>✦</span><span>☄</span><span>✧</span><span>✦</span><span>✧</span><i></i><i></i><i></i></div>
+      <header class="eleventh-hour-header">
+        <p class="eleventh-hour-eyebrow">Where Impossible Little Things Happen</p>
+        <h1 id="eleventh-hour-title" tabindex="-1">The Eleventh Hour</h1>
+        <p class="eleventh-hour-entrance">You've found a minute the world forgot.</p>
+      </header>
+      <div class="eleventh-hour-clock-stage" role="img" aria-label="An ornate antique golden clock showing eleven eleven, surrounded by four-leaf clovers and silver stars">
+        <div class="eleventh-hour-clock-halo"></div>
+        <div class="eleventh-hour-platform"></div>
+        <div class="eleventh-hour-clock">
+          <span class="hour-clock-gear gear-left">⚙</span><span class="hour-clock-gear gear-right">⚙</span>
+          <span class="eleventh-hour-clock-star">✦</span>
+          <span class="eleventh-hour-clock-numeral n12">XII</span><span class="eleventh-hour-clock-numeral n3">III</span>
+          <span class="eleventh-hour-clock-numeral n6">VI</span><span class="eleventh-hour-clock-numeral n9">IX</span>
+          <span class="eleventh-hour-clock-hand hand-hour"></span><span class="eleventh-hour-clock-hand hand-minute"></span><span class="eleventh-hour-clock-pin"></span>
+          <span class="eleventh-hour-clock-time">11:11</span>
+        </div>
+        <span class="eleventh-hour-clover clover-one" aria-hidden="true">☘</span>
+        <span class="eleventh-hour-clover clover-two" aria-hidden="true">☘</span>
+        <span class="eleventh-hour-star star-one" aria-hidden="true">✦</span>
+        <span class="eleventh-hour-star star-two" aria-hidden="true">✧</span>
+      </div>
+      <aside class="eleventh-hour-dragon" aria-label="A tiny dragon cameo">
+        <span class="eleventh-hour-dragon-art" aria-hidden="true">🐉</span>
+        <p><strong id="eleventh-hour-dragon-name">your little dragon</strong> says the chocolate was part of the clockwork. The crumbs disagree.</p>
+      </aside>
+      <p class="eleventh-hour-wish-note">A lovely place to imagine a wish. Nothing here can promise what tomorrow will bring.</p>
+      <section class="eleventh-hour-experiences" aria-label="Places to explore in future garden visits">
+        <article class="hour-experience minute"><button id="minute-that-doesnt-exist-open" class="hour-experience-trigger" type="button" aria-haspopup="dialog" aria-controls="minute-that-doesnt-exist-ritual"><div class="hour-artifact mini-clock" aria-hidden="true"><span class="mini-clock-face">◷</span><i></i><b></b></div><h2>The Minute That Doesn't Exist</h2><p>A small golden doorway between one tick and the next.</p></button></article>
+        <article class="hour-experience clover"><button id="clover-that-chose-you-open" class="hour-experience-trigger" type="button" aria-haspopup="dialog" aria-controls="clover-that-chose-you-dialog"><div class="hour-artifact clover-artifact" aria-hidden="true"><span>☘</span><i></i><b></b></div><h2>The Clover That Chose You</h2><p>One emerald leaf shines brighter than the rest.</p></button></article>
+        <article class="hour-experience star"><button id="star-that-fell-the-wrong-way-open" class="hour-experience-trigger" type="button" aria-haspopup="dialog" aria-controls="star-that-fell-the-wrong-way-dialog"><div class="hour-artifact star-artifact" aria-hidden="true"><span>✦</span><i></i><b></b></div><h2>The Star That Fell the Wrong Way</h2><p>A silver trail curls upward through a little sky.</p></button></article>
+        <article class="hour-experience wishes"><button id="almost-wishes-open" class="hour-experience-trigger" type="button" aria-haspopup="dialog" aria-controls="almost-wishes-dialog"><div class="hour-artifact wish-artifact" aria-hidden="true"><span>☆</span><i></i><b></b></div><h2>The Almost-Wishes</h2><p>Soft little thoughts, folded safe for another day.</p></button></article>
+        <article class="hour-experience machine"><button id="coincidence-machine-open" class="hour-experience-trigger" type="button" aria-haspopup="dialog" aria-controls="coincidence-machine-dialog"><div class="hour-artifact machine-artifact" aria-hidden="true"><span>⚙</span><i></i><b></b><em></em></div><h2>The Coincidence Machine</h2><p>A brass marvel humming around an impossible maybe.</p></button></article>
+      </section>
+      <footer class="eleventh-hour-footer" aria-hidden="true">✧ &nbsp; Between a tick and a wish, anything may glitter. &nbsp; ✧</footer>
+      <dialog id="minute-that-doesnt-exist-ritual" class="minute-ritual-dialog" aria-labelledby="minute-ritual-title" aria-describedby="minute-ritual-intro">
+        <div class="minute-ritual-frame">
+          <button class="minute-ritual-close" type="button" data-minute-close>Close ritual <span aria-hidden="true">×</span></button>
+          <p class="minute-ritual-eyebrow">A quiet moment beneath the clock</p>
+          <h2 id="minute-ritual-title" tabindex="-1">The Minute That Doesn't Exist</h2>
+          <p id="minute-ritual-intro" class="minute-ritual-intro">For one impossible minute, the universe has time to listen.</p>
+          <section class="minute-ritual-view minute-ritual-choices" data-minute-view="choices" aria-labelledby="minute-ritual-choices-title">
+            <h3 id="minute-ritual-choices-title" tabindex="-1">How would you like to make your wish?</h3>
+            <div class="minute-ritual-choice-list">
+              <button class="minute-choice-object silent-choice" type="button" data-minute-choice="silent">
+                <span class="minute-choice-art" aria-hidden="true">✧</span>
+                <span class="minute-choice-title">Make a Silent Wish</span>
+                <span class="minute-choice-caption">Keep it somewhere only your heart can hear.</span>
+              </button>
+              <button class="minute-choice-object written-choice" type="button" data-minute-choice="written">
+                <span class="minute-choice-art" aria-hidden="true">☆</span>
+                <span class="minute-choice-title">Write a Little Wish</span>
+                <span class="minute-choice-caption">Set a few words gently on the page.</span>
+              </button>
+            </div>
+          </section>
+          <section class="minute-ritual-view minute-silent-view" data-minute-view="silent" aria-labelledby="minute-silent-title" hidden>
+            <div class="minute-wish-vessel" aria-hidden="true"><span>✧</span></div>
+            <h3 id="minute-silent-title" tabindex="-1">Hold your wish somewhere only your heart can hear it.</h3>
+            <p>There is no hurry. Take all the time you need.</p>
+            <button class="minute-ritual-primary" type="button" data-minute-release="silent">Release My Wish</button>
+            <button class="minute-ritual-back" type="button" data-minute-back>Back to wish choices</button>
+          </section>
+          <section class="minute-ritual-view minute-written-view" data-minute-view="written" aria-labelledby="minute-ritual-title" hidden>
+            <label for="minute-written-wish">Write a wish you would like the stars to carry.</label>
+            <textarea id="minute-written-wish" maxlength="500" rows="5" placeholder="Let your words rest here for a moment…" aria-describedby="minute-written-privacy minute-written-counter"></textarea>
+            <div class="minute-written-details"><span id="minute-written-privacy">Your wish stays only in this open ritual and is never saved.</span><output id="minute-written-counter" for="minute-written-wish">0 / 500</output></div>
+            <button class="minute-ritual-primary" type="button" data-minute-release="written" disabled>Release My Wish</button>
+            <button class="minute-ritual-back" type="button" data-minute-back>Back to wish choices</button>
+          </section>
+          <section class="minute-ritual-view minute-completion-view" data-minute-view="complete" aria-live="polite" aria-atomic="true" hidden>
+            <span class="minute-release-star" aria-hidden="true">✦</span>
+            <h3 id="minute-completion-message" tabindex="-1"></h3>
+            <p>The clock keeps its gentle time at 11:11.</p>
+            <button class="minute-ritual-primary" type="button" data-minute-repeat>Make another wish</button>
+            <button class="minute-ritual-back" type="button" data-minute-close>Return to The Eleventh Hour</button>
+          </section>
+        </div>
+      </dialog>
+      <dialog id="clover-that-chose-you-dialog" class="minute-ritual-dialog clover-story-dialog" aria-labelledby="clover-story-title" aria-describedby="clover-story-opening">
+        <div class="minute-ritual-frame clover-story-frame">
+          <button class="minute-ritual-close" type="button" data-clover-close>Let the Clover Rest <span aria-hidden="true">×</span></button>
+          <p class="minute-ritual-eyebrow">A small green wonder, kept in gold</p>
+          <h2 id="clover-story-title" tabindex="-1">The Clover That Chose You</h2>
+          <p id="clover-story-opening" class="minute-ritual-intro">Of all the little clovers in the world, this one chose to find you.</p>
+          <div class="clover-botanical-frame">
+            <div class="clover-botanical-halo" aria-hidden="true"></div>
+            <div class="clover-botanical-vine" aria-hidden="true"></div>
+            <div class="clover-leaf-cluster" id="clover-leaf-cluster" role="group" aria-label="Four leaves to explore" hidden>
+              <button class="clover-leaf-control leaf-hope" type="button" data-clover-leaf="hope" aria-label="Hope leaf" disabled><span class="clover-leaf-vein" aria-hidden="true"></span><span class="clover-leaf-label">Hope</span></button>
+              <button class="clover-leaf-control leaf-courage" type="button" data-clover-leaf="courage" aria-label="Courage leaf" disabled><span class="clover-leaf-vein" aria-hidden="true"></span><span class="clover-leaf-label">Courage</span></button>
+              <button class="clover-leaf-control leaf-love" type="button" data-clover-leaf="love" aria-label="Love leaf" disabled><span class="clover-leaf-vein" aria-hidden="true"></span><span class="clover-leaf-label">Love</span></button>
+              <button class="clover-leaf-control leaf-surprise" type="button" data-clover-leaf="surprise" aria-label="Surprise leaf" disabled><span class="clover-leaf-vein" aria-hidden="true"></span><span class="clover-leaf-label">Surprise</span></button>
+            </div>
+            <span class="clover-bud" aria-hidden="true">✧</span>
+            <span class="clover-frame-sparkle sparkle-a" aria-hidden="true">✦</span>
+            <span class="clover-frame-sparkle sparkle-b" aria-hidden="true">✧</span>
+            <span class="clover-frame-sparkle sparkle-c" aria-hidden="true">✦</span>
+          </div>
+          <p id="clover-unfold-status" class="clover-unfold-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">A little emerald light waits beneath the gilded frame.</p>
+          <button id="clover-let-unfold" class="minute-ritual-primary clover-unfold-button" type="button">Let It Unfold</button>
+          <section id="clover-message-plaque" class="clover-message-plaque" aria-labelledby="clover-message-heading" aria-live="polite" aria-atomic="true" hidden>
+            <p id="clover-message-category" class="clover-message-category"></p>
+            <h3 id="clover-message-heading" tabindex="-1">A little message for you</h3>
+            <p id="clover-message-text" class="clover-message-text" aria-live="polite" aria-atomic="true"></p>
+            <div class="clover-message-actions">
+              <button class="minute-ritual-primary" id="clover-another-message" type="button">Another Little Message</button>
+              <button class="minute-ritual-back" id="clover-choose-another-leaf" type="button">Choose Another Leaf</button>
+            </div>
+          </section>
+        </div>
+      </dialog>
+      <dialog id="star-that-fell-the-wrong-way-dialog" class="minute-ritual-dialog star-story-dialog" aria-labelledby="star-story-title" aria-describedby="star-story-opening">
+        <div class="minute-ritual-frame star-story-frame">
+          <button class="minute-ritual-close" type="button" data-star-close>Return to The Eleventh Hour</button>
+          <p class="minute-ritual-eyebrow">A silver visitor with a curious sense of direction</p>
+          <h2 id="star-story-title" tabindex="-1">The Star That Fell the Wrong Way</h2>
+          <p id="star-story-opening" class="minute-ritual-intro">You've found a minute the world forgot. A little star has tumbled down from the sky and needs a gentle guide home.</p>
+          <div class="star-journey-sky" id="star-journey-sky">
+            <svg class="star-journey-map" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+              <path class="star-journey-trail" d="M120 448 C210 436 205 365 310 360 S395 300 470 292 S555 220 625 220 S715 145 800 140 S875 82 900 55"/>
+              <g class="star-constellation" data-constellation="key" hidden><path d="M750 115 Q790 70 830 115 Q790 160 750 115 M830 115 L885 115 M868 115 L868 132 M880 115 L880 127"/><circle cx="750" cy="115" r="7"/></g>
+              <g class="star-constellation" data-constellation="clover" hidden><path d="M800 90 C770 55 745 88 780 110 C744 132 774 162 800 126 C828 162 858 132 822 110 C858 88 828 55 800 90Z M800 124 L800 155"/></g>
+              <g class="star-constellation" data-constellation="dragon" hidden><path d="M745 120 Q770 80 805 105 L835 90 L828 116 Q860 130 840 148 L820 140 Q790 175 770 145 L745 150Z M770 145 L755 170 M810 145 L825 170"/></g>
+              <g class="star-constellation" data-constellation="hourglass" hidden><path d="M770 75 L830 75 L810 108 L830 145 L770 145 L790 108Z M782 84 L818 84 M782 136 L818 136"/></g>
+              <g class="star-constellation" data-constellation="lantern" hidden><path d="M778 86 Q800 63 822 86 L822 137 Q800 155 778 137Z M778 98 L822 98 M790 70 Q800 52 810 70 M800 137 L800 151"/></g>
+            </svg>
+            <span class="star-fixed-point point-one" aria-hidden="true">✧</span><span class="star-fixed-point point-two" aria-hidden="true">✦</span><span class="star-fixed-point point-three" aria-hidden="true">✧</span>
+            <span class="star-sky-cloud cloud-one" aria-hidden="true"></span><span class="star-sky-cloud cloud-two" aria-hidden="true"></span><span class="star-home-clock" aria-hidden="true"><span class="star-astrolabe-ring"></span><span class="star-astrolabe-center">✦</span><span class="star-astrolabe-orbit"></span></span>
+            <button id="star-journey-star" class="star-journey-star" type="button" aria-label="A little star is waiting to begin its journey" disabled><span aria-hidden="true">✦</span></button>
+          </div>
+          <p id="star-journey-status" class="star-journey-status" role="status" aria-live="polite" aria-atomic="true">The star is resting. When you are ready, invite it to begin.</p>
+          <div class="star-journey-actions"><button id="star-journey-start" class="minute-ritual-primary" type="button">Help the Star Rise</button><button id="star-journey-guide" class="minute-ritual-primary" type="button" hidden>Guide the Star Upward</button></div>
+          <section id="star-journey-completion" class="star-journey-completion" aria-live="polite" aria-atomic="true" hidden><p class="star-constellation-label">A constellation appeared</p><h3 id="star-constellation-name"></h3><p id="star-constellation-line"></p><p>Some little wonders find their way when someone offers a hand.</p><div class="star-journey-actions"><button id="star-journey-again" class="minute-ritual-primary" type="button">Guide Another Star</button><button class="minute-ritual-back" type="button" data-star-close>Return to The Eleventh Hour</button></div></section>
+        </div>
+      </dialog>
+      <dialog id="almost-wishes-dialog" class="minute-ritual-dialog almost-wishes-dialog" aria-labelledby="almost-wishes-title" aria-describedby="almost-wishes-intro">
+        <div class="minute-ritual-frame almost-wishes-frame">
+          <button class="minute-ritual-close" type="button" data-almost-close>Close this quiet place</button>
+          <p class="minute-ritual-eyebrow">A small sanctuary for tender maybes</p>
+          <h2 id="almost-wishes-title" tabindex="-1">The Almost-Wishes</h2>
+          <p id="almost-wishes-intro" class="minute-ritual-intro">Some wishes are too shy to become wishes just yet. You may fold one into a star, keep it close, or let the night carry it away.</p>
+          <div class="almost-wishes-desk" aria-hidden="true"><span class="almost-desk-mote mote-one"></span><span class="almost-desk-mote mote-two"></span><span class="almost-desk-mote mote-three"></span><span class="almost-desk-star">✧</span></div>
+          <p class="almost-wishes-note">This is a quiet creative ritual, not a promise that wishes will come true.</p>
+          <section class="almost-compose" aria-labelledby="almost-compose-heading">
+            <h3 id="almost-compose-heading">A thought, just for you</h3>
+            <label for="almost-wish-text">Write an almost-wish</label>
+            <textarea id="almost-wish-text" maxlength="500" placeholder="Perhaps, one day…" aria-describedby="almost-wish-counter almost-wish-draft-note"></textarea>
+            <div class="almost-wish-meta"><span id="almost-wish-draft-note">Your words stay here while this panel is open. A refresh may clear an unfinished thought.</span><output id="almost-wish-counter" for="almost-wish-text">0 / 500</output></div>
+            <button id="almost-wish-fold" class="minute-ritual-primary" type="button">Fold Into a Star</button>
+          </section>
+          <section id="almost-folding-stage" class="almost-folding-stage" aria-live="polite" aria-atomic="true" hidden>
+            <h3 class="almost-stage-message">A little paper star is taking shape</h3>
+            <div class="almost-folding-star" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 5 61 37 94 29 73 53 95 72 63 68 50 98 38 68 6 74 27 53 7 30 39 37Z"/><path class="fold-line" d="m50 5 1 45 23 3-24-3-12 18L50 50 95 72 50 50 6 74 50 50 7 30 50 50l44-21-33 8Z"/></svg></div>
+            <div class="almost-folded-actions"><button id="almost-wish-keep" class="minute-ritual-primary" type="button">Keep This Little Star</button><button id="almost-wish-release" class="minute-ritual-back" type="button">Release It Into the Night</button></div>
+          </section>
+          <p id="almost-wishes-status" class="almost-wishes-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <section class="almost-collection" aria-labelledby="almost-collection-heading">
+            <h3 id="almost-collection-heading" tabindex="-1">Your little constellation</h3>
+            <p class="almost-storage-note">Kept stars stay in this browser on this device; they are not backed up or synced automatically. Clearing browser or site data may erase them, and anyone using this browser profile may be able to read them.</p>
+            <p id="almost-collection-empty" class="almost-collection-empty">No stars are waiting here yet. You can keep one whenever you feel ready.</p>
+            <div id="almost-star-list" class="almost-star-list" role="list" aria-label="Kept almost-wishes"></div>
+            <div id="almost-wish-reading" class="almost-wish-reading" hidden>
+              <h4>A wish held close</h4><p id="almost-wish-reading-text" tabindex="-1"></p>
+              <div><button id="almost-wish-reading-close" class="minute-ritual-back" type="button">Close reading</button><button id="almost-wish-reading-release" class="minute-ritual-back" type="button">Release This Star…</button></div>
+            </div>
+          </section>
+        </div>
+      </dialog>
+      <dialog id="coincidence-machine-dialog" class="minute-ritual-dialog coincidence-machine-dialog" aria-labelledby="coincidence-machine-title" aria-describedby="coincidence-machine-intro">
+        <div class="minute-ritual-frame coincidence-machine-frame">
+          <button class="minute-ritual-close" type="button" data-machine-close>Return to The Eleventh Hour</button>
+          <p class="minute-ritual-eyebrow">A curiosity cabinet for misplaced marvels</p>
+          <h2 id="coincidence-machine-title" tabindex="-1">The Coincidence Machine</h2>
+          <p id="coincidence-machine-intro" class="minute-ritual-intro">Not everything wonderful arrives on purpose. Turn the crank. The universe may have misplaced something lovely.</p>
+          <div id="coincidence-machine-stage" class="coincidence-machine-stage" aria-busy="false">
+            <p class="machine-department-sign">Department of Unlikely Things</p>
+            <svg class="coincidence-machine-art" viewBox="0 0 620 390" role="img" aria-labelledby="machine-svg-title machine-svg-description">
+              <title id="machine-svg-title">An antique brass coincidence machine</title>
+              <desc id="machine-svg-description">A brass cabinet with an emerald glass window, small gears, a side crank, and a velvet output tray.</desc>
+              <defs>
+                <linearGradient id="machine-brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d78b"/><stop offset=".38" stop-color="#9d713a"/><stop offset=".7" stop-color="#d9b66a"/><stop offset="1" stop-color="#68482e"/></linearGradient>
+                <linearGradient id="machine-emerald" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#83d5a0" stop-opacity=".92"/><stop offset=".42" stop-color="#176e56" stop-opacity=".92"/><stop offset="1" stop-color="#102d37"/></linearGradient>
+                <linearGradient id="machine-velvet" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#62445f"/><stop offset="1" stop-color="#211a31"/></linearGradient>
+                <filter id="machine-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <g class="machine-decor" aria-hidden="true">
+                <path d="M128 91H93V62h28M492 91h35V62h-28M128 262H95v24h33M492 262h33v24h-33" fill="none" stroke="url(#machine-brass)" stroke-width="8" stroke-linecap="round"/>
+                <rect x="132" y="62" width="356" height="245" rx="28" fill="#251d30" stroke="url(#machine-brass)" stroke-width="10"/>
+                <rect x="145" y="75" width="330" height="219" rx="20" fill="#30263a" stroke="#f0d78b" stroke-opacity=".38" stroke-width="2"/>
+                <path d="M159 88h302" stroke="#f6e4ad" stroke-opacity=".58" stroke-width="2"/>
+                <rect class="machine-emerald-window" x="211" y="104" width="199" height="124" rx="52" fill="url(#machine-emerald)" stroke="url(#machine-brass)" stroke-width="7"/>
+                <path d="M234 133q24-24 51-18M373 193q-16 17-35 17" fill="none" stroke="#d8ffe2" stroke-opacity=".44" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="310" cy="166" r="41" fill="#143a39" fill-opacity=".45" stroke="#b5e4be" stroke-opacity=".45" stroke-width="2"/>
+                <g class="machine-gear machine-gear-left"><circle cx="175" cy="166" r="19" fill="#362a3c" stroke="url(#machine-brass)" stroke-width="5"/><circle cx="175" cy="166" r="5" fill="#e4cb83"/><path d="M175 151v30m-15-15h30m-25-11 21 21m0-21-21 21" stroke="#d6b86b" stroke-width="2"/></g>
+                <g class="machine-gear machine-gear-right"><circle cx="446" cy="165" r="17" fill="#362a3c" stroke="url(#machine-brass)" stroke-width="5"/><circle cx="446" cy="165" r="4" fill="#e4cb83"/><path d="M446 152v26m-13-13h26m-22-9 18 18m0-18-18 18" stroke="#d6b86b" stroke-width="2"/></g>
+                <path d="M240 246h140l17 17H223z" fill="url(#machine-brass)" stroke="#f2d993" stroke-width="2"/>
+                <rect x="235" y="262" width="150" height="25" rx="7" fill="url(#machine-velvet)" stroke="#d9bd70" stroke-width="3"/>
+                <path d="M250 274h120" stroke="#b8a1be" stroke-opacity=".34" stroke-width="2"/>
+                <g id="machine-tray-surprise" class="machine-tray-surprise" aria-hidden="true" hidden><circle cx="310" cy="274" r="14" fill="#35523f" stroke="#e5d18a" stroke-width="2"/><text id="machine-tray-symbol" x="310" y="280" text-anchor="middle" fill="#f4e8bd" font-family="Georgia,serif" font-size="17">✧</text></g>
+                <rect x="132" y="24" width="356" height="32" rx="8" fill="#2b2134" stroke="url(#machine-brass)" stroke-width="3"/>
+                <circle cx="92" cy="166" r="27" fill="#211b2c" stroke="url(#machine-brass)" stroke-width="7"/>
+                <circle cx="92" cy="166" r="7" fill="#e4cb83"/>
+                <path class="machine-crank-arm" d="M92 166 68 133" stroke="#e0c477" stroke-width="9" stroke-linecap="round"/>
+                <circle class="machine-crank-handle" cx="66" cy="130" r="11" fill="#633f4a" stroke="#f0d78b" stroke-width="4"/>
+                <circle cx="150" cy="91" r="4" fill="#f4e4b4"/><circle cx="469" cy="92" r="4" fill="#f4e4b4"/>
+              </g>
+              <g class="machine-window-sparkles" aria-hidden="true" filter="url(#machine-glow)"><path d="M307 140v13m-6-6h12M338 177v10m-5-5h10" stroke="#e7ffd9" stroke-width="2" stroke-linecap="round"/><circle cx="281" cy="186" r="3" fill="#d9f5a9"/></g>
+            </svg>
+            <button id="coincidence-machine-crank" class="machine-crank-control" type="button" aria-label="Turn the machine crank">Turn the Crank</button>
+          </div>
+          <button id="coincidence-machine-turn" class="minute-ritual-primary machine-turn-button" type="button">Turn the Crank</button>
+          <p id="coincidence-machine-status" class="coincidence-machine-status" role="status" aria-live="polite" aria-atomic="true">The machine is waiting for a curious hand.</p>
+          <section id="coincidence-machine-result" class="coincidence-machine-result" hidden>
+            <p id="machine-result-theme" class="machine-result-theme"></p>
+            <div id="machine-result-symbol" class="machine-result-symbol" aria-hidden="true"></div>
+            <h3 id="machine-result-name"></h3>
+            <p id="machine-result-description"></p>
+            <p id="machine-result-message" class="machine-result-message"></p>
+          </section>
+        </div>
+      </dialog>
+    </section>
+<script src="https://raw.githack.com/maruglydel09-dev/her-secret-garden/main/eleventh-hour-ritual.js"></script>
+<script src="https://raw.githack.com/maruglydel09-dev/her-secret-garden/main/eleventh-hour-clover.js"></script>
+<script src="https://raw.githack.com/maruglydel09-dev/her-secret-garden/main/eleventh-hour-star.js"></script>
+<script src="https://raw.githack.com/maruglydel09-dev/her-secret-garden/main/eleventh-hour-almost-wishes.js"></script>
+<script src="https://raw.githack.com/maruglydel09-dev/her-secret-garden/main/eleventh-hour-machine.js"></script>
+</body></html>
