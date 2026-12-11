@@ -5281,7 +5281,42 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
   const surpriseText = document.getElementById("radioSurpriseText");
   const frequencyButton = document.getElementById("radioFrequencyButton");
   const secretFrequency = document.getElementById("radioSecretFrequency");
+  const signalStatus = document.getElementById("radioSignalStatus");
+  const radioStation = document.querySelector(".garden-radio");
   if (!tuneButton || !djNote || !memoryText) return;
+
+  function setBroadcastState(state, statusText) {
+    if (radioStation) {
+      radioStation.classList.remove("is-unexpected", "is-rare", "is-secret");
+      if (state) radioStation.classList.add("is-" + state);
+    }
+    if (signalStatus) signalStatus.textContent = statusText;
+  }
+
+  function replayReveal(element) {
+    if (!element) return;
+    element.classList.remove("radio-reveal-again");
+    void element.offsetWidth;
+    element.classList.add("radio-reveal-again");
+  }
+
+  function dismissOtherReveal(except) {
+    if (except !== "surprise" && surpriseMessage) {
+      surpriseMessage.hidden = true;
+      surpriseMessage.classList.remove("is-rare");
+    }
+    if (except !== "secret" && secretFrequency) {
+      secretFrequency.hidden = true;
+      if (frequencyButton) {
+        frequencyButton.setAttribute("aria-expanded", "false");
+        frequencyButton.textContent = "FM  ✧  11:11";
+      }
+    }
+  }
+
+  function resetSurpriseButton() {
+    if (stardustButton) stardustButton.textContent = "✦ Open a little surprise";
+  }
 
   const djNotes = [
     "“Breaking news: a tiny dragon has been appointed your personal hype creature. Salary: one biscuit and unlimited compliments.”",
@@ -5396,9 +5431,13 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
   }
 
   tuneButton.addEventListener("click", () => {
+    dismissOtherReveal(null);
+    resetSurpriseButton();
+    setBroadcastState(null, "● SIGNAL CLEAR · LITTLE NOTES AHEAD");
     playRadioEffect("tune");
     djNote.textContent = djNotes[noteIndex];
     noteIndex = (noteIndex + 1) % djNotes.length;
+
     if (Math.random() < 0.24) {
       const message = surpriseBroadcasts[Math.floor(Math.random() * surpriseBroadcasts.length)];
       djNote.textContent = "✧ UNEXPECTED BROADCAST ✧ " + message;
@@ -5407,13 +5446,17 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
         surpriseText.textContent = message;
         surpriseMessage.hidden = false;
         surpriseMessage.classList.remove("is-rare");
+        dismissOtherReveal("surprise");
+        replayReveal(surpriseMessage);
       }
+      setBroadcastState("unexpected", "✧ UNSCHEDULED BROADCAST · YOU FOUND IT");
     }
     refreshMemoryBroadcast();
   });
 
   if (stardustButton && surpriseMessage && surpriseText) {
     stardustButton.addEventListener("click", () => {
+      dismissOtherReveal("surprise");
       const isRare = Math.random() < 0.12;
       const gifts = isRare ? rareGifts : littleGifts;
       surpriseText.textContent = gifts[Math.floor(Math.random() * gifts.length)];
@@ -5421,14 +5464,25 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
       surpriseMessage.hidden = false;
       surpriseMessage.classList.toggle("is-rare", isRare);
       stardustButton.textContent = isRare ? "✧ A rare little wonder! ✧" : "✦ Another little surprise";
+      setBroadcastState(isRare ? "rare" : null, isRare ? "✦ RARE STARDUST FOUND · GOLDEN FREQUENCY" : "✧ LITTLE GIFT DELIVERED · MORE STARDUST?");
+      replayReveal(surpriseMessage);
     });
   }
 
   if (frequencyButton && secretFrequency) {
     frequencyButton.addEventListener("click", () => {
       const opening = secretFrequency.hidden;
-      secretFrequency.hidden = !opening;
-      if (opening) playRadioEffect("secret");
+      if (opening) {
+        dismissOtherReveal("secret");
+        resetSurpriseButton();
+        playRadioEffect("secret");
+        secretFrequency.hidden = false;
+        setBroadcastState("secret", "☾ 11:11 SIGNAL LOCKED · A SECRET FOUND");
+        replayReveal(secretFrequency);
+      } else {
+        secretFrequency.hidden = true;
+        setBroadcastState(null, "● SIGNAL CLEAR · LITTLE NOTES AHEAD");
+      }
       frequencyButton.setAttribute("aria-expanded", String(opening));
       frequencyButton.textContent = opening ? "FM  ✧  SECRET FOUND" : "FM  ✧  11:11";
     });
