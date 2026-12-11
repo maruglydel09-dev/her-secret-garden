@@ -4357,15 +4357,19 @@ const fairyMazeLevels = [
     },
     map: [
       "###############",
-      "#S....#.......#",
-      "#####.#.#####.#",
+      "#S..#...#.....#",
+      "###.#.#.#####.#",
+      "#.#...#.......#",
+      "#.###########.#",
       "#.....#.....#.#",
-      "#.#######.#.#.#",
-      "#.......#.#...#",
-      "#######.#.###.#",
-      "#.....#.#...#.#",
-      "#.##..#...#.#.#",
-      "#....*......#E#",
+      "#.#####.#.#.#.#",
+      "#.#....*#.#.#.#",
+      "#.#.#####.###.#",
+      "#.#.....#.....#",
+      "#.#####.#######",
+      "#.......#.....#",
+      "#.#########.#.#",
+      "#...........#E#",
       "###############"
     ]
   },
@@ -4378,15 +4382,19 @@ const fairyMazeLevels = [
     },
     map: [
       "###############",
-      "#S....#.......#",
-      "#.###.#.#####.#",
-      "#...#.#.....#.#",
-      "###.#.#####.#.#",
-      "#...#.....#...#",
-      "#.#######.###.#",
-      "#.........#...#",
-      "#.#########.#.#",
-      "#....*......#E#",
+      "#S#.#.....#...#",
+      "#.#.#.###.#.#.#",
+      "#.#.....#...#.#",
+      "#.###########.#",
+      "#.#......*#...#",
+      "#.#.#####.#.#.#",
+      "#.#.#...#.#.#.#",
+      "#.#.#.###.#.###",
+      "#...#.#...#...#",
+      "#####.#.#####.#",
+      "#.....#.#.....#",
+      "#.###.#.###.#.#",
+      "#...#.......#E#",
       "###############"
     ]
   },
@@ -4399,15 +4407,19 @@ const fairyMazeLevels = [
     },
     map: [
       "###############",
-      "#S....#.......#",
-      "#.###.#.#####.#",
-      "#...#.#.....#.#",
-      "###.#.#####.#.#",
-      "#...#.....#...#",
-      "#.#######.###.#",
-      "#.........#...#",
+      "#S..#...#.....#",
+      "###.#.#.#####.#",
+      "#.#...#.......#",
+      "#.###########.#",
+      "#.....#.....#.#",
+      "#.#####.#.#.#.#",
+      "#.#....*#.#.#.#",
+      "#.#.#####.###.#",
+      "#.#.....#.....#",
+      "#.#####.#######",
+      "#.......#.....#",
       "#.#########.#.#",
-      "#....*......#E#",
+      "#...........#E#",
       "###############"
     ]
   }
@@ -4465,6 +4477,71 @@ let currentFairyMazeLevel = 0;
 let fairyMazeMap = [];
 let fairyMazePlayer = { row: 0, col: 0 };
 let fairyMazeCollected = false;
+let fairyMazeMoveCount = 0;
+let fairyMazeHintCell = null;
+
+const fairyMazeMovesLabel = document.getElementById("fairyMazeMoves");
+const fairyMazeHintButton = document.getElementById("fairyMazeHint");
+const fairyMazeRestartButton = document.getElementById("fairyMazeRestart");
+const fairyMazeHintText = document.getElementById("fairyMazeHintText");
+
+function findFairyMazePath(target) {
+  const queue = [{ ...fairyMazePlayer }];
+  const previous = new Map();
+  const keyFor = (point) => `${point.row},${point.col}`;
+  previous.set(keyFor(fairyMazePlayer), null);
+
+  while (queue.length) {
+    const point = queue.shift();
+    if (point.row === target.row && point.col === target.col) {
+      const path = [];
+      let key = keyFor(point);
+      while (key) {
+        const [row, col] = key.split(",").map(Number);
+        path.unshift({ row, col });
+        key = previous.get(key);
+      }
+      return path;
+    }
+
+    for (const [rowChange, colChange] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+      const next = { row: point.row + rowChange, col: point.col + colChange };
+      const nextKey = keyFor(next);
+      if (previous.has(nextKey)) continue;
+      if (fairyMazeMap[next.row]?.[next.col] === undefined ||
+          fairyMazeMap[next.row][next.col] === "#") continue;
+      previous.set(nextKey, keyFor(point));
+      queue.push(next);
+    }
+  }
+  return [];
+}
+
+function showFairyMazeHint() {
+  if (!fairyMazeMap.length || (fairyMazeMessage && !fairyMazeMessage.hidden)) return;
+  const targetMarker = fairyMazeCollected ? "E" : "*";
+  let target = null;
+
+  fairyMazeMap.forEach((row, rowIndex) => {
+    const colIndex = row.indexOf(targetMarker);
+    if (colIndex !== -1) target = { row: rowIndex, col: colIndex };
+  });
+
+  if (!target) return;
+  const path = findFairyMazePath(target);
+  if (path.length < 2) {
+    if (fairyMazeHintText) fairyMazeHintText.textContent = "You're already at the next little destination. ✨";
+    return;
+  }
+
+  fairyMazeHintCell = path[1];
+  renderFairyMaze();
+  if (fairyMazeHintText) {
+    fairyMazeHintText.textContent = fairyMazeCollected
+      ? "Follow the little sparkle toward the cottage. 🏡"
+      : "A little sparkle is pointing toward your treasure. 🌟";
+  }
+}
 
 function renderFairyMaze() {
   if (!fairyMazeBoard) return;
@@ -4490,21 +4567,33 @@ function renderFairyMaze() {
         tile.classList.add("maze-path");
       }
 
+      tile.setAttribute("role", "gridcell");
+      tile.setAttribute("aria-label", cell === "#" ? "Hedge wall" : "Garden path");
+
       if (
         rowIndex === fairyMazePlayer.row &&
         colIndex === fairyMazePlayer.col
       ) {
         tile.classList.add("maze-player");
         tile.textContent = "🧚";
+        tile.setAttribute("aria-label", "Your fairy");
       } else if (cell === "E") {
         tile.classList.add("maze-exit");
         tile.textContent = "🏡";
+        tile.setAttribute("aria-label", "Cottage exit");
       } else if (cell === "*" && !fairyMazeCollected) {
-  tile.classList.add("maze-collectible");
+        tile.classList.add("maze-collectible");
+        tile.textContent = fairyMazeLevels[currentFairyMazeLevel].treasure.icon;
+        tile.setAttribute("aria-label", fairyMazeLevels[currentFairyMazeLevel].treasure.title);
+      }
 
-  const collectibles = ["🌸", "🍄", "🔑"];
-  tile.textContent = collectibles[currentFairyMazeLevel];
-}
+      if (fairyMazeHintCell &&
+          rowIndex === fairyMazeHintCell.row &&
+          colIndex === fairyMazeHintCell.col) {
+        tile.classList.add("maze-hint");
+        if (!tile.textContent) tile.textContent = "✧";
+        tile.setAttribute("aria-label", "Hint: try this next step");
+      }
 
       fairyMazeBoard.appendChild(tile);
     });
@@ -4532,6 +4621,12 @@ function moveFairyMaze(direction) {
 
   fairyMazePlayer.row = nextRow;
   fairyMazePlayer.col = nextCol;
+  fairyMazeMoveCount += 1;
+  fairyMazeHintCell = null;
+  if (fairyMazeMovesLabel) fairyMazeMovesLabel.textContent = String(fairyMazeMoveCount);
+  if (fairyMazeHintText) {
+    fairyMazeHintText.textContent = "The sparkle can point you one step in the right direction. No penalties, promise. ♡";
+  }
 
   if (nextCell === "*") {
     fairyMazeCollected = true;
@@ -4567,6 +4662,12 @@ function loadFairyMazeLevel(levelIndex) {
   currentFairyMazeLevel = levelIndex;
   fairyMazeMap = level.map.map(row => [...row]);
   fairyMazeCollected = false;
+  fairyMazeMoveCount = 0;
+  fairyMazeHintCell = null;
+  if (fairyMazeMovesLabel) fairyMazeMovesLabel.textContent = "0";
+  if (fairyMazeHintText) {
+    fairyMazeHintText.textContent = "The sparkle can point you one step in the right direction. No penalties, promise. ♡";
+  }
 
   const startRow = fairyMazeMap.findIndex(row => row.includes("S"));
   const startCol = fairyMazeMap[startRow].indexOf("S");
@@ -4649,6 +4750,9 @@ const fairyMazeControls = {
   mazeLeft: "left",
   mazeRight: "right"
 };
+
+fairyMazeHintButton?.addEventListener("click", showFairyMazeHint);
+fairyMazeRestartButton?.addEventListener("click", () => loadFairyMazeLevel(currentFairyMazeLevel));
 
 Object.entries(fairyMazeControls).forEach(([buttonId, direction]) => {
   const button = document.getElementById(buttonId);
