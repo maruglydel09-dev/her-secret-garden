@@ -5696,6 +5696,7 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
   ].join("");
   document.body.appendChild(host);
   const peek = host.querySelector(".hsg-wanderer-peek");
+  peek.hidden = true;
   const face = host.querySelector(".hsg-wanderer-face");
   const card = host.querySelector(".hsg-wanderer-card");
   const title = host.querySelector(".hsg-wanderer-title");
