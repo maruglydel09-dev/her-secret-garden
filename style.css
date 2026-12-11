@@ -10727,6 +10727,21 @@ z-index: 6;
 @media(prefers-reduced-motion:reduce) { .between-moon,.between-art-firefly,.between-art-lantern { animation:none; } .between-compass button,.between-island button { transition:none; } }
 
 
+/* SOMEWHERE BETWEEN — individual island visits */
+.between-island-visit {
+  margin-top:14px;padding:15px 14px 13px;border:1px solid #e6d5f188;border-radius:15px;
+  background:linear-gradient(145deg,#171b3ddc,#40345dbb);box-shadow:inset 0 1px #fff2,0 8px 18px #090d2850;
+  animation:betweenVisitBloom .45s ease both;
+}
+.between-island-visit[hidden] { display:none; }
+.between-visit-caption { margin:0 0 7px!important;color:#f1d99e!important;font-size:10px!important;letter-spacing:1.5px;text-transform:uppercase; }
+.between-island-visit > p:not(.between-visit-caption):not(.between-moment-note) { margin:0 0 12px;color:#f0e8f8;font-size:13px;line-height:1.7; }
+.between-island .between-island-visit button { width:auto;min-height:40px;margin:3px 5px 3px 0;padding:9px 13px;border-color:#d9c5f1;background:linear-gradient(135deg,#725b91,#3d456b);font-size:12px; }
+.between-visit-actions { display:flex;flex-wrap:wrap;gap:5px; }
+.between-moment-note { min-height:3.5em;margin:10px 0 0!important;padding-top:9px;border-top:1px solid #e6d5f133;color:#f6dfa9!important;font-size:12px!important;line-height:1.65; }
+@keyframes betweenVisitBloom { from { opacity:0;transform:translateY(7px); } to { opacity:1;transform:translateY(0); } }
+@media(prefers-reduced-motion:reduce) { .between-island-visit { animation:none; } }
+
 /* Lost Fairy's Maze — clearer game controls, guidance and mobile fit */
 .fairy-maze-moves {
   color: #D8B6E8;
