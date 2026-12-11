@@ -10773,14 +10773,14 @@ z-index: 6;
 /* Somewhere Between: keep discovered notes in a dedicated visible toast, outside clipped island cards. */
 .between-secret-toast[hidden] { display:none!important; }
 .between-secret-toast:not([hidden]) {
-  position:fixed!important;left:50%!important;bottom:max(18px,env(safe-area-inset-bottom))!important;
-  z-index:99999!important;width:min(520px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;
-  box-sizing:border-box!important;margin:0!important;padding:14px 16px!important;
-  border:1px solid #f1d99e!important;border-radius:16px!important;
+  position:relative!important;z-index:5!important;display:block!important;
+  width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+  margin:10px 0 14px!important;padding:12px 14px!important;
+  border:1px solid #f1d99e!important;border-radius:14px!important;
   background:linear-gradient(135deg,#514064f7,#283452f7)!important;color:#fff2d5!important;
-  box-shadow:0 12px 34px #080b24aa,0 0 18px #d8b4ed66!important;
-  font-size:14px!important;line-height:1.65!important;text-align:center!important;
-  transform:translateX(-50%)!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  box-shadow:0 8px 22px #080b2466,0 0 16px #d8b4ed55!important;
+  font-size:13px!important;line-height:1.65!important;text-align:center!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
 }
 
 /* Lost Fairy's Maze — clearer game controls, guidance and mobile fit */
