@@ -12509,7 +12509,7 @@ button:focus-visible {
   border-radius: 50%;
   background: #B9F3C8;
   box-shadow: 0 0 12px #B9F3C8;
-  animation: radioLivePulse 2s ease-in-out infinite;
+  animation: none;
 }
 .radio-frequency {
   padding: 4px 7px;
@@ -12524,7 +12524,14 @@ button:focus-visible {
   background: rgba(255,255,255,.045);
   cursor: pointer;
 }
-.radio-frequency:focus-visible { outline: 2px solid #FFF; outline-offset: 3px; }
+.radio-frequency {
+  min-height: 44px;
+  padding: 8px 12px;
+  touch-action: manipulation;
+}
+.radio-frequency:focus-visible { outline: 3px solid #FFF; outline-offset: 3px; }
+.radio-tune-button, .radio-stardust-button { touch-action: manipulation; }
+.radio-tune-button:active, .radio-stardust-button:active, .radio-frequency:active { transform: translateY(1px); }
 .radio-surprise-actions { margin: 12px auto 0; }
 .radio-stardust-button {
   min-height: 44px;
@@ -12625,11 +12632,23 @@ button:focus-visible {
   height: 7px;
   border-radius: 4px;
   background: #D7B8FF;
+  animation: none;
+}
+.garden-radio.is-on-air .radio-live-dot {
+  animation: radioLivePulse 1s ease-in-out infinite;
+}
+.garden-radio.is-on-air .radio-orbit::before {
+  animation: radioOrbitSpin 8s linear infinite;
+}
+.garden-radio.is-on-air .radio-orbit::after {
+  animation: radioOrbitSpin 12s linear infinite reverse;
+}
+.garden-radio.is-on-air .radio-equalizer i {
   animation: radioEqualize .9s ease-in-out infinite alternate;
 }
-.radio-equalizer i:nth-child(3n) { animation-delay: -.5s; }
-.radio-equalizer i:nth-child(3n + 1) { animation-delay: -.2s; }
-.radio-equalizer i:nth-child(4n) { animation-duration: 1.2s; }
+.garden-radio.is-on-air .radio-equalizer i:nth-child(3n) { animation-delay: -.5s; }
+.garden-radio.is-on-air .radio-equalizer i:nth-child(3n + 1) { animation-delay: -.2s; }
+.garden-radio.is-on-air .radio-equalizer i:nth-child(4n) { animation-duration: 1.2s; }
 .radio-dj-note {
   max-width: 420px;
   min-height: 3.5em;
@@ -12897,4 +12916,25 @@ button:focus-visible {
   .radio-reveal-again { animation: none !important; }
   .garden-radio.is-secret .radio-orbit,
   .garden-radio.is-rare .radio-orbit { box-shadow: none; }
+}
+
+
+/* RADIO ON-AIR FEEDBACK + QUIET IDLE STATE */
+.garden-radio .radio-orbit::before,
+.garden-radio .radio-orbit::after {
+  animation: none;
+}
+.garden-radio.is-on-air .radio-orbit-core {
+  box-shadow: inset 0 0 18px rgba(255,255,255,.2), 0 0 30px rgba(215,184,255,.38);
+}
+@media (prefers-reduced-motion: reduce) {
+  .garden-radio.is-on-air .radio-live-dot,
+  .garden-radio.is-on-air .radio-orbit::before,
+  .garden-radio.is-on-air .radio-orbit::after,
+  .garden-radio.is-on-air .radio-equalizer i {
+    animation: none !important;
+  }
+  .radio-tune-button:active, .radio-stardust-button:active, .radio-frequency:active {
+    transform: none;
+  }
 }
