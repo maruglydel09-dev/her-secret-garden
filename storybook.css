@@ -6,3 +6,15 @@
 @media(prefers-reduced-motion:reduce){#livingStorybook *{scroll-behavior:auto!important;transition:none!important}}
 
 #livingStorybook{width:100%;margin:24px auto;isolation:isolate;color:#E9DFC6}#livingStorybook .shell{width:min(940px,100%);margin:auto;padding:18px 18px 38px}#livingStorybook .top{align-items:center;flex-wrap:wrap}#livingStorybook .storybook-back{border:1px solid rgba(199,164,93,.55);border-radius:99px;background:rgba(33,21,46,.75);padding:8px 12px;color:#E9DFC6;font:11px "Lora",Georgia,serif;cursor:pointer}#livingStorybook .storybook-back:hover{background:#563477}@media(max-width:720px){#livingStorybook .shell{padding:12px 10px 28px}#livingStorybook{margin:10px auto}}
+
+/* THE GARDEN REMEMBERS — a quiet bridge to discoveries elsewhere */
+#livingStorybook .garden-echoes{margin-top:16px;padding:17px}
+#livingStorybook .garden-echoes h2{margin:2px 0 5px}
+#livingStorybook .garden-echoes>.sub{max-width:620px;margin-bottom:13px}
+#livingStorybook .garden-echo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+#livingStorybook .garden-echo{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:3px 9px;min-width:0;padding:11px;border:1px solid rgba(199,164,93,.28);border-radius:12px;background:linear-gradient(135deg,rgba(86,52,119,.24),rgba(16,27,53,.52))}
+#livingStorybook .garden-echo-icon{grid-row:1 / span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:rgba(232,221,245,.09);font-size:17px}
+#livingStorybook .garden-echo-label{font:11px/1.4 "Lora",Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+#livingStorybook .garden-echo-count{font:10px/1.4 "Lora",Georgia,serif;color:#F3D890;font-weight:500}
+#livingStorybook .garden-echo-footnote{margin:12px 2px 0;color:var(--muted);font:10px/1.65 "Lora",Georgia,serif}
+@media(max-width:380px){#livingStorybook .garden-echo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#livingStorybook .garden-echo{padding:9px;gap:3px 7px}#livingStorybook .garden-echo-label{font-size:10px}}
