@@ -487,15 +487,24 @@ function hideDestinationScreens(onQuillLeaveReady) {
 littleWondersBack?.addEventListener("click", () => showWelcome());
 
 function showWelcome(scrollBehavior = "smooth") {
+  const activeElement = document.activeElement;
+  const activeDestination = activeElement instanceof HTMLElement
+    ? activeElement.closest(".destination-screen")
+    : null;
+  const returnDestination = activeDestination?.id || null;
   const returningFromQuill = Boolean(whisperingQuill && !whisperingQuill.hidden);
   if (hideDestinationScreens(showWelcome) === false) return;
   if (gardenLoading) gardenLoading.hidden = true;
   if (entrance) entrance.hidden = true;
   refreshEnchantedMap();
   if (welcome) welcome.hidden = false;
-  if (returningFromQuill) {
-    document.querySelector('[data-welcome-destination="whisperingQuill"]')?.focus({ preventScroll: true });
-  }
+  const returnButton = returningFromQuill
+    ? document.querySelector('[data-welcome-destination="whisperingQuill"]')
+    : returnDestination
+      ? Array.from(document.querySelectorAll("[data-welcome-destination]"))
+          .find((item) => item.dataset.welcomeDestination === returnDestination)
+      : null;
+  returnButton?.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: scrollBehavior === "auto" ? "auto" : "smooth" });
 }
 
