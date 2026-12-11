@@ -5086,6 +5086,27 @@ const starConnections = [
   ["hope", "birthday"]
 ];
 
+function renderArcherConstellationPortrait() {
+  const portrait = document.getElementById("archerConstellationPortrait");
+  const canvas = document.getElementById("archerPortraitStars");
+  if (!portrait || !canvas) return;
+  const discovered = [...discoveredArcherStars];
+  if (discovered.length < 3) {
+    portrait.hidden = true;
+    return;
+  }
+  const symbols = { adventure: "✦", freedom: "✧", courage: "✦", hope: "✧", birthday: "✦" };
+  canvas.replaceChildren();
+  discovered.forEach((name, index) => {
+    const star = document.createElement("span");
+    star.className = "portrait-star";
+    star.textContent = symbols[name] || "✦";
+    star.style.setProperty("--star-index", String(index));
+    canvas.appendChild(star);
+  });
+  portrait.hidden = false;
+}
+
 document.querySelectorAll(".archer-star").forEach((star) => {
   star.addEventListener("click", () => {
     if (star.dataset.star === "birthday" && !archerStarMessages.birthday) {
@@ -5114,6 +5135,7 @@ document.querySelectorAll(".archer-star").forEach((star) => {
       `Stars discovered: ${discoveredArcherStars.size} / 5 ✦`;
 
     star.classList.add("discovered");
+    renderArcherConstellationPortrait();
 
     // REVEAL LINES WHEN BOTH CONNECTING STARS ARE DISCOVERED
 
