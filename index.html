@@ -568,13 +568,25 @@
   </div>
 
   <section class="garden-radio" aria-label="Secret Garden Radio">
-    <div class="radio-topline"><span class="radio-live-dot"></span><span>SECRET GARDEN RADIO</span><span class="radio-frequency">FM  ✧  11:11</span></div>
+    <div class="radio-topline"><span class="radio-live-dot"></span><span>SECRET GARDEN RADIO</span><button class="radio-frequency" id="radioFrequencyButton" type="button" aria-expanded="false" aria-controls="radioSecretFrequency">FM  ✧  11:11</button></div>
     <div class="radio-orbit" aria-hidden="true"><span class="radio-orbit-core">♫</span><i></i><b></b></div>
     <p class="radio-kicker">NOW PLAYING IN THE GARDEN</p>
     <h3 class="radio-track-title">Aphrodite <span>— The Ridleys</span></h3>
     <div class="radio-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <p class="radio-dj-note" id="radioDjNote" aria-live="polite">“A little song, a little sunshine, and one very important reminder: you deserve soft things, too.”</p>
     <button class="radio-tune-button" id="radioTuneButton" type="button">✧ Tune in to a little note</button>
+    <div class="radio-surprise-actions">
+      <button class="radio-stardust-button" id="radioStardustButton" type="button">✦ Open a little surprise</button>
+    </div>
+    <div class="radio-surprise-message" id="radioSurpriseMessage" hidden aria-live="polite">
+      <p class="radio-surprise-label">A LITTLE GIFT FROM THE GARDEN</p>
+      <p id="radioSurpriseText"></p>
+    </div>
+    <div class="radio-secret-frequency" id="radioSecretFrequency" hidden>
+      <p class="radio-surprise-label">✧ SECRET FREQUENCY FOUND ✧</p>
+      <p>“If you ever wonder whether the world has room for your kind of magic, remember: the garden was made with you in mind.”</p>
+      <p class="radio-secret-signoff">A tiny dedication, tucked between the stars. ♡</p>
+    </div>
     <div class="radio-memory-broadcast">
       <span class="broadcast-star">✦</span>
       <div><p class="broadcast-label">A MEMORY BROADCAST</p><p id="radioMemoryText">Little moments have a way of finding their way back to us. ♡</p></div>
