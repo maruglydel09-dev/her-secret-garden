@@ -2794,6 +2794,46 @@ const fireflyWishesMessages = [
   {
     title: "One More Little Wish",
     message: "And if there's one thing I hope you remember, it's this: you don't have to be at your best every day to deserve good things. Kahit ikaw lang muna, exactly as you are, that's enough. ♡"
+  },
+  {
+    title: "A Tiny Dragon Has Opinions",
+    message: "May a tiny dragon appear whenever life gets dramatic, sit on your shoulder, and whisper, “Babi, respectfully… what if we simply ate a snack?” 🐉"
+  },
+  {
+    title: "A Wish for Excellent Nonsense",
+    message: "I hope your days contain at least one completely unnecessary laugh. Yung mapapatawa ka dahil may naalala kang kalokohan from three business days ago. HAHAHA."
+  },
+  {
+    title: "The Department of Silly Miracles",
+    message: "May the universe approve your very important requests: extra fries, perfect timing, a comfy pillow with the cold side available, and absolutely no suspicious plot twists today."
+  },
+  {
+    title: "A Pocketful of Stardust",
+    message: "May little bits of wonder follow you around: a sky that looks painted just for you, a song that arrives at the perfect moment, and stars that seem to wink hello. ✨"
+  },
+  {
+    title: "A Wish Against Monday Energy",
+    message: "If the day starts acting like a badly written villain, may your snacks be plentiful, your patience magically regenerate, and your responsibilities briefly forget your address."
+  },
+  {
+    title: "A Very Official Fairy Decree",
+    message: "By order of the tiny moon court: you are hereby allowed to be soft, weird, brilliant, sleepy, dramatic about your favorite food, and wonderfully yourself. Decree sealed. 🧚"
+  },
+  {
+    title: "May Your Luck Be a Little Unreasonable",
+    message: "I hope you find the exact thing you thought you lost, get the best seat without even trying, and somehow always choose the checkout line that moves fastest. Sorcery? Perhaps."
+  },
+  {
+    title: "Emergency Button: Sprinkle Glitter",
+    message: "For unexpected chaos, press this imaginary button. *boop* A tiny cloud releases glitter, three frogs cheer for you, and the problem is now legally required to calm down. 🐸"
+  },
+  {
+    title: "A Wish for Secret Doorways",
+    message: "May ordinary days hide extraordinary little doors: a new favorite place, a story that sweeps you away, or a moment that feels like stepping into a kinder kind of magic."
+  },
+  {
+    title: "The Universe Owes You a Nap",
+    message: "Official cosmic announcement: you have been doing enough. Please collect one (1) blanket, one (1) drink, and one (1) guilt-free rest. No paperwork. No side quests."
   }
 ];
 // FIREFLY WISHES - SAVED STAR COLLECTION
@@ -2832,7 +2872,8 @@ function renderCollectedWishStars() {
     [55, 10], [18, 88], [84, 68], [38, 62], [65, 35],
     [5, 42], [93, 18], [52, 45], [22, 65], [78, 50],
     [35, 8], [68, 72], [14, 32], [90, 88], [45, 92],
-    [92, 50]
+    [92, 50], [18, 22], [52, 18], [82, 25], [28, 72],
+    [58, 82], [88, 58], [12, 58], [42, 38], [72, 48], [50, 65]
   ];
 
   // Positions for undiscovered stars around the left and right sides.
@@ -2843,7 +2884,8 @@ function renderCollectedWishStars() {
   [72, 80], [88, 90], [65, 38], [83, 12],
   [3, 55], [30, 78], [70, 58], [97, 43],
   [20, 95], [80, 95], [10, 30], [93, 20],
-  [35, 18], [66, 88]
+  [35, 18], [66, 88], [14, 8], [48, 8], [58, 30], [42, 88],
+  [8, 92], [92, 8], [54, 72], [22, 56], [76, 68], [88, 78]
 ];
 const isMobile = window.matchMedia("(max-width: 600px)").matches;
 
@@ -2860,7 +2902,9 @@ const mobileOutsidePositions = [
   [5, 48], [95, 52],
   [18, 58], [82, 62],
   [10, 85], [55, 94],
-  [28, 18], [72, 20]
+  [28, 18], [72, 20],
+  [48, 12], [52, 26], [48, 40], [52, 54], [48, 68],
+  [52, 82], [32, 34], [68, 44], [32, 62], [68, 76]
 ];
 
   fireflyWishesMessages.forEach((wish, index) => {
