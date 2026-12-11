@@ -12175,3 +12175,35 @@ button:focus-visible {
   .letter-envelope .wax-seal { transition: none; }
   .letter-envelope.letter-selected { transform: none; }
 }
+
+/* FIREFLY WISHES — RELIABLE, MOBILE-FRIENDLY TAP TARGETS */
+#undiscoveredWishStars {
+  z-index: 30;
+}
+#undiscoveredWishStars .firefly {
+  z-index: 31;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  line-height: 1;
+  font-size: 27px;
+  border-radius: 50%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#undiscoveredWishStars .firefly:focus-visible {
+  outline: 2px solid #FFF0B8;
+  outline-offset: 1px;
+  background: rgba(255, 232, 173, .16);
+  filter: brightness(1.35);
+}
+@media (prefers-reduced-motion: reduce) {
+  #undiscoveredWishStars .firefly {
+    animation: none;
+  }
+}
