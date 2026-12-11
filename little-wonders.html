@@ -257,6 +257,16 @@ button:focus-visible{outline-offset:4px}
 .feast-game-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.feast-game .eyebrow{color:#f0d69b}.feast-game h3{font:600 27px/1.05 "Cormorant Garamond",serif;margin:5px 0;color:#fff8ff}.feast-game-top p{font-size:11px;line-height:1.65;color:#e7dced;max-width:560px;margin:0}.game-stamp{flex:0 0 66px;width:66px;height:66px;border:1px solid #e8cf9b88;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:24px;background:#ffffff0c;transform:rotate(8deg)}.game-stamp span{font-size:7px;line-height:1.05;letter-spacing:.13em;text-align:center;color:#f5dfad;font-weight:700}.feast-progress{display:flex;gap:7px;margin:15px 0 10px}.feast-progress-dot{height:5px;flex:1;border-radius:8px;background:#ffffff28}.feast-progress-dot.done{background:#e9ca88;box-shadow:0 0 12px #f3dca066}.feast-order{padding:13px 14px;border-radius:13px;background:#ffffff12;border:1px solid #ffffff20;color:#fff5df;font:italic 15px/1.6 "Playfair Display",serif;min-height:54px}.feast-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.feast-answer{border:1px solid #e7d6ee55;background:#ffffff10;color:#fff8ff;border-radius:12px;padding:11px 8px;font-size:11px;font-weight:700;min-height:48px;transition:background .2s,border-color .2s,transform .2s}.feast-answer:hover:not(:disabled){background:#ffffff22;border-color:#f1d89c;transform:translateY(-2px)}.feast-answer:disabled{opacity:.75;cursor:default}.feast-answer.correct{background:#d7e9d5;color:#34523a;border-color:#d7e9d5}.feast-answer.wrong{background:#f1d9dc;color:#6b3540;border-color:#f1d9dc}.feast-feedback{margin-top:10px;min-height:42px;padding:10px 12px;border-radius:11px;background:#21152f88;color:#f0e5f4;font-size:11px;line-height:1.65}.feast-game.is-finished{background:radial-gradient(circle at 50% 0%,#9672a5 0,transparent 45%),linear-gradient(135deg,#30213f,#59456b)}
 @media(max-width:700px){.feast-game{padding:15px}.feast-game h3{font-size:24px}.game-stamp{width:55px;height:55px;flex-basis:55px;font-size:20px}.feast-answers{grid-template-columns:1fr}.feast-answer{min-height:44px;text-align:left;padding:12px}}
 @media(prefers-reduced-motion:reduce){.feast-answer{transition:none!important}}
+
+/* LITTLE SIGNS — a tiny post office for surprise notes */
+.sign-postbox{margin-top:16px;padding:17px;border:1px solid #e8d8ed;border-radius:17px;background:linear-gradient(130deg,#fffdfd,#f5edf8);box-shadow:0 8px 22px #60436f0b}
+.postbox-heading{display:flex;align-items:center;gap:11px;color:#594467}.postbox-icon{width:43px;height:43px;border-radius:14px;background:#eee2f3;display:grid;place-items:center;font-size:24px}.postbox-heading strong{display:block;font:600 20px "Cormorant Garamond",serif}.postbox-heading small{display:block;color:#8a7a91;font-size:10px;margin-top:2px}
+.sign-moods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.sign-mood{min-height:43px;border:1px solid #e3d3e9;border-radius:12px;background:#fff;color:#685174;padding:9px 7px;font-size:10px;font-weight:700}.sign-mood.active{background:#684783;color:#fff;border-color:#684783;box-shadow:0 5px 13px #68478325}.postbox-hint{font-size:10px;line-height:1.6;color:#897992;margin:10px 2px 0}
+.surprise-card{transition:transform .25s,box-shadow .25s}.surprise-card.delivering{animation:signDelivery .55s ease}.surprise-card.delivering .surprise-symbol{animation:signStamp .55s ease}
+@keyframes signDelivery{0%{transform:translateY(8px) scale(.985);opacity:.65}55%{transform:translateY(-3px) scale(1.01);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes signStamp{0%{transform:rotate(-16deg) scale(.7)}55%{transform:rotate(9deg) scale(1.2)}100%{transform:rotate(0) scale(1)}}
+@media(max-width:480px){.sign-postbox{padding:13px}.sign-moods{grid-template-columns:1fr}.sign-mood{text-align:left;padding:11px 12px}.surprise-card{padding:17px 14px}}
+@media(prefers-reduced-motion:reduce){.surprise-card.delivering,.surprise-card.delivering .surprise-symbol{animation:none!important}}
 </style>
 </head>
 <body>
@@ -357,8 +367,17 @@ button:focus-visible{outline-offset:4px}
 </section>
 <section class="section" id="signs" role="tabpanel" aria-labelledby="tab-signs" tabindex="0">
 <div class="signs"><div class="eyebrow">A little something tucked between the pages</div><h3>The Little Signs of Being Loved</h3><p>Some surprises don't need a reason or a reward. They're simply little reminders that someone thought of you while making this place. Find them whenever you happen to wander by, baby. Nothing expires, and nothing is owed.</p></div>
-<div class="surprise-card"><div class="surprise-symbol" id="signSymbol">🪻</div><div class="eyebrow" id="signCategory">A small reminder</div><blockquote id="signMessage">You don't have to do anything extraordinary to deserve a little gentleness. Ordinary you is already someone worth being kind to.</blockquote><small id="signAttribution">A quiet note, left especially for Mimi ♡</small></div>
-<div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="action" id="newSign">Find a little sign ✨</button><button class="action secondary" id="keepSign">Keep this note ♡</button></div>
+<div class="sign-postbox">
+ <div class="postbox-heading"><span class="postbox-icon">📮</span><div><strong>The little post office</strong><small>Three kinds of happy mail. All addressed to Mimi.</small></div></div>
+ <div class="sign-moods" id="signMoods" role="group" aria-label="Choose a surprise note mood">
+  <button class="sign-mood active" type="button" data-mood="soft" aria-pressed="true">☁️ Soft & cozy</button>
+  <button class="sign-mood" type="button" data-mood="chaotic" aria-pressed="false">🦖 Silly & chaotic</button>
+  <button class="sign-mood" type="button" data-mood="magic" aria-pressed="false">✨ Magical</button>
+ </div>
+ <p class="postbox-hint" id="signMoodHint">A gentle little note, wrapped in a blanket and delivered with tea.</p>
+</div>
+<div class="surprise-card" id="surpriseCard"><div class="surprise-symbol" id="signSymbol">🪻</div><div class="eyebrow" id="signCategory">A small reminder</div><blockquote id="signMessage">You don't have to do anything extraordinary to deserve a little gentleness. Ordinary you is already someone worth being kind to.</blockquote><small id="signAttribution">A quiet note, left especially for Mimi ♡</small></div>
+<div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="action" id="newSign">Deliver a surprise note ✨</button><button class="action secondary" id="keepSign">Keep this note ♡</button></div>
 <div class="notebook"><div class="eyebrow">Little things kept safe</div><h3>Your saved little signs</h3><p class="muted" id="keptCount">No notes saved yet. You can keep any note you like, or simply leave it here.</p><div id="keptNotes"></div></div>
 <div class="guest-note">A note from the Garden: “Babi, you don't need to collect every little thing. You can just enjoy being here. The magic isn't going anywhere.”</div>
 </section>
@@ -507,10 +526,42 @@ function renderJournal(){const found=data.filter(x=>state.inspected.includes(x[0
 document.querySelectorAll(".inspect").forEach(b=>b.addEventListener("click",()=>{const x=data.find(y=>y[0]===b.dataset.id);if(!state.inspected.includes(x[0]))state.inspected.push(x[0]);const detail=b.parentElement.querySelector(".discovery-detail");detail.textContent=x[3]+" "+x[1]+" — "+x[2]+" Added to your field journal, mimisaur. Nicely done.";detail.classList.remove("hidden");renderJournal();$("experimentResult").textContent="Field note added: "+x[1]+". Try pairing it with another discovery at the experiment bench.";save()}));
 $("mix").addEventListener("click",()=>{const a=$("ingredientA").value,b=$("ingredientB").value;if(!a||!b||a===b){$("experimentResult").textContent="Choose two different discovered specimens first. The science department requests at least a tiny amount of variety. 😭";return}const key=[a,b].sort().join("+");const result=combos[key];const known=data.filter(x=>x[0]===a||x[0]===b);const label=result?result[0]:"A Curious Little Cloud";const message=result?result[1]:"The specimens made a harmless puff of lavender glitter. No new species, but the greenhouse looks fabulous. The experiment is recorded as a happy accident.";if(!state.experiments.includes(key))state.experiments.push(key);$("experimentResult").innerHTML='<span class="result-spark" aria-hidden="true">✧</span><strong>'+label+"</strong><br>"+message+'<small class="result-footnote">Made with '+known.map(x=>x[1]).join(" + ")+". Safely tucked into your alchemy ledger. ♡</small>";renderJournal();save()});
 renderJournal();
-const signs=[["🪻","A small reminder","You don't have to do anything extraordinary to deserve a little gentleness. Ordinary you is already someone worth being kind to."],["🍰","A tiny celebration","In case nobody said it today: making it through an ordinary day is still something. Please accept this imaginary cupcake. It has excellent frosting."],["🐉","A dragon-approved fact","Brindle has reviewed the evidence and concluded that you are, in fact, a treasure. The dragon is rarely wrong about treasure. Frequently wrong about snack portions."],["🌙","A quiet little wish","May something unexpectedly lovely find its way into your day. Maybe a good song, a delicious snack, or a moment when everything feels a little lighter."],["🪄","Official magical announcement","Mimi has been granted unlimited permission to rest, laugh loudly, change her mind, and be a little silly. This decree is permanent. Signed, The Department of Being Human."],["💜","Just because","Someone thought this little corner should have a soft light in it, and thought of you while placing it there. That's all. No hidden assignment."],["🧁","A very serious report","The Committee for Cute Things has met. The meeting lasted three hours because someone brought snacks. Final decision: babi deserves nice things."],["✨","A little piece of appreciation","The world is full of people, but there is only one Mimi-shaped version of you. That makes you wonderfully irreplaceable."]];let currentSign=0;
+const signs=[
+ ["🪻","A small reminder","You don't have to do anything extraordinary to deserve a little gentleness. Ordinary you is already someone worth being kind to.","soft"],
+ ["🍰","A tiny celebration","In case nobody said it today: making it through an ordinary day is still something. Please accept this imaginary cupcake. It has excellent frosting.","soft"],
+ ["🌙","A quiet little wish","May something unexpectedly lovely find its way into your day. Maybe a good song, a delicious snack, or a moment when everything feels a little lighter.","soft"],
+ ["💜","Just because","Someone thought this little corner should have a soft light in it, and thought of you while placing it there. That's all. No hidden assignment.","soft"],
+ ["🧸","A pocket-sized permission slip","Official permission to pause, be comfy, change plans, and let the laundry mind its own business for a while. Signed: The Department of Taking It Easy.","soft"],
+ ["🍵","A warm little reminder","You are allowed to have days that are simply days. No big lesson, no grand achievement. Just you, existing, and deserving kindness all the same.","soft"],
+ ["🐉","A dragon-approved fact","Brindle has reviewed the evidence and concluded that you are, in fact, a treasure. The dragon is rarely wrong about treasure. Frequently wrong about snack portions.","chaotic"],
+ ["🧁","A very serious report","The Committee for Cute Things has met. The meeting lasted three hours because someone brought snacks. Final decision: babi deserves nice things.","chaotic"],
+ ["🦖","Breaking news from the garden","A tiny dinosaur has stolen one slipper, three biscuits, and the royal teaspoon. When questioned, it said: 'Mimi seemed like she needed a laugh.' Case closed.","chaotic"],
+ ["🐸","An official frog announcement","Ribbit. Translation: you are doing fine, please hydrate if you feel like it, and the frog would like to formally challenge you to a staring contest.","chaotic"],
+ ["🪄","Official magical announcement","Mimi has been granted unlimited permission to rest, laugh loudly, change her mind, and be a little silly. This decree is permanent. Signed, The Department of Being Human.","magic"],
+ ["✨","A little piece of appreciation","The world is full of people, but there is only one Mimi-shaped version of you. That makes you wonderfully irreplaceable.","magic"],
+ ["🦋","A wish folded into a wing","May a small beautiful thing find you when you least expect it: a song that feels like sunlight, a sky worth staring at, or a moment that makes you smile without noticing.","magic"],
+ ["🌠","A note from the wishing stars","If the universe leaves a little sparkle on your path, I hope you get to enjoy it. If today is ordinary, that is lovely too. Magic can be quiet.","magic"]
+];
+let currentSign=0,currentMood="soft";
+const moodCopy={soft:"A gentle little note, wrapped in a blanket and delivered with tea.",chaotic:"A highly unserious delivery. The post office accepts no responsibility for frog-related nonsense.",magic:"A tiny enchanted message, carried by a very reliable (and slightly sparkly) moth."};
 function renderSign(){const s=signs[currentSign];$("signSymbol").textContent=s[0];$("signCategory").textContent=s[1];$("signMessage").textContent=s[2];$("signAttribution").textContent="A quiet note, left especially for Mimi ♡";$("keepSign").disabled=state.kept.some(x=>x===s[2]);}
-function renderKept(){$("keptCount").textContent=state.kept.length?state.kept.length+" little note"+(state.kept.length===1?"":"s")+" tucked safely away.":"No notes saved yet. You can keep any note you like, or simply leave it here."; $("keptNotes").innerHTML=state.kept.map((s,i)=>'<div class="guest-note">'+s+' <button class="action secondary" data-remove="'+i+'" style="margin-left:8px">Unkeep</button></div>').join("");document.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{state.kept.splice(Number(b.dataset.remove),1);renderKept();renderSign();save()}))}
-$("newSign").addEventListener("click",()=>{$("signs").classList.remove("reveal");void $("signs").offsetWidth;$("signs").classList.add("reveal");let next;do{next=Math.floor(Math.random()*signs.length)}while(signs.length>1&&next===currentSign);currentSign=next;state.seenSigns.push(currentSign);renderSign();save()});
+function deliverSign(){
+ const pool=signs.map((s,i)=>({s,i})).filter(x=>x.s[3]===currentMood);
+ let choices=pool.filter(x=>x.i!==currentSign);
+ if(!choices.length)choices=pool;
+ const chosen=choices[Math.floor(Math.random()*choices.length)];
+ currentSign=chosen.i;
+ $("signs").classList.remove("reveal");void $("signs").offsetWidth;$("signs").classList.add("reveal");
+ $("surpriseCard").classList.remove("delivering");void $("surpriseCard").offsetWidth;$("surpriseCard").classList.add("delivering");
+ renderSign();save();
+}
+document.querySelectorAll(".sign-mood").forEach(button=>button.addEventListener("click",()=>{
+ currentMood=button.dataset.mood;
+ document.querySelectorAll(".sign-mood").forEach(x=>{const active=x===button;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});
+ $("signMoodHint").textContent=moodCopy[currentMood];
+}));
+$("keptCount").textContent=state.kept.length?state.kept.length+" little note"+(state.kept.length===1?"":"s")+" tucked safely away.":"No notes saved yet. You can keep any note you like, or simply leave it here."; $("keptNotes").innerHTML=state.kept.map((s,i)=>'<div class="guest-note">'+s+' <button class="action secondary" data-remove="'+i+'" style="margin-left:8px">Unkeep</button></div>').join("");document.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{state.kept.splice(Number(b.dataset.remove),1);renderKept();renderSign();save()}))}
+$("newSign").addEventListener("click",deliverSign);
 $("keepSign").addEventListener("click",()=>{const message=signs[currentSign][2];if(!state.kept.includes(message))state.kept.push(message);renderKept();renderSign();save()});
 renderSign();renderKept();
 $("closeStarMeaning").addEventListener("click",closeMeaningDialog);
