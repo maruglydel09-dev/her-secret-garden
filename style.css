@@ -5584,12 +5584,40 @@ body {
   color: #FFFFFF;
 }
 
+/* Firefly Wishes note: use readable ink on a softly lit parchment card. */
+#fireflyMessage {
+  color: #35243F;
+  background: linear-gradient(145deg, #FFF8E9, #F0E3CE);
+  border: 1px solid #C7A45D;
+  box-shadow: 0 18px 55px rgba(8, 10, 24, .48), inset 0 0 28px rgba(156, 107, 131, .08);
+}
+
 #fireflyMessage h3,
 #fireflyMessage p,
 #fireflyMessage .letter-body,
 #fireflyMessage .letter-decoration,
 #fireflyMessage .paper-decoration {
-  color: #FFFFFF;
+  color: #35243F;
+}
+
+#fireflyMessage h3 {
+  color: #563477;
+}
+
+#fireflyMessage .firefly-message-icon {
+  color: #9A6B83;
+}
+
+#fireflyMessage #closeFireflyMessage {
+  color: #FFF4DE;
+  background: #563477;
+  border-color: #C7A45D;
+}
+
+#fireflyMessage #closeFireflyMessage:hover,
+#fireflyMessage #closeFireflyMessage:focus-visible {
+  color: #FFF4DE;
+  background: #35243F;
 }
 
 #fireflyMessage[hidden] {
