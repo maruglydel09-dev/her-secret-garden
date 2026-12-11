@@ -2828,7 +2828,8 @@ function renderCollectedWishStars() {
     [88, 38], [8, 72], [48, 78], [72, 85], [30, 22],
     [55, 10], [18, 88], [84, 68], [38, 62], [65, 35],
     [5, 42], [93, 18], [52, 45], [22, 65], [78, 50],
-    [35, 8], [68, 72], [14, 32], [90, 88], [45, 92]
+    [35, 8], [68, 72], [14, 32], [90, 88], [45, 92],
+    [92, 50]
   ];
 
   // Positions for undiscovered stars around the left and right sides.
@@ -2852,10 +2853,10 @@ const mobileOutsidePositions = [
   [20, 68], [80, 70],
   [7, 78], [93, 80],
   [25, 88], [75, 90],
-  [12, 32], [88, 35],
+  [12, 32], [68, 35],
   [5, 48], [95, 52],
   [18, 58], [82, 62],
-  [10, 85], [90, 86],
+  [10, 85], [55, 94],
   [28, 18], [72, 20]
 ];
 
@@ -2882,16 +2883,20 @@ const mobileOutsidePositions = [
     } else {
       star.type = "button";
       star.dataset.wish = index;
-      star.setAttribute("aria-label", `Discover wish ${index + 1}`);
+      star.setAttribute("aria-label", `Open ${wish.title}`);
+      star.title = wish.title;
 
       const position = isMobile
-  ? mobileOutsidePositions[index]
-  : outsidePositions[index];
+        ? mobileOutsidePositions[index]
+        : outsidePositions[index];
 
       if (!position) return;
 
-      star.style.left = `${position[0]}%`;
-      star.style.top = `${position[1]}%`;
+      // Keep the full touch target inside the visible Firefly Wishes area.
+      const safeLeft = Math.min(93, Math.max(7, position[0]));
+      const safeTop = Math.min(93, Math.max(7, position[1]));
+      star.style.left = `${safeLeft}%`;
+      star.style.top = `${safeTop}%`;
       outsideJar.appendChild(star);
     }
 
