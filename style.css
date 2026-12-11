@@ -10773,15 +10773,31 @@ z-index: 6;
 /* Somewhere Between: keep discovered notes in a dedicated visible toast, outside clipped island cards. */
 .between-secret-toast[hidden] { display:none!important; }
 .between-secret-toast:not([hidden]) {
-  position:relative!important;z-index:5!important;display:block!important;
+  position:relative!important;z-index:5!important;display:flex!important;
+  align-items:flex-start!important;gap:10px!important;
   width:100%!important;max-width:100%!important;box-sizing:border-box!important;
-  margin:10px 0 14px!important;padding:12px 14px!important;
+  margin:10px 0 14px!important;padding:12px 12px 12px 15px!important;
   border:1px solid #f1d99e!important;border-radius:14px!important;
   background:linear-gradient(135deg,#514064f7,#283452f7)!important;color:#fff2d5!important;
   box-shadow:0 8px 22px #080b2466,0 0 16px #d8b4ed55!important;
-  font-size:13px!important;line-height:1.65!important;text-align:center!important;
-  white-space:normal!important;overflow-wrap:anywhere!important;
+  font-size:13px!important;line-height:1.65!important;text-align:left!important;
 }
+.between-secret-toast[hidden] { display:none!important; }
+.between-secret-toast-message {
+  flex:1 1 auto!important;min-width:0!important;margin:0!important;
+  color:#fff2d5!important;font:inherit!important;line-height:1.65!important;
+  text-align:left!important;white-space:normal!important;overflow-wrap:anywhere!important;
+}
+.between-secret-toast-close {
+  flex:0 0 30px!important;width:30px!important;height:30px!important;
+  display:grid!important;place-items:center!important;margin:-3px -3px 0 0!important;padding:0!important;
+  border:1px solid #f1d99e88!important;border-radius:50%!important;
+  background:#21152eaa!important;color:#fff2d5!important;
+  font:600 23px/1 Arial,sans-serif!important;cursor:pointer!important;
+  box-shadow:none!important;
+}
+.between-secret-toast-close:hover { background:#75499b!important;color:#fff!important;transform:none!important; }
+.between-secret-toast-close:focus-visible { outline:2px solid #fff2d5!important;outline-offset:2px!important; }
 
 /* Lost Fairy's Maze — clearer game controls, guidance and mobile fit */
 .fairy-maze-moves {
