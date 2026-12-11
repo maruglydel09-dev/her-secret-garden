@@ -623,6 +623,18 @@ function openDestination(destination, trigger = null) {
   ) {
     if (destination !== "bureauOfLostThings") recordDestinationDiscovery(destination);
   }
+  // If a destination does not manage its own heading focus, move focus into
+  // the newly opened room instead of leaving it on a now-hidden navigation button.
+  if (openedDestination && !openedDestination.hidden &&
+      !openedDestination.contains(document.activeElement)) {
+    const destinationHeading = openedDestination.querySelector("h1, h2");
+    const focusTarget = destinationHeading || openedDestination;
+    if (!focusTarget.hasAttribute("tabindex")) {
+      focusTarget.setAttribute("tabindex", "-1");
+    }
+    focusTarget.focus({ preventScroll: true });
+  }
+
   const bureauPrefersReducedMotion = destination === "bureauOfLostThings" &&
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({ top: 0, behavior: bureauPrefersReducedMotion ? "auto" : "smooth" });
