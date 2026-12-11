@@ -363,10 +363,14 @@ function revealBetweenSecret(id) {
     catch (error) { console.warn("Could not save Somewhere Between discoveries:", error); }
   }
 }
-document.getElementById("somewhereBetween")?.addEventListener("click", event => {
-  const button = event.target instanceof Element ? event.target.closest("[data-between-secret]") : null;
-  if (button) revealBetweenSecret(button.dataset.betweenSecret);
-});
+document.addEventListener("click", event => {
+  const target = event.target && event.target.closest ? event.target : event.target && event.target.parentElement;
+  const button = target && target.closest ? target.closest("#somewhereBetween [data-between-secret]") : null;
+  if (button) {
+    event.preventDefault();
+    revealBetweenSecret(button.dataset.betweenSecret);
+  }
+}, true);
 betweenSecretsFound.forEach(revealBetweenSecret);
 renderSomewhereBetween();
 
