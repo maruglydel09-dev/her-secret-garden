@@ -156,7 +156,11 @@
     if (!target) return;
     if (target.closest(combo[comboStep])) {
       comboStep++;
-      if (comboStep === combo.length) {
+    } else {
+      // Any unrelated click breaks the sequence. A fresh first tap may restart it.
+      comboStep = target.closest(combo[0]) ? 1 : 0;
+    }
+    if (comboStep === combo.length) {
         comboStep = 0;
         const state = readState();
         const secrets = Array.isArray(state.secrets) ? state.secrets : [];
@@ -166,9 +170,6 @@
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, secrets, seen:Array.isArray(state.seen)?state.seen:[], encounters:Array.isArray(state.seen)?state.seen.length:0 })); } catch {}
         }
         show({ id:"moonpath", icon:"🌙", title:firstTime ? "The Moonpath Has Opened!" : "The Moonpath Remembers", intro:"The little decorations shimmer in sequence. A path of silver light appears between the flowers.", action:"Follow the silver path", reveal:firstTime ? "A moonbeam curls into a tiny paper star. Inside it: “You noticed the little things. That's where the magic was hiding all along.” A secret well-found. 🌙" : "The moonbeam recognizes you and leaves another little silver sparkle. The secret path is still yours. 🌙", rare:false });
-      }
-    } else if (target.closest(".welcome-flower, #chooseDestinationHeading, #fireflySanctuaryToggle")) {
-      comboStep = 0;
     }
   });
 
