@@ -26,7 +26,7 @@
     const state = readState();
     const seen = Array.isArray(state.seen) ? state.seen : [];
     if (!seen.includes(id)) seen.push(id);
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ seen, encounters: seen.length })); } catch {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, seen, encounters: seen.length })); } catch {}
   }
 
   let active = null;
@@ -36,8 +36,19 @@
     active?.remove();
     active = null;
   }
+  const rareVariants = {
+    intruder: { title:"A Royal Tiny Intruder!", reveal:"The dragon-mouse returns wearing a thimble as a crown. Its royal decree: all crumbs are now under its protection. Long may it snack. 👑" },
+    door: { title:"The Door Between Seconds", reveal:"The door opens onto a sky full of floating teacups. A note says: “You found the minute everyone else misplaced. Please keep it somewhere cozy.” ☾" },
+    mirror: { title:"The Mirror Knows a Secret", reveal:"The mirror writes: “Psst. The moon asked me to tell you that your dramatic entrances are excellent. The moon has taste.” 🌙" },
+    mail: { title:"A Very Important Pigeon", reveal:"Inside: “You have been selected for the prestigious Order of the Cozy Blanket. Your only duty is to accept this imaginary medal.” 🏅" },
+    flower: { title:"Top-Secret Flower Gossip", reveal:"“The roses are rehearsing a musical. The tulips keep forgetting the choreography. I have been asked not to leak the setlist.” 🌷" },
+    firefly: { title:"The Firefly's Secret Route", reveal:"The lights form a tiny heart, then a star. Beneath them: “Some magic is not hidden because it is difficult. It is hidden because finding it feels lovely.” ✨" }
+  };
+
   function show(eventData) {
     close();
+    const rare = Boolean(eventData.rare) || Math.random() < 0.14;
+    if (rare && rareVariants[eventData.id]) eventData = { ...eventData, ...rareVariants[eventData.id], rare:true };
     lastId = eventData.id;
     const root = document.createElement("aside");
     root.className = "garden-mischief";
@@ -60,6 +71,8 @@
     const reveal = root.querySelector(".garden-mischief-reveal");
     title.textContent = eventData.title;
     copy.textContent = eventData.intro;
+    root.querySelector(".garden-mischief-kicker").textContent = eventData.rare ? "✧ A RARE LITTLE ENCOUNTER ✧" : "✧ A LITTLE GARDEN MYSTERY ✧";
+    if (eventData.rare) root.classList.add("is-rare");
     reveal.textContent = eventData.action;
     reveal.addEventListener("click", () => {
       copy.textContent = eventData.reveal;
@@ -98,13 +111,81 @@
     }, 1600 + Math.floor(Math.random() * 1800));
   }
 
+  let wanderTimer = null;
+  let wanderer = null;
+  function stopWanderer() {
+    if (wanderTimer) clearTimeout(wanderTimer);
+    wanderTimer = null;
+    wanderer?.remove();
+    wanderer = null;
+  }
+  function moveWanderer() {
+    if (!wanderer || welcome.hidden || document.hidden) return;
+    const pad = 24;
+    const maxX = Math.max(pad, window.innerWidth - 76);
+    const maxY = Math.max(100, window.innerHeight - 150);
+    wanderer.style.left = (pad + Math.random() * Math.max(1, maxX - pad)) + "px";
+    wanderer.style.top = (90 + Math.random() * Math.max(1, maxY - 90)) + "px";
+    wanderTimer = window.setTimeout(moveWanderer, 2600 + Math.random() * 2200);
+  }
+  function startWanderer() {
+    stopWanderer();
+    if (welcome.hidden || document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    wanderTimer = window.setTimeout(() => {
+      if (welcome.hidden || document.hidden) return;
+      wanderer = document.createElement("button");
+      wanderer.type = "button";
+      wanderer.className = "garden-wandering-creature";
+      wanderer.setAttribute("aria-label", "A tiny garden creature is wandering. Catch it for a surprise.");
+      wanderer.textContent = "🐉";
+      wanderer.addEventListener("click", () => {
+        const caught = { id:"wanderer", icon:"🐉", title:"You Found the Little Wanderer!", intro:"It freezes, blinks twice, and pretends it was definitely not sneaking around.", action:"See what it was carrying", reveal:"A tiny folded note: “I was checking that the garden was still full of wonder. Report: VERY WONDERFUL. Also, I borrowed one crumb.” ♡" };
+        stopWanderer();
+        show(caught);
+        writeSeen("wanderer");
+      });
+      welcome.appendChild(wanderer);
+      moveWanderer();
+    }, 7000 + Math.random() * 9000);
+  }
+
+  const combo = [".welcome-flower", "#chooseDestinationHeading", "#fireflySanctuaryToggle", ".welcome-flower"];
+  let comboStep = 0;
+  welcome.addEventListener("click", event => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+    if (target.closest(combo[comboStep])) {
+      comboStep++;
+      if (comboStep === combo.length) {
+        comboStep = 0;
+        const state = readState();
+        const secrets = Array.isArray(state.secrets) ? state.secrets : [];
+        const firstTime = !secrets.includes("moonpath");
+        if (firstTime) {
+          secrets.push("moonpath");
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, secrets, seen:Array.isArray(state.seen)?state.seen:[], encounters:Array.isArray(state.seen)?state.seen.length:0 })); } catch {}
+        }
+        show({ id:"moonpath", icon:"🌙", title:firstTime ? "The Moonpath Has Opened!" : "The Moonpath Remembers", intro:"The little decorations shimmer in sequence. A path of silver light appears between the flowers.", action:"Follow the silver path", reveal:firstTime ? "A moonbeam curls into a tiny paper star. Inside it: “You noticed the little things. That's where the magic was hiding all along.” A secret well-found. 🌙" : "The moonbeam recognizes you and leaves another little silver sparkle. The secret path is still yours. 🌙", rare:false });
+      }
+    } else if (target.closest(".welcome-flower, #chooseDestinationHeading, #fireflySanctuaryToggle")) {
+      comboStep = 0;
+    }
+  });
+
   const observer = new MutationObserver(() => {
-    if (!welcome.hidden) maybeSpawn();
-    else close();
+    if (!welcome.hidden) {
+      maybeSpawn();
+      startWanderer();
+    } else {
+      close();
+      stopWanderer();
+      comboStep = 0;
+    }
   });
   observer.observe(welcome, { attributes:true, attributeFilter:["hidden"] });
-  if (!welcome.hidden) maybeSpawn();
+  if (!welcome.hidden) { maybeSpawn(); startWanderer(); }
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) close();
+    if (document.hidden) { close(); stopWanderer(); }
+    else if (!welcome.hidden) startWanderer();
   });
 })();
