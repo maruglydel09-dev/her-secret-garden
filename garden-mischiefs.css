@@ -173,3 +173,31 @@
 @media (prefers-reduced-motion: reduce) {
   .garden-wandering-creature { animation: none !important; transition: none !important; }
 }
+
+
+/* Keep every paper-note text readable even inside the themed welcome screen. */
+#welcome .garden-mischief-note,
+#welcome .garden-mischief-note h3,
+#welcome .garden-mischief-note p,
+#welcome .garden-mischief-note .garden-mischief-kicker,
+#welcome .garden-mischief-note .garden-mischief-copy,
+#welcome .garden-mischief-note .garden-mischief-foot,
+#welcome .garden-mischief-note .garden-mischief-close {
+  color: #34233f !important;
+}
+#welcome .garden-mischief-note .garden-mischief-kicker {
+  color: #76518b !important;
+}
+#welcome .garden-mischief-note .garden-mischief-foot {
+  color: #675574 !important;
+}
+#welcome .garden-mischief-note .garden-mischief-close {
+  background: rgba(91, 58, 112, .12);
+}
+#welcome .garden-mischief-note .garden-mischief-reveal,
+#welcome .garden-mischief-note .garden-mischief-reveal:visited {
+  color: #fffaff !important;
+}
+#welcome .garden-mischief.is-rare .garden-mischief-note .garden-mischief-kicker {
+  color: #805b19 !important;
+}
