@@ -2351,6 +2351,9 @@ const closeObservatoryMemoryKeeperNote = document.getElementById("closeObservato
 if (observatoryMemoryKeeperTrigger && observatoryMemoryKeeperNote) {
   observatoryMemoryKeeperTrigger.addEventListener("click", () => {
     observatoryMemoryKeeperNote.hidden = false;
+    observatoryMemoryKeeperNote.classList.remove("is-closing");
+    observatoryMemoryKeeperNote.classList.add("is-open");
+    observatoryMemoryKeeperTrigger.classList.add("dragon-awake");
     observatoryMemoryKeeperTrigger.setAttribute("aria-expanded", "true");
 
     if (!memoryKeeperNoteIds.has(MEMORY_KEEPER_OBSERVATORY_NOTE.id)) {
@@ -2364,6 +2367,8 @@ if (observatoryMemoryKeeperTrigger && observatoryMemoryKeeperNote) {
 
   closeObservatoryMemoryKeeperNote?.addEventListener("click", () => {
     observatoryMemoryKeeperNote.hidden = true;
+    observatoryMemoryKeeperNote.classList.remove("is-open", "is-closing");
+    observatoryMemoryKeeperTrigger.classList.remove("dragon-awake");
     observatoryMemoryKeeperTrigger.setAttribute("aria-expanded", "false");
     observatoryMemoryKeeperTrigger.focus();
   });
