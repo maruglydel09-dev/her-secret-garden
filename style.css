@@ -13351,3 +13351,191 @@ button:focus-visible {
     content: none;
   }
 }
+
+
+/* SITE-WIDE WANDERERS — tiny visitors that can be found throughout the garden */
+.hsg-wanderers {
+  position: fixed;
+  z-index: 120;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  width: min(340px, calc(100vw - 28px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+  font-family: inherit;
+}
+.hsg-wanderers * { box-sizing: border-box; }
+.hsg-wanderers button { font: inherit; touch-action: manipulation; }
+.hsg-wanderer-peek {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 1px solid rgba(255, 231, 190, .82);
+  border-radius: 50%;
+  color: #fff8e8;
+  background: radial-gradient(circle at 35% 25%, #a77bc8, #4b3267 72%);
+  box-shadow: 0 7px 24px rgba(17, 10, 31, .35), 0 0 22px rgba(228, 194, 255, .32), inset 0 1px 8px rgba(255,255,255,.28);
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  animation: hsgWandererFloat 3.2s ease-in-out infinite;
+}
+.hsg-wanderer-peek[hidden] { display: none !important; }
+.hsg-wanderer-face { font-size: 2rem; line-height: 1; filter: drop-shadow(0 2px 5px rgba(255,255,255,.3)); }
+.hsg-wanderer-sparkles {
+  position: absolute;
+  top: 2px;
+  right: 7px;
+  color: #fff0b8;
+  font-size: 1.15rem;
+  text-shadow: 0 0 9px #ffe9a6;
+  animation: hsgWandererTwinkle 1.8s ease-in-out infinite;
+}
+.hsg-wanderer-ping {
+  position: absolute;
+  right: 3px;
+  bottom: 4px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #4b3267;
+  border-radius: 50%;
+  background: #b9f3c8;
+  box-shadow: 0 0 10px #b9f3c8;
+}
+.hsg-wanderer-card {
+  position: relative;
+  width: 100%;
+  padding: 20px 17px 15px;
+  border: 1px solid rgba(233, 207, 255, .65);
+  border-radius: 21px;
+  color: #fff8f1;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(211, 174, 245, .2), transparent 42%),
+    linear-gradient(145deg, rgba(64, 43, 83, .98), rgba(30, 22, 45, .985));
+  box-shadow: 0 15px 42px rgba(10, 6, 20, .42), inset 0 1px 0 rgba(255,255,255,.1), 0 0 25px rgba(205, 170, 255, .12);
+  pointer-events: auto;
+  animation: hsgWandererCardIn .28s ease both;
+}
+.hsg-wanderer-card[hidden], .hsg-wanderer-archive[hidden] { display: none !important; }
+.hsg-wanderer-close {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(245, 225, 255, .25);
+  border-radius: 50%;
+  color: #fff5ff;
+  background: rgba(255,255,255,.08);
+  cursor: pointer;
+}
+.hsg-wanderer-kicker {
+  margin: 0 35px 5px 0;
+  color: #f2dba7;
+  font-size: .62rem;
+  font-weight: 850;
+  letter-spacing: 1.6px;
+}
+.hsg-wanderer-title {
+  margin: 0 30px 8px 0;
+  color: #fff3d9;
+  font-size: 1.08rem;
+  line-height: 1.3;
+}
+.hsg-wanderer-copy {
+  margin: 0;
+  color: #f1e7f8;
+  font-size: .88rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.hsg-wanderer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+.hsg-wanderer-action, .hsg-wanderer-collection {
+  min-height: 40px;
+  padding: 9px 13px;
+  border-radius: 999px;
+  font-size: .77rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+.hsg-wanderer-action {
+  border: 1px solid #f0d59a;
+  color: #382746;
+  background: linear-gradient(135deg, #f6e4b9, #e4c8f7);
+  box-shadow: 0 4px 13px rgba(0,0,0,.18);
+}
+.hsg-wanderer-action:disabled { opacity: .75; cursor: default; }
+.hsg-wanderer-collection {
+  border: 1px solid rgba(225, 201, 247, .42);
+  color: #f7eaff;
+  background: rgba(255,255,255,.07);
+}
+.hsg-wanderer-archive {
+  max-height: min(230px, 35vh);
+  margin-top: 13px;
+  padding: 11px 12px;
+  overflow: auto;
+  border: 1px solid rgba(225, 201, 247, .2);
+  border-radius: 13px;
+  background: rgba(10, 7, 19, .28);
+}
+.hsg-wanderer-archive-heading {
+  margin: 0 0 8px;
+  color: #f3dca8;
+  font-size: .78rem;
+  font-weight: 800;
+}
+.hsg-wanderer-archive-entry, .hsg-wanderer-archive > p:not(.hsg-wanderer-archive-heading) {
+  margin: 0;
+  padding: 8px 0;
+  color: #eee2f7;
+  font-size: .77rem;
+  line-height: 1.55;
+  border-top: 1px solid rgba(225, 201, 247, .12);
+}
+.hsg-wanderers[data-visitor="firefly"] .hsg-wanderer-peek {
+  background: radial-gradient(circle at 35% 25%, #9b9870, #514b45 72%);
+  box-shadow: 0 7px 24px rgba(17, 10, 31, .35), 0 0 24px rgba(255, 226, 148, .42);
+}
+.hsg-wanderers[data-visitor="bottle"] .hsg-wanderer-peek {
+  background: radial-gradient(circle at 35% 25%, #ad83c8, #4b3267 72%);
+}
+.hsg-wanderers[data-visitor="dragon"] .hsg-wanderer-peek {
+  background: radial-gradient(circle at 35% 25%, #bd91d2, #583b77 72%);
+  box-shadow: 0 7px 24px rgba(17, 10, 31, .35), 0 0 25px rgba(198, 162, 255, .4);
+}
+.hsg-wanderers.is-arriving .hsg-wanderer-peek { animation: hsgWandererPop .72s cubic-bezier(.2,.9,.25,1.25) both; }
+.hsg-wanderer-peek:focus-visible, .hsg-wanderers button:focus-visible {
+  outline: 3px solid #fff0b8;
+  outline-offset: 3px;
+}
+@keyframes hsgWandererFloat { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
+@keyframes hsgWandererTwinkle { 0%,100% { opacity: .55; transform: scale(.85) rotate(0); } 50% { opacity: 1; transform: scale(1.18) rotate(18deg); } }
+@keyframes hsgWandererCardIn { from { opacity: 0; transform: translateY(9px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes hsgWandererPop { 0% { opacity: 0; transform: scale(.55) translateY(15px); } 72% { transform: scale(1.12) translateY(-3px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+@media (max-width: 560px) {
+  .hsg-wanderers { right: max(10px, env(safe-area-inset-right)); bottom: calc(78px + env(safe-area-inset-bottom)); width: min(320px, calc(100vw - 20px)); }
+  .hsg-wanderer-peek { width: 58px; height: 58px; }
+  .hsg-wanderer-face { font-size: 1.8rem; }
+  .hsg-wanderer-card { padding: 18px 14px 13px; border-radius: 18px; }
+  .hsg-wanderer-actions { gap: 7px; }
+  .hsg-wanderer-action, .hsg-wanderer-collection { min-height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hsg-wanderer-peek, .hsg-wanderer-sparkles, .hsg-wanderers.is-arriving .hsg-wanderer-peek { animation: none !important; }
+  .hsg-wanderer-card { animation: none !important; }
+}
