@@ -335,6 +335,39 @@ document.getElementById("somewhereBetween")?.addEventListener("click", event => 
   const visit = document.getElementById("betweenVisit" + key);
   if (visit) visit.classList.add("is-awake");
 });
+const BETWEEN_SECRET_KEY = "herSecretGardenBetweenDiscoveries_v1";
+const BETWEEN_SECRET_NOTES = {
+  hush: "A firefly has tucked a tiny note beneath the bell: “Even the quietest corners can hold a little wonder.”",
+  stair: "A note is folded into the lantern: “You do not have to see the whole staircase. One kind step is enough.”",
+  glass: "A message glimmers inside the leaf: “Some beautiful things are still on their way. There is no need to rush them.”"
+};
+function loadBetweenSecrets() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(BETWEEN_SECRET_KEY) || "[]");
+    return Array.isArray(saved) ? [...new Set(saved.filter(id => Object.prototype.hasOwnProperty.call(BETWEEN_SECRET_NOTES, id)))] : [];
+  } catch (error) { console.warn("Could not load Somewhere Between discoveries:", error); return []; }
+}
+const betweenSecretsFound = loadBetweenSecrets();
+function revealBetweenSecret(id) {
+  if (!Object.prototype.hasOwnProperty.call(BETWEEN_SECRET_NOTES, id)) return;
+  const note = document.getElementById("betweenSecretNote" + id[0].toUpperCase() + id.slice(1));
+  const trigger = document.querySelector('[data-between-secret="' + id + '"]');
+  if (!note || !trigger) return;
+  note.textContent = BETWEEN_SECRET_NOTES[id];
+  note.hidden = false;
+  trigger.classList.add("is-discovered");
+  trigger.setAttribute("aria-label", "Hidden note discovered");
+  if (!betweenSecretsFound.includes(id)) {
+    betweenSecretsFound.push(id);
+    try { localStorage.setItem(BETWEEN_SECRET_KEY, JSON.stringify(betweenSecretsFound)); }
+    catch (error) { console.warn("Could not save Somewhere Between discoveries:", error); }
+  }
+}
+document.getElementById("somewhereBetween")?.addEventListener("click", event => {
+  const button = event.target instanceof Element ? event.target.closest("[data-between-secret]") : null;
+  if (button) revealBetweenSecret(button.dataset.betweenSecret);
+});
+betweenSecretsFound.forEach(revealBetweenSecret);
 renderSomewhereBetween();
 
 const WELCOME_DESTINATION_GROUPS = [
