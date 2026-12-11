@@ -5293,6 +5293,17 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
     if (signalStatus) signalStatus.textContent = statusText;
   }
 
+  let onAirTimer = null;
+  function activateOnAir() {
+    if (!radioStation) return;
+    radioStation.classList.add("is-on-air");
+    if (onAirTimer) clearTimeout(onAirTimer);
+    onAirTimer = setTimeout(() => {
+      radioStation.classList.remove("is-on-air");
+      onAirTimer = null;
+    }, 2200);
+  }
+
   function replayReveal(element) {
     if (!element) return;
     element.classList.remove("radio-reveal-again");
@@ -5431,6 +5442,7 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
   }
 
   tuneButton.addEventListener("click", () => {
+    activateOnAir();
     dismissOtherReveal(null);
     resetSurpriseButton();
     setBroadcastState(null, "● SIGNAL CLEAR · LITTLE NOTES AHEAD");
@@ -5456,6 +5468,7 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
 
   if (stardustButton && surpriseMessage && surpriseText) {
     stardustButton.addEventListener("click", () => {
+      activateOnAir();
       dismissOtherReveal("surprise");
       const isRare = Math.random() < 0.12;
       const gifts = isRare ? rareGifts : littleGifts;
@@ -5473,6 +5486,7 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
     frequencyButton.addEventListener("click", () => {
       const opening = secretFrequency.hidden;
       if (opening) {
+        activateOnAir();
         dismissOtherReveal("secret");
         resetSurpriseButton();
         playRadioEffect("secret");
