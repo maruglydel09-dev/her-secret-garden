@@ -13048,3 +13048,16 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .spotify-frame-shell { transition: none; }
 }
+
+/* OBSERVATORY STAR MAP — clearer discoveries and comfortable star targets */
+.archer-constellation{isolation:isolate}
+.archer-star{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;z-index:2;touch-action:manipulation}
+.archer-star::after{content:attr(data-label);position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);white-space:nowrap;font:600 9px/1.2 system-ui,sans-serif;letter-spacing:.04em;color:#e9dfc6;text-shadow:0 1px 5px #101020;padding:3px 6px;border-radius:20px;background:#21152eaa;pointer-events:none}
+.archer-star.discovered::after{color:#fff0b8;background:#4b356dbb}
+.archer-star:focus-visible{outline:2px solid #fff0b8;outline-offset:3px}
+.archer-star-progress{display:inline-block;margin:8px auto 14px;padding:7px 13px;border:1px solid #c7a45d66;border-radius:99px;background:#21152eaa;color:#fff0b8;font-weight:700;letter-spacing:.03em}
+.archer-star-message{transition:border-color .25s,box-shadow .25s}
+.archer-star-message:not([hidden]){animation:archerBlessingReveal .45s ease both;box-shadow:0 0 25px #c7a45d22}
+@keyframes archerBlessingReveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.archer-constellation{height:clamp(220px,66vw,280px);margin:27px auto 18px}.archer-star{width:46px;height:46px;font-size:1.8rem}.archer-star::after{font-size:8px;top:calc(100% + 0px)}.archer-star-map{padding:22px 12px}.archer-star-message{padding:16px 13px}.archer-star-message p{font-size:.94rem;line-height:1.75}}
+@media(prefers-reduced-motion:reduce){.archer-star.discovered{animation:none!important}.archer-star-message:not([hidden]){animation:none!important}.archer-line{transition:none!important}}
