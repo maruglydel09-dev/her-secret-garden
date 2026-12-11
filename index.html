@@ -1946,7 +1946,14 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
     <h2 id="somewhereBetweenTitle" tabindex="-1">The Somewhere Between</h2>
     <p>Here, paths do not stay still. The sky turns slowly, and the islands remember which way you came.</p>
   </header>
-  <div class="between-sky" aria-hidden="true"><span>☾</span><i>✦</i><i>✧</i><i>·</i><i>✦</i></div>
+  <div class="between-sky" aria-hidden="true">
+    <div class="between-sky-stars">✦　·　✧　　✦　·　✧　　·　✦</div>
+    <span class="between-moon">☾</span>
+    <span class="between-cloud between-cloud-one"></span><span class="between-cloud between-cloud-two"></span>
+    <span class="between-distant-island between-distant-one"></span><span class="between-distant-island between-distant-two"></span>
+    <span class="between-sky-bridge"></span>
+    <span class="between-sky-glow"></span>
+  </div>
   <section class="between-compass" aria-labelledby="betweenCompassTitle">
     <h3 id="betweenCompassTitle">The Turning Sky</h3>
     <p id="betweenSkyState" aria-live="polite">The sky is resting in its lavender hour.</p>
@@ -1954,18 +1961,21 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
   </section>
   <div class="between-islands" aria-label="Floating islands">
     <article class="between-island" data-between-island="hush">
+      <div class="between-island-art between-art-hush" aria-hidden="true"><span class="between-art-moon">☾</span><span class="between-art-cloud"></span><span class="between-art-island"></span><span class="between-art-bell">♧</span><span class="between-art-firefly">✦</span></div>
       <span class="between-island-mark">Ⅰ · ☁</span><h3>The Hush Isles</h3>
       <p>An island of quiet bells and drifting paper birds.</p>
       <button type="button" data-between-explore="hush">Step onto the island</button>
       <p class="between-island-result" id="betweenResultHush" aria-live="polite">A small bell waits beneath the cloud grass.</p>
     </article>
     <article class="between-island" data-between-island="stair">
+      <div class="between-island-art between-art-stair" aria-hidden="true"><span class="between-art-staircase">▰<br> ▰<br>　▰<br>　　▰</span><span class="between-art-lantern">✧</span><span class="between-art-island"></span></div>
       <span class="between-island-mark">Ⅱ · ↟</span><h3>The Unfinished Stair</h3>
       <p>Stairs climb into open air, then remember a different direction.</p>
       <button type="button" data-between-explore="stair">Find the next step</button>
       <p class="between-island-result" id="betweenResultStair" aria-live="polite">The first step is warm, as if someone just left.</p>
     </article>
     <article class="between-island" data-between-island="glass">
+      <div class="between-island-art between-art-glass" aria-hidden="true"><span class="between-art-orb">◇</span><span class="between-art-tree">♧</span><span class="between-art-crystal">✧</span><span class="between-art-island"></span></div>
       <span class="between-island-mark">Ⅲ · ◇</span><h3>The Glass Orchard</h3>
       <p>Transparent leaves catch reflections from places you have not visited yet.</p>
       <button type="button" data-between-explore="glass">Look between the leaves</button>
