@@ -362,10 +362,22 @@ function revealBetweenSecret(id) {
     toast.className = "between-secret-toast";
     toast.setAttribute("role", "status");
     toast.setAttribute("aria-live", "polite");
+
+    const message = document.createElement("p");
+    message.className = "between-secret-toast-message";
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "between-secret-toast-close";
+    close.setAttribute("aria-label", "Close hidden discovery");
+    close.textContent = "×";
+    close.addEventListener("click", () => { toast.hidden = true; });
+    toast.append(message, close);
+    toast._message = message;
     trigger.insertAdjacentElement("afterend", toast);
   }
   if (toast.parentElement !== trigger.parentElement || toast.previousElementSibling !== trigger) trigger.insertAdjacentElement("afterend", toast);
-  toast.textContent = BETWEEN_SECRET_NOTES[id];
+  const message = toast._message || toast.querySelector(".between-secret-toast-message");
+  if (message) message.textContent = BETWEEN_SECRET_NOTES[id];
   toast.hidden = false;
   trigger.classList.add("is-discovered");
   trigger.setAttribute("aria-label", "Hidden note discovered");
