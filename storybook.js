@@ -25,6 +25,46 @@
  document.querySelectorAll('#livingStorybook [data-friend]').forEach(btn=>btn.addEventListener('click',()=>{const friend=btn.dataset.friend;const line=companionLine(friend);state.friendVisits[friend]=(state.friendVisits[friend]||0)+1;$('companionTalk').textContent=line;updateFriendMemories();save()}));
  $('next').addEventListener('click',()=>{if(current===chapters.length-1){show(0)}else show(Math.min(current+1,state.unlocked-1))});
  $('restart').addEventListener('click',()=>{if(!confirm('Start the story again? This only resets this Storybook preview’s choices and chapter progress.'))return;state={unlocked:1,completed:[],answers:{},discoveries:[],decisions:{},friendVisits:{}};current=0;save();show(0)});
+
+ function readSavedCount(key, countFromValue) {
+  try {
+   const value=JSON.parse(localStorage.getItem(key)||"null");
+   return Math.max(0,Number(countFromValue(value))||0);
+  } catch { return 0; }
+ }
+ function renderGardenEchoes() {
+  const list=$('gardenEchoList'),footnote=$('gardenEchoFootnote');
+  if(!list)return;
+  const echoes=[
+   {icon:'🌼',label:'Little Collection Book',count:readSavedCount('herSecretGardenLittleCollectionBook',v=>Array.isArray(v)?v.length:0),unit:'discoveries'},
+   {icon:'🐉',label:'Dragon’s Den keepsakes',count:readSavedCount('herSecretGardenDragonKeepsakes_v1',v=>v&&typeof v==='object'?((Array.isArray(v.deliveries)?v.deliveries.length:0)+(Array.isArray(v.trails)?v.trails.length:0)+(Array.isArray(v.chest)?v.chest.length:0)):0),unit:'keepsakes'},
+   {icon:'📝',label:'Memory Keeper notes',count:readSavedCount('herSecretGardenMemoryKeeperNotes',v=>Array.isArray(v)?v.length:0),unit:'notes'},
+   {icon:'☁️',label:'Somewhere Between',count:readSavedCount('herSecretGardenSomewhereBetween_v1',v=>v&&Array.isArray(v.found)?v.found.length:0),unit:'little finds'},
+   {icon:'✨',label:'Firefly Wishes',count:readSavedCount('herSecretGardenCollectedWishes',v=>Array.isArray(v)?v.length:0),unit:'wishes'}
+  ];
+  list.replaceChildren();
+  let total=0;
+  echoes.forEach(item=>{
+   total+=item.count;
+   const card=document.createElement('article');
+   card.className='garden-echo';
+   const icon=document.createElement('span');icon.className='garden-echo-icon';icon.textContent=item.icon;
+   const label=document.createElement('span');label.className='garden-echo-label';label.textContent=item.label;
+   const count=document.createElement('strong');count.className='garden-echo-count';count.textContent=item.count?item.count+' '+item.unit:'Not found yet';
+   card.append(icon,label,count);list.appendChild(card);
+  });
+  if(footnote)footnote.textContent=total
+   ? total+' little things are already part of this garden’s story. They’ll stay yours, whether or not you find anything else. ♡'
+   : 'The pages are still quiet. Whenever a little discovery happens elsewhere, its echo can find a place here. ♡';
+ }
+ renderGardenEchoes();
+ const storybookScreen=$('livingStorybook');
+ if(storybookScreen&&typeof MutationObserver!=='undefined'){
+  const echoObserver=new MutationObserver(()=>{
+   if(!storybookScreen.hidden)renderGardenEchoes();
+  });
+  echoObserver.observe(storybookScreen,{attributes:true,attributeFilter:['hidden']});
+ }
  updateFriendMemories();show(0);save();
 })();
 
