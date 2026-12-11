@@ -12679,3 +12679,22 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .radio-live-dot, .radio-orbit::before, .radio-orbit::after, .radio-equalizer i { animation: none !important; }
 }
+
+
+/* RADIO SOUND CONTROL */
+.garden-radio .radio-sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  margin: 13px auto 0;
+  padding: 8px 14px;
+  color: #EBDDF7;
+  font-size: .78rem;
+  border: 1px solid rgba(224, 194, 255, .3);
+  border-radius: 999px;
+  background: rgba(255,255,255,.06);
+}
+.garden-radio .radio-sound-toggle:hover { background: rgba(255,255,255,.12); }
+.garden-radio .radio-sound-toggle:focus-visible { outline: 2px solid #FFF; outline-offset: 3px; }
