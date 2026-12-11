@@ -10744,6 +10744,8 @@ z-index: 6;
 
 /* SOMEWHERE BETWEEN — tiny hidden island discoveries */
 .between-secret-trigger {
+  width:28px!important;height:28px!important;min-width:28px;min-height:28px!important;max-width:28px!important;
+  flex:0 0 28px;margin:0!important;padding:0!important;box-sizing:border-box;
   position:absolute;z-index:4;top:13px;right:15px;width:28px;height:28px;min-height:28px;
   display:grid;place-items:center;padding:0;border:0;border-radius:50%;
   background:transparent;color:#fff0b8;font-size:18px;line-height:1;
