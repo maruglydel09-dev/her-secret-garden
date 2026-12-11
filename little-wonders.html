@@ -551,6 +551,7 @@ function deliverSign(){
  if(!choices.length)choices=pool;
  const chosen=choices[Math.floor(Math.random()*choices.length)];
  currentSign=chosen.i;
+ state.seenSigns.push(currentSign);
  $("signs").classList.remove("reveal");void $("signs").offsetWidth;$("signs").classList.add("reveal");
  $("surpriseCard").classList.remove("delivering");void $("surpriseCard").offsetWidth;$("surpriseCard").classList.add("delivering");
  renderSign();save();
