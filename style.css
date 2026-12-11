@@ -12379,3 +12379,64 @@ button:focus-visible {
     animation: none;
   }
 }
+
+
+/* LETTERS COTTAGE — KEEP BOTH CLOSE CONTROLS INSIDE THE PAPER */
+#lettersCottage #letterPaper {
+  position: relative;
+  box-sizing: border-box;
+  padding-top: 68px;
+  padding-bottom: 28px;
+  overflow: hidden;
+}
+#lettersCottage #letterPaper .close-letter-top {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  float: none;
+  display: inline-flex;
+  margin: 0;
+  z-index: 5;
+}
+#lettersCottage #letterPaper .paper-decoration:first-of-type {
+  clear: both;
+}
+#lettersCottage #letterPaper .letter-greeting,
+#lettersCottage #letterPaper h3,
+#lettersCottage #letterPaper .letter-body,
+#lettersCottage #letterPaper .letter-signoff {
+  position: relative;
+  clear: both;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+#lettersCottage #letterPaper .letter-body {
+  line-height: 1.85;
+  white-space: normal;
+}
+#lettersCottage #letterPaper .close-letter {
+  position: relative;
+  display: block;
+  clear: both;
+  float: none;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 22px auto 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  #lettersCottage #letterPaper {
+    padding: 64px 16px 24px;
+  }
+  #lettersCottage #letterPaper .close-letter-top {
+    top: 10px;
+    right: 10px;
+  }
+  #lettersCottage #letterPaper .close-letter {
+    margin-top: 18px;
+  }
+}
