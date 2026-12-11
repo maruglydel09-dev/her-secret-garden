@@ -12440,3 +12440,23 @@ button:focus-visible {
     margin-top: 18px;
   }
 }
+
+
+/* LETTERS COTTAGE — SCROLL THE LETTER INSIDE ITS PARCHMENT */
+#lettersCottage #letterPaper {
+  max-height: min(72vh, 760px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+#lettersCottage #letterPaper .close-letter {
+  flex-shrink: 0;
+}
+@media (max-width: 600px) {
+  #lettersCottage #letterPaper {
+    max-height: 68dvh;
+    max-height: 68vh;
+  }
+}
