@@ -107,18 +107,18 @@ button:focus-visible{outline-offset:4px}
 <main class="shell">
 <header class="top"><div><div class="eyebrow">A little universe made with love</div><div class="brand">Her Secret Garden · Mimi's Little Wonders</div></div><div class="saved" id="saveStatus">♡ Your little discoveries stay here</div></header>
 <section class="hero"><div class="eyebrow">A place set aside for one very special Mimisaur</div><h1>Little <em>Wonders</em></h1><p>A royal feast, a curious greenhouse, little signs of affection, a rooftop observatory, a tiny museum of keepsakes, and more little corners waiting to bloom. No rush, no checklist. Just come wander whenever you feel like it, baby.</p><div class="ornament">✧ · ♡ · ✧</div></section>
-<nav class="tabs" aria-label="Little Wonders destinations">
-<button class="tab" data-tab="feast" aria-selected="true">🍰 The Feast</button>
-<button class="tab" data-tab="greenhouse" aria-selected="false">🌿 The Greenhouse</button>
-<button class="tab" data-tab="signs" aria-selected="false">💜 Little Signs</button>
-<button class="tab" data-tab="observatory" aria-selected="false">🌌 The Observatory</button>
-<button class="tab" data-tab="museum" aria-selected="false">🏛️ The Little Museum</button>
-<button class="tab" data-tab="village" aria-selected="false">🏡 Tiny Village</button>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Little Wonders destinations">
+<button class="tab" id="tab-feast" type="button" role="tab" data-tab="feast" aria-controls="feast" aria-selected="true" tabindex="0">🍰 The Feast</button>
+<button class="tab" id="tab-greenhouse" type="button" role="tab" data-tab="greenhouse" aria-controls="greenhouse" aria-selected="false" tabindex="-1">🌿 The Greenhouse</button>
+<button class="tab" id="tab-signs" type="button" role="tab" data-tab="signs" aria-controls="signs" aria-selected="false" tabindex="-1">💜 Little Signs</button>
+<button class="tab" id="tab-observatory" type="button" role="tab" data-tab="observatory" aria-controls="observatory" aria-selected="false" tabindex="-1">🌌 The Observatory</button>
+<button class="tab" id="tab-museum" type="button" role="tab" data-tab="museum" aria-controls="museum" aria-selected="false" tabindex="-1">🏛️ The Little Museum</button>
+<button class="tab" id="tab-village" type="button" role="tab" data-tab="village" aria-controls="village" aria-selected="false" tabindex="-1">🏡 Tiny Village</button>
 </nav>
 <section class="panel">
 <div class="panel-head"><div class="eyebrow">A tiny place, thoughtfully prepared</div><h2 id="panelTitle">The Feast of One Very Important Person</h2><p id="panelIntro">An enchanted banquet hall where the guest of honor is always Mimi. The chef has been preparing something special. The chef is also a little dramatic.</p></div>
 <div class="content">
-<section class="section active" id="feast" data-feast-theme="Moonflower Supper">
+<section class="section active" id="feast" role="tabpanel" aria-labelledby="tab-feast" tabindex="0" data-feast-theme="Moonflower Supper">
 <div class="feast-banner"><div><div class="eyebrow">A seat with your name on it</div><h3>Welcome, Your Highness Babi</h3><p>Tonight's menu is full of little delights, questionable royal decisions, and absolutely no pressure to finish your plate.</p></div></div>
 <h3 class="subhead">Choose the evening's little theme</h3>
 <div class="chips" id="feastThemes">
@@ -142,7 +142,7 @@ button:focus-visible{outline-offset:4px}
 <h3 class="subhead">A message from the royal kitchen</h3>
 <div class="tile"><div class="specimen"><div class="emoji">👩‍🍳</div><div><h4>Chef Marzipan</h4><p id="chefLine" class="muted">Your Highness, the dessert is ready. I have taste-tested it seven times. For quality assurance. Obviously.</p><button class="action secondary" id="askChef">Ask the chef something</button></div></div></div>
 </section>
-<section class="section" id="greenhouse">
+<section class="section" id="greenhouse" role="tabpanel" aria-labelledby="tab-greenhouse" tabindex="0">
 <div class="greenhouse-scene"><div class="eyebrow">The conservatory of curious things</div><h3>The Greenhouse of Strange Discoveries</h3><p>Not every plant follows the rules. Some glow, some hum, and one has filed a formal complaint about being watered before breakfast. Explore the specimens and see what you can discover, mimisaur.</p></div>
 <h3 class="subhead">Specimen beds</h3>
 <p class="muted">Tap a specimen to inspect it and add it to your field journal. Every discovery is saved in this preview on this device.</p>
@@ -160,7 +160,7 @@ button:focus-visible{outline-offset:4px}
 <button class="action" id="mix" style="margin-top:12px">Try a little experiment 🧪</button>
 <div class="result" id="experimentResult" aria-live="polite">Your experiment notes will appear here. Please wear imaginary safety goggles.</div>
 </section>
-<section class="section" id="village">
+<section class="section" id="village" role="tabpanel" aria-labelledby="tab-village" tabindex="0">
 <div class="village-scene"><div class="eyebrow">A little village tucked behind the foxgloves</div><h3>Welcome to Thimblewick</h3><p>A tiny village with crooked rooftops, warm windows, and residents who have very important tiny problems. Mimi, you are officially the village's honorary big person. Please use this power responsibly. The mayor is a mushroom.</p><div class="village-stats" id="villageStats">0 of 4 residents met · 0 keepsakes collected</div></div>
 <div class="village-welcome"><div><strong>📜 A notice from Mayor Buttoncap</strong><p id="mayorNotice">URGENT: The village bell has gone missing. Also, someone has parked a teacup in the town square. We are investigating both matters with great seriousness.</p></div><button class="action secondary" id="villageNotice">Read the notice</button></div>
 <h3 class="subhead">Meet the little residents</h3><p class="muted">Each neighbor has a small story unfolding. Visit them in any order, help if you feel like it, and come back whenever. Their stories stay just where you left them.</p>
@@ -174,7 +174,7 @@ button:focus-visible{outline-offset:4px}
 <div class="village-journal"><div><div class="eyebrow">Keepsakes from Thimblewick</div><h3>Your village pocket journal</h3><p class="muted" id="villageJournalText">No keepsakes yet. The village is happy to meet you either way.</p></div><div class="village-keepsakes" id="villageKeepsakes"></div></div>
 <div class="guest-note">A note from the village: “You don't have to fix every little problem, Mimi. Sometimes visiting, listening, or sharing a laugh is already a lovely thing.”</div>
 </section>
-<section class="section" id="observatory">
+<section class="section" id="observatory" role="tabpanel" aria-labelledby="tab-observatory" tabindex="0">
 <div class="star-observatory"><div class="eyebrow">A sky that keeps a little room for you</div><h3>The Observatory of Almost Wishes</h3><p>Welcome to the quietest rooftop in the universe, mimisaur. Tap the stars to hear the little stories they have been keeping. Pick three to make a constellation of your own. No wish is too small, and you never have to wish for anything at all.</p><div class="sky-progress" id="skyProgress">0 of 6 stars have shared their stories with you.</div></div>
 <h3 class="subhead">The little star map</h3><p class="muted">Each star has a story. Tap one to bring it a little closer.</p>
 <div class="sky-map" id="skyMap">
@@ -188,7 +188,7 @@ button:focus-visible{outline-offset:4px}
 <div class="star-detail" id="starDetail" aria-live="polite"><h4>Choose a star, baby</h4><p>It has been waiting very politely. Unlike the tiny dragon, who has no concept of personal space.</p></div>
 <div class="wish-builder"><div class="eyebrow">Draw your own little constellation</div><h4>Three stars, one tiny sky</h4><p class="muted">Choose any three stars. They will form a little constellation with a message made from your choices. You can make another whenever you like.</p><div class="wish-slots" id="wishSlots"><span class="wish-slot">☆ Choose a star</span><span class="wish-slot">☆ Choose a star</span><span class="wish-slot">☆ Choose a star</span></div><button class="action" id="makeConstellation">Connect my stars ✨</button> <button class="action secondary" id="clearConstellation">Start again</button><div class="wish-result" id="wishResult" aria-live="polite">The sky is yours to arrange. Take your time.</div></div>
 </section>
-<section class="section" id="signs">
+<section class="section" id="signs" role="tabpanel" aria-labelledby="tab-signs" tabindex="0">
 <div class="signs"><div class="eyebrow">A little something tucked between the pages</div><h3>The Little Signs of Being Loved</h3><p>Some surprises don't need a reason or a reward. They're simply little reminders that someone thought of you while making this place. Find them whenever you happen to wander by, baby. Nothing expires, and nothing is owed.</p></div>
 <div class="surprise-card"><div class="surprise-symbol" id="signSymbol">🪻</div><div class="eyebrow" id="signCategory">A small reminder</div><blockquote id="signMessage">You don't have to do anything extraordinary to deserve a little gentleness. Ordinary you is already someone worth being kind to.</blockquote><small id="signAttribution">A quiet note, left especially for Mimi ♡</small></div>
 <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="action" id="newSign">Find a little sign ✨</button><button class="action secondary" id="keepSign">Keep this note ♡</button></div>
@@ -196,7 +196,7 @@ button:focus-visible{outline-offset:4px}
 <div class="guest-note">A note from the Garden: “Babi, you don't need to collect every little thing. You can just enjoy being here. The magic isn't going anywhere.”</div>
 </section>
 </div>
-<section class="section" id="museum">
+<section class="section" id="museum" role="tabpanel" aria-labelledby="tab-museum" tabindex="0">
 <div class="museum-scene"><div class="eyebrow">A quiet wing of the Secret Garden</div><h3>The Museum of Little Wonders</h3><p>Welcome to a little museum of things that might look ordinary until you hear their stories. Every exhibit has been gathered with Mimi in mind. No admission fee, no rules about how long you stay. The curator is simply delighted you came.</p><div class="museum-stats" id="museumStats">0 little exhibits discovered</div></div>
 <div class="museum-welcome"><div><strong>🗝️ A note from the curator</strong><p id="curatorLine">Ah, Miss Mimisaur! Welcome, welcome. Please don't feed the exhibits after midnight. We had an incident with a very enthusiastic teacup.</p></div><button class="action secondary" id="askCurator">Ask the curator</button></div>
 <h3 class="subhead">The main exhibition hall</h3><p class="muted">Choose any display to read its story. Your little discoveries will be kept in the visitor journal.</p>
@@ -227,7 +227,37 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.version===1)st
 const $=id=>document.getElementById(id);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({...state,version:1}));$("saveStatus").textContent="♡ Saved on this device"}catch{$("saveStatus").textContent="♡ Preview session only"}};
 const titles={village:["The Village of Tiny Residents","A little neighborhood full of original characters, interconnected stories, and small adventures. The residents are delighted you found them."],museum:["The Museum of Little Wonders","A tucked-away museum of curious keepsakes, tiny stories, and objects gathered with Mimi in mind. The curator is a little dramatic, but very pleased you are here."],feast:["The Feast of One Very Important Person","An enchanted banquet hall where the guest of honor is always Mimi. The chef has been preparing something special. The chef is also a little dramatic."],greenhouse:["The Greenhouse of Strange Discoveries","A curious conservatory full of unusual specimens, little experiments, and plants with surprisingly strong opinions."],signs:["The Little Signs of Being Loved","A quiet thread of thoughtful surprises woven through the Garden. No tasks, no pressure, and nothing that expires."],observatory:["The Observatory of Almost Wishes","A quiet rooftop under a sky full of little stories, tiny hopes, and constellations made by Mimi."]};
-document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",String(x===b)));document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));$("panelTitle").textContent=titles[b.dataset.tab][0];$("panelIntro").textContent=titles[b.dataset.tab][1];if(b.dataset.tab==="observatory"){$("starMeaningTitle").textContent="A little guide to the stars";$("starMeaningText").textContent="Each star in this sky carries its own little meaning: quiet, courage, wonder, belonging, laughter, or growing at your own pace. Tap any star to read its personal story. Choose three to make a constellation that is yours. No wish or task required, baby. ♡";$("starMeaningSymbol").textContent="✦";$("starMeaningOverlay").classList.remove("hidden");$("starMeaningOverlay").setAttribute("aria-hidden","false")}}));
+const tabButtons=[...document.querySelectorAll("[data-tab]")];
+function activateWonderTab(button,moveFocus=false){
+  tabButtons.forEach(tab=>{
+    const active=tab===button;
+    tab.setAttribute("aria-selected",String(active));
+    tab.tabIndex=active?0:-1;
+  });
+  document.querySelectorAll(".section").forEach(section=>section.classList.toggle("active",section.id===button.dataset.tab));
+  $("panelTitle").textContent=titles[button.dataset.tab][0];
+  $("panelIntro").textContent=titles[button.dataset.tab][1];
+  if(moveFocus)button.focus();
+  if(button.dataset.tab==="observatory"){
+    $("starMeaningTitle").textContent="A little guide to the stars";
+    $("starMeaningText").textContent="Each star in this sky carries its own little meaning: quiet, courage, wonder, belonging, laughter, or growing at your own pace. Tap any star to read its personal story. Choose three to make a constellation that is yours. No wish or task required, baby. ♡";
+    $("starMeaningSymbol").textContent="✦";
+    $("starMeaningOverlay").classList.remove("hidden");
+    $("starMeaningOverlay").setAttribute("aria-hidden","false");
+  }
+}
+tabButtons.forEach(button=>button.addEventListener("click",()=>activateWonderTab(button)));
+$("tabs")?.addEventListener("keydown",event=>{
+  if(!["ArrowRight","ArrowLeft","Home","End"].includes(event.key))return;
+  event.preventDefault();
+  const current=tabButtons.indexOf(document.activeElement);
+  let next=current;
+  if(event.key==="ArrowRight")next=(current+1)%tabButtons.length;
+  if(event.key==="ArrowLeft")next=(current-1+tabButtons.length)%tabButtons.length;
+  if(event.key==="Home")next=0;
+  if(event.key==="End")next=tabButtons.length-1;
+  activateWonderTab(tabButtons[next],true);
+});
 function chips(id,key){document.querySelectorAll("#"+id+" .chip").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset[key]===state[key]));b.addEventListener("click",()=>{state[key]=b.dataset[key];chips(id,key);save()},{once:true})})}
 
 function applyFeastTheme(){
