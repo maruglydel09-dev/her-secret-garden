@@ -201,3 +201,29 @@
 #welcome .garden-mischief.is-rare .garden-mischief-note .garden-mischief-kicker {
   color: #805b19 !important;
 }
+
+
+/* Keep surprise notes fully usable on short screens and landscape devices. */
+.garden-mischief-note {
+  max-height: calc(100vh - 108px);
+  max-height: calc(100dvh - 108px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(112, 78, 135, .45) transparent;
+}
+.garden-mischief-note::-webkit-scrollbar { width: 6px; }
+.garden-mischief-note::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(112, 78, 135, .38);
+}
+@media (max-height: 560px) {
+  .garden-mischief { bottom: max(8px, env(safe-area-inset-bottom)); gap: 6px; }
+  .garden-mischief-note {
+    max-height: calc(100vh - 82px);
+    max-height: calc(100dvh - 82px);
+    padding-top: 17px;
+    padding-bottom: 12px;
+  }
+  .garden-mischief-peek { width: 46px; height: 46px; font-size: 22px; }
+}
