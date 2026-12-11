@@ -2482,11 +2482,21 @@ const letterBody = document.getElementById("letterBody");
 const letterSignoff = document.getElementById("letterSignoff");
 const closeLetter = document.getElementById("closeLetter");
 
+let selectedLetterEnvelope = null;
+
 document.querySelectorAll(".letter-envelope").forEach((envelope) => {
   envelope.addEventListener("click", () => {
     const letter = letters[envelope.dataset.letter];
 
     if (!letter) return;
+
+    document.querySelectorAll(".letter-envelope").forEach((item) => {
+      item.classList.remove("letter-selected");
+      item.setAttribute("aria-pressed", "false");
+    });
+    selectedLetterEnvelope = envelope;
+    envelope.classList.add("letter-selected");
+    envelope.setAttribute("aria-pressed", "true");
 
     letterGreeting.textContent = letter.greeting;
     letterHeading.textContent = letter.heading;
@@ -2534,6 +2544,13 @@ if (closeLetter) {
     if (letterPaper) {
       letterPaper.hidden = true;
       letterPaper.classList.remove("letter-opening");
+
+      if (selectedLetterEnvelope) {
+        selectedLetterEnvelope.classList.remove("letter-selected");
+        selectedLetterEnvelope.setAttribute("aria-pressed", "false");
+        selectedLetterEnvelope.focus();
+        selectedLetterEnvelope = null;
+      }
 
       // Remove any sparkles left behind
       letterPaper.querySelectorAll(".magic-sparkle").forEach((sparkle) => {
