@@ -12045,3 +12045,133 @@ button:focus-visible {
   }
   .observatory-memory-keeper-note.is-open { transform: none; clip-path: none; }
 }
+
+/* LETTERS COTTAGE — KEEPSAKE DRAWER POLISH */
+.letter-shelf {
+  position: relative;
+  isolation: isolate;
+  padding: 15px;
+  border: 1px solid rgba(199,164,93,.38);
+  border-radius: 16px 16px 22px 22px;
+  background:
+    linear-gradient(180deg, rgba(8,13,29,.48), rgba(50,30,65,.42)),
+    repeating-linear-gradient(90deg, transparent 0 24%, rgba(199,164,93,.035) 24.2% 24.5%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 28px rgba(0,0,0,.18);
+}
+.letter-shelf::before,
+.letter-shelf::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  height: 3px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, rgba(199,164,93,.48), transparent);
+  pointer-events: none;
+}
+.letter-shelf::before { top: 5px; }
+.letter-shelf::after { bottom: 5px; }
+.letter-envelope {
+  isolation: isolate;
+  transform-style: preserve-3d;
+  position: relative;
+  border-radius: 9px 9px 13px 13px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.38), transparent 42%),
+    linear-gradient(145deg, #F2E7CF, #CDBB9B);
+  box-shadow: 0 7px 15px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.55);
+  transition: transform .28s ease, box-shadow .28s ease, background .28s ease;
+}
+.letter-envelope::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: 48%;
+  background: linear-gradient(160deg, #D8C7A8, #BBA783);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  transform: rotateX(0deg);
+  transition: transform .42s cubic-bezier(.2,.75,.25,1), filter .3s ease;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+.letter-envelope > span {
+  position: relative;
+  z-index: 1;
+}
+.letter-envelope .envelope-icon {
+  filter: drop-shadow(0 3px 2px rgba(54,35,50,.15));
+  transition: transform .3s ease;
+}
+.letter-envelope .wax-seal {
+  border: 1px solid rgba(255,231,196,.38);
+  box-shadow: 0 2px 6px rgba(33,21,46,.28), inset 0 1px 1px rgba(255,255,255,.2);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.letter-envelope.letter-selected {
+  transform: translateY(-4px) scale(1.015);
+  background: linear-gradient(145deg, #F8EAD5, #E7C6D9);
+  box-shadow: 0 0 0 2px rgba(199,164,93,.6), 0 12px 24px rgba(0,0,0,.28), 0 0 22px rgba(216,91,155,.2);
+}
+.letter-envelope.letter-selected::after {
+  transform: rotateX(180deg);
+  filter: brightness(1.08);
+}
+.letter-envelope.letter-selected .envelope-icon {
+  transform: translateY(-3px) scale(1.08);
+}
+.letter-envelope.letter-selected .wax-seal {
+  transform: scale(1.12) rotate(-8deg);
+  box-shadow: 0 0 0 3px rgba(86,52,119,.12), 0 0 13px rgba(199,164,93,.4);
+}
+.letter-envelope:focus-visible {
+  outline-color: #F3C1DD;
+  outline-offset: 4px;
+}
+.letter-paper {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-color: #B8955C;
+  background:
+    linear-gradient(90deg, transparent 0 30px, rgba(177,106,127,.12) 30px 31px, transparent 31px),
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(100,76,105,.075) 31px 32px),
+    radial-gradient(ellipse at 10% 10%, #FFFFFF85, transparent 50%),
+    linear-gradient(145deg, #F7EEDC, #E9DFC6);
+  box-shadow: 0 12px 30px rgba(0,0,0,.28), inset 0 0 35px rgba(145,111,79,.08);
+}
+.letter-paper::before {
+  content: "♡";
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  color: rgba(156,107,131,.28);
+  font-family: Georgia, serif;
+  font-size: 25px;
+  pointer-events: none;
+}
+.letter-paper .paper-decoration {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px rgba(255,255,255,.65);
+}
+.letter-paper .letter-greeting {
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(156,107,131,.2);
+}
+.letter-paper .letter-signoff {
+  padding-top: 12px;
+  border-top: 1px solid rgba(156,107,131,.2);
+}
+@media (max-width:600px) {
+  .letter-shelf { gap: 10px; padding: 11px; }
+  .letter-envelope { min-height: 138px; padding: 14px 8px; }
+  .letter-paper { padding: 23px 16px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .letter-envelope::after,
+  .letter-envelope .envelope-icon,
+  .letter-envelope .wax-seal { transition: none; }
+  .letter-envelope.letter-selected { transform: none; }
+}
