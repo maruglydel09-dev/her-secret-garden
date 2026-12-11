@@ -310,11 +310,13 @@ document.getElementById("somewhereBetween")?.addEventListener("click", event => 
   if (id === "glass" && betweenProgress.sky < 2 && !betweenProgress.found.includes("glass")) {
     renderSomewhereBetween("The Glass Orchard is still reflecting another sky. Turn the sky twice to reach Blueglass Night."); return;
   }
-  if (betweenProgress.found.includes(id)) { renderSomewhereBetween("You return to a familiar little place. The island seems glad to remember you."); return; }
+  if (betweenProgress.found.includes(id)) { const visit = document.getElementById("betweenVisit" + id[0].toUpperCase() + id.slice(1)); if (visit) visit.hidden = false; renderSomewhereBetween("You return to a familiar little place. The island seems glad to remember you."); return; }
   betweenProgress.found.push(id); saveBetweenProgress();
   const item = BETWEEN_ISLANDS[id];
   const result = document.getElementById("betweenResult" + id[0].toUpperCase() + id.slice(1));
   if (result) result.textContent = item.note;
+  const visit = document.getElementById("betweenVisit" + id[0].toUpperCase() + id.slice(1));
+  if (visit) visit.hidden = false;
   renderSomewhereBetween("You found " + item.title.toLowerCase() + ". It has been added to the little record.");
 });
 document.getElementById("somewhereBetween")?.addEventListener("click", event => {
