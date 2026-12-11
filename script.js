@@ -4496,6 +4496,22 @@ const fairyMazeLevels = [
   }
 ];
 
+const fairyMazeDiscoveries = [
+  [
+    { id: "whispering-petal", row: 3, col: 2, icon: "🦋", title: "A Fluttering Visitor", text: "A tiny butterfly rests on the hedge. Its wings shimmer like the first light of morning. It leaves behind one quiet reminder: little beginnings can still be beautiful." },
+    { id: "garden-bell", row: 7, col: 5, icon: "🔔", title: "The Bell Beneath the Leaves", text: "A little silver bell is tucked between two leaves. It rings without being touched, as if the garden itself is saying hello." }
+  ],
+  [
+    { id: "woodland-feather", row: 3, col: 1, icon: "🪶", title: "A Moon-soft Feather", text: "A pale feather has settled on the forest path. Perhaps a tiny night bird passed this way and left a little piece of the moonlight behind." },
+    { id: "woodland-lantern", row: 5, col: 7, icon: "🏮", title: "The Firefly Lantern", text: "Inside this little lantern, a firefly glows like a warm thought. It seems perfectly happy to keep you company for a moment." }
+  ],
+  [
+    { id: "sanctuary-crystal", row: 1, col: 2, icon: "💎", title: "A Crystal of Quiet Light", text: "A tiny crystal catches the sanctuary's hidden light. It doesn't grant wishes or ask for anything. It simply glows, just because it can." },
+    { id: "sanctuary-bloom", row: 3, col: 9, icon: "🌼", title: "The Last Little Bloom", text: "A small golden flower has found a home between the old stones. Even here, something lovely has decided to bloom." }
+  ]
+];
+const fairyMazeFoundDiscoveries = new Set();
+
 function renderLittleCollectionMazeTreasures() {
   const items = document.getElementById("littleCollectionMazeTreasuresItems");
   if (!items) return;
@@ -4555,6 +4571,34 @@ const fairyMazeMovesLabel = document.getElementById("fairyMazeMoves");
 const fairyMazeHintButton = document.getElementById("fairyMazeHint");
 const fairyMazeRestartButton = document.getElementById("fairyMazeRestart");
 const fairyMazeHintText = document.getElementById("fairyMazeHintText");
+const fairyMazeDiscoveryPanel = document.createElement("section");
+fairyMazeDiscoveryPanel.className = "fairy-maze-discovery";
+fairyMazeDiscoveryPanel.hidden = true;
+fairyMazeDiscoveryPanel.setAttribute("aria-live", "polite");
+fairyMazeDiscoveryPanel.setAttribute("aria-atomic", "true");
+const fairyMazeDiscoveryIcon = document.createElement("span");
+fairyMazeDiscoveryIcon.className = "fairy-maze-discovery-icon";
+const fairyMazeDiscoveryCopy = document.createElement("div");
+fairyMazeDiscoveryCopy.className = "fairy-maze-discovery-copy";
+const fairyMazeDiscoveryTitle = document.createElement("h3");
+const fairyMazeDiscoveryText = document.createElement("p");
+fairyMazeDiscoveryCopy.append(fairyMazeDiscoveryTitle, fairyMazeDiscoveryText);
+fairyMazeDiscoveryPanel.append(fairyMazeDiscoveryIcon, fairyMazeDiscoveryCopy);
+if (fairyMazeBoard?.parentNode) {
+  fairyMazeBoard.parentNode.insertBefore(fairyMazeDiscoveryPanel, fairyMazeBoard.nextSibling);
+}
+
+function revealFairyMazeDiscovery(discovery) {
+  if (!discovery || !fairyMazeDiscoveryPanel) return;
+  fairyMazeDiscoveryIcon.textContent = discovery.icon;
+  fairyMazeDiscoveryTitle.textContent = discovery.title;
+  fairyMazeDiscoveryText.textContent = discovery.text;
+  fairyMazeDiscoveryPanel.hidden = false;
+  fairyMazeDiscoveryPanel.classList.remove("is-revealing");
+  void fairyMazeDiscoveryPanel.offsetWidth;
+  fairyMazeDiscoveryPanel.classList.add("is-revealing");
+}
+
 
 function findFairyMazePath(target) {
   const queue = [{ ...fairyMazePlayer }];
@@ -4656,6 +4700,16 @@ function renderFairyMaze() {
         tile.classList.add("maze-collectible");
         tile.textContent = fairyMazeLevels[currentFairyMazeLevel].treasure.icon;
         tile.setAttribute("aria-label", fairyMazeLevels[currentFairyMazeLevel].treasure.title);
+      } else {
+        const discovery = fairyMazeDiscoveries[currentFairyMazeLevel]?.find(item =>
+          item.row === rowIndex && item.col === colIndex &&
+          !fairyMazeFoundDiscoveries.has(item.id)
+        );
+        if (discovery) {
+          tile.classList.add("maze-secret");
+          tile.textContent = discovery.icon;
+          tile.setAttribute("aria-label", "A hidden discovery: " + discovery.title);
+        }
       }
 
       if (fairyMazeHintCell &&
@@ -4706,7 +4760,14 @@ function moveFairyMaze(direction) {
     );
   }
 
+  const foundDiscovery = fairyMazeDiscoveries[currentFairyMazeLevel]?.find(item =>
+    item.row === nextRow && item.col === nextCol &&
+    !fairyMazeFoundDiscoveries.has(item.id)
+  );
+  if (foundDiscovery) fairyMazeFoundDiscoveries.add(foundDiscovery.id);
+
  renderFairyMaze();
+ if (foundDiscovery) revealFairyMazeDiscovery(foundDiscovery);
 
 if (nextCell === "*") {
   const fairyTile = fairyMazeBoard.querySelector(".maze-player");
