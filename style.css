@@ -10984,7 +10984,7 @@ z-index: 6;
 }
 
 
-/* Keep the Eleventh Hour destination label on a normal horizontal line. */
+/* Keep the Eleventh Hour destination label inside its card without vertical or sideways overflow. */
 .welcome-destination-button[data-welcome-destination="eleventhHour"] {
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr) 16px;
@@ -10992,13 +10992,15 @@ z-index: 6;
   min-width: 0;
   width: 100%;
   writing-mode: horizontal-tb;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .welcome-destination-button[data-welcome-destination="eleventhHour"] .welcome-destination-name {
   display: block;
   min-width: 0;
   width: auto;
-  white-space: nowrap;
+  white-space: normal;
   word-break: normal;
   overflow-wrap: normal;
   writing-mode: horizontal-tb;
