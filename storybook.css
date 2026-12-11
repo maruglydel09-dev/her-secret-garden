@@ -18,3 +18,17 @@
 #livingStorybook .garden-echo-count{font:10px/1.4 "Lora",Georgia,serif;color:#F3D890;font-weight:500}
 #livingStorybook .garden-echo-footnote{margin:12px 2px 0;color:var(--muted);font:10px/1.65 "Lora",Georgia,serif}
 @media(max-width:380px){#livingStorybook .garden-echo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#livingStorybook .garden-echo{padding:9px;gap:3px 7px}#livingStorybook .garden-echo-label{font-size:10px}}
+
+
+/* THE INVISIBLE ARTIST — connected margin notes */
+#livingStorybook .artist-trail{display:grid;gap:7px;margin:14px 0}
+#livingStorybook .artist-mark{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px 11px;border:1px dashed rgba(199,164,93,.3);border-radius:11px;background:rgba(12,18,39,.3)}
+#livingStorybook .artist-mark.found{border-style:solid;border-color:rgba(199,164,93,.62);background:linear-gradient(100deg,rgba(86,52,119,.34),rgba(199,164,93,.07))}
+#livingStorybook .artist-mark-symbol{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:rgba(232,221,245,.09);color:#F3D890;font-size:17px}
+#livingStorybook .artist-mark-copy{display:grid;gap:3px;min-width:0}
+#livingStorybook .artist-mark-copy strong{font:500 13px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--lilac)}
+#livingStorybook .artist-mark-copy small{font:10px/1.5 "Lora",Georgia,serif;color:var(--muted)}
+#livingStorybook .artist-mark-status{font:9px "Lora",Georgia,serif;color:#D5C7DC;white-space:nowrap}
+#livingStorybook .artist-mark.found .artist-mark-status{color:#F3D890}
+#livingStorybook .artist-crossroads{padding:10px 12px;border-left:2px solid var(--rose);background:rgba(216,91,155,.08);border-radius:0 9px 9px 0;color:#F0E4EF;font:11px/1.7 "Lora",Georgia,serif}
+@media(max-width:380px){#livingStorybook .artist-mark{grid-template-columns:28px minmax(0,1fr) auto;gap:7px;padding:8px}#livingStorybook .artist-mark-symbol{width:27px;height:27px}#livingStorybook .artist-mark-copy strong{font-size:12px}#livingStorybook .artist-mark-copy small{font-size:9px}}
