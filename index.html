@@ -1662,6 +1662,11 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
             </g>
           </g>
         </g></svg>
+        <div class="miffy-wearable-layer" aria-hidden="true">
+          <span class="miffy-outfit-garment"><span class="miffy-outfit-emblem">✦</span></span>
+          <span class="miffy-head-accessory"></span>
+          <span class="miffy-neck-accessory"></span>
+        </div>
       </div>
       <p id="academyDragonUnnamedMessage" class="academy-dragon-dialogue academy-dragon-dialogue-bubble" aria-live="polite" aria-atomic="true">
         “Hi, Mimi! I was guarding the chocolate. The laboratory was just… nearby.”
@@ -1672,6 +1677,49 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
     <h3 id="academyBabyDragonTitle">Meet your little Miffy! 🐰</h3>
     <p id="academyDragonIntroduction" class="academy-dragon-introduction"></p>
 
+
+    <section class="miffy-wardrobe" aria-labelledby="miffyWardrobeTitle">
+      <div class="miffy-wardrobe-heading">
+        <span aria-hidden="true">✿ ✧ ✿</span>
+        <h4 id="miffyWardrobeTitle">Miffy's Little Wardrobe</h4>
+        <p>Dress-up time! Mix a look with your favourite little accessories. ♡</p>
+      </div>
+      <div class="miffy-wardrobe-section">
+        <p class="miffy-wardrobe-label">Outfits</p>
+        <div class="miffy-wardrobe-options" role="group" aria-label="Choose an outfit">
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="classic" aria-pressed="true"><span>🎀</span><small>Classic Bow</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="kuromi" aria-pressed="false"><span>🖤</span><small>Little Mischief</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="witch" aria-pressed="false"><span>🪄</span><small>Moon Witch</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="gryffin" aria-pressed="false"><span>🦁</span><small>Brave Scholar</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="raven" aria-pressed="false"><span>🐦‍⬛</span><small>Midnight Scholar</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="blush" aria-pressed="false"><span>🌸</span><small>Blush Pink</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="bubblegum" aria-pressed="false"><span>🩷</span><small>Bubblegum</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="lilac" aria-pressed="false"><span>💜</span><small>Soft Lilac</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="lavender" aria-pressed="false"><span>🪻</span><small>Lavender Dream</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="plum" aria-pressed="false"><span>🍇</span><small>Royal Plum</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="rose" aria-pressed="false"><span>🌹</span><small>Rose Garden</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="starlight" aria-pressed="false"><span>🌙</span><small>Starlight Cape</small></button>
+        </div>
+      </div>
+      <div class="miffy-wardrobe-section">
+        <p class="miffy-wardrobe-label">Flowers, bows & little extras</p>
+        <div class="miffy-wardrobe-options miffy-accessory-options" role="group" aria-label="Choose an accessory">
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="none" aria-pressed="true"><span>♡</span><small>No extra</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="daisy" aria-pressed="false"><span>🌼</span><small>Daisy</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="rose" aria-pressed="false"><span>🌹</span><small>Rose</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="lavender" aria-pressed="false"><span>🪻</span><small>Lavender</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="cherry" aria-pressed="false"><span>🌸</span><small>Cherry blossom</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="crown" aria-pressed="false"><span>👑</span><small>Flower crown</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="kuromi" aria-pressed="false"><span>😈</span><small>Impish hood</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="witch" aria-pressed="false"><span>🧙‍♀️</span><small>Wizard hat</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="ribbon" aria-pressed="false"><span>🎀</span><small>Big ribbon</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="star" aria-pressed="false"><span>⭐</span><small>Star clip</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="halo" aria-pressed="false"><span>✨</span><small>Little halo</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="bowtie" aria-pressed="false"><span>💜</span><small>Neck bow</small></button>
+        </div>
+      </div>
+      <p id="miffyWardrobeStatus" class="miffy-wardrobe-status" aria-live="polite">Her classic little bow is ready. Pick a new look! 💗</p>
+    </section>
 
     <div class="academy-dragon-controls" role="group" aria-label="Play with Miffy">
       <button class="academy-dragon-control" type="button" data-academy-expression="petted">Give Miffy a head pat</button>
