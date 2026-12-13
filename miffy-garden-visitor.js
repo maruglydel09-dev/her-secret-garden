@@ -24,13 +24,6 @@
       "You deserve kindness on ordinary days, not only on days you accomplish things. 💜",
       "If life gets confusing, take a breath. Even bunnies pause to wiggle their noses."
     ];
-    const extra = [
-      "I brought no solutions, only ears, moral support, and a questionable joke. 🐰",
-      "If overthinking burned calories, we'd both be professional athletes. 😭",
-      "Tiny reminder: unclench your jaw, drop your shoulders, and let the world wait.",
-      "You can change your mind, take a break, and start again gently. ♡",
-      "I have two moods: tiny adventure and tiny nap. Both are excellent choices."
-    ];
     const today = new Date();
     const key = [today.getFullYear(), String(today.getMonth()+1).padStart(2,"0"), String(today.getDate()).padStart(2,"0")].join("-");
     let index = Math.floor(new Date(today.getFullYear(),today.getMonth(),today.getDate()).getTime()/86400000) % notes.length;
@@ -40,16 +33,28 @@
       else localStorage.setItem("miffyGardenDailyNoteV1", JSON.stringify({date:key,index}));
     } catch (_) {}
     message.textContent = notes[index];
-    const portrait = document.getElementById("academyDragonPortrait");
-    const art = portrait && (portrait.matches("svg") ? portrait : portrait.querySelector("svg"));
-    if (art && !bunny.querySelector("svg")) {
-      const copy = art.cloneNode(true);
-      copy.removeAttribute("aria-labelledby");
-      copy.setAttribute("aria-hidden","true");
-      copy.querySelectorAll("title,desc").forEach(el => el.remove());
-      bunny.appendChild(copy);
-    }
-    if (!bunny.querySelector("svg")) bunny.textContent = "🐰";
+    bunny.setAttribute("aria-label","Miffy is here with today's little note");
+    bunny.innerHTML = `
+      <svg class="miffy-note-sticker" viewBox="0 0 160 180" aria-hidden="true" focusable="false">
+        <ellipse cx="80" cy="165" rx="43" ry="7" fill="#8d6da2" opacity=".16"/>
+        <path d="M54 76 C43 49 43 12 56 8 C69 4 75 43 75 72Z" fill="#fff" stroke="#d8cbdc" stroke-width="2.5"/>
+        <path d="M57 62 C51 39 52 19 57 16 C63 17 66 43 67 63Z" fill="#f4bfd6"/>
+        <path d="M87 72 C87 43 91 7 105 8 C119 10 116 49 105 77Z" fill="#fff" stroke="#d8cbdc" stroke-width="2.5"/>
+        <path d="M96 63 C98 39 102 18 107 16 C112 21 109 46 103 65Z" fill="#f4bfd6"/>
+        <ellipse cx="80" cy="126" rx="43" ry="42" fill="#fff" stroke="#d8cbdc" stroke-width="2.5"/>
+        <ellipse cx="80" cy="143" rx="24" ry="22" fill="#fff7fb"/>
+        <ellipse cx="64" cy="121" rx="3.2" ry="4.2" fill="#403448"/>
+        <ellipse cx="96" cy="121" rx="3.2" ry="4.2" fill="#403448"/>
+        <path d="M80 129 l-4 4 4 4 4-4Z" fill="#e99ab9"/>
+        <path d="M80 137 l-5 5 m5-5 5 5" fill="none" stroke="#554253" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="53" cy="134" rx="7" ry="4.5" fill="#f5b7cf" opacity=".75"/>
+        <ellipse cx="107" cy="134" rx="7" ry="4.5" fill="#f5b7cf" opacity=".75"/>
+        <path d="M43 151 C30 148 27 159 35 164 C43 168 53 162 56 155 M117 151 C130 148 133 159 125 164 C117 168 107 162 104 155" fill="#fff" stroke="#d8cbdc" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M75 88 C61 77 54 91 66 99 L80 106 L94 99 C106 91 99 77 85 88 L80 93Z" fill="#f4a9c8" stroke="#d77fa8" stroke-width="2"/>
+        <circle cx="80" cy="96" r="4" fill="#ffe7f1" stroke="#d77fa8" stroke-width="1.5"/>
+        <path d="M57 159 Q80 170 103 159" fill="none" stroke="#eadfea" stroke-width="2"/>
+      </svg>`;
+
 
     const visible = el => !!el && !el.hidden && getComputedStyle(el).display !== "none";
     const allowed = () => visible(document.getElementById("welcome")) &&
@@ -69,15 +74,11 @@
         return;
       }
       visitor.style.left = (r.left + r.width / 2) + "px";
-      visitor.style.top = Math.max(8, r.top - 148) + "px";
+      visitor.style.top = Math.max(8, r.top - 96) + "px";
       visitor.hidden = false;
       visitor.setAttribute("aria-hidden","false");
       visitor.classList.add("is-note-button");
     };
-    bunny.addEventListener("click", () => {
-      index = (index + 1) % extra.length;
-      message.textContent = extra[index];
-    });
     window.addEventListener("resize",position,{passive:true});
     window.addEventListener("scroll",position,{passive:true,capture:true});
     document.addEventListener("visibilitychange",position);
