@@ -10758,3 +10758,36 @@ z-index: 6;
   30% { opacity: 1; transform: scale(1.12) translateY(-3px); }
   100% { opacity: 0; transform: scale(.8) translateY(-22px); }
 }
+
+
+/* Miffy-inspired companion ear refinement: plush, rounded ears tucked behind the head. */
+#dragonsDen .academy-dragon-portrait::before,
+#dragonsDen .academy-dragon-portrait::after {
+  z-index: 0;
+  top: 2%;
+  width: 22%;
+  height: 47%;
+  border: 1.5px solid #e3d3e9;
+  border-radius: 58% 58% 48% 48% / 48% 48% 36% 36%;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(235, 164, 190, .72) 0 17%, rgba(245, 202, 216, .58) 18% 29%, transparent 30%),
+    radial-gradient(ellipse at 28% 25%, rgba(255,255,255,.96) 0 12%, transparent 30%),
+    linear-gradient(90deg, #e9dfef 0%, #fffaff 24%, #fff 52%, #f5eaf8 78%, #e6d8ef 100%);
+  box-shadow:
+    inset 3px 0 8px rgba(255,255,255,.9),
+    inset -4px -8px 13px rgba(190, 157, 207, .2),
+    0 5px 10px rgba(36, 22, 51, .12);
+  filter: drop-shadow(0 3px 3px rgba(90, 62, 111, .12));
+  transform-origin: 50% 92%;
+}
+#dragonsDen .academy-dragon-portrait::before {
+  left: 20%;
+  transform: rotate(-12deg);
+}
+#dragonsDen .academy-dragon-portrait::after {
+  right: 20%;
+  transform: rotate(12deg);
+}
+#dragonsDen .academy-dragon-svg {
+  z-index: 1;
+}
