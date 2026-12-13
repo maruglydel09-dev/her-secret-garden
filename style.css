@@ -12134,3 +12134,107 @@ z-index: 6;
 @media(prefers-reduced-motion:reduce) {
   #dragonsDen .miffy-room-stage .academy-dragon-dialogue-bubble { animation:none; }
 }
+
+
+/* Miffy pose identity pass: give every button a visibly different performance.
+   These stage-scoped selectors intentionally outrank the older shared pose rules. */
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="stand"] .academy-dragon-body-movement {
+  animation:miffyStandBreath 2.8s ease-in-out infinite;
+  transform-origin:140px 220px;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="stand"] .miffy-ear-left-rig {
+  animation:miffyStandEar 3.2s ease-in-out infinite;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="sit"] .academy-dragon-body-movement {
+  animation:miffySitSettle 1.05s ease-out both;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="sit"] .miffy-ear-left-rig {
+  animation:miffySitListen 2.6s ease-in-out infinite;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="sit"] .miffy-ear-right-rig {
+  animation:miffySitListen 2.6s ease-in-out -.32s infinite;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="walk"] .academy-dragon-foot-left-group {
+  animation:miffyWalkLeftFootDistinct .58s ease-in-out infinite;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="walk"] .academy-dragon-foot-right-group {
+  animation:miffyWalkRightFootDistinct .58s ease-in-out infinite;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="hop"] .academy-dragon-character {
+  animation:miffyButtonHop 0.82s cubic-bezier(.2,.75,.25,1) both;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="stretch"] .academy-dragon-body-movement {
+  animation:miffyFullBodyStretch 1.65s ease-in-out both;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="stretch"] .miffy-arm-left-rig {
+  animation:miffyReachLeft 1.65s ease-in-out both;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="stretch"] .miffy-arm-right-rig {
+  animation:miffyReachRight 1.65s ease-in-out both;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="groom"] .miffy-arm-right-rig {
+  animation:miffyGroomOnePaw 1.75s ease-in-out both;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="groom"] .miffy-arm-left-rig {
+  animation:miffyGroomSupportPaw 1.75s ease-in-out both;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="wave"] .miffy-arm-right-rig {
+  animation:miffyFriendlyWave 1.55s ease-in-out both;
+  transform-origin:162px 183px;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="wave"] .miffy-arm-left-rig {
+  animation:miffyWaveBalance 1.55s ease-in-out both;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="curious"] .miffy-head-rig {
+  animation:miffyDeepCuriousTilt 1.5s ease-in-out both;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="curious"] .miffy-ear-left-rig {
+  animation:miffyCuriousPerk 1.5s ease-out both;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="curious"] .miffy-ear-right-rig {
+  animation:miffyCuriousLag 1.5s ease-out both;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="peek"] .academy-dragon-body-movement {
+  animation:miffyPeekCrouch 1.45s cubic-bezier(.3,.7,.2,1) both;
+  transform-origin:140px 238px;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="peek"] .miffy-head-rig {
+  animation:miffyPeekLookAround 1.45s ease-in-out both;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="play"] .academy-dragon-character {
+  animation:miffyPlayfulDoubleBounce 1.8s cubic-bezier(.2,.7,.25,1) both;
+  transform-origin:140px 245px;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="play"] .miffy-arm-left-rig {
+  animation:miffyPlayLeftPaw 1.8s ease-in-out both;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="play"] .miffy-arm-right-rig {
+  animation:miffyPlayRightPaw 1.8s ease-in-out both;
+}
+
+@keyframes miffyStandBreath { 0%,100%{transform:translateY(0) scaleY(1)} 50%{transform:translateY(-1px) scaleY(1.012)} }
+@keyframes miffyStandEar { 0%,78%,100%{transform:rotate(0)} 84%{transform:rotate(-8deg)} 91%{transform:rotate(3deg)} }
+@keyframes miffySitSettle { 0%{transform:translateY(-3px)} 65%{transform:translateY(6px) scaleY(.95)} 100%{transform:translateY(5px) scaleY(.96)} }
+@keyframes miffySitListen { 0%,100%{transform:rotate(0)} 28%{transform:rotate(-11deg)} 54%{transform:rotate(-4deg)} 76%{transform:rotate(5deg)} }
+@keyframes miffyWalkLeftFootDistinct { 0%,100%{transform:translateY(3px) rotate(8deg)} 50%{transform:translateY(-6px) rotate(-10deg)} }
+@keyframes miffyWalkRightFootDistinct { 0%,100%{transform:translateY(-6px) rotate(-9deg)} 50%{transform:translateY(3px) rotate(8deg)} }
+@keyframes miffyButtonHop { 0%,100%{transform:translateY(0) scale(1)} 28%{transform:translateY(-24px) scale(.97,1.04)} 55%{transform:translateY(1px) scale(1.06,.92)} 74%{transform:translateY(-6px) scale(.99,1.02)} }
+@keyframes miffyFullBodyStretch { 0%,100%{transform:translateY(0) scale(1)} 32%,68%{transform:translateY(-7px) scaleX(.94) scaleY(1.08)} }
+@keyframes miffyReachLeft { 0%,100%{transform:rotate(0)} 32%,68%{transform:rotate(-48deg) translateY(-12px)} }
+@keyframes miffyReachRight { 0%,100%{transform:rotate(0)} 32%,68%{transform:rotate(48deg) translateY(-12px)} }
+@keyframes miffyGroomOnePaw { 0%,100%{transform:translateY(0) rotate(0)} 24%{transform:translateY(-10px) rotate(-18deg)} 43%{transform:translateY(-14px) rotate(7deg)} 62%{transform:translateY(-9px) rotate(-12deg)} 80%{transform:translateY(-13px) rotate(5deg)} }
+@keyframes miffyGroomSupportPaw { 0%,100%{transform:rotate(0)} 45%,70%{transform:rotate(9deg) translateY(-2px)} }
+@keyframes miffyFriendlyWave { 0%,100%{transform:rotate(0)} 18%,42%{transform:rotate(-42deg)} 30%,54%{transform:rotate(-20deg)} 66%{transform:rotate(-38deg)} 82%{transform:rotate(0)} }
+@keyframes miffyWaveBalance { 0%,100%{transform:rotate(0)} 35%,60%{transform:rotate(9deg)} }
+@keyframes miffyDeepCuriousTilt { 0%,100%{transform:rotate(0) translateY(0)} 30%{transform:rotate(-13deg) translateY(1px)} 58%{transform:rotate(-8deg)} 78%{transform:rotate(-15deg)} }
+@keyframes miffyCuriousPerk { 0%,100%{transform:rotate(0)} 28%{transform:rotate(-19deg)} 55%{transform:rotate(-11deg)} 78%{transform:rotate(-23deg)} }
+@keyframes miffyCuriousLag { 0%,100%{transform:rotate(0)} 38%{transform:rotate(8deg)} 66%{transform:rotate(3deg)} }
+@keyframes miffyPeekCrouch { 0%,100%{transform:translateY(0) scale(1)} 26%{transform:translateY(8px) scaleY(.91)} 52%{transform:translateY(5px) scaleY(.94)} 76%{transform:translateY(9px) scaleY(.9)} }
+@keyframes miffyPeekLookAround { 0%,100%{transform:translateX(0) rotate(0)} 28%{transform:translateX(-7px) rotate(-8deg)} 52%{transform:translateX(6px) rotate(7deg)} 76%{transform:translateX(-3px) rotate(-4deg)} }
+@keyframes miffyPlayfulDoubleBounce { 0%,100%{transform:translateY(0) scale(1)} 16%{transform:translateY(-17px) scale(.98,1.03)} 30%{transform:translateY(1px) scale(1.04,.95)} 48%{transform:translateY(-23px) scale(.97,1.05)} 64%{transform:translateY(1px) scale(1.06,.92)} 78%{transform:translateY(-7px) scale(.99,1.02)} }
+@keyframes miffyPlayLeftPaw { 0%,100%{transform:rotate(0)} 22%{transform:rotate(-22deg) translateY(-5px)} 48%{transform:rotate(15deg)} 70%{transform:rotate(-12deg)} }
+@keyframes miffyPlayRightPaw { 0%,100%{transform:rotate(0)} 22%{transform:rotate(18deg) translateY(-4px)} 48%{transform:rotate(-18deg)} 70%{transform:rotate(12deg)} }
+
+@media(prefers-reduced-motion:reduce) {
+  #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose] * { animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+}
