@@ -12075,3 +12075,62 @@ z-index: 6;
   58%, 70% { transform: rotate(4deg) translateX(1px); }
   78%, 88% { transform: rotate(1deg); }
 }
+
+
+/* Miffy dialogue now lives inside her room as a floating storybook speech bubble. */
+#dragonsDen .miffy-room-stage .academy-dragon-dialogue-bubble {
+  position:absolute;
+  z-index:5;
+  top:clamp(42px, 8%, 62px);
+  left:50%;
+  width:min(88%, 370px);
+  max-width:370px;
+  margin:0;
+  padding:12px 18px;
+  transform:translateX(-50%);
+  border:1.5px solid rgba(255,255,255,.92);
+  border-radius:20px 20px 20px 8px;
+  background:linear-gradient(145deg,rgba(255,250,255,.97),rgba(247,231,255,.96));
+  box-shadow:0 8px 22px rgba(88,57,112,.2),inset 0 1px 0 #fff;
+  color:#674b7b;
+  font-size:clamp(12px, 1.8vw, 14px);
+  font-weight:600;
+  font-style:normal;
+  line-height:1.5;
+  text-align:center;
+  text-shadow:none;
+  overflow-wrap:anywhere;
+  animation:miffyBubblePop .32s cubic-bezier(.2,.8,.25,1.15) both;
+  pointer-events:none;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-dialogue-bubble::before {
+  top:auto;
+  bottom:-5px;
+  left:25px;
+  width:9px;
+  height:9px;
+  border-right:1.5px solid rgba(255,255,255,.92);
+  border-bottom:1.5px solid rgba(255,255,255,.92);
+  border-radius:0 0 3px 0;
+  background:#f5e8fb;
+  box-shadow:none;
+  transform:rotate(45deg);
+}
+#dragonsDen .miffy-room-stage .academy-dragon-dialogue-bubble[hidden] { display:none !important; }
+@keyframes miffyBubblePop {
+  from { opacity:0; translate:0 7px; }
+  to { opacity:1; translate:0 0; }
+}
+@media(max-width:520px) {
+  #dragonsDen .miffy-room-stage .academy-dragon-dialogue-bubble {
+    top:38px;
+    width:88%;
+    padding:10px 13px;
+    border-radius:17px 17px 17px 7px;
+    font-size:12px;
+    line-height:1.45;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #dragonsDen .miffy-room-stage .academy-dragon-dialogue-bubble { animation:none; }
+}
