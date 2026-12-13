@@ -2066,6 +2066,7 @@ academyDragonControls?.addEventListener("click", (event) => {
 academyDragonWanderButton?.addEventListener("click", () => {
   if (academyDragonPortrait?.dataset.expression === "sleeping") return;
   if (academyDragonPortrait?.hasAttribute("data-reaction")) return;
+  setAcademyDragonDialogue(chooseAcademyDragonDialogue("curiosity"));
   triggerAcademyDragonReaction("wander");
 });
 
