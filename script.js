@@ -725,44 +725,100 @@ const MIFFY_COMPANION_DIALOGUE = {
     "Mmm, yes. That is an excellent head pat. You may continue, Mimi.",
     "Petting accepted. I am now at least twelve percent fluffier.",
     "Aww. Okay, fine. You can stay in my nest a little longer.",
-    "Aww, ang sarap pala ng head pats. You can do that again."
+    "Aww, ang sarap pala ng head pats. You can do that again.",
+    "One pat for me, one smile for you. Fair trade, no take-backs.",
+    "Mimi, your hands have officially been approved by the Bunny Comfort Committee."
   ],
   startled: [
     "Eep! Mimi, warn a tiny bunny before the boops!",
     "I was not startled. I was testing my dramatic reflexes.",
     "That poke was suspicious. I shall investigate it after I recover.",
-    "Ay! Mimi, warning naman before booping a tiny bunny!"
+    "Ay! Mimi, warning naman before booping a tiny bunny!",
+    "My ears heard everything. My brain is still loading."
   ],
   curiosity: [
     "What is that little bottle for? I could investigate. From a safe distance. Maybe.",
     "Mimi, do you think the roots go all the way up the tree? I want to check. Not climb. Probably.",
     "I found a shiny pebble earlier. It is now part of my very important treasure collection.",
     "Why does that jar go plink when I tap it? I have several more questions.",
-    "Mimi, silip tayo sa shelf? I promise I won't touch anything. Much."
+    "Mimi, silip tayo sa shelf? I promise I won't touch anything. Much.",
+    "If I follow this tiny sparkle, do you think it leads to treasure or another chore?",
+    "I have a theory about the moon. It follows us because it also wants to hang out."
   ],
   chocolate: [
     "Did you bring chocolate? Asking for a friend. The friend is me.",
     "I was saving that chocolate for later. Later is now, actually.",
     "Mimi, I found a crumb. It was delicious and also a very big discovery.",
     "Mimi, may snack ba tayo? I have a very serious snack emergency.",
-    "Those wrappers are clearly fabricated evidence. I would never leave them there. Probably."
+    "Those wrappers are clearly fabricated evidence. I would never leave them there. Probably.",
+    "I believe in balance: one snack for now, one snack for later, and one emergency snack."
   ],
   playful: [
     "I am a mighty bunny. Please do not perceive my current weakness.",
     "I have eaten your homework. You're welcome. Wait, you didn't bring homework? Suspicious.",
     "I wasn't hiding. I was practicing being difficult to find. I passed.",
     "I have an important announcement: this nest is soft, and I am staying here.",
-    "Mimi, I can be very quiet. ...Was that quiet enough?"
+    "Mimi, I can be very quiet. ...Was that quiet enough?",
+    "I tried to be mysterious, but my tummy made a sound effect.",
+    "If being adorable is a full-time job, I would like my salary in strawberries."
+  ],
+  romance: [
+    "Mimi, if I could keep one little star in my pocket, I would save its sparkle for you. ♡",
+    "Some places feel cozier just because you are in them. This room is one of those places.",
+    "If the moon asked who makes this garden brighter, I would point my tiny paw at you.",
+    "I made you a little imaginary bouquet. It has no pollen, no thorns, and unlimited affection. 🌷",
+    "You are my favorite plot twist in this tiny storybook. Hehe. ♡",
+    "I think the stars are pretty, but they have very serious competition.",
+    "A tiny bunny confession: I smile a little bigger whenever I get to say your name, Mimi."
+  ],
+  cheering: [
+    "Hey, Mimi. One little step is still a step. You do not have to do everything all at once. ♡",
+    "Kaya mo 'yan. And if today is a slow day, slow is still a valid speed.",
+    "You have made it through so many hard moments already. Please give yourself some credit.",
+    "Tiny reminder: you are allowed to rest without earning it first.",
+    "Hindi kailangang perfect today. Present and trying is already something.",
+    "If your brain is being too loud, let us sit quietly for a moment. No pressure to explain.",
+    "I am cheering for you with my whole tiny bunny body. Look, even my ears are cheering!",
+    "Whatever today looks like, it does not get to decide how much you are worth."
+  ],
+  comfort: [
+    "You can put the heavy thoughts down for a little while, Mimi. I will guard this cozy corner.",
+    "No need to pretend to be okay in here. We can just breathe and be.",
+    "If today felt messy, that does not make you a mess. It just means today was a lot.",
+    "Sending you a soft blanket, a warm drink, and one extremely professional bunny hug.",
+    "Pahinga muna tayo? The world can wait a tiny bit.",
+    "You do not have to find the right words. Quiet company counts, too."
+  ],
+  compliments: [
+    "Mimi, you have a way of making ordinary little things feel special.",
+    "Just so you know, your kindness has a very pretty kind of sparkle.",
+    "You are lovely even when you are not trying to be impressive.",
+    "I hope you see yourself with the same gentleness you give to other people.",
+    "Your smile deserves its own tiny constellation. I have already named three stars after it.",
+    "You bring a lovely kind of warmth into a room, even a room made of pixels."
+  ],
+  random: [
+    "Breaking news: I forgot what I was doing. Thank you for attending this announcement.",
+    "I have decided that the floor is lava. The rug is safe. Probably.",
+    "If a cloud had a favorite snack, what would it be? I vote cotton candy.",
+    "I counted my toes today. Still the same number. Very reassuring.",
+    "I tried to organize my thoughts. They ran away and formed a committee.",
+    "Mimi, do you think a tiny hat would improve my authority? I think yes.",
+    "My life motto: be kind, stay fluffy, and never trust a suspicious carrot."
   ],
   sleeping: [
     "Goodnight, Mimi. Bantay ako sa dreams ko. And maybe a cookie.",
     "If I snore, that is just a tiny bunny purr. Very different.",
-    "Nest secured. Chocolate secured. Mimi, you may admire my excellent nap planning."
+    "Nest secured. Chocolate secured. Mimi, you may admire my excellent nap planning.",
+    "Rest easy, Mimi. I hope your dreams are soft and full of lovely things.",
+    "I am closing my eyes, but my tiny heart is sending you a warm goodnight. ♡"
   ],
   waking: [
     "Mmm? I'm awake. I was guarding my dreams, obviously.",
     "Good morning—wait, is it morning? I have been asleep for approximately one tiny nap.",
-    "Gising na ako! Did anything happen while I was resting? Any snacks?"
+    "Gising na ako! Did anything happen while I was resting? Any snacks?",
+    "Hello again, Mimi. I hope something kind finds you today.",
+    "I had a dream about strawberries. It was a very important dream."
   ]
 };
 
@@ -1308,7 +1364,33 @@ const MIFFY_ROOM_MOMENTS = [
   { expression: "happy", line: "Sabi ko magda-diet ako. Diet? Akala ko 'die it' kaya kinain ko na." },
   { expression: "neutral", line: "Nagpapahinga lang ako. Hindi ako tamad. Energy-efficient bunny ako." },
   { expression: "happy", line: "Mimi, may joke ako: anong tawag sa rabbit na magician? HARE-y Potter! 🪄" },
-  { expression: "happy", line: "Bakit hindi nag-aaway ang carrots? Kasi marunong silang mag-root cause analysis. 🥕" }
+  { expression: "happy", line: "Bakit hindi nag-aaway ang carrots? Kasi marunong silang mag-root cause analysis. 🥕" },
+{ expression: "happy", line: "Mimi, ikaw ba yung Wi-Fi? Kasi kapag nandiyan ka, connected na ang tiny heart ko. Hehe. ♡" },
+  { expression: "happy", line: "May nagtanong kung sino favorite person ko. Nag-buffer ako sa sobrang obvious ng sagot." },
+  { expression: "neutral", line: "Reminder from your tiny bunny: hindi mo kailangang maging productive para maging deserving ng pahinga." },
+  { expression: "happy", line: "Mimi, proud ako sa iyo. Kahit yung mga little things na hindi napapansin ng iba, effort pa rin 'yon." },
+  { expression: "happy", line: "Kung may award sa pagiging comforting presence, nominated ka. Ako ang buong fan club." },
+  { expression: "neutral", line: "May days na hindi kailangan ng big achievement. Minsan enough na ang makaraos nang gentle sa sarili." },
+  { expression: "happy", line: "A tiny love note: kung constellation ka, ikaw yung favorite pattern ko sa night sky. ✨" },
+  { expression: "happy", line: "Nag-compose ako ng poem: Roses are red, violets are blue, may extra carrot ako… it is reserved for you." },
+  { expression: "happy", line: "Mimi, you make this little room feel like home. Hindi ko alam paano, basta bunny instinct." },
+  { expression: "neutral", line: "Kung mabigat ang araw, one breath muna. Then another. Walang speedrun dito." },
+  { expression: "happy", line: "Breaking news: a very fluffy bunny has declared you worthy of all the good things. Case closed." },
+  { expression: "startled", line: "May narinig akong footsteps! Ako pala yung naglalakad. Character development!" },
+  { expression: "happy", line: "Nag-workout ako: three hops, one stretch, tapos nag-reward meal. Athlete era." },
+  { expression: "neutral", line: "Fun fact: you can start again kahit Tuesday, 3 PM, or after staring at the wall for 20 minutes." },
+  { expression: "happy", line: "Kung may cloud na hug, ikukuha kita. Wait, may delivery fee pala. Joke lang, free shipping!" },
+  { expression: "happy", line: "I made an imaginary playlist for you: 1. You Got This 2. Soft Days 3. Main Character Entrance." },
+  { expression: "neutral", line: "Hindi ka behind sa buhay. Hindi ito race, at wala akong nakikitang finish line." },
+  { expression: "happy", line: "Mimi, I hope something unexpectedly nice happens to you today. Kahit extra fries lang. 🍟" },
+  { expression: "happy", line: "I tried to write your name in the stars, pero nagkamali ako ng spelling. The stars are on probation." },
+  { expression: "neutral", line: "A gentle reminder: you are allowed to change your mind, take breaks, and begin again." },
+  { expression: "happy", line: "Kung may hug button ako, baka pudpod na sa kakapindot. So here's a virtual one. ♡" },
+  { expression: "happy", line: "Mimi, you are not a task list. You are a whole person, and that is already wonderful." },
+  { expression: "happy", line: "I asked the moon for advice. Sabi niya, 'shine at your own pace.' Very wise, very round." },
+  { expression: "startled", line: "Emergency meeting! The strawberry disappeared. Update: nasa bibig ko pala." },
+  { expression: "neutral", line: "Today does not need to be perfect to have a good little moment in it." },
+  { expression: "happy", line: "If I could mail you a pocket-sized sunshine, I would add a sticker and a tiny bunny signature." }
 ];
 function scheduleMiffyRoomAction() {
   if (miffyRoomActionTimer !== null) window.clearTimeout(miffyRoomActionTimer);
