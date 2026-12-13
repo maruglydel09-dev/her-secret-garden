@@ -11353,6 +11353,54 @@ z-index: 6;
 #dragonsDen .academy-dragon-character .miffy-bunny-foot {
   stroke-width: 1.8;
 }
+
+/* Visible, expressive bunny paws: hands sit in front of the cheeks/body. */
+#dragonsDen .academy-dragon-character .companion-paw-arms {
+  position: relative;
+  z-index: 5;
+}
+#dragonsDen .academy-dragon-character .companion-arm,
+#dragonsDen .academy-dragon-character .companion-hand {
+  fill: #fffdfb !important;
+  stroke: #d9c6d5 !important;
+  stroke-width: 2.4;
+}
+#dragonsDen .academy-dragon-character .companion-paw-crease {
+  stroke: #c98fa8 !important;
+  stroke-width: 2.1;
+}
+#dragonsDen .academy-dragon-character .miffy-bunny-foot {
+  fill: #fffdfb !important;
+  stroke: #d9c6d5 !important;
+  stroke-width: 2.4;
+}
+#dragonsDen .academy-dragon-character .miffy-bunny-paw-pad {
+  fill: #eaa9bf;
+  stroke: #d68ca9;
+  stroke-width: 1.1;
+}
+#dragonsDen .academy-dragon-character .miffy-bunny-toe {
+  fill: #f0bdce;
+  stroke: #d99bb4;
+  stroke-width: 1;
+}
+#dragonsDen .academy-dragon-portrait[data-expression="happy"] .academy-dragon-foot-left-group {
+  animation: miffyHappyFootTap .34s ease-in-out 3;
+  transform-box: view-box;
+  transform-origin: 116px 222px;
+}
+#dragonsDen .academy-dragon-portrait[data-expression="happy"] .academy-dragon-foot-right-group {
+  animation: miffyHappyFootTap .34s ease-in-out .17s 3;
+  transform-box: view-box;
+  transform-origin: 164px 222px;
+}
+#dragonsDen .academy-dragon-portrait[data-expression="startled"] .companion-paw-arms {
+  transform: translateY(-7px);
+}
+@keyframes miffyHappyFootTap {
+  0%,100% { transform: rotate(0) translateY(0); }
+  50% { transform: rotate(-7deg) translateY(-3px); }
+}
 #dragonsDen .academy-dragon-character .academy-dragon-body-movement {
   transform-box: fill-box;
   transform-origin: center bottom;
