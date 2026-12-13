@@ -1548,11 +1548,6 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
   >
     <div class="miffy-room-stage">
       <div class="miffy-room-furniture" aria-hidden="true"></div>
-      <div class="miffy-room-toys" role="group" aria-label="Miffy's little room toys">
-        <button class="miffy-room-toy toy-carrot" type="button" data-miffy-toy="carrot" aria-label="Play with the carrot plush"><span aria-hidden="true">🥕</span><small>Carrot</small></button>
-        <button class="miffy-room-toy toy-star" type="button" data-miffy-toy="star" aria-label="Explore the star cushion"><span aria-hidden="true">⭐</span><small>Star pillow</small></button>
-        <button class="miffy-room-toy toy-bell" type="button" data-miffy-toy="bell" aria-label="Ring the tiny bell"><span aria-hidden="true">🔔</span><small>Bell</small></button>
-      </div>
       <div id="academyDragonPortrait" class="academy-dragon-portrait" data-expression="neutral" data-pose="stand" tabindex="0" role="button" aria-label="Pet Miffy the fluffy bunny companion">
       <svg
         class="academy-dragon-svg"
@@ -1593,6 +1588,12 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
             <!-- Soft, rounded bunny body: lifted clear of the nest foliage. -->
             <ellipse class="academy-dragon-body miffy-bunny-body" cx="140" cy="194" rx="48" ry="51" />
             <ellipse class="academy-dragon-belly miffy-bunny-belly" cx="140" cy="197" rx="27" ry="33" />
+            <g class="miffy-worn-outfit" aria-hidden="true">
+              <path class="miffy-worn-garment" d="M112 174 Q140 164 168 174 Q178 190 181 220 Q140 233 99 220 Q102 190 112 174Z" />
+              <path class="miffy-worn-collar" d="M126 170 Q140 181 154 170 Q151 185 140 188 Q129 185 126 170Z" />
+              <path class="miffy-worn-emblem" d="M140 197 l3.5 4.5 5.5.8-4 4 1 5.5-6-2.8-6 2.8 1-5.5-4-4 5.5-.8Z" />
+              <path class="miffy-worn-trim" d="M103 215 Q140 226 177 215" />
+            </g>
             <g class="academy-dragon-foot-movement academy-dragon-foot-left-group">
               <path class="academy-dragon-foot miffy-bunny-foot" d="M91 239 C92 230 100 226 111 227 C124 227 132 233 133 241 C134 248 126 252 112 252 C99 252 91 248 91 239Z" />
               <ellipse class="miffy-bunny-paw-pad" cx="112" cy="243" rx="8.5" ry="4.2" />
@@ -1647,7 +1648,13 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
             <path class="companion-heart companion-heart-right" d="M226 102 C215 91 200 101 208 113 L226 129 L244 113 C252 101 237 91 226 102Z" />
             <ellipse class="academy-dragon-surprised-mouth" cx="140" cy="171" rx="7" ry="10" />
             <text class="academy-dragon-sleep-mark" x="202" y="79">z</text>
+            <g class="miffy-worn-head-accessory" aria-hidden="true">
+              <text class="miffy-worn-head-symbol" x="140" y="77" text-anchor="middle"></text>
             </g>
+            </g>
+          </g>
+          <g class="miffy-worn-neck-accessory" aria-hidden="true">
+            <text class="miffy-worn-neck-symbol" x="140" y="190" text-anchor="middle"></text>
           </g>
           <g class="companion-paw-arms" aria-hidden="true">
             <g class="miffy-arm-left-rig">
@@ -1662,11 +1669,6 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
             </g>
           </g>
         </g></svg>
-        <div class="miffy-wearable-layer" aria-hidden="true">
-          <span class="miffy-outfit-garment"><span class="miffy-outfit-emblem">✦</span></span>
-          <span class="miffy-head-accessory"></span>
-          <span class="miffy-neck-accessory"></span>
-        </div>
       </div>
       <p id="academyDragonUnnamedMessage" class="academy-dragon-dialogue academy-dragon-dialogue-bubble" aria-live="polite" aria-atomic="true">
         “Hi, Mimi! I was guarding the chocolate. The laboratory was just… nearby.”
