@@ -1366,6 +1366,11 @@ const MIFFY_ACCESSORY_NAMES = {
   witch: "a wizard hat", ribbon: "a big ribbon", star: "a star clip", halo: "a little halo",
   bowtie: "a purple neck bow"
 };
+const MIFFY_ACCESSORY_ART = {
+  none: "", daisy: "🌼", rose: "🌹", lavender: "🪻", cherry: "🌸",
+  crown: "🌸  👑  🌸", kuromi: "😈", witch: "🧙🏻‍♀️", ribbon: "🎀",
+  star: "⭐", halo: "✨", bowtie: ""
+};
 function loadMiffyWardrobe() {
   try {
     const saved = JSON.parse(localStorage.getItem(MIFFY_WARDROBE_KEY) || "{}");
@@ -1382,6 +1387,10 @@ function applyMiffyWardrobe(outfit, accessory, announce = false) {
   if (academyDragonPortrait) {
     academyDragonPortrait.dataset.miffyOutfit = outfit;
     academyDragonPortrait.dataset.miffyAccessory = accessory;
+    const headSymbol = academyDragonPortrait.querySelector(".miffy-worn-head-symbol");
+    const neckSymbol = academyDragonPortrait.querySelector(".miffy-worn-neck-symbol");
+    if (headSymbol) headSymbol.textContent = MIFFY_ACCESSORY_ART[accessory] || "";
+    if (neckSymbol) neckSymbol.textContent = accessory === "bowtie" ? "💜" : "";
   }
   dragonsDen?.querySelectorAll("[data-miffy-outfit]").forEach(button => {
     const selected = button.dataset.miffyOutfit === outfit;
