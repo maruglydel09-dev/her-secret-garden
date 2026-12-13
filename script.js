@@ -620,7 +620,7 @@ function renderEleventhHourDragonCameo() {
 }
 window.addEventListener("her-secret-garden:dragon-name-changed", renderEleventhHourDragonCameo);
 
-// ACADEMY OF MAGICAL MISHAPS: BABY DRAGON INTRODUCTION
+// ACADEMY OF MAGICAL MISHAPS: MIFFY COMPANION INTRODUCTION
 const ACADEMY_PROGRESS_STORAGE_KEY = "herSecretGardenAcademyProgress";
 const ACADEMY_PROGRESS_VERSION = 1;
 const ACADEMY_CLUE_IDS = ["footprints", "ingredients", "wrappers"];
@@ -720,7 +720,7 @@ function saveAcademyProgress() {
   }
 }
 
-const ACADEMY_DRAGON_DIALOGUE = {
+const MIFFY_COMPANION_DIALOGUE = {
   pet: [
     "Mmm, yes. That is an excellent head pat. You may continue, Mimi.",
     "Petting accepted. I am now at least twelve percent fluffier.",
@@ -771,7 +771,7 @@ let academyDragonLastDialogue = "";
 let academyDragonHasBeenIntroducedThisSession = academyProgress.introductionSeen;
 
 function chooseAcademyDragonDialogue(topic) {
-  const options = ACADEMY_DRAGON_DIALOGUE[topic];
+  const options = MIFFY_COMPANION_DIALOGUE[topic];
   if (!options || options.length === 0) return "";
 
   const previousForTopic = academyDragonLastDialogueByTopic.get(topic);
@@ -2267,7 +2267,7 @@ const MEMORY_KEEPER_OBSERVATORY_NOTE = {
   id: "memory-keeper:observatory:first-encounter",
   title: "A Secret Among the Stars",
   message:
-    "Psst... Mimi! 👀\n\nI've been watching the stars from up here. They're quite pretty, aren't they? Although, between you and me, I think the sky could use a tiny dragon or two.\n\nYou know, stars don't all shine the same way. Some are bright, some are a little shy, and some take their time before you even notice them.\n\nI suppose that's what makes looking up so interesting. You never really know what little wonder you'll find next.\n\nAnyway, I should get back to stargazing. Very important dragon business, you see. HAHAHA. 🐉"
+    "Psst... Mimi! 👀\n\nI've been watching the stars from up here. They're quite pretty, aren't they? Although, between you and me, I think the sky could use a tiny bunny or two.\n\nYou know, stars don't all shine the same way. Some are bright, some are a little shy, and some take their time before you even notice them.\n\nI suppose that's what makes looking up so interesting. You never really know what little wonder you'll find next.\n\nAnyway, I should get back to stargazing. Very important dragon business, you see. HAHAHA. 🐉"
 };
 const MEMORY_KEEPER_NOTES = [
   MEMORY_KEEPER_FIRST_NOTE,
