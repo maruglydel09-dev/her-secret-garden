@@ -1802,6 +1802,50 @@ academyDragonControls?.addEventListener("click", (event) => {
   triggerAcademyDragonReaction(button.dataset.companionPose === "stand" ? "wake" : "talk");
 });
 
+academyDragonPortrait?.addEventListener("pointerdown", (event) => {
+  if (event.button !== undefined && event.button !== 0) return;
+  if (academyDragonPortrait.dataset.expression === "sleeping") {
+    setAcademyDragonExpression("neutral");
+  }
+  academyDragonPortrait.classList.remove("companion-being-petted", "companion-being-dragged");
+  academyDragonPortrait.classList.add("companion-being-petted");
+  academyDragonPortrait.dataset.touching = "true";
+  academyDragonPortrait.setPointerCapture?.(event.pointerId);
+  setAcademyDragonExpression("petted");
+  triggerAcademyDragonReaction("pet");
+  setAcademyDragonDialogue("Miffy: Ehehe! That tickles. More head pats, please. 🐰");
+});
+
+academyDragonPortrait?.addEventListener("pointermove", (event) => {
+  if (academyDragonPortrait.dataset.touching !== "true") return;
+  const rect = academyDragonPortrait.getBoundingClientRect();
+  const relativeX = (event.clientX - rect.left) / Math.max(rect.width, 1);
+  academyDragonPortrait.style.setProperty("--companion-touch-x", String(Math.max(0, Math.min(1, relativeX))));
+  academyDragonPortrait.classList.add("companion-being-dragged");
+});
+
+function releaseMiffyTouch() {
+  if (!academyDragonPortrait || academyDragonPortrait.dataset.touching !== "true") return;
+  academyDragonPortrait.dataset.touching = "false";
+  academyDragonPortrait.classList.remove("companion-being-petted", "companion-being-dragged");
+  if (academyDragonPortrait.dataset.expression !== "sleeping") {
+    setAcademyDragonExpression("happy");
+    setAcademyDragonDialogue("Miffy: I have received my daily allowance of affection. I shall now be unstoppable. ✨");
+  }
+}
+academyDragonPortrait?.addEventListener("pointerup", releaseMiffyTouch);
+academyDragonPortrait?.addEventListener("pointercancel", releaseMiffyTouch);
+academyDragonPortrait?.addEventListener("lostpointercapture", releaseMiffyTouch);
+academyDragonPortrait?.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    setAcademyDragonExpression("petted");
+    triggerAcademyDragonReaction("pet");
+    setAcademyDragonDialogue("Miffy: Keyboard pats! Very advanced technology. 💗");
+  }
+});
+
+
 function setAcademyDragonExpression(expression, moveFocus = false) {
   if (!academyDragonPortrait || !ACADEMY_DRAGON_EXPRESSIONS.includes(expression)) {
     return false;
