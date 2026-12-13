@@ -1769,6 +1769,39 @@ if ("MutationObserver" in window) {
 }
 syncAcademyDragonIdleMotionVisibility();
 
+function setMiffyCompanionPose(pose, announce = true) {
+  if (!academyDragonPortrait || !["stand", "sit", "lay"].includes(pose)) return false;
+  academyDragonPortrait.dataset.pose = pose;
+  academyDragonControls?.querySelectorAll("[data-companion-pose]").forEach((button) => {
+    const selected = button.dataset.companionPose === pose;
+    button.setAttribute("aria-pressed", String(selected));
+    button.disabled = academyDragonPortrait.dataset.expression === "sleeping";
+  });
+  const poseMessages = {
+    stand: "Miffy is standing tall. Tiny bunny. Huge confidence.",
+    sit: "Miffy is sitting politely. The ears are listening. The brain is buffering. 🐰",
+    lay: "Miffy is having a dramatic little flop. Absolutely no meetings today. ☁️"
+  };
+  if (announce && academyDragonExpressionStatus) academyDragonExpressionStatus.textContent = poseMessages[pose];
+  return true;
+}
+
+academyDragonControls?.addEventListener("click", (event) => {
+  const button = event.target instanceof Element
+    ? event.target.closest("button[data-companion-pose]")
+    : null;
+  if (!button || !academyDragonControls.contains(button)) return;
+  if (academyDragonPortrait?.dataset.expression === "sleeping") return;
+  setMiffyCompanionPose(button.dataset.companionPose);
+  const poseDialogue = {
+    stand: "Miffy: Tadaaa! I am tall. Please respect my 28 centimetres of authority. 😌",
+    sit: "Miffy sits down very properly. One second later… forgot why. 🍓",
+    lay: "Miffy has melted into a fluffy pancake. This is now a no-responsibility zone. ☁️"
+  };
+  setAcademyDragonDialogue(poseDialogue[button.dataset.companionPose]);
+  triggerAcademyDragonReaction(button.dataset.companionPose === "stand" ? "wake" : "talk");
+});
+
 function setAcademyDragonExpression(expression, moveFocus = false) {
   if (!academyDragonPortrait || !ACADEMY_DRAGON_EXPRESSIONS.includes(expression)) {
     return false;
@@ -1779,6 +1812,11 @@ function setAcademyDragonExpression(expression, moveFocus = false) {
   academyDragonPortrait.dataset.expression = expression;
 
   const isSleeping = expression === "sleeping";
+  if (isSleeping) setMiffyCompanionPose("lay", false);
+  else if (previousExpression === "sleeping") setMiffyCompanionPose("stand", false);
+  academyDragonControls?.querySelectorAll("button[data-companion-pose]").forEach((button) => {
+    button.disabled = isSleeping;
+  });
   if (academyDragonSleepButton) academyDragonSleepButton.hidden = isSleeping;
   if (academyDragonWakeButton) academyDragonWakeButton.hidden = !isSleeping;
   if (academyDragonWanderButton) academyDragonWanderButton.disabled = isSleeping;
@@ -1790,11 +1828,11 @@ function setAcademyDragonExpression(expression, moveFocus = false) {
   });
 
   const expressionMessages = {
-    neutral: "The baby dragon looks curious and content.",
-    happy: "The baby dragon brightens up, ready to listen.",
-    petted: "The baby dragon closes its eyes and enjoys the gentle attention.",
-    startled: "The baby dragon's eyes widen in surprise.",
-    sleeping: "The baby dragon curls up for a cozy nap."
+    neutral: "Miffy looks curious and content. Probably thinking about snacks.",
+    happy: "Miffy's whole fluffy face lights up!",
+    petted: "Miffy closes their eyes and melts into the cuddles.",
+    startled: "Miffy has spotted something suspicious. It was a sock.",
+    sleeping: "Miffy has flopped into the coziest little nap."
   };
   if (academyDragonExpressionStatus) {
     academyDragonExpressionStatus.textContent = expressionMessages[expression];
@@ -1934,7 +1972,7 @@ academyDragonNameForm?.addEventListener("submit", (event) => {
 
   const chosenName = [...(academyDragonNameInput?.value.trim() || "")].slice(0, 32).join("");
   if (!chosenName) {
-    academyDragonNameInput?.setCustomValidity("Please enter the name you chose for your little dragon.");
+    academyDragonNameInput?.setCustomValidity("Please enter the name you chose for your little bunny.");
     academyDragonNameInput?.reportValidity();
     return;
   }
@@ -1949,7 +1987,7 @@ academyDragonNameForm?.addEventListener("submit", (event) => {
     renderAcademyIntroduction();
     academyDragonNameStatus.textContent = previousName
       ? "Your previous name is still saved. This new name could not be saved; please try again."
-      : "Your dragon's name could not be saved. Please try again; it has not been saved for next time.";
+      : "Your companion's name could not be saved. Please try again; it has not been saved for next time.";
     academyDragonNameStatus.hidden = false;
     academyDragonNameInput.focus();
     return;
