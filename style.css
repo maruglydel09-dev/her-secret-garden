@@ -13539,3 +13539,316 @@ button:focus-visible {
   .hsg-wanderer-peek, .hsg-wanderer-sparkles, .hsg-wanderers.is-arriving .hsg-wanderer-peek { animation: none !important; }
   .hsg-wanderer-card { animation: none !important; }
 }
+
+
+/* Miffy's little pop-in visits around the garden. */
+.miffy-garden-visitor {
+  position:fixed; z-index:9999; isolation:isolate; left:50%; bottom:max(12px,env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  width:min(210px,54vw); pointer-events:none;
+  transform:translateX(-50%);
+  transition:opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.miffy-garden-visitor[hidden] { display:none !important; }
+.miffy-garden-visitor.is-arriving { animation:miffyGardenPopIn .7s cubic-bezier(.2,.9,.25,1) both; }
+.miffy-garden-visitor.is-leaving { opacity:0; transform:translate(-50%,18px) scale(.82); }
+.miffy-garden-visitor-note {
+  position:relative; width:100%; padding:10px 12px 9px; border:1px solid rgba(221,190,242,.8);
+  border-radius:16px 16px 5px 16px; background:linear-gradient(145deg,rgba(255,250,255,.97),rgba(246,232,255,.97));
+  box-shadow:0 8px 28px rgba(38,20,57,.2); color:#49345c; text-align:left;
+  pointer-events:auto; animation:miffyNoteFloat 4.2s ease-in-out infinite;
+}
+.miffy-garden-visitor-note:after { content:""; position:absolute; left:calc(50% - 7px); bottom:-7px; width:13px; height:13px; background:#f5eaff; border-right:1px solid #ddbef2; border-bottom:1px solid #ddbef2; transform:rotate(45deg); }
+.miffy-garden-visitor-note p { margin:0 0 4px; font:600 12px/1.45 Georgia,serif; }
+.miffy-garden-visitor-note small { display:block; color:#9873a9; text-align:right; font-size:10px; }
+.miffy-garden-note-sparkle { position:absolute; top:5px; left:8px; color:#b68acb; font-size:10px; }
+.miffy-garden-visitor-bunny {
+  position:relative; display:grid; place-items:center; width:124px; height:132px; margin:0;
+  padding:0; border:0; border-radius:50%; background:radial-gradient(ellipse,rgba(232,202,255,.5),rgba(232,202,255,0) 70%);
+  pointer-events:auto; cursor:pointer; touch-action:manipulation;
+}
+.miffy-garden-visitor-bunny .academy-dragon-svg { position:relative; z-index:1; display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 5px 7px rgba(41,22,57,.2)); }
+.miffy-garden-visitor-glow { position:absolute; inset:17% 8%; border-radius:50%; background:rgba(255,239,255,.45); filter:blur(13px); }
+.miffy-garden-visitor-bunny:focus-visible { outline:3px solid #c99ce4; outline-offset:2px; }
+.miffy-garden-visitor.is-top { top:max(76px,calc(env(safe-area-inset-top) + 68px)); bottom:auto; flex-direction:column-reverse; }
+ .miffy-garden-visitor.is-top .miffy-garden-visitor-bunny { transform:translateY(-64px); margin-bottom:-64px; }
+ .miffy-garden-visitor.is-bottom .miffy-garden-visitor-bunny { transform:translateY(64px); margin-top:-64px; }
+.miffy-garden-visitor.is-left { left:0; right:auto; top:50%; bottom:auto; width:min(190px,48vw); transform:translate(-25%, -50%); align-items:flex-start; }
+.miffy-garden-visitor.is-left.is-leaving { transform:translate(-25%,-50%) scale(.82); }
+ .miffy-garden-visitor.is-left .miffy-garden-visitor-bunny { transform:translateX(-52px); margin-right:-52px; }
+.miffy-garden-visitor.is-right { left:auto; right:0; top:50%; bottom:auto; width:min(190px,48vw); transform:translate(25%,-50%); align-items:flex-end; }
+.miffy-garden-visitor.is-right.is-leaving { transform:translate(25%,-50%) scale(.82); }
+ .miffy-garden-visitor.is-right .miffy-garden-visitor-bunny { transform:translateX(52px); margin-left:-52px; }
+.miffy-garden-visitor.is-left .miffy-garden-visitor-note,
+.miffy-garden-visitor.is-right .miffy-garden-visitor-note { width:calc(100% - 12px); }
+.miffy-garden-visitor.is-left .miffy-garden-visitor-note:after { left:22px; }
+.miffy-garden-visitor.is-right .miffy-garden-visitor-note:after { left:auto; right:22px; }
+@keyframes miffyGardenPopIn { 0%{opacity:0;transform:translate(-50%,25px) scale(.72)} 68%{opacity:1;transform:translate(-50%,-5px) scale(1.04)} 100%{opacity:1;transform:translate(-50%,0) scale(1)} }
+.miffy-garden-visitor.is-left.is-arriving { animation-name:miffyGardenPopInLeft; }
+.miffy-garden-visitor.is-right.is-arriving { animation-name:miffyGardenPopInRight; }
+@keyframes miffyGardenPopInLeft { 0%{opacity:0;transform:translate(-25%,-50%) scale(.72)} 68%{opacity:1;transform:translate(-25%,-50%) scale(1.04)} 100%{opacity:1;transform:translate(-25%,-50%) scale(1)} }
+@keyframes miffyGardenPopInRight { 0%{opacity:0;transform:translate(25%,-50%) scale(.72)} 68%{opacity:1;transform:translate(25%,-50%) scale(1.04)} 100%{opacity:1;transform:translate(25%,-50%) scale(1)} }
+@keyframes miffyNoteFloat { 0%,100%{translate:0 0} 50%{translate:0 -3px} }
+@media(max-width:520px) {
+  .miffy-garden-visitor { width:min(190px,58vw); gap:2px; }
+  .miffy-garden-visitor-note { padding:9px 10px 8px; }
+  .miffy-garden-visitor-note p { font-size:11px; line-height:1.38; }
+   .miffy-garden-visitor-bunny { width:104px; height:112px; }
+  .miffy-garden-visitor.is-left,.miffy-garden-visitor.is-right { width:min(168px,48vw); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .miffy-garden-visitor,.miffy-garden-visitor * { animation:none !important; transition:none !important; }
+}
+
+
+/* Miffy now peeks out beside the welcome screen's "A Little Note for You" button. */
+.miffy-garden-visitor.is-note-button {
+  position:fixed !important;
+  z-index:10020 !important;
+  right:auto !important;
+  bottom:auto !important;
+  width:min(190px,58vw) !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  gap:2px !important;
+  transform:translateX(-50%) !important;
+  pointer-events:none !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-note {
+  width:100%;
+  padding:9px 10px 8px;
+  pointer-events:auto;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-note p {
+  font-size:11px;
+  line-height:1.38;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-bunny {
+  width:104px;
+  height:112px;
+  transform:translateY(30px);
+  margin-top:-30px;
+  pointer-events:auto;
+}
+.miffy-garden-visitor.is-note-button.is-arriving {
+  animation:miffyNoteButtonPop .55s ease-out both !important;
+}
+@keyframes miffyNoteButtonPop {
+  0% { opacity:0; transform:translate(-50%,12px) scale(.86); }
+  100% { opacity:1; transform:translate(-50%,0) scale(1); }
+}
+
+
+/* Keep Miffy fully separate from her note: a little character beside her speech bubble. */
+.miffy-garden-visitor.is-note-button {
+  width:min(310px,92vw) !important;
+  flex-direction:row !important;
+  align-items:flex-end !important;
+  justify-content:center !important;
+  gap:8px !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-bunny {
+  order:0;
+  flex:0 0 104px;
+  width:104px;
+  height:112px;
+  margin:0;
+  transform:none;
+  background:radial-gradient(ellipse,rgba(232,202,255,.42),rgba(232,202,255,0) 72%);
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-note {
+  order:1;
+  flex:1 1 0;
+  min-width:0;
+  width:auto;
+  margin-bottom:10px;
+  padding:10px 11px;
+  border-radius:15px 15px 15px 5px;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-note:after {
+  left:-7px;
+  right:auto;
+  bottom:18px;
+  border:0;
+  border-left:1px solid #ddbef2;
+  border-bottom:1px solid #ddbef2;
+  transform:rotate(45deg);
+}
+@media(max-width:380px) {
+  .miffy-garden-visitor.is-note-button { width:min(290px,94vw) !important; gap:5px !important; }
+  .miffy-garden-visitor.is-note-button .miffy-garden-visitor-bunny { flex-basis:88px; width:88px; height:100px; }
+  .miffy-garden-visitor.is-note-button .miffy-garden-visitor-note { padding:8px 9px; }
+  .miffy-garden-visitor.is-note-button .miffy-garden-visitor-note p { font-size:10px; }
+}
+
+
+/* Make the Miffy cameo read clearly as a standalone character sticker. */
+.miffy-garden-visitor.is-note-button {
+  width:min(360px,96vw) !important;
+  min-height:168px;
+  gap:4px !important;
+  align-items:flex-end !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-bunny {
+  flex:0 0 158px !important;
+  width:158px !important;
+  height:168px !important;
+  min-width:158px;
+  min-height:168px;
+  overflow:visible !important;
+  margin:0 0 -2px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  transform:none !important;
+  filter:drop-shadow(0 2px 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 7px 8px rgba(42,22,60,.22));
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-bunny .academy-dragon-svg {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  overflow:visible !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-glow { display:none !important; }
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-note {
+  align-self:center;
+  margin:0 0 18px !important;
+  background:linear-gradient(145deg,#fffaff,#f4e8ff) !important;
+  border:1px solid #d9b9ed !important;
+  box-shadow:0 7px 22px rgba(38,20,57,.2),0 0 0 3px rgba(255,255,255,.72) !important;
+}
+@media(max-width:380px) {
+  .miffy-garden-visitor.is-note-button { width:96vw !important; }
+  .miffy-garden-visitor.is-note-button .miffy-garden-visitor-bunny {
+    flex-basis:132px !important; width:132px !important; height:148px !important;
+    min-width:132px; min-height:148px;
+  }
+  .miffy-garden-visitor.is-note-button .miffy-garden-visitor-note { margin-bottom:12px !important; }
+}
+
+
+/* Compact, opaque Miffy sticker beside her one daily note. */
+.miffy-garden-visitor.is-note-button {
+  width:min(236px,88vw) !important;
+  min-height:0 !important;
+  gap:3px !important;
+  align-items:flex-end !important;
+  justify-content:center !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-bunny {
+  flex:0 0 78px !important;
+  width:78px !important;
+  min-width:78px !important;
+  height:90px !important;
+  min-height:90px !important;
+  display:grid !important;
+  place-items:center !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  filter:drop-shadow(0 0 2px #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 4px 5px rgba(42,22,60,.2)) !important;
+  transform:none !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-note-sticker {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  overflow:visible !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-note {
+  flex:1 1 0 !important;
+  width:auto !important;
+  min-width:0 !important;
+  margin:0 0 9px !important;
+  padding:8px 9px !important;
+  border:1px solid #d9b9ed !important;
+  border-radius:13px 13px 13px 5px !important;
+  background:#fffaff !important;
+  color:#49345c !important;
+  box-shadow:0 4px 14px rgba(38,20,57,.16),0 0 0 2px #fff !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-note p {
+  margin:0 0 3px !important;
+  color:#49345c !important;
+  font-size:10px !important;
+  line-height:1.32 !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-note small {
+  font-size:9px !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-note:after {
+  left:-6px !important;
+  bottom:15px !important;
+}
+@media(max-width:380px) {
+  .miffy-garden-visitor.is-note-button { width:min(220px,92vw) !important; }
+  .miffy-garden-visitor.is-note-button .miffy-garden-visitor-bunny {
+    flex-basis:68px !important; width:68px !important; min-width:68px !important;
+    height:80px !important; min-height:80px !important;
+  }
+  .miffy-garden-visitor.is-note-button .miffy-garden-visitor-note { padding:7px 8px !important; }
+  .miffy-garden-visitor.is-note-button .miffy-garden-visitor-note p { font-size:9px !important; }
+}
+
+
+/* Miffy can pop up around every garden scene, with clear safe-edge placement. */
+.miffy-garden-visitor.is-note-button {
+  position:fixed !important;
+  z-index:10020 !important;
+  width:min(236px,88vw) !important;
+  min-height:0 !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:flex-end !important;
+  justify-content:center !important;
+  gap:3px !important;
+  transform:none !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:none !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-bunny {
+  flex:0 0 78px !important; width:78px !important; min-width:78px !important;
+  height:90px !important; min-height:90px !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-note {
+  flex:1 1 0 !important; width:auto !important; min-width:0 !important;
+  margin:0 0 9px !important; padding:8px 9px !important;
+}
+.miffy-garden-visitor.is-note-button.miffy-spot-top-right,
+.miffy-garden-visitor.is-note-button.miffy-spot-bottom-right { flex-direction:row-reverse !important; }
+.miffy-garden-visitor.is-note-button.miffy-spot-top-right .miffy-garden-visitor-note:after,
+.miffy-garden-visitor.is-note-button.miffy-spot-bottom-right .miffy-garden-visitor-note:after {
+  left:auto !important; right:-6px !important;
+  border-left:0 !important; border-right:1px solid #d9b9ed !important;
+}
+.miffy-garden-visitor.is-note-button.miffy-spot-bottom-left,
+.miffy-garden-visitor.is-note-button.miffy-spot-bottom-right {
+  align-items:flex-end !important;
+}
+@media(max-width:380px) {
+  .miffy-garden-visitor.is-note-button { width:min(220px,92vw) !important; }
+  .miffy-garden-visitor.is-note-button .miffy-garden-visitor-bunny {
+    flex-basis:68px !important; width:68px !important; min-width:68px !important;
+    height:80px !important; min-height:80px !important;
+  }
+}
