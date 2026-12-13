@@ -1898,6 +1898,10 @@ academyDragonControls?.addEventListener("click", (event) => {
     ][Math.floor(Math.random() * 3)]);
     if (academyDragonExpressionStatus) academyDragonExpressionStatus.textContent = `Little playdates: ${dragonCompanionMoments.playdates}. That was fun!`;
     triggerAcademyDragonReaction("wander");
+  } else if (button.dataset.companionAction === "cuddle") {
+    setAcademyDragonExpression("petted");
+    setAcademyDragonDialogue(`${name} leans into the cuddle, gives one tiny happy sigh, and makes the softest little squeak. 💗`);
+    triggerAcademyDragonReaction("pet");
   }
 });
 
