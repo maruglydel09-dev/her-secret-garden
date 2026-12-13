@@ -12439,3 +12439,42 @@ z-index: 6;
 #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="walk"] {
   animation:miffyWalkAcrossRoom 4.2s cubic-bezier(.42,0,.28,1) 1 both !important;
 }
+
+
+/* Miffy's tiny in-between reactions: nose sniff, independent ear flick, and paw shuffle. */
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-miffy-micro-action="sniff"] .miffy-head-rig {
+  animation:miffyTinySniff .62s ease-in-out 2;
+  transform-origin:140px 142px;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-miffy-micro-action="ear-flick"] .miffy-ear-left-rig {
+  animation:miffySingleEarFlick .72s ease-in-out 1;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-miffy-micro-action="paw-shuffle"] .academy-dragon-foot-left-group {
+  animation:miffyPawShuffle .38s ease-in-out 3;
+  transform-origin:112px 242px;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-miffy-micro-action="paw-shuffle"] .academy-dragon-foot-right-group {
+  animation:miffyPawShuffle .38s ease-in-out .12s 3;
+  transform-origin:168px 242px;
+}
+@keyframes miffyTinySniff {
+  0%,100% { transform:translateY(0) rotate(0); }
+  28% { transform:translateY(2px) rotate(-3deg); }
+  52% { transform:translateY(-1px) rotate(2deg); }
+  76% { transform:translateY(1px) rotate(-2deg); }
+}
+@keyframes miffySingleEarFlick {
+  0%,100% { transform:rotate(0); }
+  24% { transform:rotate(-16deg); }
+  48% { transform:rotate(7deg); }
+  68% { transform:rotate(-5deg); }
+}
+@keyframes miffyPawShuffle {
+  0%,100% { transform:translateY(0) rotate(0); }
+  45% { transform:translateY(-4px) rotate(-7deg); }
+}
+@media(prefers-reduced-motion:reduce) {
+  #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-miffy-micro-action] * {
+    animation:none !important;
+  }
+}
