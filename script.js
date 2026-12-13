@@ -1276,6 +1276,7 @@ if (academyDragonReducedMotionQuery?.addEventListener) {
 
 let miffyRoomActionTimer = null;
 let miffyRoomReactionTimer = null;
+let miffyPoseReturnTimer = null;
 let miffyLastRandomLine = "";
 const MIFFY_ROOM_MOMENTS = [
   { expression: "happy", line: "Ay hala, may nahulog na imaginary responsibility. Hindi ko na po nakita. 🐰" },
@@ -1327,12 +1328,12 @@ function scheduleMiffyRoomAction() {
     const moment = available[Math.floor(Math.random() * available.length)];
     miffyLastRandomLine = moment.line;
     const poseChoices = {
-      happy: ["hop", "stretch", "groom", "walk"],
-      startled: ["hop", "walk"],
-      neutral: ["sit", "groom", "stretch", "stand"]
+      happy: ["hop", "stretch", "groom", "walk", "wave", "play"],
+      startled: ["hop", "peek", "curious"],
+      neutral: ["sit", "groom", "stretch", "stand", "curious", "peek"]
     };
     const choices = poseChoices[moment.expression] || ["stand"];
-    academyDragonPortrait.dataset.pose = choices[Math.floor(Math.random() * choices.length)];
+    setMiffyCompanionPose(choices[Math.floor(Math.random() * choices.length)], false);
     academyDragonPortrait.dataset.expression = moment.expression;
     setAcademyDragonDialogue(moment.line);
     if (miffyRoomReactionTimer !== null) window.clearTimeout(miffyRoomReactionTimer);
@@ -1341,7 +1342,7 @@ function scheduleMiffyRoomAction() {
       if (academyDragonPortrait && academyDragonPortrait.dataset.expression !== "sleeping") {
         academyDragonPortrait.dataset.expression = "neutral";
         if (academyDragonPortrait.dataset.pose !== "lay") {
-          academyDragonPortrait.dataset.pose = "stand";
+          setMiffyCompanionPose("stand", false);
         }
       }
       scheduleMiffyRoomAction();
@@ -1859,7 +1860,11 @@ if ("MutationObserver" in window) {
 syncAcademyDragonIdleMotionVisibility();
 
 function setMiffyCompanionPose(pose, announce = true) {
-  if (!academyDragonPortrait || !["stand", "sit", "lay", "walk", "hop", "stretch", "groom"].includes(pose)) return false;
+  if (!academyDragonPortrait || !["stand", "sit", "lay", "walk", "hop", "stretch", "groom", "wave", "curious", "peek", "play"].includes(pose)) return false;
+  if (miffyPoseReturnTimer !== null) {
+    window.clearTimeout(miffyPoseReturnTimer);
+    miffyPoseReturnTimer = null;
+  }
   if (academyDragonPortrait.dataset.pose === pose) {
     delete academyDragonPortrait.dataset.pose;
     void academyDragonPortrait.getBoundingClientRect();
@@ -1877,9 +1882,22 @@ function setMiffyCompanionPose(pose, announce = true) {
     walk: "Tiny steps, important bunny business. 🐾",
     hop: "Boing! Miffy has temporarily become a fluffy spring. ✨",
     stretch: "Big stretch. Small bunny. Very serious wellness routine. ☁️",
-    groom: "Miffy is tidying her ears. Beauty takes dedication. 🎀"
+    groom: "Miffy is tidying her ears. Beauty takes dedication. 🎀",
+    wave: "Miffy spotted you! She is waving with maximum tiny-bunny enthusiasm. 👋",
+    curious: "One ear says yes. The other ear is still investigating. 👀",
+    peek: "A tiny peek! Miffy is checking if the coast is clear. 🐰",
+    play: "Play mode activated. Please secure all imaginary carrots. ✨"
   };
   if (announce && academyDragonExpressionStatus) academyDragonExpressionStatus.textContent = poseMessages[pose];
+  const returnAfter = { hop: 950, stretch: 1700, groom: 1850, wave: 2450, curious: 1450, peek: 1400, play: 1750 };
+  if (returnAfter[pose]) {
+    miffyPoseReturnTimer = window.setTimeout(() => {
+      miffyPoseReturnTimer = null;
+      if (academyDragonPortrait?.dataset.pose === pose && academyDragonPortrait.dataset.expression !== "sleeping") {
+        setMiffyCompanionPose("stand", false);
+      }
+    }, returnAfter[pose]);
+  }
   return true;
 }
 
@@ -1893,10 +1911,18 @@ academyDragonControls?.addEventListener("click", (event) => {
   const poseDialogue = {
     stand: "Miffy: Tadaaa! I am tall. Please respect my 28 centimetres of authority. 😌",
     sit: "Miffy sits down very properly. One second later… forgot why. 🍓",
-    lay: "Miffy has melted into a fluffy pancake. This is now a no-responsibility zone. ☁️"
+    lay: "Miffy has melted into a fluffy pancake. This is now a no-responsibility zone. ☁️",
+    walk: "Tiny steps muna. May importanteng lakad ang isang very small CEO. 🐾",
+    hop: "BOING! Miffy has submitted her application to become a fluffy spring. ✨",
+    stretch: "Haaaaa… sarap. Na-stretch pati kaluluwa ko. ☁️",
+    groom: "Wait lang, may isang balahibo akong kailangang ayusin. Fashion emergency. 🎀",
+    wave: "Hiiii, Mimi! *waves with both tiny levels of confidence* 👋",
+    curious: "Hmm? Ano 'yon? Miffy is listening with both ears. 👀",
+    peek: "Peekaboo! Akala mo wala ako? Nandito lang ako, nag-o-observe. 🐰",
+    play: "Tara laro! Warm-up muna bago ang professional carrot Olympics. 🥕"
   };
-  setAcademyDragonDialogue(poseDialogue[button.dataset.companionPose]);
-  triggerAcademyDragonReaction(button.dataset.companionPose === "stand" ? "wake" : "talk");
+  setAcademyDragonDialogue(poseDialogue[button.dataset.companionPose] || poseDialogue.stand);
+  cancelAcademyDragonReaction();
 });
 
 academyDragonPortrait?.addEventListener("pointerdown", (event) => {
