@@ -10,7 +10,7 @@
   <link rel="icon" href="/assets/mimisaur-secret-garden-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/mimisaur-secret-garden-icon.svg">
   <title>Her Secret Garden</title>
-  <link rel="stylesheet" href="style.css?v=miffy-live-visitor-20261214-1">
+  <link rel="stylesheet" href="style.css?v=miffy-cozy-corner-live-20261214-1">
   <link rel="stylesheet" href="storybook.css?v=storybook-theme-scope-20261211">
   <link rel="stylesheet" href="art-studio.css">
   <link rel="stylesheet" href="whispering-quill.css?v=quill-library-backup-20261112-a">
@@ -295,9 +295,9 @@
 
     <div class="guide-page" hidden>
       <div class="guide-page-decoration" aria-hidden="true">☾ · ✧ · ☽</div>
-      <h3>A Little Dragon, All Their Own 🐉</h3>
-      <p>A permanently tiny lavender baby dragon lives among the Garden's wonders. They love chocolate, and you may choose the name the Garden uses for them.</p>
-      <p class="guide-closing">A little name, a little dragon, and plenty of chocolate crumbs. ♡</p>
+      <h3>A Little Miffy, All Her Own 🐰</h3>
+      <p>A fluffy little Miffy-inspired bunny lives among the Garden's wonders. Her name is Miffy, and she loves chocolate, cozy naps, and tiny adventures.</p>
+      <p class="guide-closing">A little name, a fluffy bunny, and plenty of chocolate crumbs. ♡</p>
       <span class="guide-page-number">13</span>
     </div>
 
@@ -1402,7 +1402,7 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
 </section>
 <!-- END THE STARLIGHT OBSERVATORY -->
 
-<!-- DRAGON'S DEN: ACADEMY OF MAGICAL MISHAPS -->
+<!-- MIFFY'S COZY CORNER: A LITTLE WORLD OF MAGICAL MISHAPS -->
 <section
   id="dragonsDen"
   class="destination-screen dragons-den"
@@ -1478,10 +1478,10 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
     </g>
   </svg>
   <button class="back-to-garden" type="button">← Back to Garden</button>
-  <p class="academy-eyebrow">The Academy of Magical Mishaps</p>
-  <h2 id="dragonsDenTitle">Dragon's Den</h2>
+  <p class="academy-eyebrow">Miffy's Cozy Room · A Little Academy of Magical Mishaps</p>
+  <h2 id="dragonsDenTitle">Miffy's Cozy Room</h2>
   <p class="academy-introduction">
-    The potion laboratory looks abandoned. Tiny footprints cross the dusty floor, ingredients are scattered everywhere, and a few chocolate wrappers seem very suspicious.
+    Miffy's little hideaway is full of curious clues. Tiny bunny footprints cross the dusty floor, ingredients are scattered everywhere, and a few chocolate wrappers look VERY suspicious.
   </p>
 
   <div class="academy-clues" role="group" aria-label="Clues in the potion laboratory">
@@ -1513,7 +1513,7 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
         <span class="academy-clue-prompt">Follow the little trail</span>
       </button>
       <p id="academyFootprintsObservation" class="academy-clue-observation" hidden>
-        The prints zigzag around the room, then stop beside a very small scorch mark. Someone has been busy.
+        The prints zigzag around the room, then stop beside a tiny pink ribbon. Someone has been busy.
       </p>
     </article>
 
@@ -1581,17 +1581,18 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
     id="academyBabyDragonReveal"
     class="academy-baby-dragon-reveal"
     aria-labelledby="academyBabyDragonTitle"
-    hidden
   >
-    <div id="academyDragonPortrait" class="academy-dragon-portrait" data-expression="neutral">
+    <div class="miffy-room-stage">
+      <div class="miffy-room-furniture" aria-hidden="true"></div>
+      <div id="academyDragonPortrait" class="academy-dragon-portrait" data-expression="neutral" data-pose="stand" tabindex="0" role="button" aria-label="Pet Miffy the fluffy bunny companion">
       <svg
         class="academy-dragon-svg"
         viewBox="0 0 280 280"
         role="img"
         aria-labelledby="academyDragonArtTitle academyDragonArtDescription"
       >
-        <title id="academyDragonArtTitle">A tiny baby dragon</title>
-        <desc id="academyDragonArtDescription">A chibi baby dragon with a large lavender head, glossy violet eyes, tiny wings, a cream belly, and rosy cheeks, resting in a softly glowing garden nest.</desc>
+        <title id="academyDragonArtTitle">Mimi’s little Miffy companion</title>
+        <desc id="academyDragonArtDescription">A fluffy white Miffy-inspired bunny companion with long rounded ears tucked behind its head, a tiny storybook face, rosy cheeks, and a soft pink bow.</desc>
         <defs>
           <linearGradient id="academyDragonScaleGradient" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stop-color="#E0C8F2" />
@@ -1617,123 +1618,167 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
         </defs>
 
         <ellipse class="academy-dragon-aura" cx="140" cy="140" rx="124" ry="126" />
-        <ellipse class="academy-dragon-ground" cx="140" cy="253" rx="104" ry="17" />
-        <path class="academy-dragon-nest-shadow" d="M31 236 Q43 214 66 215 Q82 204 101 218 Q119 207 140 218 Q162 205 180 218 Q202 204 218 218 Q241 214 249 237 Q226 269 140 273 Q55 269 31 236 Z" />
-        <path class="academy-dragon-nest-leaf academy-dragon-nest-leaf-deep" d="M45 238 Q28 222 40 207 Q61 205 76 227 Q66 242 45 238 Z M235 238 Q252 222 240 207 Q219 205 204 227 Q214 242 235 238 Z" />
-        <path class="academy-dragon-nest" d="M36 235 Q53 211 76 222 Q96 204 117 219 Q140 203 163 219 Q184 204 204 222 Q228 211 244 235 Q222 262 140 266 Q59 262 36 235 Z" />
-        <path class="academy-dragon-nest-bedding" d="M55 234 Q78 218 101 229 Q121 238 140 231 Q162 222 181 229 Q203 218 225 235 Q204 254 140 257 Q76 254 55 234 Z" />
-        <path class="academy-dragon-nest-leaf" d="M52 236 Q43 218 59 214 Q76 219 76 236 Q65 243 52 236 Z M228 236 Q237 218 221 214 Q204 219 204 236 Q215 243 228 236 Z" />
-        <path class="academy-dragon-nest-leaf academy-dragon-nest-leaf-lavender" d="M83 250 Q69 235 83 225 Q100 226 104 245 Q96 254 83 250 Z M197 250 Q211 235 197 225 Q180 226 176 245 Q184 254 197 250 Z" />
-        <path class="academy-dragon-nest-lining" d="M45 238 Q69 253 91 241 M188 241 Q211 253 235 238 M71 258 Q93 266 113 259 M167 259 Q188 266 209 258" />
-        <path class="academy-dragon-nest-fluff" d="M79 235 Q89 226 99 235 M105 239 Q116 229 127 239 M153 239 Q164 229 175 239 M181 235 Q191 226 201 235" />
-        <path class="academy-dragon-nest-detail" d="M53 244 Q69 251 84 246 M196 246 Q212 251 227 244" />
-        <g class="academy-dragon-nest-blossoms">
-          <circle cx="62" cy="222" r="4" /><circle cx="56" cy="222" r="2.5" /><circle cx="68" cy="222" r="2.5" /><circle cx="62" cy="216" r="2.5" /><circle cx="62" cy="228" r="2.5" />
-          <circle cx="218" cy="222" r="4" /><circle cx="212" cy="222" r="2.5" /><circle cx="224" cy="222" r="2.5" /><circle cx="218" cy="216" r="2.5" /><circle cx="218" cy="228" r="2.5" />
-          <circle cx="92" cy="254" r="3" /><circle cx="188" cy="254" r="3" />
-        </g>
+        <ellipse class="academy-dragon-ground" cx="140" cy="251" rx="62" ry="7" />
         <g class="academy-dragon-character">
-          <g class="academy-dragon-tail-movement">
-            <path class="academy-dragon-tail" d="M170 213 C207 226 226 206 215 187 C208 174 191 179 191 191 C191 201 204 204 210 196" />
-          </g>
-          <g class="academy-dragon-wing-movement academy-dragon-wing-left-group">
-            <path class="academy-dragon-wing academy-dragon-wing-left" d="M101 181 C79 151 49 153 48 177 C47 198 69 212 103 207 C87 195 83 184 85 174 C91 182 99 188 109 190 Z" />
-          </g>
-          <g class="academy-dragon-wing-movement academy-dragon-wing-right-group">
-            <path class="academy-dragon-wing academy-dragon-wing-right" d="M179 181 C201 151 231 153 232 177 C233 198 211 212 177 207 C193 195 197 184 195 174 C189 182 181 188 171 190 Z" />
-          </g>
-
-          <g class="academy-dragon-head-motion academy-dragon-head-accessories">
-            <path class="academy-dragon-frill" d="M78 87 C58 83 51 69 58 59 C76 62 88 70 94 82 Z" />
-            <path class="academy-dragon-frill" d="M202 87 C222 83 229 69 222 59 C204 62 192 70 186 82 Z" />
-            <path class="academy-dragon-horn" d="M92 76 C77 65 77 49 85 39 C99 45 108 57 108 73 C103 78 98 80 92 76 Z" />
-            <path class="academy-dragon-horn" d="M188 76 C203 65 203 49 195 39 C181 45 172 57 172 73 C177 78 182 80 188 76 Z" />
-          </g>
-
           <g class="academy-dragon-body-movement">
-            <ellipse class="academy-dragon-body" cx="140" cy="211" rx="53" ry="44" />
-            <ellipse class="academy-dragon-belly" cx="140" cy="214" rx="32" ry="34" />
-            <path class="academy-dragon-belly-mark" d="M124 204 Q140 210 156 204 M121 216 Q140 223 159 216 M126 228 Q140 233 154 228" />
+            <!-- Soft, rounded bunny body: lifted clear of the nest foliage. -->
+            <ellipse class="academy-dragon-body miffy-bunny-body" cx="140" cy="194" rx="48" ry="51" />
+            <ellipse class="academy-dragon-belly miffy-bunny-belly" cx="140" cy="197" rx="27" ry="33" />
+            <g class="miffy-worn-outfit" aria-hidden="true">
+              <path class="miffy-worn-garment" d="M112 174 Q140 164 168 174 Q178 190 181 220 Q140 233 99 220 Q102 190 112 174Z" />
+              <path class="miffy-worn-collar" d="M126 170 Q140 181 154 170 Q151 185 140 188 Q129 185 126 170Z" />
+              <path class="miffy-worn-emblem" d="M140 197 l3.5 4.5 5.5.8-4 4 1 5.5-6-2.8-6 2.8 1-5.5-4-4 5.5-.8Z" />
+              <path class="miffy-worn-trim" d="M103 215 Q140 226 177 215" />
+            </g>
             <g class="academy-dragon-foot-movement academy-dragon-foot-left-group">
-              <ellipse class="academy-dragon-foot" cx="108" cy="242" rx="21" ry="12" />
-              <path class="academy-dragon-claw" d="M99 245 Q103 251 108 246 M110 246 Q114 251 118 245" />
+              <path class="academy-dragon-foot miffy-bunny-foot" d="M91 239 C92 230 100 226 111 227 C124 227 132 233 133 241 C134 248 126 252 112 252 C99 252 91 248 91 239Z" />
+              <ellipse class="miffy-bunny-paw-pad" cx="112" cy="243" rx="8.5" ry="4.2" />
+              <ellipse class="miffy-bunny-toe" cx="101" cy="234" rx="3.7" ry="2.8" /><ellipse class="miffy-bunny-toe" cx="111" cy="231.5" rx="3.8" ry="3" /><ellipse class="miffy-bunny-toe" cx="122" cy="234" rx="3.7" ry="2.8" />
             </g>
             <g class="academy-dragon-foot-movement academy-dragon-foot-right-group">
-              <ellipse class="academy-dragon-foot" cx="172" cy="242" rx="21" ry="12" />
-              <path class="academy-dragon-claw" d="M163 245 Q167 251 171 246 M174 246 Q178 251 182 245" />
+              <path class="academy-dragon-foot miffy-bunny-foot" d="M147 241 C148 233 156 227 169 227 C180 226 188 230 189 239 C189 248 181 252 168 252 C154 252 146 248 147 241Z" />
+              <ellipse class="miffy-bunny-paw-pad" cx="168" cy="243" rx="8.5" ry="4.2" />
+              <ellipse class="miffy-bunny-toe" cx="157" cy="234" rx="3.7" ry="2.8" /><ellipse class="miffy-bunny-toe" cx="168" cy="231.5" rx="3.8" ry="3" /><ellipse class="miffy-bunny-toe" cx="179" cy="234" rx="3.7" ry="2.8" />
             </g>
           </g>
-
-          <g class="academy-dragon-head-motion academy-dragon-head-face">
-            <path class="academy-dragon-head" d="M56 125 C53 77 87 56 140 56 C193 56 227 77 224 125 C222 174 190 199 140 199 C90 199 58 174 56 125 Z" />
+          
+          <g class="miffy-head-rig" aria-hidden="true">
+            <g class="companion-ear-pair academy-dragon-head-motion">
+              <g class="miffy-ear-left-rig">
+                <path class="companion-ear companion-ear-left" d="M91 86 C84 65 82 31 91 12 C95 3 104 5 109 16 C118 37 117 65 112 87 C106 92 97 92 91 86 Z" />
+                <path class="companion-ear-inner companion-ear-inner-left" d="M96 73 C91 53 91 30 96 19 C99 14 103 18 106 27 C111 43 109 61 106 76 C102 79 99 77 96 73 Z" />
+              </g>
+              <g class="miffy-ear-right-rig">
+                <path class="companion-ear companion-ear-right" d="M169 86 C163 65 162 37 171 16 C176 5 185 3 189 12 C198 31 196 65 189 86 C183 92 175 92 169 86 Z" />
+                <path class="companion-ear-inner companion-ear-inner-right" d="M175 76 C171 61 169 43 174 27 C177 18 181 14 184 19 C189 30 189 53 184 73 C181 77 178 79 175 76 Z" />
+              </g>
+            </g>
+            <g class="academy-dragon-head-motion academy-dragon-head-face" transform="translate(39 38) scale(.72)">
+            <path class="academy-dragon-head" d="M140 55 C178 55 210 83 211 123 C212 164 183 190 140 190 C97 190 68 164 69 123 C70 83 102 55 140 55 Z" />
             <path class="academy-dragon-head-shine" d="M79 107 C87 82 108 72 130 71" />
             <path class="academy-dragon-brow" d="M92 104 Q109 95 124 104 M156 104 Q171 95 188 104" />
-
             <g class="academy-dragon-eyes-open">
-              <ellipse class="academy-dragon-eye-white" cx="109" cy="124" rx="19" ry="24" />
-              <ellipse class="academy-dragon-eye-white" cx="171" cy="124" rx="19" ry="24" />
-              <ellipse class="academy-dragon-iris" cx="111" cy="128" rx="11" ry="15" />
-              <ellipse class="academy-dragon-iris" cx="169" cy="128" rx="11" ry="15" />
-              <ellipse class="academy-dragon-pupil" cx="112" cy="131" rx="6" ry="9" />
-              <ellipse class="academy-dragon-pupil" cx="168" cy="131" rx="6" ry="9" />
-              <circle class="academy-dragon-eye-glint" cx="105" cy="117" r="5" />
-              <circle class="academy-dragon-eye-glint" cx="165" cy="117" r="5" />
-              <circle class="academy-dragon-eye-glint-small" cx="116" cy="135" r="2.4" />
-              <circle class="academy-dragon-eye-glint-small" cx="174" cy="135" r="2.4" />
+              <ellipse class="academy-dragon-eye-white" cx="109" cy="124" rx="3.8" ry="4.8" />
+              <ellipse class="academy-dragon-eye-white" cx="171" cy="124" rx="3.8" ry="4.8" />
+              <ellipse class="academy-dragon-iris" cx="109" cy="124" rx="2.2" ry="2.8" />
+              <ellipse class="academy-dragon-iris" cx="171" cy="124" rx="2.2" ry="2.8" />
+              <ellipse class="academy-dragon-pupil" cx="109" cy="124" rx="1.8" ry="2.2" />
+              <ellipse class="academy-dragon-pupil" cx="171" cy="124" rx="1.8" ry="2.2" />
+              <circle class="academy-dragon-eye-glint" cx="109" cy="123" r="0.8" />
+              <circle class="academy-dragon-eye-glint" cx="171" cy="123" r="0.8" />
+              <circle class="academy-dragon-eye-glint-small" cx="110" cy="125" r="0.5" />
+              <circle class="academy-dragon-eye-glint-small" cx="172" cy="125" r="0.5" />
             </g>
-
             <g class="academy-dragon-eyes-closed">
-              <path class="academy-dragon-closed-eye" d="M89 124 Q109 143 129 124" />
-              <path class="academy-dragon-closed-eye" d="M151 124 Q171 143 191 124" />
+              <path class="academy-dragon-closed-eye" d="M104 126 Q109 130 114 126" />
+              <path class="academy-dragon-closed-eye" d="M166 126 Q171 130 176 126" />
             </g>
-
             <ellipse class="academy-dragon-blush" cx="79" cy="153" rx="14" ry="8" />
             <ellipse class="academy-dragon-blush" cx="201" cy="153" rx="14" ry="8" />
-            <circle class="academy-dragon-nostril" cx="132" cy="156" r="2.6" />
-            <circle class="academy-dragon-nostril" cx="148" cy="156" r="2.6" />
-            <path class="academy-dragon-smile" d="M128 169 Q140 181 152 169" />
+            <path class="companion-whisker" d="" />
+            <path class="companion-nose" d="M137 151 Q140 148 143 151 Q143 155 140 156 Q137 155 137 151Z" />
+            <path class="companion-mouth" d="M140 156 L140 161 M140 161 Q136 165 133 162 M140 161 Q144 165 147 162" />
+            <path class="companion-freckles" d="" />
+            <path class="companion-bow" d="M140 78 Q127 66 123 76 Q121 85 139 84 Q125 94 135 98 Q140 99 142 87 Q158 96 160 85 Q161 76 145 80 Q154 67 145 65 Q140 64 140 78Z" />
+            <path class="companion-heart companion-heart-left" d="M54 102 C43 91 28 101 36 113 L54 129 L72 113 C80 101 65 91 54 102Z" />
+            <path class="companion-heart companion-heart-right" d="M226 102 C215 91 200 101 208 113 L226 129 L244 113 C252 101 237 91 226 102Z" />
             <ellipse class="academy-dragon-surprised-mouth" cx="140" cy="171" rx="7" ry="10" />
             <text class="academy-dragon-sleep-mark" x="202" y="79">z</text>
+            <g class="miffy-worn-head-accessory" aria-hidden="true">
+              <text class="miffy-worn-head-symbol" x="140" y="77" text-anchor="middle"></text>
+            </g>
+            </g>
           </g>
-        </g>
-      </svg>
-    </div>
-    <p class="academy-eyebrow">A very small laboratory assistant</p>
-    <h3 id="academyBabyDragonTitle">A tiny baby dragon!</h3>
-    <p id="academyDragonIntroduction" class="academy-dragon-introduction"></p>
-    <p id="academyDragonUnnamedMessage" class="academy-dragon-dialogue academy-dragon-dialogue-bubble" aria-live="polite" aria-atomic="true">
-      “Hi, Mimi. I was guarding the laboratory. And the chocolate. Mostly the chocolate.”
-    </p>
-
-    <form id="academyDragonNameForm" class="academy-dragon-name-form">
-      <label id="academyDragonNameLabel" for="academyDragonNameInput">I don't have a name yet. What would you like to call me?</label>
-      <div class="academy-dragon-name-controls">
-        <input
-          id="academyDragonNameInput"
-          name="dragonName"
-          class="academy-dragon-name-input"
-          type="text"
-          autocomplete="off"
-          aria-describedby="academyDragonNameHint"
-          required
-        >
-        <button id="academyDragonNameSubmitButton" class="academy-name-submit" type="submit">Choose this name</button>
-        <button id="academyDragonNameCancelButton" class="academy-name-cancel" type="button" hidden>Cancel</button>
+          <g class="miffy-worn-neck-accessory" aria-hidden="true">
+            <text class="miffy-worn-neck-symbol" x="140" y="190" text-anchor="middle"></text>
+          </g>
+          <g class="companion-paw-arms" aria-hidden="true">
+            <g class="miffy-arm-left-rig">
+              <path class="companion-arm" d="M111 174 C102 177 96 185 96 194 C96 202 101 207 108 205 C114 203 119 196 124 188 L128 181Z" />
+              <path class="companion-hand" d="M97 192 C93 196 95 204 101 207 C107 211 114 207 116 201 C118 195 113 190 107 190 C103 188 100 189 97 192Z" />
+              <path class="companion-paw-crease" d="M101 198 q2 4 5 1 M108 197 q2 4 5 1" />
+            </g>
+            <g class="miffy-arm-right-rig">
+              <path class="companion-arm" d="M169 174 C178 177 184 185 184 194 C184 202 179 207 172 205 C166 203 161 196 156 188 L152 181Z" />
+              <path class="companion-hand" d="M183 192 C187 196 185 204 179 207 C173 211 166 207 164 201 C162 195 167 190 173 190 C177 188 180 189 183 192Z" />
+              <path class="companion-paw-crease" d="M174 198 q-2 4 -5 1 M167 197 q-2 4 -5 1" />
+            </g>
+          </g>
+        </g></svg>
       </div>
-      <p id="academyDragonNameHint" class="academy-name-hint">Only Mimi gets to choose my name. ♡</p>
-    </form>
-    <p id="academyDragonNameStatus" class="academy-dragon-name-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+      <p id="academyDragonUnnamedMessage" class="academy-dragon-dialogue academy-dragon-dialogue-bubble" aria-live="polite" aria-atomic="true">
+        “Hi, Mimi! I was guarding the chocolate. The laboratory was just… nearby.”
+      </p>
+      <p id="academyDragonNamedMessage" class="academy-dragon-dialogue academy-dragon-dialogue-bubble" tabindex="-1" aria-live="polite" aria-atomic="true" hidden></p>
+      </div>
+    <p class="academy-eyebrow">Your tiny garden companion</p>
+    <h3 id="academyBabyDragonTitle">Meet your little Miffy! 🐰</h3>
+    <p id="academyDragonIntroduction" class="academy-dragon-introduction"></p>
 
-    <p id="academyDragonNamedMessage" class="academy-dragon-dialogue academy-dragon-dialogue-bubble" tabindex="-1" aria-live="polite" aria-atomic="true" hidden></p>
-    <button id="academyDragonRenameButton" class="academy-dragon-rename" type="button" hidden>Rename My Dragon</button>
 
-    <div class="academy-dragon-controls" role="group" aria-label="Interact with the baby dragon">
-      <button class="academy-dragon-control" type="button" data-academy-expression="petted">Pet My Little Dragon</button>
-      <button class="academy-dragon-control" type="button" data-academy-expression="startled">Poke My Little Dragon</button>
-      <button class="academy-dragon-control" type="button" data-academy-expression="happy">Talk to My Little Dragon</button>
-      <button id="academyDragonSleepButton" class="academy-dragon-control" type="button" data-academy-expression="sleeping">Let My Little Dragon nap</button>
-      <button id="academyDragonWakeButton" class="academy-dragon-control" type="button" data-academy-expression="neutral" hidden>Wake My Little Dragon</button>
-      <button id="academyDragonWanderButton" class="academy-dragon-control" type="button">Wander with My Little Dragon</button>
+    <section class="miffy-wardrobe" aria-labelledby="miffyWardrobeTitle">
+      <div class="miffy-wardrobe-heading">
+        <span aria-hidden="true">✿ ✧ ✿</span>
+        <h4 id="miffyWardrobeTitle">Miffy's Little Wardrobe</h4>
+        <p>Dress-up time! Mix a look with your favourite little accessories. ♡</p>
+      </div>
+      <div class="miffy-wardrobe-section">
+        <p class="miffy-wardrobe-label">Outfits</p>
+        <div class="miffy-wardrobe-options" role="group" aria-label="Choose an outfit">
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="classic" aria-pressed="true"><span>🎀</span><small>Classic Bow</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="kuromi" aria-pressed="false"><span>🖤</span><small>Little Mischief</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="witch" aria-pressed="false"><span>🪄</span><small>Moon Witch</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="gryffin" aria-pressed="false"><span>🦁</span><small>Brave Scholar</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="raven" aria-pressed="false"><span>🐦‍⬛</span><small>Midnight Scholar</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="blush" aria-pressed="false"><span>🌸</span><small>Blush Pink</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="bubblegum" aria-pressed="false"><span>🩷</span><small>Bubblegum</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="lilac" aria-pressed="false"><span>💜</span><small>Soft Lilac</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="lavender" aria-pressed="false"><span>🪻</span><small>Lavender Dream</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="plum" aria-pressed="false"><span>🍇</span><small>Royal Plum</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="rose" aria-pressed="false"><span>🌹</span><small>Rose Garden</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-outfit="starlight" aria-pressed="false"><span>🌙</span><small>Starlight Cape</small></button>
+        </div>
+      </div>
+      <div class="miffy-wardrobe-section">
+        <p class="miffy-wardrobe-label">Flowers, bows & little extras</p>
+        <div class="miffy-wardrobe-options miffy-accessory-options" role="group" aria-label="Choose an accessory">
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="none" aria-pressed="true"><span>♡</span><small>No extra</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="daisy" aria-pressed="false"><span>🌼</span><small>Daisy</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="rose" aria-pressed="false"><span>🌹</span><small>Rose</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="lavender" aria-pressed="false"><span>🪻</span><small>Lavender</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="cherry" aria-pressed="false"><span>🌸</span><small>Cherry blossom</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="crown" aria-pressed="false"><span>👑</span><small>Flower crown</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="kuromi" aria-pressed="false"><span>😈</span><small>Impish hood</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="witch" aria-pressed="false"><span>🧙‍♀️</span><small>Wizard hat</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="ribbon" aria-pressed="false"><span>🎀</span><small>Big ribbon</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="star" aria-pressed="false"><span>⭐</span><small>Star clip</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="halo" aria-pressed="false"><span>✨</span><small>Little halo</small></button>
+          <button type="button" class="miffy-wardrobe-choice" data-miffy-accessory="bowtie" aria-pressed="false"><span>💜</span><small>Neck bow</small></button>
+        </div>
+      </div>
+      <p id="miffyWardrobeStatus" class="miffy-wardrobe-status" aria-live="polite">Her classic little bow is ready. Pick a new look! 💗</p>
+    </section>
+
+    <div class="academy-dragon-controls" role="group" aria-label="Play with Miffy">
+      <button class="academy-dragon-control" type="button" data-academy-expression="petted">Give Miffy a head pat</button>
+      <button class="academy-dragon-control" type="button" data-academy-expression="startled">Boop Miffy's nose</button>
+      <button class="academy-dragon-control" type="button" data-academy-expression="happy">Have a little chat with Miffy</button>
+      <button id="academyDragonSleepButton" class="academy-dragon-control" type="button" data-academy-expression="sleeping">Let Miffy have a nap</button>
+      <button id="academyDragonWakeButton" class="academy-dragon-control" type="button" data-academy-expression="neutral" hidden>Wake Miffy gently</button>
+      <button id="academyDragonWanderButton" class="academy-dragon-control" type="button">Go on a tiny adventure ✨</button>
+      <div class="companion-pose-controls" role="group" aria-label="Choose Miffy's pose">
+        <span class="companion-pose-label">How's our little bun feeling?</span>
+        <button class="academy-dragon-control companion-pose-button" type="button" data-companion-pose="stand" aria-pressed="true">Stand 🐰</button>
+        <button class="academy-dragon-control companion-pose-button" type="button" data-companion-pose="sit" aria-pressed="false">Sit 🍓</button>
+        <button class="academy-dragon-control companion-pose-button" type="button" data-companion-pose="lay" aria-pressed="false">Lie down ☁️</button>
+        <button class="academy-dragon-control companion-pose-button" type="button" data-companion-pose="walk" aria-pressed="false">Walk 🐾</button>
+        <button class="academy-dragon-control companion-pose-button" type="button" data-companion-pose="hop" aria-pressed="false">Hop ✨</button>
+        <button class="academy-dragon-control companion-pose-button" type="button" data-companion-pose="wave" aria-pressed="false">Wave 👋</button>
+        <button class="academy-dragon-control companion-pose-button" type="button" data-companion-pose="play" aria-pressed="false">Play ✨</button>
+      </div>
+      <button class="academy-dragon-control companion-extra-control" type="button" data-companion-action="feed">Give a chocolate treat 🍫</button>
+      <button class="academy-dragon-control companion-extra-control" type="button" data-companion-action="cuddle">Give a little cuddle 💗</button>
+      <button class="academy-dragon-control companion-extra-control" type="button" data-companion-action="play">Play together ✨</button>
     </div>
     <p id="academyDragonExpressionStatus" class="academy-expression-status" aria-hidden="true"></p>
   </section>
@@ -1843,7 +1888,7 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
         class="academy-lab-return"
         type="button"
       >
-        <span aria-hidden="true">←</span> Return to Dragon's Den
+        <span aria-hidden="true">←</span> Return to Miffy's Cozy Room
       </button>
       <p class="academy-lab-eyebrow">A hidden room beneath the oldest roots</p>
       <h2 id="academyPotionLaboratoryTitle" tabindex="-1">The Potion Laboratory</h2>
@@ -1900,7 +1945,7 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
             </button>
             <p class="academy-lab-journal-eyebrow">Notes from Mimi's little experiments</p>
             <h3 id="academyPotionJournalTitle" tabindex="-1">Mimi's Potion Journal</h3>
-            <p class="academy-lab-journal-intro">A few careful notes, a little glitter, and absolutely no suspicious dragon pawprints.</p>
+            <p class="academy-lab-journal-intro">A few careful notes, a little glitter, and absolutely no suspicious bunny pawprints.</p>
 
             <section class="academy-lab-journal-section" aria-labelledby="academyLabDiscoveredPotionsHeading">
               <h4 id="academyLabDiscoveredPotionsHeading">Discovered Potions</h4>
@@ -1924,19 +1969,19 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
     </div>
   </section>
   <section class="dragon-keepsake-hall" aria-labelledby="dragonKeepsakeTitle">
-    <p class="dragon-keepsake-eyebrow">A little something from the nest</p>
-    <h3 id="dragonKeepsakeTitle">The Dragon's Keepsake Chest</h3>
-    <p class="dragon-keepsake-intro">Sometimes your little dragon wanders off and comes back with something they thought you might like.</p>
+    <p class="dragon-keepsake-eyebrow">A little something from Miffy's hideaway</p>
+    <h3 id="dragonKeepsakeTitle">Miffy's Little Keepsake Chest</h3>
+    <p class="dragon-keepsake-intro">Sometimes Miffy goes on a tiny adventure and comes back with a little something they thought you'd like.</p>
     <div class="dragon-keepsake-actions">
-      <button type="button" data-dragon-keepsake-action="delivery">🐉 Check the little delivery</button>
-      <button type="button" data-dragon-keepsake-action="trail">✧ Follow a secret dragon trail</button>
+      <button type="button" data-dragon-keepsake-action="delivery">🐰 Check Miffy's little delivery</button>
+      <button type="button" data-dragon-keepsake-action="trail">✧ Follow Miffy's secret bunny trail</button>
     </div>
     <p id="dragonKeepsakeMessage" class="dragon-keepsake-message" role="status" aria-live="polite">A tiny pawprint is pressed into the dust beside the chest.</p>
     <div class="dragon-keepsake-chest">
       <h4>Collected keepsakes <span id="dragonKeepsakeCount">0</span></h4>
       <div id="dragonKeepsakeItems" class="dragon-keepsake-items"><p class="dragon-keepsake-empty">The chest is waiting for its first little treasure.</p></div>
     </div>
-    <p id="dragonGrowthNote" class="dragon-growth-note">Your dragon's adventures will leave little signs of growing confidence.</p>
+    <p id="dragonGrowthNote" class="dragon-growth-note">Miffy's little adventures leave tiny signs of growing confidence.</p>
   </section>
 </section>
 <section id="somewhereBetween" class="destination-screen somewhere-between" aria-labelledby="somewhereBetweenTitle" hidden>

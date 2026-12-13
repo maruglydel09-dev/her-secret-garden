@@ -38,7 +38,7 @@ const DESTINATION_DISCOVERY_REGISTRY = [
   { id: "solacewood", name: "The Solacewood", icon: "🌿" },
   { id: "fairyMaze", name: "The Lost Fairy's Maze", icon: "🧚" },
   { id: "starlightObservatory", name: "The Starlight Observatory", icon: "🔭" },
-  { id: "dragonsDen", name: "Dragon's Den", icon: "🐉" },
+  { id: "dragonsDen", name: "Miffy's Cozy Room", icon: "🐰" },
   { id: "somewhereBetween", name: "The Somewhere Between", icon: "☁" },
   { id: "enchantedArtStudio", name: "Enchanted Art Studio", icon: "🎨", quarter: "Creative Quarter" },
   { id: "whisperingQuill", name: "Whispering Quill", icon: "✒️", quarter: "Creative Quarter" },
@@ -173,17 +173,17 @@ function refreshEnchantedMap() {
 }
 
 
-/* ADDITIVE DRAGON KEEPSAKES — separate storage; never rewrites Academy progress. */
+/* Miffy keepsakes — preserve the existing storage key so saved treasures remain available. */
 const DRAGON_KEEPSAKE_STORAGE_KEY = "herSecretGardenDragonKeepsakes_v1";
 const DRAGON_DELIVERIES = [
-  { id: "moonbutton", title: "A moon-shaped button", note: "Your dragon found it tucked beneath a fern. It is cool to the touch and shines when held up to the moon." },
-  { id: "ribbon", title: "A little violet ribbon", note: "A ribbon from somewhere between the trees. Your dragon insists it looked lonely without a home." },
+  { id: "moonbutton", title: "A moon-shaped button", note: "Miffy found it tucked beneath a fern. It is cool to the touch and shines when held up to the moon." },
+  { id: "ribbon", title: "A little violet ribbon", note: "A ribbon from somewhere between the trees. Miffy insists it looked lonely without a home." },
   { id: "bellseed", title: "A silver bell-seed", note: "It gives one tiny chime whenever someone remembers a kind moment." }
 ];
 const DRAGON_TRAILS = [
   { id: "pawprints", title: "The pawprints by the old roots", note: "The prints lead to a smooth pebble, warm with a little stored sunlight." },
-  { id: "feather", title: "The feather caught in a crystal", note: "Behind it, your dragon left a folded note: 'I was exploring. I brought you back a piece of the sky.'" },
-  { id: "stardust", title: "The glittering trail", note: "The last sparkles gather around a tiny star-shaped keepsake. Your dragon looks very proud." }
+  { id: "feather", title: "The feather caught in a crystal", note: "Behind it, Miffy left a folded note: 'I was exploring. I brought you back a piece of the sky.'" },
+  { id: "stardust", title: "The glittering trail", note: "The last sparkles gather around a tiny star-shaped keepsake. Miffy looks very proud." }
 ];
 function loadDragonKeepsakes() {
   try {
@@ -227,8 +227,8 @@ function renderDragonKeepsakes(message = "") {
   const stage = Math.min(3, Math.floor(dragonKeepsakeProgress.chest.length / 2));
   const character = document.querySelector("#academyDragonPortrait .academy-dragon-character");
   if (character) character.dataset.keepsakeGrowth = String(stage);
-  if (growth) growth.textContent = ["Your dragon is still a tiny explorer, collecting courage one little adventure at a time.", "Your dragon has started carrying a tiny satchel. A few new places feel less mysterious now.", "Your dragon moves with a little more confidence. Their keepsake chest is becoming a treasured collection.", "Your dragon has become a well-practised little wanderer, with a sparkle of adventure in every step."][stage];
-  status.textContent = message || (dragonKeepsakeProgress.chest.length ? "Your dragon has been busy. Every object has a little story." : "A tiny pawprint is pressed into the dust beside the chest.");
+  if (growth) growth.textContent = ["Miffy is still a tiny explorer, collecting courage one little adventure at a time.", "Miffy has started carrying a tiny satchel. A few new places feel less mysterious now.", "Miffy moves with a little more confidence. Her keepsake chest is becoming a treasured collection.", "Miffy has become a well-practised little wanderer, with a sparkle of adventure in every step."][stage];
+  status.textContent = message || (dragonKeepsakeProgress.chest.length ? "Miffy has been busy. Every object has a little story." : "A tiny pawprint is pressed into the dust beside the chest.");
 }
 function addDragonKeepsake(item) {
   if (dragonKeepsakeProgress.chest.some(saved => saved.id === item.id)) return false;
@@ -242,12 +242,12 @@ document.getElementById("dragonsDen")?.addEventListener("click", event => {
   const action = button.dataset.dragonKeepsakeAction;
   if (action === "delivery") {
     const item = DRAGON_DELIVERIES.find(entry => !dragonKeepsakeProgress.deliveries.includes(entry.id));
-    if (!item) { renderDragonKeepsakes("Your dragon has already delivered every little parcel they found. They are now investigating the snack cupboard."); return; }
+    if (!item) { renderDragonKeepsakes("Miffy has already delivered every little parcel she found. She is now investigating the snack cupboard."); return; }
     dragonKeepsakeProgress.deliveries.push(item.id); addDragonKeepsake(item);
-    renderDragonKeepsakes("A soft thump at the chest! Your dragon has left you " + item.title + ".");
+    renderDragonKeepsakes("A soft thump at the chest! Miffy has left you " + item.title + ".");
   } else if (action === "trail") {
     const item = DRAGON_TRAILS.find(entry => !dragonKeepsakeProgress.trails.includes(entry.id));
-    if (!item) { renderDragonKeepsakes("All three trails have been followed. Your dragon is curled up beside the chest, pleased with the adventure."); return; }
+    if (!item) { renderDragonKeepsakes("All three trails have been followed. Miffy is curled up beside the chest, pleased with the adventure."); return; }
     dragonKeepsakeProgress.trails.push(item.id); addDragonKeepsake(item);
     renderDragonKeepsakes(item.note);
   }
@@ -677,6 +677,7 @@ function openDestination(destination, trigger = null) {
     renderAcademyIntroduction();
     setAcademyDragonExpression("neutral");
     greetAcademyDragonOnVisit();
+    scheduleMiffyRoomAction();
   }
   else if (destination === "whisperingQuill" && whisperingQuill) {
     whisperingQuill.hidden = false;
@@ -735,11 +736,11 @@ const eleventhHourDragonName = document.getElementById("eleventh-hour-dragon-nam
 function renderEleventhHourDragonCameo() {
   if (!eleventhHourDragonName) return;
   const name = window.HerSecretGardenDragonName?.getName?.();
-  eleventhHourDragonName.textContent = name || "your little dragon";
+  eleventhHourDragonName.textContent = name || "Miffy";
 }
 window.addEventListener("her-secret-garden:dragon-name-changed", renderEleventhHourDragonCameo);
 
-// ACADEMY OF MAGICAL MISHAPS: BABY DRAGON INTRODUCTION
+// ACADEMY OF MAGICAL MISHAPS: MIFFY COMPANION INTRODUCTION
 const ACADEMY_PROGRESS_STORAGE_KEY = "herSecretGardenAcademyProgress";
 const ACADEMY_PROGRESS_VERSION = 1;
 const ACADEMY_CLUE_IDS = ["footprints", "ingredients", "wrappers"];
@@ -785,6 +786,8 @@ function loadAcademyProgress() {
 }
 
 const academyProgress = loadAcademyProgress();
+// Miffy is her settled name; there is no longer a naming step.
+academyProgress.dragonName = "Miffy";
 
 // Birthday data is populated only after the protected Function authorizes access.
 let birthdayContentData = null;
@@ -793,7 +796,7 @@ function getSavedAcademyDragonName() {
   return typeof academyProgress.dragonName === "string" ? academyProgress.dragonName : "";
 }
 
-function getAcademyDragonDisplayName(fallback = "My Little Dragon") {
+function getAcademyDragonDisplayName(fallback = "Miffy") {
   return getSavedAcademyDragonName() || fallback;
 }
 
@@ -806,7 +809,7 @@ Object.defineProperty(window, "HerSecretGardenDragonName", {
     getDisplayName: getAcademyDragonDisplayName,
     getStickerCollectionLabel() {
       const name = getSavedAcademyDragonName();
-      return name ? `${name}'s Treasures` : "My Little Dragon";
+      return name ? `${name}'s Treasures` : "Miffy's Treasures";
     }
   })
 });
@@ -815,14 +818,14 @@ function updateBirthdayDragonNameReferences() {
   const references = birthdayContentData?.messages?.dragonReferences;
   if (!references) return;
   const name = getSavedAcademyDragonName();
-  const sentenceName = name || "your little dragon";
+  const sentenceName = name || "Miffy";
   const lookalikeLine = document.getElementById("birthdayChocolateDragonLookalikeLine");
   const realDragonPostscript = document.getElementById("birthdayChocolateRealDragonPostscript");
   const realDragonWarning = document.getElementById("birthdayChocolateRealDragonWarning");
   const owlPostscript = document.getElementById("birthdayOwlDragonPostscript");
   if (lookalikeLine) lookalikeLine.textContent = name ? references.lookalikeNamed.replace("{name}", name) : references.lookalikeDefault;
   if (realDragonPostscript) realDragonPostscript.textContent = references.postscript.replace("{sentenceName}", sentenceName);
-  if (realDragonWarning) realDragonWarning.textContent = references.warning.replace("{target}", name ? "the real " + name : "your little dragon");
+  if (realDragonWarning) realDragonWarning.textContent = references.warning.replace("{target}", name ? "the real " + name : "Miffy");
   if (owlPostscript) owlPostscript.textContent = references.owlPostscript.replace("{sentenceName}", sentenceName);
 }
 
@@ -839,49 +842,105 @@ function saveAcademyProgress() {
   }
 }
 
-const ACADEMY_DRAGON_DIALOGUE = {
+const MIFFY_COMPANION_DIALOGUE = {
   pet: [
     "Mmm, yes. That is an excellent head pat. You may continue, Mimi.",
     "Petting accepted. I am now at least twelve percent fluffier.",
     "Aww. Okay, fine. You can stay in my nest a little longer.",
-    "Aww, ang sarap pala ng head pats. You can do that again."
+    "Aww, ang sarap pala ng head pats. You can do that again.",
+    "One pat for me, one smile for you. Fair trade, no take-backs.",
+    "Mimi, your hands have officially been approved by the Bunny Comfort Committee."
   ],
   startled: [
-    "Eep! Mimi, warn a tiny dragon before the pokes!",
+    "Eep! Mimi, warn a tiny bunny before the boops!",
     "I was not startled. I was testing my dramatic reflexes.",
     "That poke was suspicious. I shall investigate it after I recover.",
-    "Ay! Mimi, warning naman before poking a tiny dragon!"
+    "Ay! Mimi, warning naman before booping a tiny bunny!",
+    "My ears heard everything. My brain is still loading."
   ],
   curiosity: [
     "What is that little bottle for? I could investigate. From a safe distance. Maybe.",
     "Mimi, do you think the roots go all the way up the tree? I want to check. Not climb. Probably.",
     "I found a shiny pebble earlier. It is now part of my very important treasure collection.",
     "Why does that jar go plink when I tap it? I have several more questions.",
-    "Mimi, silip tayo sa shelf? I promise I won't touch anything. Much."
+    "Mimi, silip tayo sa shelf? I promise I won't touch anything. Much.",
+    "If I follow this tiny sparkle, do you think it leads to treasure or another chore?",
+    "I have a theory about the moon. It follows us because it also wants to hang out."
   ],
   chocolate: [
     "Did you bring chocolate? Asking for a friend. The friend is me.",
     "I was saving that chocolate for later. Later is now, actually.",
     "Mimi, I found a crumb. It was delicious and also a very big discovery.",
     "Mimi, may snack ba tayo? I have a very serious snack emergency.",
-    "Those wrappers are clearly fabricated evidence. I would never leave them there. Probably."
+    "Those wrappers are clearly fabricated evidence. I would never leave them there. Probably.",
+    "I believe in balance: one snack for now, one snack for later, and one emergency snack."
   ],
   playful: [
-    "I am a mighty dragon. Please do not perceive my current weakness.",
+    "I am a mighty bunny. Please do not perceive my current weakness.",
     "I have eaten your homework. You're welcome. Wait, you didn't bring homework? Suspicious.",
     "I wasn't hiding. I was practicing being difficult to find. I passed.",
     "I have an important announcement: this nest is soft, and I am staying here.",
-    "Mimi, I can be very quiet. ...Was that quiet enough?"
+    "Mimi, I can be very quiet. ...Was that quiet enough?",
+    "I tried to be mysterious, but my tummy made a sound effect.",
+    "If being adorable is a full-time job, I would like my salary in strawberries."
+  ],
+  romance: [
+    "Mimi, if I could keep one little star in my pocket, I would save its sparkle for you. ♡",
+    "Some places feel cozier just because you are in them. This room is one of those places.",
+    "If the moon asked who makes this garden brighter, I would point my tiny paw at you.",
+    "I made you a little imaginary bouquet. It has no pollen, no thorns, and unlimited affection. 🌷",
+    "You are my favorite plot twist in this tiny storybook. Hehe. ♡",
+    "I think the stars are pretty, but they have very serious competition.",
+    "A tiny bunny confession: I smile a little bigger whenever I get to say your name, Mimi."
+  ],
+  cheering: [
+    "Hey, Mimi. One little step is still a step. You do not have to do everything all at once. ♡",
+    "Kaya mo 'yan. And if today is a slow day, slow is still a valid speed.",
+    "You have made it through so many hard moments already. Please give yourself some credit.",
+    "Tiny reminder: you are allowed to rest without earning it first.",
+    "Hindi kailangang perfect today. Present and trying is already something.",
+    "If your brain is being too loud, let us sit quietly for a moment. No pressure to explain.",
+    "I am cheering for you with my whole tiny bunny body. Look, even my ears are cheering!",
+    "Whatever today looks like, it does not get to decide how much you are worth."
+  ],
+  comfort: [
+    "You can put the heavy thoughts down for a little while, Mimi. I will guard this cozy corner.",
+    "No need to pretend to be okay in here. We can just breathe and be.",
+    "If today felt messy, that does not make you a mess. It just means today was a lot.",
+    "Sending you a soft blanket, a warm drink, and one extremely professional bunny hug.",
+    "Pahinga muna tayo? The world can wait a tiny bit.",
+    "You do not have to find the right words. Quiet company counts, too."
+  ],
+  compliments: [
+    "Mimi, you have a way of making ordinary little things feel special.",
+    "Just so you know, your kindness has a very pretty kind of sparkle.",
+    "You are lovely even when you are not trying to be impressive.",
+    "I hope you see yourself with the same gentleness you give to other people.",
+    "Your smile deserves its own tiny constellation. I have already named three stars after it.",
+    "You bring a lovely kind of warmth into a room, even a room made of pixels."
+  ],
+  random: [
+    "Breaking news: I forgot what I was doing. Thank you for attending this announcement.",
+    "I have decided that the floor is lava. The rug is safe. Probably.",
+    "If a cloud had a favorite snack, what would it be? I vote cotton candy.",
+    "I counted my toes today. Still the same number. Very reassuring.",
+    "I tried to organize my thoughts. They ran away and formed a committee.",
+    "Mimi, do you think a tiny hat would improve my authority? I think yes.",
+    "My life motto: be kind, stay fluffy, and never trust a suspicious carrot."
   ],
   sleeping: [
     "Goodnight, Mimi. Bantay ako sa dreams ko. And maybe a cookie.",
-    "If I snore, that is just a tiny dragon purr. Very different.",
-    "Nest secured. Chocolate secured. Mimi, you may admire my excellent nap planning."
+    "If I snore, that is just a tiny bunny purr. Very different.",
+    "Nest secured. Chocolate secured. Mimi, you may admire my excellent nap planning.",
+    "Rest easy, Mimi. I hope your dreams are soft and full of lovely things.",
+    "I am closing my eyes, but my tiny heart is sending you a warm goodnight. ♡"
   ],
   waking: [
     "Mmm? I'm awake. I was guarding my dreams, obviously.",
     "Good morning—wait, is it morning? I have been asleep for approximately one tiny nap.",
-    "Gising na ako! Did anything happen while I was resting? Any snacks?"
+    "Gising na ako! Did anything happen while I was resting? Any snacks?",
+    "Hello again, Mimi. I hope something kind finds you today.",
+    "I had a dream about strawberries. It was a very important dream."
   ]
 };
 
@@ -890,7 +949,7 @@ let academyDragonLastDialogue = "";
 let academyDragonHasBeenIntroducedThisSession = academyProgress.introductionSeen;
 
 function chooseAcademyDragonDialogue(topic) {
-  const options = ACADEMY_DRAGON_DIALOGUE[topic];
+  const options = MIFFY_COMPANION_DIALOGUE[topic];
   if (!options || options.length === 0) return "";
 
   const previousForTopic = academyDragonLastDialogueByTopic.get(topic);
@@ -906,12 +965,24 @@ function chooseAcademyDragonDialogue(topic) {
 }
 
 function setAcademyDragonDialogue(message) {
-  const dialogue = document.getElementById(
-    academyProgress.dragonName ? "academyDragonNamedMessage" : "academyDragonUnnamedMessage"
+  if (!message) return false;
+  const preferredId = academyProgress.dragonName
+    ? "academyDragonNamedMessage"
+    : "academyDragonUnnamedMessage";
+  const preferred = document.getElementById(preferredId);
+  const alternate = document.getElementById(
+    preferredId === "academyDragonNamedMessage"
+      ? "academyDragonUnnamedMessage"
+      : "academyDragonNamedMessage"
   );
-  if (!dialogue || dialogue.hidden || !message) return false;
-
+  const dialogue = preferred && !preferred.hidden
+    ? preferred
+    : alternate && !alternate.hidden
+      ? alternate
+      : null;
+  if (!dialogue) return false;
   dialogue.textContent = message;
+  dialogue.dataset.updatedAt = String(Date.now());
   return true;
 }
 
@@ -964,37 +1035,49 @@ function renderAcademyIntroduction() {
   const namedMessage = document.getElementById("academyDragonNamedMessage");
   const nameForm = document.getElementById("academyDragonNameForm");
   const chosenName = getSavedAcademyDragonName();
-  const dragonDisplayName = getAcademyDragonDisplayName();
+  const dragonDisplayName = getAcademyDragonDisplayName("Miffy");
   const dragonControls = document.querySelector(".academy-dragon-controls");
   const interactionLabels = [
-    [dragonControls?.querySelector('button[data-academy-expression="petted"]'), `Pet ${dragonDisplayName}`],
-    [dragonControls?.querySelector('button[data-academy-expression="startled"]'), `Poke ${dragonDisplayName}`],
-    [dragonControls?.querySelector('button[data-academy-expression="happy"]'), `Talk to ${dragonDisplayName}`],
+    [dragonControls?.querySelector('button[data-academy-expression="petted"]'), `Give ${dragonDisplayName} a head pat`],
+    [dragonControls?.querySelector('button[data-academy-expression="startled"]'), `Boop ${dragonDisplayName}'s nose`],
+    [dragonControls?.querySelector('button[data-academy-expression="happy"]'), `Have a little chat with ${dragonDisplayName}`],
     [document.getElementById("academyDragonSleepButton"), `Let ${dragonDisplayName} nap`],
     [document.getElementById("academyDragonWakeButton"), `Wake ${dragonDisplayName}`],
     [document.getElementById("academyDragonWanderButton"), `Wander with ${dragonDisplayName}`]
   ];
 
   interactionLabels.forEach(([button, label]) => {
-    if (button) button.textContent = label;
+    setCopy(button, label);
   });
 
-  if (dragonReveal) dragonReveal.hidden = !academyProgress.introductionSeen;
+  if (dragonReveal) {
+    dragonReveal.hidden = false;
+    const clueSection = dragonsDen?.querySelector(".academy-clues");
+    if (clueSection && dragonReveal.nextElementSibling !== clueSection) dragonsDen.insertBefore(dragonReveal, clueSection);
+    const portrait = document.getElementById("academyDragonPortrait");
+    if (portrait && !portrait.closest(".miffy-room-stage")) {
+      const stage = document.createElement("div");
+      stage.className = "miffy-room-stage";
+      const furniture = document.createElement("div");
+      furniture.className = "miffy-room-furniture";
+      furniture.setAttribute("aria-hidden", "true");
+      stage.append(furniture, portrait);
+      dragonReveal.insertBefore(stage, dragonReveal.firstChild);
+    }
+  }
 
   if (discoveryStatus) {
     if (academyProgress.introductionSeen && chosenName) {
-      discoveryStatus.textContent = `${chosenName} is waiting in the laboratory.`;
+      discoveryStatus.textContent = `${chosenName} is right at home in her cozy room. Have a little look around — she may be up to something.`;
     } else if (academyProgress.introductionSeen) {
-      discoveryStatus.textContent = "The clues lead to a tiny baby dragon hiding in the laboratory!";
+      discoveryStatus.textContent = "The clues lead to a tiny fluffy bunny already here in her cozy room, keeping you company!";
     } else {
-      discoveryStatus.textContent = `${foundClueIds.size} of ${ACADEMY_CLUE_IDS.length} little clues found. Look around the laboratory.`;
+      discoveryStatus.textContent = `${foundClueIds.size} of ${ACADEMY_CLUE_IDS.length} little clues found. Miffy is already here keeping you company.`;
     }
   }
 
   if (introduction) {
-    introduction.textContent = chosenName
-      ? `${chosenName} peeks out from behind a jar, blinks at you, and gives a shy puff of smoke. This tiny baby dragon looks very pleased to have a new friend.`
-      : "A round little dragon peeks out from behind a jar, blinks at you, and gives a shy puff of smoke. It looks like your new little friend.";
+    introduction.textContent = "Miffy peeks out from her cozy room, gives a tiny nose wiggle, and looks very pleased you're here. 🐰";
   }
 
   if (nameForm) nameForm.hidden = Boolean(chosenName) && !academyDragonNameEditing;
@@ -1011,9 +1094,7 @@ function renderAcademyIntroduction() {
   if (unnamedMessage) unnamedMessage.hidden = Boolean(chosenName);
   if (namedMessage) {
     namedMessage.hidden = !chosenName;
-    namedMessage.textContent = chosenName
-      ? `“${chosenName}? I love it! Now, can we investigate why the potion shelf smells like chocolate? For science, obviously.”`
-      : "";
+    namedMessage.textContent = "“Miffy? That's me! Now, can we investigate why the potion shelf smells like chocolate? For science, obviously.”";
   }
   updateBirthdayDragonNameReferences();
   updateVisibleAcademyLabDragonComment();
@@ -1114,7 +1195,7 @@ const ACADEMY_LAB_RECIPES = new Map([
   [["moonberry", "crystal-dew"].sort().join("|"), {
     id: "moonberry-glow",
     title: "Moonberry Glow",
-    description: "A gentle violet light floats above the brew. It looks like a night-light for one very small, sleepy dragon."
+    description: "A gentle violet light floats above the brew. It looks like a night-light for one very small, sleepy bunny."
   }],
   [["emberroot", "stardust"].sort().join("|"), {
     id: "hearthspark-syrup",
@@ -1124,7 +1205,7 @@ const ACADEMY_LAB_RECIPES = new Map([
   [["glowcap-mushroom", "shadowmint"].sort().join("|"), {
     id: "quietstep-tonic",
     title: "Quietstep Tonic",
-    description: "The bubbles go quiet and the whole room feels softer. Somewhere, a tiny dragon is trying very hard not to giggle."
+    description: "The bubbles go quiet and the whole room feels softer. Somewhere, a tiny bunny is trying very hard not to giggle."
   }],
   [["crystal-dew", "moonberry", "stardust"].sort().join("|"), {
     id: "moonpool-fizz",
@@ -1167,21 +1248,21 @@ const ACADEMY_LAB_MISHAP_JOURNAL_ICONS = new Map([
   ["polite-smoke", "💨"]
 ]);
 const ACADEMY_LAB_MIMISAUR_SUCCESS_COMMENTS = [
-  (dragonName) => `${dragonName} looks unusually proud. They say they only stirred once. The spoon has a different story.`,
-  (dragonName) => `${dragonName} offers a suspicious crumb as a garnish. They seem very confident about it.`
+  (companionName) => `${companionName} looks unusually proud. They say they only stirred once. The spoon has a different story.`,
+  (companionName) => `${companionName} offers a suspicious crumb as a garnish. They seem very confident about it.`
 ];
 const ACADEMY_LAB_MIMISAUR_MISHAP_COMMENTS = [
-  (dragonName) => `${dragonName} says that purple puff was here when they arrived. They arrived ten seconds ago.`,
-  (dragonName) => `${dragonName} looks innocent beside a very suspicious wrapper. Nobody asked about the wrapper.`
+  (companionName) => `${companionName} says that purple puff was here when they arrived. They arrived ten seconds ago.`,
+  (companionName) => `${companionName} looks innocent beside a very suspicious wrapper. Nobody asked about the wrapper.`
 ];
 
-function getAcademyLabDragonComment(kind, index) {
+function getMiffyLabComment(kind, index) {
   const comments = kind === "success"
     ? ACADEMY_LAB_MIMISAUR_SUCCESS_COMMENTS
     : ACADEMY_LAB_MIMISAUR_MISHAP_COMMENTS;
   const makeComment = comments[index];
   return typeof makeComment === "function"
-    ? makeComment(getAcademyDragonDisplayName("Your little dragon"))
+    ? makeComment(getAcademyDragonDisplayName("Miffy"))
     : "";
 }
 
@@ -1191,7 +1272,7 @@ function updateVisibleAcademyLabDragonComment() {
   const index = Number(academyLabMimisaurBrewComment.dataset.dragonCommentIndex);
   if (!kind || !Number.isInteger(index)) return;
   const previousComment = academyLabMimisaurBrewComment.textContent;
-  const nextComment = getAcademyLabDragonComment(kind, index);
+  const nextComment = getMiffyLabComment(kind, index);
   academyLabMimisaurBrewComment.textContent = nextComment;
   if (previousComment && academyLabBrewStatus?.textContent.includes(previousComment)) {
     academyLabBrewStatus.textContent = academyLabBrewStatus.textContent.replace(previousComment, nextComment);
@@ -1308,7 +1389,7 @@ function scheduleAcademyDragonWander() {
   clearAcademyDragonWanderTimer();
   if (!canAcademyDragonWander()) return;
 
-  const delay = 24000 + Math.random() * 18000;
+  const delay = 9000 + Math.random() * 9000;
   academyDragonWanderTimer = window.setTimeout(() => {
     academyDragonWanderTimer = null;
     if (canAcademyDragonWander()) {
@@ -1321,6 +1402,9 @@ function scheduleAcademyDragonWander() {
 
 function cancelAcademyDragonReaction() {
   academyDragonPortrait?.removeAttribute("data-reaction");
+  academyDragonPortrait?.removeAttribute("data-miffy-wander-route");
+  academyDragonPortrait?.style.removeProperty("--miffy-wander-distance");
+  academyDragonPortrait?.style.removeProperty("--miffy-wander-negative-distance");
 }
 
 function triggerAcademyDragonReaction(reaction) {
@@ -1353,6 +1437,15 @@ function triggerAcademyDragonReaction(reaction) {
     return;
   }
 
+  // Give each autonomous wander a different, bounded route through the cozy room.
+  if (reaction === "wander") {
+    const routes = ["left-first", "right-first", "little-loop"];
+    academyDragonPortrait.dataset.miffyWanderRoute = routes[Math.floor(Math.random() * routes.length)];
+    const travel = Math.round(22 + Math.random() * 18);
+    academyDragonPortrait.style.setProperty("--miffy-wander-distance", travel + "px");
+    academyDragonPortrait.style.setProperty("--miffy-wander-negative-distance", "-" + travel + "px");
+  }
+
   // Reflow lets a repeated reaction restart cleanly after cancelling its predecessor.
   void academyDragonCharacter.getBoundingClientRect();
   academyDragonPortrait.dataset.reaction = reaction;
@@ -1379,6 +1472,197 @@ if (academyDragonReducedMotionQuery?.addEventListener) {
   academyDragonReducedMotionQuery?.addListener?.(handleAcademyDragonReducedMotionChange);
 }
 
+const MIFFY_WARDROBE_KEY = "miffyCozyRoomWardrobeV1";
+const MIFFY_OUTFIT_NAMES = {
+  classic: "Classic Bow", kuromi: "Little Mischief", witch: "Moon Witch",
+  gryffin: "Brave Scholar", raven: "Midnight Scholar", blush: "Blush Pink",
+  bubblegum: "Bubblegum", lilac: "Soft Lilac", lavender: "Lavender Dream",
+  plum: "Royal Plum", rose: "Rose Garden", starlight: "Starlight Cape"
+};
+const MIFFY_ACCESSORY_NAMES = {
+  none: "no extra accessory", daisy: "a daisy", rose: "a rose", lavender: "a lavender sprig",
+  cherry: "cherry blossoms", crown: "a flower crown", kuromi: "an impish hood",
+  witch: "a wizard hat", ribbon: "a big ribbon", star: "a star clip", halo: "a little halo",
+  bowtie: "a purple neck bow"
+};
+const MIFFY_ACCESSORY_ART = {
+  none: "", daisy: "🌼", rose: "🌹", lavender: "🪻", cherry: "🌸",
+  crown: "🌸  👑  🌸", kuromi: "😈", witch: "🧙🏻‍♀️", ribbon: "🎀",
+  star: "⭐", halo: "✨", bowtie: ""
+};
+function loadMiffyWardrobe() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(MIFFY_WARDROBE_KEY) || "{}");
+    return {
+      outfit: Object.hasOwn(MIFFY_OUTFIT_NAMES, saved.outfit) ? saved.outfit : "classic",
+      accessory: Object.hasOwn(MIFFY_ACCESSORY_NAMES, saved.accessory) ? saved.accessory : "none"
+    };
+  } catch (_) {
+    return { outfit: "classic", accessory: "none" };
+  }
+}
+function applyMiffyWardrobe(outfit, accessory, announce = false) {
+  if (!Object.hasOwn(MIFFY_OUTFIT_NAMES, outfit) || !Object.hasOwn(MIFFY_ACCESSORY_NAMES, accessory)) return;
+  if (academyDragonPortrait) {
+    academyDragonPortrait.dataset.miffyOutfit = outfit;
+    academyDragonPortrait.dataset.miffyAccessory = accessory;
+    const headSymbol = academyDragonPortrait.querySelector(".miffy-worn-head-symbol");
+    const neckSymbol = academyDragonPortrait.querySelector(".miffy-worn-neck-symbol");
+    if (headSymbol) headSymbol.textContent = MIFFY_ACCESSORY_ART[accessory] || "";
+    if (neckSymbol) neckSymbol.textContent = accessory === "bowtie" ? "💜" : "";
+  }
+  dragonsDen?.querySelectorAll("[data-miffy-outfit]").forEach(button => {
+    const selected = button.dataset.miffyOutfit === outfit;
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  dragonsDen?.querySelectorAll("[data-miffy-accessory]").forEach(button => {
+    const selected = button.dataset.miffyAccessory === accessory;
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  const status = document.getElementById("miffyWardrobeStatus");
+  if (status && announce) {
+    status.textContent = "Miffy is wearing " + MIFFY_OUTFIT_NAMES[outfit] + " with " + MIFFY_ACCESSORY_NAMES[accessory] + ". Looking adorable! ♡";
+  }
+  try {
+    localStorage.setItem(MIFFY_WARDROBE_KEY, JSON.stringify({ outfit, accessory }));
+  } catch (error) {
+    console.warn("Miffy's outfit could not be saved on this device:", error);
+    if (status) status.textContent = "This look is on for now, but this browser couldn't save it. ♡";
+  }
+}
+const savedMiffyWardrobe = loadMiffyWardrobe();
+applyMiffyWardrobe(savedMiffyWardrobe.outfit, savedMiffyWardrobe.accessory);
+dragonsDen?.addEventListener("click", event => {
+  const outfitButton = event.target instanceof Element ? event.target.closest("button[data-miffy-outfit]") : null;
+  const accessoryButton = event.target instanceof Element ? event.target.closest("button[data-miffy-accessory]") : null;
+  if (!outfitButton && !accessoryButton) return;
+  const current = loadMiffyWardrobe();
+  applyMiffyWardrobe(
+    outfitButton?.dataset.miffyOutfit || current.outfit,
+    accessoryButton?.dataset.miffyAccessory || current.accessory,
+    true
+  );
+  const line = outfitButton
+    ? "Fashion emergency! I look SO cute. Please ignore the tiny runway walk. 💅🐰"
+    : "A little accessory? Excellent choice. I am basically garden royalty now. 🌷";
+  setAcademyDragonDialogue(line);
+  academyDragonPortrait?.classList.remove("miffy-wardrobe-change");
+  if (academyDragonPortrait) {
+    void academyDragonPortrait.offsetWidth;
+    academyDragonPortrait.classList.add("miffy-wardrobe-change");
+  }
+});
+
+let miffyRoomActionTimer = null;
+let miffyRoomReactionTimer = null;
+let miffyPoseReturnTimer = null;
+let miffyLastRandomLine = "";
+const MIFFY_ROOM_MOMENTS = [
+  { expression: "happy", line: "Ay hala, may nahulog na imaginary responsibility. Hindi ko na po nakita. 🐰" },
+  { expression: "startled", line: "Sino 'yon?! Akala ko may tao. Sarili ko lang pala ang anino ko. 😭" },
+  { expression: "happy", line: "Breaking news: ang cute ko raw. Source: trust me, Mimi. 📰" },
+  { expression: "neutral", line: "May meeting daw kami ng carrots. Sana may snacks. Importanteng agenda 'yon." },
+  { expression: "happy", line: "Nag-exercise ako kanina. Isang talon. Pagod na. Deserve ko na mag-merienda." },
+  { expression: "startled", line: "Mimi, may nakita akong multo! Joke lang… kurtina pala. Sorry, kurtina." },
+  { expression: "happy", line: "Sabi nila follow your dreams. Kaya sinundan ko 'yung chocolate papunta sa kusina." },
+  { expression: "neutral", line: "Nag-iisip ako nang malalim. Bakit bilog ang mundo pero square ang crackers?" },
+  { expression: "happy", line: "Mimi, may tanong ako. Kung cute ako, cute rin ba ang taxes? …Ay, hindi pala." },
+  { expression: "happy", line: "Naglinis ako ng room. Inilipat ko lang ang kalat sa kabilang side. Organized!" },
+  { expression: "startled", line: "May narinig akong 'psst'. Akala ko secret mission. Tiyan ko lang pala 'yon." },
+  { expression: "happy", line: "Ang life parang carrot: minsan mapait, minsan crunchy, minsan wala kang budget." },
+  { expression: "neutral", line: "Nagpapanggap akong busy para walang mag-utos. Effective kaya?" },
+  { expression: "happy", line: "Reminder lang: uminom ng tubig. Ako rin, puro chocolate na lang iniinom ko. Ay wait." },
+  { expression: "happy", line: "Kung may Olympics sa paghiga, gold medalist na ako. With matching kumot." },
+  { expression: "startled", line: "Aaa! May malaking problema! …Naubos ang imaginary snacks ko." },
+  { expression: "happy", line: "Nag-practice ako maglakad nang elegant. Nadapa ako sa sarili kong paa. Fashionably." },
+  { expression: "neutral", line: "May savings ako. Three chocolate chips. Huwag niyo akong i-pressure." },
+  { expression: "happy", line: "Mimi, ikaw ba 'yung Wi-Fi? Kasi pag nandiyan ka, connected na ako. Hehe." },
+  { expression: "happy", line: "Nag-decide akong maging mysterious. Pero gutom ako kaya hindi natuloy." },
+  { expression: "startled", line: "May nag-move sa gilid! Ako pala. Main character moment." },
+  { expression: "happy", line: "Kung may trabaho ang pagiging cute, overtime na naman ako. Walang bayad. Grabe." },
+  { expression: "neutral", line: "Nagbilang ako ng stars. Naka-three pa lang, nakatulog na ako." },
+  { expression: "happy", line: "Plot twist: hindi ako lost. Nag-explore lang ako nang walang Google Maps." },
+  { expression: "happy", line: "Minsan kailangan mo lang huminga… at maghanap ng tinapay. In that order." },
+  { expression: "startled", line: "May emergency! Nasaan ang aking tiny blanket? This is not a drill!" },
+  { expression: "happy", line: "Sabi ko magda-diet ako. Diet? Akala ko 'die it' kaya kinain ko na." },
+  { expression: "neutral", line: "Nagpapahinga lang ako. Hindi ako tamad. Energy-efficient bunny ako." },
+  { expression: "happy", line: "Mimi, may joke ako: anong tawag sa rabbit na magician? HARE-y Potter! 🪄" },
+  { expression: "happy", line: "Bakit hindi nag-aaway ang carrots? Kasi marunong silang mag-root cause analysis. 🥕" },
+{ expression: "happy", line: "Mimi, ikaw ba yung Wi-Fi? Kasi kapag nandiyan ka, connected na ang tiny heart ko. Hehe. ♡" },
+  { expression: "happy", line: "May nagtanong kung sino favorite person ko. Nag-buffer ako sa sobrang obvious ng sagot." },
+  { expression: "neutral", line: "Reminder from your tiny bunny: hindi mo kailangang maging productive para maging deserving ng pahinga." },
+  { expression: "happy", line: "Mimi, proud ako sa iyo. Kahit yung mga little things na hindi napapansin ng iba, effort pa rin 'yon." },
+  { expression: "happy", line: "Kung may award sa pagiging comforting presence, nominated ka. Ako ang buong fan club." },
+  { expression: "neutral", line: "May days na hindi kailangan ng big achievement. Minsan enough na ang makaraos nang gentle sa sarili." },
+  { expression: "happy", line: "A tiny love note: kung constellation ka, ikaw yung favorite pattern ko sa night sky. ✨" },
+  { expression: "happy", line: "Nag-compose ako ng poem: Roses are red, violets are blue, may extra carrot ako… it is reserved for you." },
+  { expression: "happy", line: "Mimi, you make this little room feel like home. Hindi ko alam paano, basta bunny instinct." },
+  { expression: "neutral", line: "Kung mabigat ang araw, one breath muna. Then another. Walang speedrun dito." },
+  { expression: "happy", line: "Breaking news: a very fluffy bunny has declared you worthy of all the good things. Case closed." },
+  { expression: "startled", line: "May narinig akong footsteps! Ako pala yung naglalakad. Character development!" },
+  { expression: "happy", line: "Nag-workout ako: three hops, one stretch, tapos nag-reward meal. Athlete era." },
+  { expression: "neutral", line: "Fun fact: you can start again kahit Tuesday, 3 PM, or after staring at the wall for 20 minutes." },
+  { expression: "happy", line: "Kung may cloud na hug, ikukuha kita. Wait, may delivery fee pala. Joke lang, free shipping!" },
+  { expression: "happy", line: "I made an imaginary playlist for you: 1. You Got This 2. Soft Days 3. Main Character Entrance." },
+  { expression: "neutral", line: "Hindi ka behind sa buhay. Hindi ito race, at wala akong nakikitang finish line." },
+  { expression: "happy", line: "Mimi, I hope something unexpectedly nice happens to you today. Kahit extra fries lang. 🍟" },
+  { expression: "happy", line: "I tried to write your name in the stars, pero nagkamali ako ng spelling. The stars are on probation." },
+  { expression: "neutral", line: "A gentle reminder: you are allowed to change your mind, take breaks, and begin again." },
+  { expression: "happy", line: "Kung may hug button ako, baka pudpod na sa kakapindot. So here's a virtual one. ♡" },
+  { expression: "happy", line: "Mimi, you are not a task list. You are a whole person, and that is already wonderful." },
+  { expression: "happy", line: "I asked the moon for advice. Sabi niya, 'shine at your own pace.' Very wise, very round." },
+  { expression: "startled", line: "Emergency meeting! The strawberry disappeared. Update: nasa bibig ko pala." },
+  { expression: "neutral", line: "Today does not need to be perfect to have a good little moment in it." },
+  { expression: "happy", line: "If I could mail you a pocket-sized sunshine, I would add a sticker and a tiny bunny signature." }
+];
+function scheduleMiffyRoomAction() {
+  if (miffyRoomActionTimer !== null) return;
+  const roomIsActive = () => Boolean(
+    dragonsDen && !dragonsDen.hidden && !document.hidden &&
+    dragonsDen.dataset.academyRoom !== "potion-laboratory" &&
+    academyDragonPortrait && academyBabyDragonReveal && !academyBabyDragonReveal.hidden &&
+    academyDragonPortrait.dataset.expression !== "sleeping"
+  );
+  if (!roomIsActive()) return;
+
+  miffyRoomActionTimer = window.setTimeout(() => {
+    miffyRoomActionTimer = null;
+    if (!roomIsActive()) return;
+
+    let available = MIFFY_ROOM_MOMENTS.filter((moment) => moment.line !== miffyLastRandomLine);
+    if (!available.length) available = MIFFY_ROOM_MOMENTS;
+    const moment = available[Math.floor(Math.random() * available.length)];
+    miffyLastRandomLine = moment.line;
+    const poseChoices = {
+      happy: ["hop", "stretch", "groom", "walk", "wave", "play"],
+      startled: ["hop", "peek", "curious"],
+      neutral: ["sit", "groom", "stretch", "stand", "curious", "peek"]
+    };
+    const choices = poseChoices[moment.expression] || ["stand"];
+    setMiffyCompanionPose(choices[Math.floor(Math.random() * choices.length)], false);
+    academyDragonPortrait.dataset.expression = moment.expression;
+    setAcademyDragonDialogue(moment.line);
+
+    // Tiny unscripted details make Miffy feel present between her bigger poses.
+    const microActions = ["sniff", "ear-flick", "paw-shuffle"];
+    academyDragonPortrait.dataset.miffyMicroAction = microActions[Math.floor(Math.random() * microActions.length)];
+    window.setTimeout(() => {
+      if (academyDragonPortrait) academyDragonPortrait.removeAttribute("data-miffy-micro-action");
+    }, 1250);
+
+    if (miffyRoomReactionTimer !== null) window.clearTimeout(miffyRoomReactionTimer);
+    miffyRoomReactionTimer = window.setTimeout(() => {
+      miffyRoomReactionTimer = null;
+      if (academyDragonPortrait && academyDragonPortrait.dataset.expression !== "sleeping") {
+        academyDragonPortrait.dataset.expression = "neutral";
+        if (academyDragonPortrait.dataset.pose !== "lay") {
+          setMiffyCompanionPose("stand", false);
+        }
+      }
+      scheduleMiffyRoomAction();
+    }, 4200);
+  }, 3800 + Math.random() * 2600);
+}
 function syncAcademyDragonIdleMotionVisibility() {
   if (!academyDragonPortrait) return;
 
@@ -1394,6 +1678,8 @@ function syncAcademyDragonIdleMotionVisibility() {
   }
 
   scheduleAcademyDragonWander();
+  scheduleMiffyRoomAction();
+
 }
 
 function renderAcademyLabIngredientChoices() {
@@ -1888,6 +2174,134 @@ if ("MutationObserver" in window) {
 }
 syncAcademyDragonIdleMotionVisibility();
 
+function setMiffyCompanionPose(pose, announce = true) {
+  if (!academyDragonPortrait || !["stand", "sit", "lay", "walk", "hop", "stretch", "groom", "wave", "curious", "peek", "play"].includes(pose)) return false;
+  if (miffyPoseReturnTimer !== null) {
+    window.clearTimeout(miffyPoseReturnTimer);
+    miffyPoseReturnTimer = null;
+  }
+  if (academyDragonPortrait.dataset.pose === pose) {
+    delete academyDragonPortrait.dataset.pose;
+    void academyDragonPortrait.getBoundingClientRect();
+  }
+  academyDragonPortrait.dataset.pose = pose;
+  academyDragonControls?.querySelectorAll("[data-companion-pose]").forEach((button) => {
+    const selected = button.dataset.companionPose === pose;
+    button.setAttribute("aria-pressed", String(selected));
+    button.disabled = academyDragonPortrait.dataset.expression === "sleeping";
+  });
+  const poseMessages = {
+    stand: "Miffy is standing tall. Tiny bunny. Huge confidence.",
+    sit: "Miffy is sitting politely. The ears are listening. The brain is buffering. 🐰",
+    lay: "Miffy is having a dramatic little flop. Absolutely no meetings today. ☁️",
+    walk: "Tiny steps, important bunny business. 🐾",
+    hop: "Boing! Miffy has temporarily become a fluffy spring. ✨",
+    stretch: "Big stretch. Small bunny. Very serious wellness routine. ☁️",
+    groom: "Miffy is tidying her ears. Beauty takes dedication. 🎀",
+    wave: "Miffy spotted you! She is waving with maximum tiny-bunny enthusiasm. 👋",
+    curious: "One ear says yes. The other ear is still investigating. 👀",
+    peek: "A tiny peek! Miffy is checking if the coast is clear. 🐰",
+    play: "Play mode activated. Please secure all imaginary carrots. ✨"
+  };
+  if (announce && academyDragonExpressionStatus) academyDragonExpressionStatus.textContent = poseMessages[pose];
+  const returnAfter = { walk: 4200, hop: 950, stretch: 1700, groom: 1850, wave: 2450, curious: 1450, peek: 1400, play: 1750 };
+  if (returnAfter[pose]) {
+    miffyPoseReturnTimer = window.setTimeout(() => {
+      miffyPoseReturnTimer = null;
+      if (academyDragonPortrait?.dataset.pose === pose && academyDragonPortrait.dataset.expression !== "sleeping") {
+        setMiffyCompanionPose("stand", false);
+      }
+    }, returnAfter[pose]);
+  }
+  return true;
+}
+
+academyDragonControls?.addEventListener("click", (event) => {
+  const button = event.target instanceof Element
+    ? event.target.closest("button[data-companion-pose]")
+    : null;
+  if (!button || !academyDragonControls.contains(button)) return;
+  if (academyDragonPortrait?.dataset.expression === "sleeping") return;
+  setMiffyCompanionPose(button.dataset.companionPose);
+  const poseDialogue = {
+    stand: "Miffy: Tadaaa! I am tall. Please respect my 28 centimetres of authority. 😌",
+    sit: "Miffy sits down very properly. One second later… forgot why. 🍓",
+    lay: "Miffy has melted into a fluffy pancake. This is now a no-responsibility zone. ☁️",
+    walk: "Tiny steps muna. May importanteng lakad ang isang very small CEO. 🐾",
+    hop: "BOING! Miffy has submitted her application to become a fluffy spring. ✨",
+    stretch: "Haaaaa… sarap. Na-stretch pati kaluluwa ko. ☁️",
+    groom: "Wait lang, may isang balahibo akong kailangang ayusin. Fashion emergency. 🎀",
+    wave: "Hiiii, Mimi! *waves with both tiny levels of confidence* 👋",
+    curious: "Hmm? Ano 'yon? Miffy is listening with both ears. 👀",
+    peek: "Peekaboo! Akala mo wala ako? Nandito lang ako, nag-o-observe. 🐰",
+    play: "Tara laro! Warm-up muna bago ang professional carrot Olympics. 🥕"
+  };
+  setAcademyDragonDialogue(poseDialogue[button.dataset.companionPose] || poseDialogue.stand);
+  cancelAcademyDragonReaction();
+});
+
+academyDragonPortrait?.addEventListener("pointerdown", (event) => {
+  if (event.button !== undefined && event.button !== 0) return;
+  if (academyDragonPortrait.dataset.expression === "sleeping") setAcademyDragonExpression("neutral");
+  academyDragonPortrait.classList.remove("companion-being-petted", "companion-being-dragged", "companion-tap-bounce");
+  void academyDragonPortrait.offsetWidth;
+  academyDragonPortrait.classList.add("companion-being-petted", "companion-tap-bounce");
+  academyDragonPortrait.dataset.touching = "true";
+  academyDragonPortrait.setPointerCapture?.(event.pointerId);
+  const bounds = academyDragonPortrait.getBoundingClientRect();
+  const tapY = (event.clientY - bounds.top) / Math.max(bounds.height, 1);
+  if (tapY < .38) {
+    setAcademyDragonExpression("petted");
+    academyDragonPortrait.dataset.miffyMicroAction = "sniff";
+    setAcademyDragonDialogue("Ay! Head pat detected. *tiny nose wiggle* Automatic lambing mode activated. 🐰💗");
+  } else if (tapY > .76) {
+    setAcademyDragonExpression("happy");
+    academyDragonPortrait.dataset.miffyMicroAction = "paw-shuffle";
+    setAcademyDragonDialogue("Hoy, kiliti sa paa! Hahaha! *does a tiny foot wiggle* May sariling buhay ang toes ko. 🦶");
+  } else {
+    setAcademyDragonExpression("happy");
+    academyDragonPortrait.dataset.miffyMicroAction = "ear-flick";
+    setAcademyDragonDialogue("Uy, tummy tap! *one ear flicks* Dahan-dahan lang, may laman 'yang chocolate inventory ko. 🍫");
+  }
+  window.setTimeout(() => academyDragonPortrait?.removeAttribute("data-miffy-micro-action"), 1250);
+  triggerAcademyDragonReaction("pet");
+});
+
+academyDragonPortrait?.addEventListener("pointermove", (event) => {
+  if (academyDragonPortrait.dataset.touching !== "true") return;
+  const rect = academyDragonPortrait.getBoundingClientRect();
+  const relativeX = (event.clientX - rect.left) / Math.max(rect.width, 1);
+  academyDragonPortrait.style.setProperty("--companion-touch-x", String(Math.max(0, Math.min(1, relativeX))));
+  academyDragonPortrait.classList.add("companion-being-dragged");
+});
+
+function releaseMiffyTouch() {
+  if (!academyDragonPortrait || academyDragonPortrait.dataset.touching !== "true") return;
+  academyDragonPortrait.dataset.touching = "false";
+  academyDragonPortrait.classList.remove("companion-being-petted", "companion-being-dragged");
+  if (academyDragonPortrait.dataset.expression !== "sleeping") {
+    setAcademyDragonExpression("happy");
+    setAcademyDragonDialogue("Hala, na-charge ako sa lambing! 100% battery, 2% common sense. ✨");
+  }
+}
+academyDragonPortrait?.addEventListener("pointerup", releaseMiffyTouch);
+academyDragonPortrait?.addEventListener("pointercancel", releaseMiffyTouch);
+academyDragonPortrait?.addEventListener("lostpointercapture", releaseMiffyTouch);
+academyDragonPortrait?.addEventListener("animationend", (event) => {
+  if (event.animationName === "miffyTapBounce") {
+    academyDragonPortrait.classList.remove("companion-tap-bounce");
+  }
+});
+academyDragonPortrait?.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    setAcademyDragonExpression("petted");
+    triggerAcademyDragonReaction("pet");
+    setAcademyDragonDialogue("Keyboard pat?! Wow, high-tech ang lambing natin today. 💗");
+  }
+});
+
+
 function setAcademyDragonExpression(expression, moveFocus = false) {
   if (!academyDragonPortrait || !ACADEMY_DRAGON_EXPRESSIONS.includes(expression)) {
     return false;
@@ -1898,9 +2312,15 @@ function setAcademyDragonExpression(expression, moveFocus = false) {
   academyDragonPortrait.dataset.expression = expression;
 
   const isSleeping = expression === "sleeping";
+  if (isSleeping) setMiffyCompanionPose("lay", false);
+  else if (previousExpression === "sleeping") setMiffyCompanionPose("stand", false);
+  academyDragonControls?.querySelectorAll("button[data-companion-pose]").forEach((button) => {
+    button.disabled = isSleeping;
+  });
   if (academyDragonSleepButton) academyDragonSleepButton.hidden = isSleeping;
   if (academyDragonWakeButton) academyDragonWakeButton.hidden = !isSleeping;
   if (academyDragonWanderButton) academyDragonWanderButton.disabled = isSleeping;
+  academyDragonControls?.querySelectorAll("button[data-companion-action]").forEach((button) => { button.disabled = isSleeping; });
   academyDragonControls?.querySelectorAll("button[data-academy-expression]").forEach((button) => {
     if (button !== academyDragonSleepButton && button !== academyDragonWakeButton) {
       button.disabled = isSleeping;
@@ -1908,11 +2328,11 @@ function setAcademyDragonExpression(expression, moveFocus = false) {
   });
 
   const expressionMessages = {
-    neutral: "The baby dragon looks curious and content.",
-    happy: "The baby dragon brightens up, ready to listen.",
-    petted: "The baby dragon closes its eyes and enjoys the gentle attention.",
-    startled: "The baby dragon's eyes widen in surprise.",
-    sleeping: "The baby dragon curls up for a cozy nap."
+    neutral: "Miffy looks curious and content. Probably thinking about snacks.",
+    happy: "Miffy's whole fluffy face lights up!",
+    petted: "Miffy closes their eyes and melts into the cuddles.",
+    startled: "Miffy has spotted something suspicious. It was a sock.",
+    sleeping: "Miffy has flopped into the coziest little nap."
   };
   if (academyDragonExpressionStatus) {
     academyDragonExpressionStatus.textContent = expressionMessages[expression];
@@ -1965,7 +2385,63 @@ academyDragonControls?.addEventListener("click", (event) => {
 academyDragonWanderButton?.addEventListener("click", () => {
   if (academyDragonPortrait?.dataset.expression === "sleeping") return;
   if (academyDragonPortrait?.hasAttribute("data-reaction")) return;
+  setAcademyDragonDialogue(chooseAcademyDragonDialogue("curiosity"));
   triggerAcademyDragonReaction("wander");
+});
+
+/* Small companion moments: feeding and play are gentle, optional, and saved locally. */
+const DRAGON_COMPANION_MOMENTS_KEY = "herSecretGardenCompanionMoments_v1";
+function loadDragonCompanionMoments() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(DRAGON_COMPANION_MOMENTS_KEY) || "null");
+    return {
+      treats: Number.isInteger(saved?.treats) && saved.treats >= 0 ? saved.treats : 0,
+      playdates: Number.isInteger(saved?.playdates) && saved.playdates >= 0 ? saved.playdates : 0
+    };
+  } catch {
+    return { treats: 0, playdates: 0 };
+  }
+}
+const dragonCompanionMoments = loadDragonCompanionMoments();
+function saveDragonCompanionMoments() {
+  try { localStorage.setItem(DRAGON_COMPANION_MOMENTS_KEY, JSON.stringify(dragonCompanionMoments)); }
+  catch (error) { console.warn("Could not save companion moments:", error); }
+}
+academyDragonControls?.addEventListener("click", (event) => {
+  const button = event.target instanceof Element
+    ? event.target.closest("button[data-companion-action]")
+    : null;
+  if (!button || !academyDragonControls.contains(button)) return;
+  if (academyDragonPortrait?.dataset.expression === "sleeping" || academyDragonPortrait?.hasAttribute("data-reaction")) return;
+
+  const name = getAcademyDragonDisplayName("my little buddy");
+  if (button.dataset.companionAction === "feed") {
+    dragonCompanionMoments.treats += 1;
+    saveDragonCompanionMoments();
+    setAcademyDragonExpression("happy");
+    setAcademyDragonDialogue([
+      `${name} munches the chocolate very politely. The crumbs say otherwise. 🍫`,
+      `A tiny happy wiggle! ${name} says, "Mimi, you understand the important things in life."`,
+      `${name} accepts the treat with both little paws. Snack mission: successful.`
+    ][Math.floor(Math.random() * 3)]);
+    if (academyDragonExpressionStatus) academyDragonExpressionStatus.textContent = `Chocolate treats shared: ${dragonCompanionMoments.treats}. ${name} looks delighted.`;
+    triggerAcademyDragonReaction("talk");
+  } else if (button.dataset.companionAction === "play") {
+    dragonCompanionMoments.playdates += 1;
+    saveDragonCompanionMoments();
+    setAcademyDragonExpression("happy");
+    setAcademyDragonDialogue([
+      `${name} does a tiny hop, then looks around as if that was a very grand performance.`,
+      `${name} zooms in one little circle. "Again? AGAIN?"`,
+      `${name} wiggles with excitement. Mimi has officially been recruited for playtime.`
+    ][Math.floor(Math.random() * 3)]);
+    if (academyDragonExpressionStatus) academyDragonExpressionStatus.textContent = `Little playdates: ${dragonCompanionMoments.playdates}. That was fun!`;
+    triggerAcademyDragonReaction("wander");
+  } else if (button.dataset.companionAction === "cuddle") {
+    setAcademyDragonExpression("petted");
+    setAcademyDragonDialogue(`${name} leans into the cuddle, gives one tiny happy sigh, and makes the softest little squeak. 💗`);
+    triggerAcademyDragonReaction("pet");
+  }
 });
 
 academyDragonNameInput?.addEventListener("input", () => {
@@ -1997,7 +2473,7 @@ academyDragonNameForm?.addEventListener("submit", (event) => {
 
   const chosenName = [...(academyDragonNameInput?.value.trim() || "")].slice(0, 32).join("");
   if (!chosenName) {
-    academyDragonNameInput?.setCustomValidity("Please enter the name you chose for your little dragon.");
+    academyDragonNameInput?.setCustomValidity("Please enter the name you chose for your little bunny.");
     academyDragonNameInput?.reportValidity();
     return;
   }
@@ -2012,7 +2488,7 @@ academyDragonNameForm?.addEventListener("submit", (event) => {
     renderAcademyIntroduction();
     academyDragonNameStatus.textContent = previousName
       ? "Your previous name is still saved. This new name could not be saved; please try again."
-      : "Your dragon's name could not be saved. Please try again; it has not been saved for next time.";
+      : "Your companion's name could not be saved. Please try again; it has not been saved for next time.";
     academyDragonNameStatus.hidden = false;
     academyDragonNameInput.focus();
     return;
@@ -2025,6 +2501,78 @@ academyDragonNameForm?.addEventListener("submit", (event) => {
   window.dispatchEvent(new Event(HER_SECRET_GARDEN_DRAGON_NAME_CHANGED_EVENT));
   document.getElementById("academyDragonNamedMessage")?.focus({ preventScroll: true });
 });
+
+
+/* Keep every user-facing label inside Miffy's Cozy Room consistently bunny-themed.
+   Legacy dragon-prefixed IDs/storage keys remain unchanged solely for saved-progress compatibility. */
+function enforceMiffyCornerCopy() {
+  if (!dragonsDen) return;
+  const setCopy = (element, value) => { if (element && element.textContent !== value) element.textContent = value; };
+  const title = document.getElementById("dragonsDenTitle");
+  setCopy(title, "Miffy's Cozy Room");
+  const eyebrow = dragonsDen.querySelector(".academy-eyebrow");
+  setCopy(eyebrow, "Miffy's Cozy Room · A Little World of Magical Mishaps");
+  const returnButton = document.getElementById("academyReturnToDragonDen");
+  setCopy(returnButton, "← Back to Miffy's Cozy Room");
+  const introTitle = document.getElementById("academyBabyDragonTitle");
+  setCopy(introTitle, "Meet your little Miffy! 🐰");
+  const renameButton = document.getElementById("academyDragonRenameButton");
+  setCopy(renameButton, "Rename My Miffy");
+  const portrait = document.getElementById("academyDragonPortrait");
+  if (portrait) portrait.setAttribute("aria-label", "Pet Miffy the fluffy bunny companion");
+  const controls = dragonsDen.querySelector(".academy-dragon-controls");
+  if (controls && controls.getAttribute("aria-label") !== "Play with Miffy") controls.setAttribute("aria-label", "Play with Miffy");
+  const clueGroup = dragonsDen.querySelector(".academy-clues");
+  if (clueGroup && clueGroup.getAttribute("aria-label") !== "Little clues in Miffy's cozy corner") clueGroup.setAttribute("aria-label", "Little clues in Miffy's cozy corner");
+  const controlLabels = [
+    ['button[data-academy-expression="petted"]', "Give Miffy a head pat"],
+    ['button[data-academy-expression="startled"]', "Boop Miffy's nose"],
+    ['button[data-academy-expression="happy"]', "Have a little chat with Miffy"],
+    ["#academyDragonSleepButton", "Let Miffy have a nap"],
+    ["#academyDragonWakeButton", "Wake Miffy gently"],
+    ["#academyDragonWanderButton", "Go on a tiny adventure ✨"],
+    ['button[data-companion-pose="stand"]', "Stand 🐰"],
+    ['button[data-companion-pose="sit"]', "Sit 🍓"],
+    ['button[data-companion-pose="lay"]', "Lie down ☁️"],
+    ['button[data-companion-pose="walk"]', "Walk 🐾"],
+    ['button[data-companion-pose="hop"]', "Hop ✨"],
+    ['button[data-companion-pose="wave"]', "Wave 👋"],
+    ['button[data-companion-pose="play"]', "Play ✨"],
+    ['button[data-companion-action="feed"]', "Give Miffy a chocolate treat 🍫"],
+    ['button[data-companion-action="cuddle"]', "Give Miffy a little cuddle 💗"],
+    ['button[data-companion-action="play"]', "Play together with Miffy ✨"]
+  ];
+  controlLabels.forEach(([selector, label]) => {
+    const button = dragonsDen.querySelector(selector);
+    if (button) button.textContent = label;
+  });
+
+  // Catch leftover visible copy, including any labels inserted later by an interaction.
+  const walker = document.createTreeWalker(dragonsDen, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+  textNodes.forEach((node) => {
+    if (/dragon/i.test(node.nodeValue)) {
+      node.nodeValue = node.nodeValue.replace(/dragon'?s?/gi, (match) =>
+        /'s$/i.test(match) ? "Miffy's" : "Miffy"
+      );
+    }
+  });
+  dragonsDen.querySelectorAll("[aria-label], [title]").forEach((element) => {
+    ["aria-label", "title"].forEach((attribute) => {
+      const value = element.getAttribute(attribute);
+      if (value && /dragon/i.test(value)) {
+        element.setAttribute(attribute, value.replace(/dragon'?s?/gi, (match) =>
+          /'s$/i.test(match) ? "Miffy's" : "Miffy"
+        ));
+      }
+    });
+  });
+}
+// Apply the Miffy-only copy cleanup once. Avoid observing the entire room:
+// frequent button/dialogue updates would otherwise trigger repeated full-tree scans
+// on mobile devices.
+enforceMiffyCornerCopy();
 
 renderAcademyIntroduction();
 window.dispatchEvent(new Event(HER_SECRET_GARDEN_DRAGON_NAME_CHANGED_EVENT));
@@ -2052,8 +2600,32 @@ if (fireflySanctuary && fireflySanctuaryToggle && fireflySanctuaryMessage) {
 
 
 // Back buttons return to the welcome screen without reopening the gate.
-document.querySelectorAll(".back-to-garden").forEach((button) => {
-  button.addEventListener("click", showWelcome);
+function returnToGardenScreen() {
+  // A navigation button must never be trapped behind a destination's leave guard.
+  window.HerSecretGardenArtStudio?.suspend?.();
+  closeAcademyPotionLaboratory(false);
+  document.querySelectorAll(".destination-screen").forEach((screen) => {
+    screen.hidden = true;
+  });
+  if (gardenOutro) gardenOutro.hidden = true;
+  if (gardenGoodnight) gardenGoodnight.hidden = true;
+  if (gardenLoading) gardenLoading.hidden = true;
+  if (entrance) entrance.hidden = true;
+  if (welcome) welcome.hidden = false;
+  refreshEnchantedMap();
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+// Use delegated handling so every Back to Garden button remains wired,
+// including buttons inside destinations mounted or revealed later.
+document.addEventListener("click", (event) => {
+  const button = event.target instanceof Element
+    ? event.target.closest(".back-to-garden")
+    : null;
+  if (!button) return;
+  event.preventDefault();
+  event.stopPropagation();
+  returnToGardenScreen();
 });
 
 /* OPTIONAL INTERACTIVE MAP */
@@ -2248,7 +2820,7 @@ const MEMORY_KEEPER_OBSERVATORY_NOTE = {
   id: "memory-keeper:observatory:first-encounter",
   title: "A Secret Among the Stars",
   message:
-    "Psst... Mimi! 👀\n\nI've been watching the stars from up here. They're quite pretty, aren't they? Although, between you and me, I think the sky could use a tiny dragon or two.\n\nYou know, stars don't all shine the same way. Some are bright, some are a little shy, and some take their time before you even notice them.\n\nI suppose that's what makes looking up so interesting. You never really know what little wonder you'll find next.\n\nAnyway, I should get back to stargazing. Very important dragon business, you see. HAHAHA. 🐉"
+    "Psst... Mimi! 👀\n\nI've been watching the stars from up here. They're quite pretty, aren't they? Although, between you and me, I think the sky could use a tiny bunny or two.\n\nYou know, stars don't all shine the same way. Some are bright, some are a little shy, and some take their time before you even notice them.\n\nI suppose that's what makes looking up so interesting. You never really know what little wonder you'll find next.\n\nAnyway, I should get back to stargazing. Very important dragon business, you see. HAHAHA. 🐉"
 };
 const MEMORY_KEEPER_NOTES = [
   MEMORY_KEEPER_FIRST_NOTE,
@@ -3176,13 +3748,18 @@ const closeGardenButton = document.getElementById("closeGarden");
 
 // Open the final goodbye scene
 if (leaveGardenButton) {
-  leaveGardenButton.addEventListener("click", () => {
-    if (hideDestinationScreens(() => leaveGardenButton.click()) === false) return;
-
+  leaveGardenButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    // Leaving is always available; close every destination without a stale
+    // editor/room guard swallowing the click.
+    document.querySelectorAll(".destination-screen").forEach((screen) => {
+      screen.hidden = true;
+    });
     if (welcome) welcome.hidden = true;
+    if (gardenLoading) gardenLoading.hidden = true;
+    if (entrance) entrance.hidden = true;
     if (gardenOutro) gardenOutro.hidden = false;
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
     playMagicChime("close");
   });
 }
@@ -3838,6 +4415,9 @@ if (Object.values(birthdayMemoryBottle).every(Boolean)) {
     }
   });
 }
+
+
+/* Miffy's visitor is handled by the isolated miffy-garden-visitor.js module. */;
 
 /* A little original synthesized birthday melody */
 
