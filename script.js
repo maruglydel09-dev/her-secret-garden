@@ -1398,6 +1398,7 @@ function playWithMiffyToy(toyId, isAutonomous = false) {
     }
     scheduleMiffyRoomAction();
     scheduleAcademyDragonWander();
+    scheduleMiffyToyAdventure();
   }, 3300);
   if (isAutonomous) {
     academyDragonPortrait.dataset.miffyInitiative = "true";
