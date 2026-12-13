@@ -12694,3 +12694,54 @@ z-index: 6;
   .miffy-garden-visitor.is-note-button .miffy-garden-visitor-note { padding:8px 9px; }
   .miffy-garden-visitor.is-note-button .miffy-garden-visitor-note p { font-size:10px; }
 }
+
+
+/* Make the Miffy cameo read clearly as a standalone character sticker. */
+.miffy-garden-visitor.is-note-button {
+  width:min(360px,96vw) !important;
+  min-height:168px;
+  gap:4px !important;
+  align-items:flex-end !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-bunny {
+  flex:0 0 158px !important;
+  width:158px !important;
+  height:168px !important;
+  min-width:158px;
+  min-height:168px;
+  overflow:visible !important;
+  margin:0 0 -2px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  transform:none !important;
+  filter:drop-shadow(0 2px 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 7px 8px rgba(42,22,60,.22));
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-bunny .academy-dragon-svg {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  overflow:visible !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-glow { display:none !important; }
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-note {
+  align-self:center;
+  margin:0 0 18px !important;
+  background:linear-gradient(145deg,#fffaff,#f4e8ff) !important;
+  border:1px solid #d9b9ed !important;
+  box-shadow:0 7px 22px rgba(38,20,57,.2),0 0 0 3px rgba(255,255,255,.72) !important;
+}
+@media(max-width:380px) {
+  .miffy-garden-visitor.is-note-button { width:96vw !important; }
+  .miffy-garden-visitor.is-note-button .miffy-garden-visitor-bunny {
+    flex-basis:132px !important; width:132px !important; height:148px !important;
+    min-width:132px; min-height:148px;
+  }
+  .miffy-garden-visitor.is-note-button .miffy-garden-visitor-note { margin-bottom:12px !important; }
+}
