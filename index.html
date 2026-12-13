@@ -10,7 +10,7 @@
   <link rel="icon" href="/assets/mimisaur-secret-garden-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/mimisaur-secret-garden-icon.svg">
   <title>Her Secret Garden</title>
-  <link rel="stylesheet" href="style.css?v=sitewide-wanderers-20261211">
+  <link rel="stylesheet" href="style.css?v=miffy-live-visitor-20261214-1">
   <link rel="stylesheet" href="storybook.css?v=storybook-theme-scope-20261211">
   <link rel="stylesheet" href="art-studio.css">
   <link rel="stylesheet" href="whispering-quill.css?v=quill-library-backup-20261112-a">
@@ -2857,6 +2857,17 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
 
   </main>
 
+  <aside id="miffyGardenVisitor" class="miffy-garden-visitor" aria-label="Miffy's little garden visit" hidden>
+    <div class="miffy-garden-visitor-note" id="miffyGardenVisitorNote" aria-live="polite">
+      <span class="miffy-garden-note-sparkle" aria-hidden="true">✧</span>
+      <p id="miffyGardenVisitorMessage"></p>
+      <small>— Miffy ♡</small>
+    </div>
+    <button class="miffy-garden-visitor-bunny" id="miffyGardenVisitorButton" type="button" aria-label="Read another little note from Miffy">
+      <span class="miffy-garden-visitor-glow" aria-hidden="true"></span>
+    </button>
+  </aside>
+
   <!-- THE SECRET KEEPER'S LETTER: independent from the Letters Cottage -->
   <dialog id="secretKeeperLetterDialog" class="secret-keeper-letter" aria-labelledby="secretKeeperLetterTitle">
     <button id="closeSecretKeeperLetter" class="secret-keeper-letter-close" type="button" aria-label="Close the Secret Keeper's letter">Close the letter <span aria-hidden="true">✕</span></button>
@@ -2896,6 +2907,8 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
   <script src="script.js?v=sitewide-wanderers-20261211"></script>
   <script src="garden-mischiefs.js?v=rare-wanderer-moonpath-20261211"></script>
   <script src="storybook.js?v=invisible-artist-trail-20261211"></script>
+  <script src="garden-navigation.js?v=delegated-nav-live-20261214-1"></script>
+  <script src="miffy-garden-visitor.js?v=roaming-garden-spots-live-20261214-1"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
