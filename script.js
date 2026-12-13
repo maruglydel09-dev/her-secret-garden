@@ -857,7 +857,7 @@ function renderAcademyIntroduction() {
   ];
 
   interactionLabels.forEach(([button, label]) => {
-    if (button) button.textContent = label;
+    setCopy(button, label);
   });
 
   if (dragonReveal) dragonReveal.hidden = !academyProgress.introductionSeen;
@@ -2057,22 +2057,23 @@ academyDragonNameForm?.addEventListener("submit", (event) => {
    Legacy dragon-prefixed IDs/storage keys remain unchanged solely for saved-progress compatibility. */
 function enforceMiffyCornerCopy() {
   if (!dragonsDen) return;
+  const setCopy = (element, value) => { if (element && element.textContent !== value) element.textContent = value; };
   const title = document.getElementById("dragonsDenTitle");
-  if (title) title.textContent = "Miffy's Cozy Corner";
+  setCopy(title, "Miffy's Cozy Corner");
   const eyebrow = dragonsDen.querySelector(".academy-eyebrow");
-  if (eyebrow) eyebrow.textContent = "Miffy's Cozy Corner · A Little World of Magical Mishaps";
+  setCopy(eyebrow, "Miffy's Cozy Corner · A Little World of Magical Mishaps");
   const returnButton = document.getElementById("academyReturnToDragonDen");
-  if (returnButton) returnButton.textContent = "← Return to Miffy's Cozy Corner";
+  setCopy(returnButton, "← Return to Miffy's Cozy Corner");
   const introTitle = document.getElementById("academyBabyDragonTitle");
-  if (introTitle) introTitle.textContent = "Meet your little Miffy! 🐰";
+  setCopy(introTitle, "Meet your little Miffy! 🐰");
   const renameButton = document.getElementById("academyDragonRenameButton");
-  if (renameButton) renameButton.textContent = "Rename My Miffy";
+  setCopy(renameButton, "Rename My Miffy");
   const portrait = document.getElementById("academyDragonPortrait");
   if (portrait) portrait.setAttribute("aria-label", "Pet Miffy the fluffy bunny companion");
   const controls = dragonsDen.querySelector(".academy-dragon-controls");
-  if (controls) controls.setAttribute("aria-label", "Play with Miffy");
+  if (controls && controls.getAttribute("aria-label") !== "Play with Miffy") controls.setAttribute("aria-label", "Play with Miffy");
   const clueGroup = dragonsDen.querySelector(".academy-clues");
-  if (clueGroup) clueGroup.setAttribute("aria-label", "Little clues in Miffy's cozy corner");
+  if (clueGroup && clueGroup.getAttribute("aria-label") !== "Little clues in Miffy's cozy corner") clueGroup.setAttribute("aria-label", "Little clues in Miffy's cozy corner");
   const controlLabels = [
     ['button[data-academy-expression="petted"]', "Give Miffy a head pat"],
     ['button[data-academy-expression="startled"]', "Boop Miffy's nose"],
