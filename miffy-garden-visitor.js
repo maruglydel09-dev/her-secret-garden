@@ -4,8 +4,7 @@
     const visitor = document.getElementById("miffyGardenVisitor");
     const message = document.getElementById("miffyGardenVisitorMessage");
     const bunny = document.getElementById("miffyGardenVisitorButton");
-    const anchor = document.getElementById("secretKeeperLetterButton");
-    if (!visitor || !message || !bunny || !anchor || visitor.dataset.noteAnchorReady === "yes") return;
+    if (!visitor || !message || !bunny || visitor.dataset.noteAnchorReady === "yes") return;
     visitor.dataset.noteAnchorReady = "yes";
     const notes = [
       "Hi, Mimi. Tiny reminder: you deserve gentle days and little happy surprises. ♡",
@@ -56,34 +55,42 @@
       </svg>`;
 
 
-    const visible = el => !!el && !el.hidden && getComputedStyle(el).display !== "none";
-    const allowed = () => visible(document.getElementById("welcome")) &&
-      !visible(document.getElementById("entrance")) &&
-      !visible(document.getElementById("gardenLoading")) &&
-      !visible(document.getElementById("gardenOutro")) &&
-      !visible(document.getElementById("gardenGoodnight"));
+    const visible = el => !!el && !el.hidden && getComputedStyle(el).display !== "none" &&
+      el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0;
+    const destinationScreens = () => [...document.querySelectorAll(".destination-screen")].filter(visible);
+    const activeScene = () => {
+      const welcome = document.getElementById("welcome");
+      if (visible(welcome)) return welcome;
+      return destinationScreens().slice(-1)[0] || null;
+    };
+    const hash = value => [...String(value)].reduce((n,ch) => ((n * 31) + ch.charCodeAt(0)) >>> 0, 7);
     const position = () => {
-      if (!allowed() || document.hidden) {
+      const scene = activeScene();
+      if (!scene || document.hidden || visible(document.getElementById("entrance")) ||
+          visible(document.getElementById("gardenLoading")) || visible(document.getElementById("gardenOutro")) ||
+          visible(document.getElementById("gardenGoodnight"))) {
         visitor.hidden = true;
         visitor.setAttribute("aria-hidden","true");
         return;
       }
-      const r = anchor.getBoundingClientRect();
-      if (!r.width || !r.height) {
-        visitor.hidden = true;
-        return;
-      }
-      visitor.style.left = (r.left + r.width / 2) + "px";
-      visitor.style.top = Math.max(8, r.top - 96) + "px";
+      const sceneId = scene.id || "garden";
+      const slot = (hash(sceneId) + index) % 4;
+      visitor.classList.add("is-note-button");
+      visitor.classList.remove("miffy-spot-top-left","miffy-spot-top-right","miffy-spot-bottom-left","miffy-spot-bottom-right");
+      visitor.classList.add(["miffy-spot-top-left","miffy-spot-top-right","miffy-spot-bottom-left","miffy-spot-bottom-right"][slot]);
+      visitor.style.left = slot % 2 === 0 ? "10px" : "auto";
+      visitor.style.right = slot % 2 === 0 ? "auto" : "10px";
+      visitor.style.top = slot < 2 ? "max(82px, calc(env(safe-area-inset-top) + 72px))" : "auto";
+      visitor.style.bottom = slot < 2 ? "auto" : "max(16px, calc(env(safe-area-inset-bottom) + 12px))";
       visitor.hidden = false;
       visitor.setAttribute("aria-hidden","false");
-      visitor.classList.add("is-note-button");
     };
     window.addEventListener("resize",position,{passive:true});
     window.addEventListener("scroll",position,{passive:true,capture:true});
     document.addEventListener("visibilitychange",position);
     const observer = new MutationObserver(position);
-    [document.getElementById("welcome"),document.getElementById("entrance"),document.getElementById("gardenLoading"),
+    [...document.querySelectorAll(".destination-screen"),document.getElementById("welcome"),
+      document.getElementById("entrance"),document.getElementById("gardenLoading"),
       document.getElementById("gardenOutro"),document.getElementById("gardenGoodnight")]
       .filter(Boolean).forEach(el => observer.observe(el,{attributes:true,attributeFilter:["hidden","style","class"]}));
     position();
