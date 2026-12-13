@@ -35,7 +35,7 @@ const DESTINATION_DISCOVERY_REGISTRY = [
   { id: "solacewood", name: "The Solacewood", icon: "🌿" },
   { id: "fairyMaze", name: "The Lost Fairy's Maze", icon: "🧚" },
   { id: "starlightObservatory", name: "The Starlight Observatory", icon: "🔭" },
-  { id: "dragonsDen", name: "Dragon's Den", icon: "🐉" },
+  { id: "dragonsDen", name: "Miffy's Cozy Corner", icon: "🐰" },
   { id: "somewhereBetween", name: "The Somewhere Between", icon: "☁" },
   { id: "enchantedArtStudio", name: "Enchanted Art Studio", icon: "🎨", quarter: "Creative Quarter" },
   { id: "whisperingQuill", name: "Whispering Quill", icon: "✒️", quarter: "Creative Quarter" },
@@ -176,14 +176,14 @@ function refreshEnchantedMap() {
 /* ADDITIVE DRAGON KEEPSAKES — separate storage; never rewrites Academy progress. */
 const DRAGON_KEEPSAKE_STORAGE_KEY = "herSecretGardenDragonKeepsakes_v1";
 const DRAGON_DELIVERIES = [
-  { id: "moonbutton", title: "A moon-shaped button", note: "Your dragon found it tucked beneath a fern. It is cool to the touch and shines when held up to the moon." },
-  { id: "ribbon", title: "A little violet ribbon", note: "A ribbon from somewhere between the trees. Your dragon insists it looked lonely without a home." },
+  { id: "moonbutton", title: "A moon-shaped button", note: "Miffy found it tucked beneath a fern. It is cool to the touch and shines when held up to the moon." },
+  { id: "ribbon", title: "A little violet ribbon", note: "A ribbon from somewhere between the trees. Miffy insists it looked lonely without a home." },
   { id: "bellseed", title: "A silver bell-seed", note: "It gives one tiny chime whenever someone remembers a kind moment." }
 ];
 const DRAGON_TRAILS = [
   { id: "pawprints", title: "The pawprints by the old roots", note: "The prints lead to a smooth pebble, warm with a little stored sunlight." },
-  { id: "feather", title: "The feather caught in a crystal", note: "Behind it, your dragon left a folded note: 'I was exploring. I brought you back a piece of the sky.'" },
-  { id: "stardust", title: "The glittering trail", note: "The last sparkles gather around a tiny star-shaped keepsake. Your dragon looks very proud." }
+  { id: "feather", title: "The feather caught in a crystal", note: "Behind it, Miffy left a folded note: 'I was exploring. I brought you back a piece of the sky.'" },
+  { id: "stardust", title: "The glittering trail", note: "The last sparkles gather around a tiny star-shaped keepsake. Miffy looks very proud." }
 ];
 function loadDragonKeepsakes() {
   try {
@@ -227,8 +227,8 @@ function renderDragonKeepsakes(message = "") {
   const stage = Math.min(3, Math.floor(dragonKeepsakeProgress.chest.length / 2));
   const character = document.querySelector("#academyDragonPortrait .academy-dragon-character");
   if (character) character.dataset.keepsakeGrowth = String(stage);
-  if (growth) growth.textContent = ["Your dragon is still a tiny explorer, collecting courage one little adventure at a time.", "Your dragon has started carrying a tiny satchel. A few new places feel less mysterious now.", "Your dragon moves with a little more confidence. Their keepsake chest is becoming a treasured collection.", "Your dragon has become a well-practised little wanderer, with a sparkle of adventure in every step."][stage];
-  status.textContent = message || (dragonKeepsakeProgress.chest.length ? "Your dragon has been busy. Every object has a little story." : "A tiny pawprint is pressed into the dust beside the chest.");
+  if (growth) growth.textContent = ["Miffy is still a tiny explorer, collecting courage one little adventure at a time.", "Miffy has started carrying a tiny satchel. A few new places feel less mysterious now.", "Miffy moves with a little more confidence. Her keepsake chest is becoming a treasured collection.", "Miffy has become a well-practised little wanderer, with a sparkle of adventure in every step."][stage];
+  status.textContent = message || (dragonKeepsakeProgress.chest.length ? "Miffy has been busy. Every object has a little story." : "A tiny pawprint is pressed into the dust beside the chest.");
 }
 function addDragonKeepsake(item) {
   if (dragonKeepsakeProgress.chest.some(saved => saved.id === item.id)) return false;
@@ -242,12 +242,12 @@ document.getElementById("dragonsDen")?.addEventListener("click", event => {
   const action = button.dataset.dragonKeepsakeAction;
   if (action === "delivery") {
     const item = DRAGON_DELIVERIES.find(entry => !dragonKeepsakeProgress.deliveries.includes(entry.id));
-    if (!item) { renderDragonKeepsakes("Your dragon has already delivered every little parcel they found. They are now investigating the snack cupboard."); return; }
+    if (!item) { renderDragonKeepsakes("Miffy has already delivered every little parcel she found. She is now investigating the snack cupboard."); return; }
     dragonKeepsakeProgress.deliveries.push(item.id); addDragonKeepsake(item);
-    renderDragonKeepsakes("A soft thump at the chest! Your dragon has left you " + item.title + ".");
+    renderDragonKeepsakes("A soft thump at the chest! Miffy has left you " + item.title + ".");
   } else if (action === "trail") {
     const item = DRAGON_TRAILS.find(entry => !dragonKeepsakeProgress.trails.includes(entry.id));
-    if (!item) { renderDragonKeepsakes("All three trails have been followed. Your dragon is curled up beside the chest, pleased with the adventure."); return; }
+    if (!item) { renderDragonKeepsakes("All three trails have been followed. Miffy is curled up beside the chest, pleased with the adventure."); return; }
     dragonKeepsakeProgress.trails.push(item.id); addDragonKeepsake(item);
     renderDragonKeepsakes(item.note);
   }
@@ -995,7 +995,7 @@ const ACADEMY_LAB_RECIPES = new Map([
   [["moonberry", "crystal-dew"].sort().join("|"), {
     id: "moonberry-glow",
     title: "Moonberry Glow",
-    description: "A gentle violet light floats above the brew. It looks like a night-light for one very small, sleepy dragon."
+    description: "A gentle violet light floats above the brew. It looks like a night-light for one very small, sleepy bunny."
   }],
   [["emberroot", "stardust"].sort().join("|"), {
     id: "hearthspark-syrup",
@@ -1005,7 +1005,7 @@ const ACADEMY_LAB_RECIPES = new Map([
   [["glowcap-mushroom", "shadowmint"].sort().join("|"), {
     id: "quietstep-tonic",
     title: "Quietstep Tonic",
-    description: "The bubbles go quiet and the whole room feels softer. Somewhere, a tiny dragon is trying very hard not to giggle."
+    description: "The bubbles go quiet and the whole room feels softer. Somewhere, a tiny bunny is trying very hard not to giggle."
   }],
   [["crystal-dew", "moonberry", "stardust"].sort().join("|"), {
     id: "moonpool-fizz",
@@ -1048,21 +1048,21 @@ const ACADEMY_LAB_MISHAP_JOURNAL_ICONS = new Map([
   ["polite-smoke", "💨"]
 ]);
 const ACADEMY_LAB_MIMISAUR_SUCCESS_COMMENTS = [
-  (dragonName) => `${dragonName} looks unusually proud. They say they only stirred once. The spoon has a different story.`,
-  (dragonName) => `${dragonName} offers a suspicious crumb as a garnish. They seem very confident about it.`
+  (companionName) => `${companionName} looks unusually proud. They say they only stirred once. The spoon has a different story.`,
+  (companionName) => `${companionName} offers a suspicious crumb as a garnish. They seem very confident about it.`
 ];
 const ACADEMY_LAB_MIMISAUR_MISHAP_COMMENTS = [
-  (dragonName) => `${dragonName} says that purple puff was here when they arrived. They arrived ten seconds ago.`,
-  (dragonName) => `${dragonName} looks innocent beside a very suspicious wrapper. Nobody asked about the wrapper.`
+  (companionName) => `${companionName} says that purple puff was here when they arrived. They arrived ten seconds ago.`,
+  (companionName) => `${companionName} looks innocent beside a very suspicious wrapper. Nobody asked about the wrapper.`
 ];
 
-function getAcademyLabDragonComment(kind, index) {
+function getMiffyLabComment(kind, index) {
   const comments = kind === "success"
     ? ACADEMY_LAB_MIMISAUR_SUCCESS_COMMENTS
     : ACADEMY_LAB_MIMISAUR_MISHAP_COMMENTS;
   const makeComment = comments[index];
   return typeof makeComment === "function"
-    ? makeComment(getAcademyDragonDisplayName("Your little dragon"))
+    ? makeComment(getAcademyDragonDisplayName("Miffy"))
     : "";
 }
 
@@ -1072,7 +1072,7 @@ function updateVisibleAcademyLabDragonComment() {
   const index = Number(academyLabMimisaurBrewComment.dataset.dragonCommentIndex);
   if (!kind || !Number.isInteger(index)) return;
   const previousComment = academyLabMimisaurBrewComment.textContent;
-  const nextComment = getAcademyLabDragonComment(kind, index);
+  const nextComment = getMiffyLabComment(kind, index);
   academyLabMimisaurBrewComment.textContent = nextComment;
   if (previousComment && academyLabBrewStatus?.textContent.includes(previousComment)) {
     academyLabBrewStatus.textContent = academyLabBrewStatus.textContent.replace(previousComment, nextComment);
