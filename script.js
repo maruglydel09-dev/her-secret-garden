@@ -878,11 +878,11 @@ function renderAcademyIntroduction() {
 
   if (discoveryStatus) {
     if (academyProgress.introductionSeen && chosenName) {
-      discoveryStatus.textContent = `${chosenName} is waiting in the laboratory.`;
+      discoveryStatus.textContent = `${chosenName} is right at home in her cozy room. Have a little look around — she may be up to something.`;
     } else if (academyProgress.introductionSeen) {
-      discoveryStatus.textContent = "The clues lead to a tiny fluffy bunny hiding in the laboratory!";
+      discoveryStatus.textContent = "The clues lead to a tiny fluffy bunny already here in her cozy room, keeping you company!";
     } else {
-      discoveryStatus.textContent = `${foundClueIds.size} of ${ACADEMY_CLUE_IDS.length} little clues found. Look around the laboratory.`;
+      discoveryStatus.textContent = `${foundClueIds.size} of ${ACADEMY_CLUE_IDS.length} little clues found. Miffy is already here keeping you company.`;
     }
   }
 
