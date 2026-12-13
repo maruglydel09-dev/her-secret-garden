@@ -860,7 +860,21 @@ function renderAcademyIntroduction() {
     setCopy(button, label);
   });
 
-  if (dragonReveal) dragonReveal.hidden = !academyProgress.introductionSeen;
+  if (dragonReveal) {
+    dragonReveal.hidden = false;
+    const clueSection = dragonsDen?.querySelector(".academy-clues");
+    if (clueSection && dragonReveal.nextElementSibling !== clueSection) dragonsDen.insertBefore(dragonReveal, clueSection);
+    const portrait = document.getElementById("academyDragonPortrait");
+    if (portrait && !portrait.closest(".miffy-room-stage")) {
+      const stage = document.createElement("div");
+      stage.className = "miffy-room-stage";
+      const furniture = document.createElement("div");
+      furniture.className = "miffy-room-furniture";
+      furniture.setAttribute("aria-hidden", "true");
+      stage.append(furniture, portrait);
+      dragonReveal.insertBefore(stage, dragonReveal.firstChild);
+    }
+  }
 
   if (discoveryStatus) {
     if (academyProgress.introductionSeen && chosenName) {
@@ -1189,7 +1203,7 @@ function scheduleAcademyDragonWander() {
   clearAcademyDragonWanderTimer();
   if (!canAcademyDragonWander()) return;
 
-  const delay = 24000 + Math.random() * 18000;
+  const delay = 9000 + Math.random() * 9000;
   academyDragonWanderTimer = window.setTimeout(() => {
     academyDragonWanderTimer = null;
     if (canAcademyDragonWander()) {
@@ -1260,6 +1274,28 @@ if (academyDragonReducedMotionQuery?.addEventListener) {
   academyDragonReducedMotionQuery?.addListener?.(handleAcademyDragonReducedMotionChange);
 }
 
+let miffyRoomActionTimer = null;
+function scheduleMiffyRoomAction() {
+  if (miffyRoomActionTimer !== null) window.clearTimeout(miffyRoomActionTimer);
+  const active = dragonsDen && !dragonsDen.hidden && !document.hidden && dragonsDen.dataset.academyRoom !== "potion-laboratory" && academyDragonPortrait && academyBabyDragonReveal && !academyBabyDragonReveal.hidden && academyDragonPortrait.dataset.expression !== "sleeping";
+  if (!active) return;
+  miffyRoomActionTimer = window.setTimeout(() => {
+    miffyRoomActionTimer = null;
+    const moments = [
+      { expression: "happy", line: "Miffy found a tiny something on the floor. It is apparently VERY interesting. 🐾" },
+      { expression: "startled", line: "A little sound! Miffy freezes… then remembers she is very brave. 👀" },
+      { expression: "neutral", line: "Miffy pauses to inspect the room, ears listening for the next little adventure. ✨" },
+      { expression: "happy", line: "Miffy does a tiny happy bounce. No explanation. Just vibes. 💗" }
+    ];
+    const moment = moments[Math.floor(Math.random() * moments.length)];
+    academyDragonPortrait.dataset.expression = moment.expression;
+    setAcademyDragonDialogue(moment.line);
+    window.setTimeout(() => {
+      if (academyDragonPortrait && academyDragonPortrait.dataset.expression !== "sleeping") academyDragonPortrait.dataset.expression = "neutral";
+      scheduleMiffyRoomAction();
+    }, 2600);
+  }, 11000 + Math.random() * 9000);
+}
 function syncAcademyDragonIdleMotionVisibility() {
   if (!academyDragonPortrait) return;
 
@@ -1275,6 +1311,7 @@ function syncAcademyDragonIdleMotionVisibility() {
   }
 
   scheduleAcademyDragonWander();
+  scheduleMiffyRoomAction();
 }
 
 function renderAcademyLabIngredientChoices() {
