@@ -12520,3 +12520,106 @@ z-index: 6;
   #dragonsDen .miffy-room-toy.is-being-played,
   #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-miffy-activity] { animation:none !important; }
 }
+
+
+/* Miffy's mix-and-match wardrobe: outfit layers stay attached to her character while she moves. */
+#dragonsDen .miffy-wardrobe {
+  width:min(100%,680px); margin:24px auto 26px; padding:18px clamp(12px,3vw,22px);
+  border:1px solid rgba(211,178,232,.48); border-radius:22px;
+  background:linear-gradient(145deg,rgba(54,35,76,.94),rgba(37,27,57,.96));
+  box-shadow:0 12px 30px rgba(13,8,25,.18); color:#f8edff;
+}
+#dragonsDen .miffy-wardrobe-heading { text-align:center; margin-bottom:16px; }
+#dragonsDen .miffy-wardrobe-heading > span { color:#e6b7df; letter-spacing:.35em; }
+#dragonsDen .miffy-wardrobe-heading h4 { margin:5px 0 4px; color:#ffe6f5; font-family:Georgia,serif; font-size:clamp(19px,4vw,24px); }
+#dragonsDen .miffy-wardrobe-heading p { margin:0; color:#d9c8e8; font-size:12px; line-height:1.5; }
+#dragonsDen .miffy-wardrobe-section + .miffy-wardrobe-section { margin-top:16px; }
+#dragonsDen .miffy-wardrobe-label { margin:0 0 8px; color:#f3c9e6; font-size:12px; font-weight:800; letter-spacing:.04em; }
+#dragonsDen .miffy-wardrobe-options {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;
+}
+#dragonsDen .miffy-wardrobe-choice {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  min-width:0; min-height:68px; padding:8px 4px; border:1px solid rgba(220,194,235,.3);
+  border-radius:13px; background:rgba(255,255,255,.07); color:#f9efff;
+  cursor:pointer; transition:transform .16s ease,border-color .16s ease,background .16s ease;
+  touch-action:manipulation;
+}
+#dragonsDen .miffy-wardrobe-choice > span { font-size:23px; line-height:1.1; }
+#dragonsDen .miffy-wardrobe-choice small { font-size:10px; line-height:1.25; text-align:center; overflow-wrap:anywhere; }
+#dragonsDen .miffy-wardrobe-choice:hover { transform:translateY(-2px); background:rgba(255,255,255,.13); }
+#dragonsDen .miffy-wardrobe-choice[aria-pressed="true"] {
+  border-color:#f2b8df; background:linear-gradient(145deg,rgba(177,111,168,.35),rgba(132,104,184,.32));
+  box-shadow:inset 0 0 0 1px rgba(255,222,245,.28),0 0 0 2px rgba(230,174,221,.12);
+}
+#dragonsDen .miffy-wardrobe-choice:focus-visible { outline:3px solid #f4c4e7; outline-offset:3px; }
+#dragonsDen .miffy-wardrobe-status { min-height:1.5em; margin:13px 0 0; text-align:center; color:#f3d6ed; font-size:12px; line-height:1.5; }
+
+/* Garment and accessories are independent layers, so every accessory can be paired with every outfit. */
+#dragonsDen .miffy-wearable-layer { position:absolute; inset:0; z-index:4; pointer-events:none; }
+#dragonsDen .miffy-outfit-garment {
+  position:absolute; left:50%; top:57%; width:31%; height:20%; transform:translateX(-50%);
+  display:grid; place-items:center; border:2px solid rgba(255,255,255,.72);
+  border-radius:38% 38% 25% 25%; background:var(--miffy-clothes,#f4b9d9);
+  box-shadow:0 3px 7px rgba(63,36,76,.2);
+  clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);
+}
+#dragonsDen .miffy-outfit-garment::before {
+  content:""; position:absolute; left:50%; top:-8%; width:43%; height:22%;
+  transform:translateX(-50%); border:2px solid rgba(255,255,255,.65);
+  border-radius:50% 50% 35% 35%; background:rgba(255,255,255,.32);
+}
+#dragonsDen .miffy-outfit-emblem { position:relative; margin-top:13%; color:var(--miffy-detail,#fff4fc); font-size:clamp(10px,2.2vw,17px); text-shadow:0 1px 2px rgba(80,40,90,.25); }
+#dragonsDen .miffy-head-accessory {
+  position:absolute; left:50%; top:9%; transform:translateX(-50%);
+  font-size:clamp(21px,5vw,34px); line-height:1; filter:drop-shadow(0 2px 2px rgba(30,20,40,.2));
+}
+#dragonsDen .miffy-neck-accessory {
+  position:absolute; left:50%; top:47%; transform:translateX(-50%);
+  font-size:clamp(13px,3vw,20px); line-height:1;
+}
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="classic"] { --miffy-clothes:#f3b6d6; --miffy-detail:#fff7fc; }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="kuromi"] { --miffy-clothes:#292333; --miffy-detail:#f7b4e5; }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="witch"] { --miffy-clothes:#49305f; --miffy-detail:#f5d5ff; }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="gryffin"] { --miffy-clothes:#8e293e; --miffy-detail:#f7d78b; }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="raven"] { --miffy-clothes:#28354f; --miffy-detail:#d9c5ff; }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="blush"] { --miffy-clothes:#f5c2d5; --miffy-detail:#fff8f4; }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="bubblegum"] { --miffy-clothes:#f28fbd; --miffy-detail:#fff1f8; }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="lilac"] { --miffy-clothes:#c9a9ed; --miffy-detail:#fff8ff; }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="lavender"] { --miffy-clothes:#9f82ca; --miffy-detail:#f9e9ff; }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="plum"] { --miffy-clothes:#633b78; --miffy-detail:#f4d1ff; }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="rose"] { --miffy-clothes:#b94e78; --miffy-detail:#ffe4ed; }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="starlight"] { --miffy-clothes:#30345f; --miffy-detail:#ffe7a7; }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="starlight"] .miffy-outfit-garment,
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="witch"] .miffy-outfit-garment { border-radius:12% 12% 35% 35%; clip-path:polygon(24% 0,76% 0,100% 100%,0 100%); }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="kuromi"] .miffy-outfit-emblem::before { content:"☠ "; }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="gryffin"] .miffy-outfit-emblem::before { content:"✦ "; }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="raven"] .miffy-outfit-emblem::before { content:"♜ "; }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="witch"] .miffy-outfit-emblem::before { content:"☾ "; }
+#dragonsDen .academy-dragon-portrait[data-miffy-outfit="starlight"] .miffy-outfit-emblem::before { content:"✧ "; }
+#dragonsDen .academy-dragon-portrait[data-miffy-accessory="none"] .miffy-head-accessory,
+#dragonsDen .academy-dragon-portrait[data-miffy-accessory="none"] .miffy-neck-accessory { display:none; }
+#dragonsDen .academy-dragon-portrait[data-miffy-accessory="daisy"] .miffy-head-accessory::before { content:"🌼"; }
+#dragonsDen .academy-dragon-portrait[data-miffy-accessory="rose"] .miffy-head-accessory::before { content:"🌹"; }
+#dragonsDen .academy-dragon-portrait[data-miffy-accessory="lavender"] .miffy-head-accessory::before { content:"🪻"; }
+#dragonsDen .academy-dragon-portrait[data-miffy-accessory="cherry"] .miffy-head-accessory::before { content:"🌸"; }
+#dragonsDen .academy-dragon-portrait[data-miffy-accessory="crown"] .miffy-head-accessory::before { content:"🌸👑🌸"; font-size:.78em; }
+#dragonsDen .academy-dragon-portrait[data-miffy-accessory="kuromi"] .miffy-head-accessory::before { content:"😈"; }
+#dragonsDen .academy-dragon-portrait[data-miffy-accessory="witch"] .miffy-head-accessory::before { content:"🧙‍♀️"; }
+#dragonsDen .academy-dragon-portrait[data-miffy-accessory="ribbon"] .miffy-head-accessory::before { content:"🎀"; }
+#dragonsDen .academy-dragon-portrait[data-miffy-accessory="star"] .miffy-head-accessory::before { content:"⭐"; }
+#dragonsDen .academy-dragon-portrait[data-miffy-accessory="halo"] .miffy-head-accessory::before { content:"😇"; }
+#dragonsDen .academy-dragon-portrait[data-miffy-accessory="bowtie"] .miffy-neck-accessory::before { content:"💜"; }
+#dragonsDen .miffy-wardrobe-change { animation:miffyWardrobeTwirl .65s ease both; }
+@keyframes miffyWardrobeTwirl { 0%{transform:translateX(-50%) rotate(0) scale(1)} 35%{transform:translateX(-50%) rotate(-5deg) scale(1.04)} 70%{transform:translateX(-50%) rotate(5deg) scale(1.04)} 100%{transform:translateX(-50%) rotate(0) scale(1)} }
+@media(max-width:560px) {
+  #dragonsDen .miffy-wardrobe { padding:15px 10px; margin:20px auto; border-radius:17px; }
+  #dragonsDen .miffy-wardrobe-options { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+  #dragonsDen .miffy-wardrobe-choice { min-height:64px; padding:7px 3px; }
+  #dragonsDen .miffy-wardrobe-choice > span { font-size:21px; }
+  #dragonsDen .miffy-wardrobe-choice small { font-size:9.5px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #dragonsDen .miffy-wardrobe-choice { transition:none; }
+  #dragonsDen .miffy-wardrobe-change { animation:none !important; }
+}
