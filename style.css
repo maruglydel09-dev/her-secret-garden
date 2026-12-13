@@ -12612,3 +12612,42 @@ z-index: 6;
 @media(prefers-reduced-motion:reduce) {
   .miffy-garden-visitor,.miffy-garden-visitor * { animation:none !important; transition:none !important; }
 }
+
+
+/* Miffy now peeks out beside the welcome screen's "A Little Note for You" button. */
+.miffy-garden-visitor.is-note-button {
+  position:fixed !important;
+  z-index:10020 !important;
+  right:auto !important;
+  bottom:auto !important;
+  width:min(190px,58vw) !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  gap:2px !important;
+  transform:translateX(-50%) !important;
+  pointer-events:none !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-note {
+  width:100%;
+  padding:9px 10px 8px;
+  pointer-events:auto;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-note p {
+  font-size:11px;
+  line-height:1.38;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-bunny {
+  width:104px;
+  height:112px;
+  transform:translateY(30px);
+  margin-top:-30px;
+  pointer-events:auto;
+}
+.miffy-garden-visitor.is-note-button.is-arriving {
+  animation:miffyNoteButtonPop .55s ease-out both !important;
+}
+@keyframes miffyNoteButtonPop {
+  0% { opacity:0; transform:translate(-50%,12px) scale(.86); }
+  100% { opacity:1; transform:translate(-50%,0) scale(1); }
+}
