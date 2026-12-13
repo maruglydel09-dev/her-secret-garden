@@ -2482,7 +2482,21 @@ if (fireflySanctuary && fireflySanctuaryToggle && fireflySanctuaryMessage) {
 
 // Back buttons return to the welcome screen without reopening the gate.
 document.querySelectorAll(".back-to-garden").forEach((button) => {
-  button.addEventListener("click", showWelcome);
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (button.closest("#dragonsDen")) {
+      // Cozy Room has no unsaved-work gate: always provide a direct way home.
+      closeAcademyPotionLaboratory(false);
+      if (dragonsDen) dragonsDen.hidden = true;
+      if (gardenLoading) gardenLoading.hidden = true;
+      if (entrance) entrance.hidden = true;
+      if (welcome) welcome.hidden = false;
+      refreshEnchantedMap();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+    showWelcome("auto");
+  });
 });
 
 /* OPTIONAL INTERACTIVE MAP */
@@ -5546,7 +5560,7 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
   const note = document.getElementById("miffyGardenVisitorMessage");
   const bunnyButton = document.getElementById("miffyGardenVisitorButton");
   const sourcePortrait = document.getElementById("academyDragonPortrait");
-  if (!visitor || !note || !bunnyButton || !sourcePortrait) return;
+  if (!visitor || !note || !bunnyButton) return;
 
   const dailyNotes = [
     "Hi, Mimi. You don't have to figure everything out today. One little step is still a step. ♡",
@@ -5607,7 +5621,7 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
   } catch (_) {}
   note.textContent = dailyNotes[dailyIndex];
 
-  const portraitArt = sourcePortrait.querySelector("svg");
+  const portraitArt = sourcePortrait?.matches("svg") ? sourcePortrait : sourcePortrait?.querySelector("svg");
   if (portraitArt) {
     const art = portraitArt.cloneNode(true);
     art.removeAttribute("aria-labelledby");
@@ -5621,7 +5635,7 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
   // Miffy peeks from the middle of each screen edge, not the corners.
   const spots = ["bottom","top","left","right"];
 
-  let spotIndex = dayNumber % spots.length;
+  // Always make her first visit easy to find: bottom-center.\n  let spotIndex = 0;
   let extraIndex = -1;
   let moveTimer = null;
   let revealTimer = null;
@@ -5689,5 +5703,7 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
     .filter(Boolean).forEach(node => observer.observe(node,{attributes:true,attributeFilter:["hidden"]}));
   document.querySelectorAll(".destination-screen").forEach(node => observer.observe(node,{attributes:true,attributeFilter:["hidden"]}));
   showVisitor();
+  // Re-check after screen transitions and on mobile browsers that delay mutation delivery.
+  window.setInterval(showVisitor,1200);
   moveTimer = window.setInterval(relocateVisitor,38000);
 })();
