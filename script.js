@@ -2052,6 +2052,74 @@ academyDragonNameForm?.addEventListener("submit", (event) => {
   document.getElementById("academyDragonNamedMessage")?.focus({ preventScroll: true });
 });
 
+
+/* Keep every user-facing label inside Miffy's Cozy Corner consistently bunny-themed.
+   Legacy dragon-prefixed IDs/storage keys remain unchanged solely for saved-progress compatibility. */
+function enforceMiffyCornerCopy() {
+  if (!dragonsDen) return;
+  const title = document.getElementById("dragonsDenTitle");
+  if (title) title.textContent = "Miffy's Cozy Corner";
+  const eyebrow = dragonsDen.querySelector(".academy-eyebrow");
+  if (eyebrow) eyebrow.textContent = "Miffy's Cozy Corner · A Little World of Magical Mishaps";
+  const returnButton = document.getElementById("academyReturnToDragonDen");
+  if (returnButton) returnButton.textContent = "← Return to Miffy's Cozy Corner";
+  const introTitle = document.getElementById("academyBabyDragonTitle");
+  if (introTitle) introTitle.textContent = "Meet your little Miffy! 🐰";
+  const renameButton = document.getElementById("academyDragonRenameButton");
+  if (renameButton) renameButton.textContent = "Rename My Miffy";
+  const portrait = document.getElementById("academyDragonPortrait");
+  if (portrait) portrait.setAttribute("aria-label", "Pet Miffy the fluffy bunny companion");
+  const controls = dragonsDen.querySelector(".academy-dragon-controls");
+  if (controls) controls.setAttribute("aria-label", "Play with Miffy");
+  const clueGroup = dragonsDen.querySelector(".academy-clues");
+  if (clueGroup) clueGroup.setAttribute("aria-label", "Little clues in Miffy's cozy corner");
+  const controlLabels = [
+    ['button[data-academy-expression="petted"]', "Give Miffy a head pat"],
+    ['button[data-academy-expression="startled"]', "Boop Miffy's nose"],
+    ['button[data-academy-expression="happy"]', "Have a little chat with Miffy"],
+    ["#academyDragonSleepButton", "Let Miffy have a nap"],
+    ["#academyDragonWakeButton", "Wake Miffy gently"],
+    ["#academyDragonWanderButton", "Go on a tiny adventure ✨"],
+    ['button[data-companion-pose="stand"]', "Stand 🐰"],
+    ['button[data-companion-pose="sit"]', "Sit 🍓"],
+    ['button[data-companion-pose="lay"]', "Lie down ☁️"],
+    ['button[data-companion-action="feed"]', "Give Miffy a chocolate treat 🍫"],
+    ['button[data-companion-action="cuddle"]', "Give Miffy a little cuddle 💗"],
+    ['button[data-companion-action="play"]', "Play together with Miffy ✨"]
+  ];
+  controlLabels.forEach(([selector, label]) => {
+    const button = dragonsDen.querySelector(selector);
+    if (button) button.textContent = label;
+  });
+
+  // Catch leftover visible copy, including any labels inserted later by an interaction.
+  const walker = document.createTreeWalker(dragonsDen, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+  textNodes.forEach((node) => {
+    if (/dragon/i.test(node.nodeValue)) {
+      node.nodeValue = node.nodeValue.replace(/dragon'?s?/gi, (match) =>
+        /'s$/i.test(match) ? "Miffy's" : "Miffy"
+      );
+    }
+  });
+  dragonsDen.querySelectorAll("[aria-label], [title]").forEach((element) => {
+    ["aria-label", "title"].forEach((attribute) => {
+      const value = element.getAttribute(attribute);
+      if (value && /dragon/i.test(value)) {
+        element.setAttribute(attribute, value.replace(/dragon'?s?/gi, (match) =>
+          /'s$/i.test(match) ? "Miffy's" : "Miffy"
+        ));
+      }
+    });
+  });
+}
+enforceMiffyCornerCopy();
+if (dragonsDen && "MutationObserver" in window) {
+  const miffyCopyObserver = new MutationObserver(enforceMiffyCornerCopy);
+  miffyCopyObserver.observe(dragonsDen, { childList: true, subtree: true, characterData: true });
+}
+
 renderAcademyIntroduction();
 window.dispatchEvent(new Event(HER_SECRET_GARDEN_DRAGON_NAME_CHANGED_EVENT));
 
