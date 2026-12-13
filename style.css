@@ -12552,3 +12552,50 @@ z-index: 6;
   #dragonsDen .miffy-wardrobe-choice { transition:none; }
   #dragonsDen .miffy-wardrobe-change { animation:none !important; }
 }
+
+
+/* Miffy's little pop-in visits around the garden. */
+.miffy-garden-visitor {
+  position:fixed; z-index:80; right:max(12px,env(safe-area-inset-right)); bottom:max(14px,env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; align-items:flex-end; gap:4px;
+  width:min(210px,48vw); pointer-events:none;
+  transition:opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.miffy-garden-visitor[hidden] { display:none !important; }
+.miffy-garden-visitor.is-arriving { animation:miffyGardenPopIn .7s cubic-bezier(.2,.9,.25,1) both; }
+.miffy-garden-visitor.is-leaving { opacity:0; transform:translateY(18px) scale(.82); }
+.miffy-garden-visitor-note {
+  position:relative; width:100%; padding:10px 12px 9px; border:1px solid rgba(221,190,242,.8);
+  border-radius:16px 16px 5px 16px; background:linear-gradient(145deg,rgba(255,250,255,.97),rgba(246,232,255,.97));
+  box-shadow:0 8px 28px rgba(38,20,57,.2); color:#49345c; text-align:left;
+  pointer-events:auto; animation:miffyNoteFloat 4.2s ease-in-out infinite;
+}
+.miffy-garden-visitor-note:after { content:""; position:absolute; right:28px; bottom:-7px; width:13px; height:13px; background:#f5eaff; border-right:1px solid #ddbef2; border-bottom:1px solid #ddbef2; transform:rotate(45deg); }
+.miffy-garden-visitor-note p { margin:0 0 4px; font:600 12px/1.45 Georgia,serif; }
+.miffy-garden-visitor-note small { display:block; color:#9873a9; text-align:right; font-size:10px; }
+.miffy-garden-note-sparkle { position:absolute; top:5px; left:8px; color:#b68acb; font-size:10px; }
+.miffy-garden-visitor-bunny {
+  position:relative; display:grid; place-items:center; width:104px; height:112px; margin-right:5px;
+  padding:0; border:0; border-radius:50%; background:radial-gradient(ellipse,rgba(232,202,255,.5),rgba(232,202,255,0) 70%);
+  pointer-events:auto; cursor:pointer; touch-action:manipulation;
+}
+.miffy-garden-visitor-bunny .academy-dragon-svg { position:relative; z-index:1; display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 5px 7px rgba(41,22,57,.2)); }
+.miffy-garden-visitor-glow { position:absolute; inset:17% 8%; border-radius:50%; background:rgba(255,239,255,.45); filter:blur(13px); }
+.miffy-garden-visitor-bunny:focus-visible { outline:3px solid #c99ce4; outline-offset:2px; }
+.miffy-garden-visitor.is-left { left:max(12px,env(safe-area-inset-left)); right:auto; align-items:flex-start; }
+.miffy-garden-visitor.is-left .miffy-garden-visitor-note { border-radius:16px 16px 16px 5px; }
+.miffy-garden-visitor.is-left .miffy-garden-visitor-note:after { left:28px; right:auto; }
+.miffy-garden-visitor.is-left .miffy-garden-visitor-bunny { margin-left:5px; margin-right:0; }
+.miffy-garden-visitor.is-high { bottom:auto; top:max(84px,calc(env(safe-area-inset-top) + 76px)); }
+.miffy-garden-visitor.is-high .miffy-garden-visitor-bunny { order:-1; }
+@keyframes miffyGardenPopIn { 0%{opacity:0;transform:translateY(25px) scale(.72)} 68%{opacity:1;transform:translateY(-5px) scale(1.04)} 100%{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes miffyNoteFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+@media(max-width:520px) {
+  .miffy-garden-visitor { width:min(190px,52vw); gap:2px; }
+  .miffy-garden-visitor-note { padding:9px 10px 8px; border-radius:14px 14px 5px 14px; }
+  .miffy-garden-visitor-note p { font-size:11px; line-height:1.38; }
+  .miffy-garden-visitor-bunny { width:86px; height:94px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .miffy-garden-visitor,.miffy-garden-visitor * { animation:none !important; transition:none !important; }
+}
