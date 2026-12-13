@@ -35,7 +35,7 @@ const DESTINATION_DISCOVERY_REGISTRY = [
   { id: "solacewood", name: "The Solacewood", icon: "🌿" },
   { id: "fairyMaze", name: "The Lost Fairy's Maze", icon: "🧚" },
   { id: "starlightObservatory", name: "The Starlight Observatory", icon: "🔭" },
-  { id: "dragonsDen", name: "Miffy's Cozy Corner", icon: "🐰" },
+  { id: "dragonsDen", name: "Miffy's Cozy Room", icon: "🐰" },
   { id: "somewhereBetween", name: "The Somewhere Between", icon: "☁" },
   { id: "enchantedArtStudio", name: "Enchanted Art Studio", icon: "🎨", quarter: "Creative Quarter" },
   { id: "whisperingQuill", name: "Whispering Quill", icon: "✒️", quarter: "Creative Quarter" },
@@ -2090,17 +2090,17 @@ academyDragonNameForm?.addEventListener("submit", (event) => {
 });
 
 
-/* Keep every user-facing label inside Miffy's Cozy Corner consistently bunny-themed.
+/* Keep every user-facing label inside Miffy's Cozy Room consistently bunny-themed.
    Legacy dragon-prefixed IDs/storage keys remain unchanged solely for saved-progress compatibility. */
 function enforceMiffyCornerCopy() {
   if (!dragonsDen) return;
   const setCopy = (element, value) => { if (element && element.textContent !== value) element.textContent = value; };
   const title = document.getElementById("dragonsDenTitle");
-  setCopy(title, "Miffy's Cozy Corner");
+  setCopy(title, "Miffy's Cozy Room");
   const eyebrow = dragonsDen.querySelector(".academy-eyebrow");
-  setCopy(eyebrow, "Miffy's Cozy Corner · A Little World of Magical Mishaps");
+  setCopy(eyebrow, "Miffy's Cozy Room · A Little World of Magical Mishaps");
   const returnButton = document.getElementById("academyReturnToDragonDen");
-  setCopy(returnButton, "← Return to Miffy's Cozy Corner");
+  setCopy(returnButton, "← Back to Miffy's Cozy Room");
   const introTitle = document.getElementById("academyBabyDragonTitle");
   setCopy(introTitle, "Meet your little Miffy! 🐰");
   const renameButton = document.getElementById("academyDragonRenameButton");
