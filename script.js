@@ -1443,6 +1443,13 @@ function scheduleMiffyRoomAction() {
     academyDragonPortrait.dataset.expression = moment.expression;
     setAcademyDragonDialogue(moment.line);
 
+    // Tiny unscripted details make Miffy feel present between her bigger poses.
+    const microActions = ["sniff", "ear-flick", "paw-shuffle"];
+    academyDragonPortrait.dataset.miffyMicroAction = microActions[Math.floor(Math.random() * microActions.length)];
+    window.setTimeout(() => {
+      if (academyDragonPortrait) academyDragonPortrait.removeAttribute("data-miffy-micro-action");
+    }, 1250);
+
     if (miffyRoomReactionTimer !== null) window.clearTimeout(miffyRoomReactionTimer);
     miffyRoomReactionTimer = window.setTimeout(() => {
       miffyRoomReactionTimer = null;
@@ -2044,14 +2051,18 @@ academyDragonPortrait?.addEventListener("pointerdown", (event) => {
   const tapY = (event.clientY - bounds.top) / Math.max(bounds.height, 1);
   if (tapY < .38) {
     setAcademyDragonExpression("petted");
-    setAcademyDragonDialogue("Ay! Head pat detected. Automatic lambing mode activated. 🐰💗");
+    academyDragonPortrait.dataset.miffyMicroAction = "sniff";
+    setAcademyDragonDialogue("Ay! Head pat detected. *tiny nose wiggle* Automatic lambing mode activated. 🐰💗");
   } else if (tapY > .76) {
     setAcademyDragonExpression("happy");
-    setAcademyDragonDialogue("Hoy, kiliti sa paa! Hahaha! May sariling buhay ang toes ko. 🦶");
+    academyDragonPortrait.dataset.miffyMicroAction = "paw-shuffle";
+    setAcademyDragonDialogue("Hoy, kiliti sa paa! Hahaha! *does a tiny foot wiggle* May sariling buhay ang toes ko. 🦶");
   } else {
     setAcademyDragonExpression("happy");
-    setAcademyDragonDialogue("Uy, tummy tap! Dahan-dahan lang, may laman 'yang chocolate inventory ko. 🍫");
+    academyDragonPortrait.dataset.miffyMicroAction = "ear-flick";
+    setAcademyDragonDialogue("Uy, tummy tap! *one ear flicks* Dahan-dahan lang, may laman 'yang chocolate inventory ko. 🍫");
   }
+  window.setTimeout(() => academyDragonPortrait?.removeAttribute("data-miffy-micro-action"), 1250);
   triggerAcademyDragonReaction("pet");
 });
 
