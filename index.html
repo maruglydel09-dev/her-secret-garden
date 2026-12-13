@@ -1547,7 +1547,7 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
     aria-labelledby="academyBabyDragonTitle"
     hidden
   >
-    <div id="academyDragonPortrait" class="academy-dragon-portrait" data-expression="neutral">
+    <div id="academyDragonPortrait" class="academy-dragon-portrait" data-expression="neutral" data-pose="stand">
       <svg
         class="academy-dragon-svg"
         viewBox="0 0 280 280"
@@ -1628,6 +1628,14 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
             </g>
           </g>
 
+          <g class="companion-paw-arms" aria-hidden="true">
+            <path class="companion-arm" d="M101 190 C88 190 82 199 84 211 C86 222 95 227 106 220 L116 210 Z" />
+            <path class="companion-arm" d="M179 190 C192 190 198 199 196 211 C194 222 185 227 174 220 L164 210 Z" />
+            <ellipse class="companion-hand" cx="96" cy="215" rx="10" ry="8" />
+            <ellipse class="companion-hand" cx="184" cy="215" rx="10" ry="8" />
+            <path class="companion-paw-crease" d="M92 215 q2 3 4 0 M98 215 q2 3 4 0 M180 215 q2 3 4 0 M186 215 q2 3 4 0" />
+          </g>
+
           <g class="companion-ear-pair academy-dragon-head-motion" aria-hidden="true">
             <path class="companion-ear companion-ear-left" d="M91 86 C84 65 82 31 91 12 C95 3 104 5 109 16 C118 37 117 65 112 87 C106 92 97 92 91 86 Z" />
             <path class="companion-ear-inner companion-ear-inner-left" d="M96 73 C91 53 91 30 96 19 C99 14 103 18 106 27 C111 43 109 61 106 76 C102 79 99 77 96 73 Z" />
@@ -1705,13 +1713,19 @@ Anyway, I should get back to stargazing. Very important dragon business, you see
     <p id="academyDragonNamedMessage" class="academy-dragon-dialogue academy-dragon-dialogue-bubble" tabindex="-1" aria-live="polite" aria-atomic="true" hidden></p>
     <button id="academyDragonRenameButton" class="academy-dragon-rename" type="button" hidden>Rename My Dragon</button>
 
-    <div class="academy-dragon-controls" role="group" aria-label="Interact with the baby dragon">
+    <div class="academy-dragon-controls" role="group" aria-label="Play with Miffy">
       <button class="academy-dragon-control" type="button" data-academy-expression="petted">Pet My Little Dragon</button>
       <button class="academy-dragon-control" type="button" data-academy-expression="startled">Poke My Little Dragon</button>
       <button class="academy-dragon-control" type="button" data-academy-expression="happy">Talk to My Little Dragon</button>
       <button id="academyDragonSleepButton" class="academy-dragon-control" type="button" data-academy-expression="sleeping">Let My Little Dragon nap</button>
       <button id="academyDragonWakeButton" class="academy-dragon-control" type="button" data-academy-expression="neutral" hidden>Wake My Little Dragon</button>
-      <button id="academyDragonWanderButton" class="academy-dragon-control" type="button">Wander with My Little Dragon</button>
+      <button id="academyDragonWanderButton" class="academy-dragon-control" type="button">Go on a tiny adventure ✨</button>
+      <div class="companion-pose-controls" role="group" aria-label="Choose Miffy's pose">
+        <span class="companion-pose-label">How's our little bun feeling?</span>
+        <button class="academy-dragon-control companion-pose-button" type="button" data-companion-pose="stand" aria-pressed="true">Stand 🐰</button>
+        <button class="academy-dragon-control companion-pose-button" type="button" data-companion-pose="sit" aria-pressed="false">Sit 🍓</button>
+        <button class="academy-dragon-control companion-pose-button" type="button" data-companion-pose="lay" aria-pressed="false">Lie down ☁️</button>
+      </div>
       <button class="academy-dragon-control companion-extra-control" type="button" data-companion-action="feed">Give a chocolate treat 🍫</button>
       <button class="academy-dragon-control companion-extra-control" type="button" data-companion-action="cuddle">Give a little cuddle 💗</button>
       <button class="academy-dragon-control companion-extra-control" type="button" data-companion-action="play">Play together ✨</button>
