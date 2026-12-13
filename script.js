@@ -1889,7 +1889,7 @@ function setMiffyCompanionPose(pose, announce = true) {
     play: "Play mode activated. Please secure all imaginary carrots. ✨"
   };
   if (announce && academyDragonExpressionStatus) academyDragonExpressionStatus.textContent = poseMessages[pose];
-  const returnAfter = { hop: 950, stretch: 1700, groom: 1850, wave: 2450, curious: 1450, peek: 1400, play: 1750 };
+  const returnAfter = { walk: 4200, hop: 950, stretch: 1700, groom: 1850, wave: 2450, curious: 1450, peek: 1400, play: 1750 };
   if (returnAfter[pose]) {
     miffyPoseReturnTimer = window.setTimeout(() => {
       miffyPoseReturnTimer = null;
