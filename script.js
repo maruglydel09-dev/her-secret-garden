@@ -1425,77 +1425,6 @@ dragonsDen?.addEventListener("click", event => {
   }
 });
 
-const MIFFY_TOY_MOMENTS = {
-  carrot: { pose: "play", line: "CARROT!!! My bestie. We have so much to discuss. 🥕", reaction: "carrot" },
-  star: { pose: "curious", line: "A star pillow! I shall conduct a very serious softness inspection. ⭐", reaction: "star" },
-  bell: { pose: "peek", line: "Ding ding! Is that the snack delivery bell? I am READY. 🔔", reaction: "bell" }
-};
-let miffyToyActionTimer = null;
-let miffyToyAdventureTimer = null;
-let miffyLastToy = "";
-function canMiffyUseCozyRoom() {
-  return Boolean(
-    dragonsDen && !dragonsDen.hidden && !document.hidden &&
-    dragonsDen.dataset.academyRoom !== "potion-laboratory" &&
-    academyDragonPortrait && academyBabyDragonReveal && !academyBabyDragonReveal.hidden &&
-    academyDragonPortrait.dataset.expression !== "sleeping"
-  );
-}
-function playWithMiffyToy(toyId, isAutonomous = false) {
-  const moment = MIFFY_TOY_MOMENTS[toyId];
-  if (!moment || !academyDragonPortrait || !canMiffyUseCozyRoom()) return false;
-  if (miffyToyAdventureTimer !== null) {
-    window.clearTimeout(miffyToyAdventureTimer);
-    miffyToyAdventureTimer = null;
-  }
-  if (miffyToyActionTimer !== null) window.clearTimeout(miffyToyActionTimer);
-  cancelAcademyDragonReaction();
-  setMiffyCompanionPose(moment.pose, false);
-  academyDragonPortrait.dataset.expression = "happy";
-  academyDragonPortrait.dataset.miffyActivity = moment.reaction;
-  setAcademyDragonDialogue(moment.line);
-  const toy = dragonsDen?.querySelector('[data-miffy-toy="' + toyId + '"]');
-  toy?.classList.remove("is-being-played");
-  if (toy) {
-    void toy.offsetWidth;
-    toy.classList.add("is-being-played");
-  }
-  miffyToyActionTimer = window.setTimeout(() => {
-    miffyToyActionTimer = null;
-    academyDragonPortrait?.removeAttribute("data-miffy-activity");
-    toy?.classList.remove("is-being-played");
-    if (academyDragonPortrait && academyDragonPortrait.dataset.expression !== "sleeping") {
-      academyDragonPortrait.dataset.expression = "neutral";
-      setMiffyCompanionPose("stand", false);
-    }
-    scheduleMiffyRoomAction();
-    scheduleAcademyDragonWander();
-    scheduleMiffyToyAdventure();
-  }, 3300);
-  if (isAutonomous) {
-    academyDragonPortrait.dataset.miffyInitiative = "true";
-    window.setTimeout(() => academyDragonPortrait?.removeAttribute("data-miffy-initiative"), 900);
-  }
-  return true;
-}
-dragonsDen?.addEventListener("click", (event) => {
-  const toyButton = event.target instanceof Element ? event.target.closest("button[data-miffy-toy]") : null;
-  if (!toyButton || !dragonsDen.contains(toyButton)) return;
-  playWithMiffyToy(toyButton.dataset.miffyToy);
-});
-function scheduleMiffyToyAdventure() {
-  if (miffyToyAdventureTimer !== null || miffyToyActionTimer !== null || !canMiffyUseCozyRoom()) return;
-  const delay = 14500 + Math.random() * 11000;
-  miffyToyAdventureTimer = window.setTimeout(() => {
-    miffyToyAdventureTimer = null;
-    if (!canMiffyUseCozyRoom() || miffyToyActionTimer !== null) return;
-    const toyIds = Object.keys(MIFFY_TOY_MOMENTS).filter(id => id !== miffyLastToy);
-    const toyId = toyIds[Math.floor(Math.random() * toyIds.length)] || "carrot";
-    miffyLastToy = toyId;
-    playWithMiffyToy(toyId, true);
-  }, delay);
-}
-
 let miffyRoomActionTimer = null;
 let miffyRoomReactionTimer = null;
 let miffyPoseReturnTimer = null;
@@ -1622,7 +1551,7 @@ function syncAcademyDragonIdleMotionVisibility() {
 
   scheduleAcademyDragonWander();
   scheduleMiffyRoomAction();
-  scheduleMiffyToyAdventure();
+
 }
 
 function renderAcademyLabIngredientChoices() {
