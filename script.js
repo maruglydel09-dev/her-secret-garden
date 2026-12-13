@@ -1282,10 +1282,13 @@ function scheduleMiffyRoomAction() {
   miffyRoomActionTimer = window.setTimeout(() => {
     miffyRoomActionTimer = null;
     const moments = [
-      { expression: "happy", line: "Miffy found a tiny something on the floor. It is apparently VERY interesting. 🐾" },
-      { expression: "startled", line: "A little sound! Miffy freezes… then remembers she is very brave. 👀" },
-      { expression: "neutral", line: "Miffy pauses to inspect the room, ears listening for the next little adventure. ✨" },
-      { expression: "happy", line: "Miffy does a tiny happy bounce. No explanation. Just vibes. 💗" }
+      { expression: "happy", line: "Miffy spotted something tiny. She must investigate. 🐾" },
+      { expression: "startled", line: "Boop! Miffy heard a little sound. Her ears went *boing*. 💗" },
+      { expression: "neutral", line: "Miffy is doing her very serious bunny inspection. Nose twitch. Nose twitch. ✨" },
+      { expression: "happy", line: "Miffy does two tiny happy hops. The floor is now officially her stage. 🐰" },
+      { expression: "happy", line: "A little paw wave from Miffy! Hello hello! 👋" },
+      { expression: "neutral", line: "Miffy sits for a moment, wiggles her toes, then carries on exploring. 🌷" },
+      { expression: "happy", line: "Miffy is feeling extra fluffy and pleased with herself today. 💕" }
     ];
     const moment = moments[Math.floor(Math.random() * moments.length)];
     academyDragonPortrait.dataset.expression = moment.expression;
@@ -1294,7 +1297,7 @@ function scheduleMiffyRoomAction() {
       if (academyDragonPortrait && academyDragonPortrait.dataset.expression !== "sleeping") academyDragonPortrait.dataset.expression = "neutral";
       scheduleMiffyRoomAction();
     }, 2600);
-  }, 11000 + Math.random() * 9000);
+  }, 8500 + Math.random() * 7500);
 }
 function syncAcademyDragonIdleMotionVisibility() {
   if (!academyDragonPortrait) return;
