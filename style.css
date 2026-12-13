@@ -11316,15 +11316,15 @@ z-index: 6;
 }
 #dragonsDen .miffy-room-stage .academy-dragon-portrait {
   position:absolute; z-index:2; left:50%; bottom:3%; width:clamp(175px,31vw,275px); margin:0;
-  transform:translateX(-50%); animation:miffyRoomRoam 17s ease-in-out infinite; will-change:transform;
+  transform:translateX(-50%); animation:miffyRoomRoam 17s ease-in-out infinite; will-change:transform; contain:layout paint;
 }
 #dragonsDen .miffy-room-stage .academy-dragon-svg { width:100%; }
 @keyframes miffyRoomRoam {
-  0%,100% { left:50%; transform:translateX(-50%) translateY(0); }
-  18% { left:27%; transform:translateX(-50%) translateY(-2px); }
-  36% { left:31%; transform:translateX(-50%) translateY(0); }
-  58% { left:72%; transform:translateX(-50%) translateY(-2px); }
-  78% { left:68%; transform:translateX(-50%) translateY(0); }
+  0%,100% { transform:translate3d(-50%,0,0); }
+  18% { transform:translate3d(calc(-50% - 21vw),-2px,0); }
+  36% { transform:translate3d(calc(-50% - 17vw),0,0); }
+  58% { transform:translate3d(calc(-50% + 21vw),-2px,0); }
+  78% { transform:translate3d(calc(-50% + 17vw),0,0); }
 }
 @media(max-width:520px) {
   #dragonsDen .miffy-room-stage { min-height:340px; border-radius:20px; }
@@ -11345,3 +11345,16 @@ z-index: 6;
 #dragonsDen > .academy-den-backdrop { display:none; }
 #dragonsDen .academy-eyebrow { color:#f1dff7; }
 #dragonsDen .academy-introduction { color:#eee2f4; }
+
+/* Android-friendly movement: animate compositor transforms, not layout positions. */
+#dragonsDen .miffy-room-stage .academy-dragon-portrait {
+  left:50% !important;
+  filter:none;
+  backface-visibility:hidden;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-svg {
+  filter:drop-shadow(0 5px 6px rgba(19,13,37,.16));
+}
+@media (prefers-reduced-motion: reduce) {
+  #dragonsDen .miffy-room-stage .academy-dragon-portrait { transform:translate3d(-50%,0,0); }
+}
