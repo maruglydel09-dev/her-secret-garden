@@ -5635,7 +5635,8 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
   // Miffy peeks from the middle of each screen edge, not the corners.
   const spots = ["bottom","top","left","right"];
 
-  // Always make her first visit easy to find: bottom-center.\n  let spotIndex = 0;
+  // Always make her first visit easy to find: bottom-center.
+  let spotIndex = 0;
   let extraIndex = -1;
   let moveTimer = null;
   let revealTimer = null;
