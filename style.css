@@ -11808,6 +11808,7 @@ z-index: 6;
 }
 
 /* Every chosen pose pauses room travel and gets its own complete body performance. */
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="stand"],
 #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="sit"],
 #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="lay"],
 #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="hop"],
