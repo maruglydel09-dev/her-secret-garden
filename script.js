@@ -1285,6 +1285,8 @@ function scheduleAcademyDragonWander() {
 
 function cancelAcademyDragonReaction() {
   academyDragonPortrait?.removeAttribute("data-reaction");
+  academyDragonPortrait?.removeAttribute("data-miffy-wander-route");
+  academyDragonPortrait?.style.removeProperty("--miffy-wander-distance");
 }
 
 function triggerAcademyDragonReaction(reaction) {
@@ -1315,6 +1317,14 @@ function triggerAcademyDragonReaction(reaction) {
     }
     syncAcademyDragonIdleMotionVisibility();
     return;
+  }
+
+  // Give each autonomous wander a different, bounded route through the cozy room.
+  if (reaction === "wander") {
+    const routes = ["left-first", "right-first", "little-loop"];
+    academyDragonPortrait.dataset.miffyWanderRoute = routes[Math.floor(Math.random() * routes.length)];
+    const travel = Math.round(22 + Math.random() * 18);
+    academyDragonPortrait.style.setProperty("--miffy-wander-distance", travel + "px");
   }
 
   // Reflow lets a repeated reaction restart cleanly after cancelling its predecessor.
