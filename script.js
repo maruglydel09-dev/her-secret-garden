@@ -1287,6 +1287,7 @@ function cancelAcademyDragonReaction() {
   academyDragonPortrait?.removeAttribute("data-reaction");
   academyDragonPortrait?.removeAttribute("data-miffy-wander-route");
   academyDragonPortrait?.style.removeProperty("--miffy-wander-distance");
+  academyDragonPortrait?.style.removeProperty("--miffy-wander-negative-distance");
 }
 
 function triggerAcademyDragonReaction(reaction) {
@@ -1325,6 +1326,7 @@ function triggerAcademyDragonReaction(reaction) {
     academyDragonPortrait.dataset.miffyWanderRoute = routes[Math.floor(Math.random() * routes.length)];
     const travel = Math.round(22 + Math.random() * 18);
     academyDragonPortrait.style.setProperty("--miffy-wander-distance", travel + "px");
+    academyDragonPortrait.style.setProperty("--miffy-wander-negative-distance", "-" + travel + "px");
   }
 
   // Reflow lets a repeated reaction restart cleanly after cancelling its predecessor.
