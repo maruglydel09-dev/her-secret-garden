@@ -173,7 +173,7 @@ function refreshEnchantedMap() {
 }
 
 
-/* ADDITIVE DRAGON KEEPSAKES — separate storage; never rewrites Academy progress. */
+/* Miffy keepsakes — preserve the existing storage key so saved treasures remain available. */
 const DRAGON_KEEPSAKE_STORAGE_KEY = "herSecretGardenDragonKeepsakes_v1";
 const DRAGON_DELIVERIES = [
   { id: "moonbutton", title: "A moon-shaped button", note: "Miffy found it tucked beneath a fern. It is cool to the touch and shines when held up to the moon." },
@@ -616,7 +616,7 @@ const eleventhHourDragonName = document.getElementById("eleventh-hour-dragon-nam
 function renderEleventhHourDragonCameo() {
   if (!eleventhHourDragonName) return;
   const name = window.HerSecretGardenDragonName?.getName?.();
-  eleventhHourDragonName.textContent = name || "your little dragon";
+  eleventhHourDragonName.textContent = name || "Miffy";
 }
 window.addEventListener("her-secret-garden:dragon-name-changed", renderEleventhHourDragonCameo);
 
@@ -674,7 +674,7 @@ function getSavedAcademyDragonName() {
   return typeof academyProgress.dragonName === "string" ? academyProgress.dragonName : "";
 }
 
-function getAcademyDragonDisplayName(fallback = "My Little Dragon") {
+function getAcademyDragonDisplayName(fallback = "Miffy") {
   return getSavedAcademyDragonName() || fallback;
 }
 
@@ -687,7 +687,7 @@ Object.defineProperty(window, "HerSecretGardenDragonName", {
     getDisplayName: getAcademyDragonDisplayName,
     getStickerCollectionLabel() {
       const name = getSavedAcademyDragonName();
-      return name ? `${name}'s Treasures` : "My Little Dragon";
+      return name ? `${name}'s Treasures` : "Miffy's Treasures";
     }
   })
 });
@@ -696,14 +696,14 @@ function updateBirthdayDragonNameReferences() {
   const references = birthdayContentData?.messages?.dragonReferences;
   if (!references) return;
   const name = getSavedAcademyDragonName();
-  const sentenceName = name || "your little dragon";
+  const sentenceName = name || "Miffy";
   const lookalikeLine = document.getElementById("birthdayChocolateDragonLookalikeLine");
   const realDragonPostscript = document.getElementById("birthdayChocolateRealDragonPostscript");
   const realDragonWarning = document.getElementById("birthdayChocolateRealDragonWarning");
   const owlPostscript = document.getElementById("birthdayOwlDragonPostscript");
   if (lookalikeLine) lookalikeLine.textContent = name ? references.lookalikeNamed.replace("{name}", name) : references.lookalikeDefault;
   if (realDragonPostscript) realDragonPostscript.textContent = references.postscript.replace("{sentenceName}", sentenceName);
-  if (realDragonWarning) realDragonWarning.textContent = references.warning.replace("{target}", name ? "the real " + name : "your little dragon");
+  if (realDragonWarning) realDragonWarning.textContent = references.warning.replace("{target}", name ? "the real " + name : "Miffy");
   if (owlPostscript) owlPostscript.textContent = references.owlPostscript.replace("{sentenceName}", sentenceName);
 }
 
@@ -728,10 +728,10 @@ const ACADEMY_DRAGON_DIALOGUE = {
     "Aww, ang sarap pala ng head pats. You can do that again."
   ],
   startled: [
-    "Eep! Mimi, warn a tiny dragon before the pokes!",
+    "Eep! Mimi, warn a tiny bunny before the boops!",
     "I was not startled. I was testing my dramatic reflexes.",
     "That poke was suspicious. I shall investigate it after I recover.",
-    "Ay! Mimi, warning naman before poking a tiny dragon!"
+    "Ay! Mimi, warning naman before booping a tiny bunny!"
   ],
   curiosity: [
     "What is that little bottle for? I could investigate. From a safe distance. Maybe.",
@@ -748,7 +748,7 @@ const ACADEMY_DRAGON_DIALOGUE = {
     "Those wrappers are clearly fabricated evidence. I would never leave them there. Probably."
   ],
   playful: [
-    "I am a mighty dragon. Please do not perceive my current weakness.",
+    "I am a mighty bunny. Please do not perceive my current weakness.",
     "I have eaten your homework. You're welcome. Wait, you didn't bring homework? Suspicious.",
     "I wasn't hiding. I was practicing being difficult to find. I passed.",
     "I have an important announcement: this nest is soft, and I am staying here.",
@@ -756,7 +756,7 @@ const ACADEMY_DRAGON_DIALOGUE = {
   ],
   sleeping: [
     "Goodnight, Mimi. Bantay ako sa dreams ko. And maybe a cookie.",
-    "If I snore, that is just a tiny dragon purr. Very different.",
+    "If I snore, that is just a tiny bunny purr. Very different.",
     "Nest secured. Chocolate secured. Mimi, you may admire my excellent nap planning."
   ],
   waking: [
@@ -845,12 +845,12 @@ function renderAcademyIntroduction() {
   const namedMessage = document.getElementById("academyDragonNamedMessage");
   const nameForm = document.getElementById("academyDragonNameForm");
   const chosenName = getSavedAcademyDragonName();
-  const dragonDisplayName = getAcademyDragonDisplayName();
+  const dragonDisplayName = getAcademyDragonDisplayName("Miffy");
   const dragonControls = document.querySelector(".academy-dragon-controls");
   const interactionLabels = [
-    [dragonControls?.querySelector('button[data-academy-expression="petted"]'), `Pet ${dragonDisplayName}`],
-    [dragonControls?.querySelector('button[data-academy-expression="startled"]'), `Poke ${dragonDisplayName}`],
-    [dragonControls?.querySelector('button[data-academy-expression="happy"]'), `Talk to ${dragonDisplayName}`],
+    [dragonControls?.querySelector('button[data-academy-expression="petted"]'), `Give ${dragonDisplayName} a head pat`],
+    [dragonControls?.querySelector('button[data-academy-expression="startled"]'), `Boop ${dragonDisplayName}'s nose`],
+    [dragonControls?.querySelector('button[data-academy-expression="happy"]'), `Have a little chat with ${dragonDisplayName}`],
     [document.getElementById("academyDragonSleepButton"), `Let ${dragonDisplayName} nap`],
     [document.getElementById("academyDragonWakeButton"), `Wake ${dragonDisplayName}`],
     [document.getElementById("academyDragonWanderButton"), `Wander with ${dragonDisplayName}`]
@@ -866,7 +866,7 @@ function renderAcademyIntroduction() {
     if (academyProgress.introductionSeen && chosenName) {
       discoveryStatus.textContent = `${chosenName} is waiting in the laboratory.`;
     } else if (academyProgress.introductionSeen) {
-      discoveryStatus.textContent = "The clues lead to a tiny baby dragon hiding in the laboratory!";
+      discoveryStatus.textContent = "The clues lead to a tiny fluffy bunny hiding in the laboratory!";
     } else {
       discoveryStatus.textContent = `${foundClueIds.size} of ${ACADEMY_CLUE_IDS.length} little clues found. Look around the laboratory.`;
     }
@@ -874,8 +874,8 @@ function renderAcademyIntroduction() {
 
   if (introduction) {
     introduction.textContent = chosenName
-      ? `${chosenName} peeks out from behind a jar, blinks at you, and gives a shy puff of smoke. This tiny baby dragon looks very pleased to have a new friend.`
-      : "A round little dragon peeks out from behind a jar, blinks at you, and gives a shy puff of smoke. It looks like your new little friend.";
+      ? `${chosenName} peeks out from behind a jar, blinks at you, and gives a shy little nose wiggle. This fluffy bunny looks very pleased to have a new friend.`
+      : "A round little bunny peeks out from behind a jar, wiggles its nose, and looks very pleased to have a new friend.";
   }
 
   if (nameForm) nameForm.hidden = Boolean(chosenName) && !academyDragonNameEditing;
