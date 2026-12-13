@@ -10582,3 +10582,130 @@ z-index: 6;
 @keyframes betweenTwinkle { from { opacity:.45; transform:scale(.85); } to { opacity:1; transform:scale(1.12); } }
 @media(max-width:700px) { .between-islands { grid-template-columns:minmax(0,1fr); } .between-island:nth-child(2) { transform:none; } .between-island-result { min-height:0; } .between-sky { height:100px; } }
 @media(prefers-reduced-motion:reduce) { .between-sky span,.between-sky i { animation:none; } }
+
+
+/* MIMISAUR COMPANION — a soft, bunny-eared baby dragon with a simple storybook face. */
+#dragonsDen .academy-dragon-portrait {
+  width: min(100%, 390px);
+  isolation: isolate;
+}
+#dragonsDen .academy-dragon-portrait::before,
+#dragonsDen .academy-dragon-portrait::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 1%;
+  width: 19%;
+  height: 43%;
+  border: 2px solid #cbb4e5;
+  border-radius: 78% 78% 48% 48%;
+  background: linear-gradient(90deg, #eee6fb 0%, #fffaff 48%, #e7d9f5 100%);
+  box-shadow: inset 0 -10px 16px rgba(179, 139, 213, .17), 0 7px 14px rgba(36, 22, 51, .13);
+  transform-origin: 50% 92%;
+  pointer-events: none;
+}
+#dragonsDen .academy-dragon-portrait::before {
+  left: 25%;
+  transform: rotate(-13deg);
+  background: linear-gradient(90deg, #e6d8f4 0%, #fffaff 55%, #f2e9fb 100%);
+}
+#dragonsDen .academy-dragon-portrait::after {
+  right: 25%;
+  transform: rotate(13deg);
+  background: linear-gradient(90deg, #f2e9fb 0%, #fffaff 48%, #e6d8f4 100%);
+}
+#dragonsDen .academy-dragon-svg {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 18px 18px rgba(19, 13, 37, .2));
+}
+#dragonsDen .academy-dragon-horn,
+#dragonsDen .academy-dragon-frill,
+#dragonsDen .academy-dragon-wing,
+#dragonsDen .academy-dragon-tail {
+  display: none;
+}
+#dragonsDen .academy-dragon-head,
+#dragonsDen .academy-dragon-body,
+#dragonsDen .academy-dragon-foot {
+  fill: #f7f1ff;
+  stroke: #c8b2e2;
+  stroke-width: 2.8;
+}
+#dragonsDen .academy-dragon-head {
+  fill: url(#academyDragonScaleGradient);
+}
+#dragonsDen .academy-dragon-belly {
+  fill: #fff8f2;
+  stroke: #e6d5ec;
+}
+#dragonsDen .academy-dragon-head-shine,
+#dragonsDen .academy-dragon-brow,
+#dragonsDen .academy-dragon-belly-mark,
+#dragonsDen .academy-dragon-claw {
+  opacity: .28;
+}
+#dragonsDen .academy-dragon-eyes-open {
+  transform: scale(.58);
+  transform-origin: 50% 50%;
+}
+#dragonsDen .academy-dragon-eye-white {
+  fill: #292136;
+  stroke: none;
+}
+#dragonsDen .academy-dragon-iris,
+#dragonsDen .academy-dragon-pupil {
+  fill: #292136;
+}
+#dragonsDen .academy-dragon-eye-glint {
+  fill: #fff;
+}
+#dragonsDen .academy-dragon-nostril {
+  display: none;
+}
+#dragonsDen .academy-dragon-smile {
+  stroke: #725477;
+  stroke-width: 2.5;
+}
+#dragonsDen .academy-dragon-blush {
+  fill: #ee9fbd;
+}
+#dragonsDen .academy-dragon-portrait[data-expression="petted"]::before,
+#dragonsDen .academy-dragon-portrait[data-expression="petted"]::after {
+  animation: companionEarWiggle .55s ease-in-out 2;
+}
+#dragonsDen .academy-dragon-portrait[data-expression="happy"]::before,
+#dragonsDen .academy-dragon-portrait[data-expression="happy"]::after {
+  animation: companionEarBounce .7s ease-in-out;
+}
+@keyframes companionEarWiggle {
+  0%, 100% { rotate: 0deg; }
+  30% { rotate: -8deg; }
+  65% { rotate: 5deg; }
+}
+@keyframes companionEarBounce {
+  0%, 100% { translate: 0 0; }
+  45% { translate: 0 -9px; }
+}
+#dragonsDen .companion-extra-control {
+  border-color: rgba(205, 176, 229, .75);
+  background: linear-gradient(135deg, rgba(255, 248, 255, .96), rgba(238, 224, 250, .96));
+  color: #49345d;
+}
+#dragonsDen .companion-extra-control:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(91, 62, 121, .17);
+}
+#dragonsDen .academy-dragon-controls {
+  max-width: 650px;
+  margin-inline: auto;
+}
+@media (max-width: 520px) {
+  #dragonsDen .academy-dragon-portrait { width: min(100%, 340px); }
+  #dragonsDen .academy-dragon-controls { gap: 9px; }
+  #dragonsDen .academy-dragon-control { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #dragonsDen .academy-dragon-portrait::before,
+  #dragonsDen .academy-dragon-portrait::after { animation: none !important; }
+}
