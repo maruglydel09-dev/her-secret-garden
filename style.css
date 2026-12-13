@@ -12597,6 +12597,10 @@ z-index: 6;
 .miffy-garden-visitor.is-left .miffy-garden-visitor-note:after { left:22px; }
 .miffy-garden-visitor.is-right .miffy-garden-visitor-note:after { left:auto; right:22px; }
 @keyframes miffyGardenPopIn { 0%{opacity:0;transform:translate(-50%,25px) scale(.72)} 68%{opacity:1;transform:translate(-50%,-5px) scale(1.04)} 100%{opacity:1;transform:translate(-50%,0) scale(1)} }
+.miffy-garden-visitor.is-left.is-arriving { animation-name:miffyGardenPopInLeft; }
+.miffy-garden-visitor.is-right.is-arriving { animation-name:miffyGardenPopInRight; }
+@keyframes miffyGardenPopInLeft { 0%{opacity:0;transform:translate(-25%,-50%) scale(.72)} 68%{opacity:1;transform:translate(-25%,-50%) scale(1.04)} 100%{opacity:1;transform:translate(-25%,-50%) scale(1)} }
+@keyframes miffyGardenPopInRight { 0%{opacity:0;transform:translate(25%,-50%) scale(.72)} 68%{opacity:1;transform:translate(25%,-50%) scale(1.04)} 100%{opacity:1;transform:translate(25%,-50%) scale(1)} }
 @keyframes miffyNoteFloat { 0%,100%{translate:0 0} 50%{translate:0 -3px} }
 @media(max-width:520px) {
   .miffy-garden-visitor { width:min(190px,58vw); gap:2px; }
