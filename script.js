@@ -1860,6 +1860,10 @@ syncAcademyDragonIdleMotionVisibility();
 
 function setMiffyCompanionPose(pose, announce = true) {
   if (!academyDragonPortrait || !["stand", "sit", "lay", "walk", "hop", "stretch", "groom"].includes(pose)) return false;
+  if (academyDragonPortrait.dataset.pose === pose) {
+    delete academyDragonPortrait.dataset.pose;
+    void academyDragonPortrait.getBoundingClientRect();
+  }
   academyDragonPortrait.dataset.pose = pose;
   academyDragonControls?.querySelectorAll("[data-companion-pose]").forEach((button) => {
     const selected = button.dataset.companionPose === pose;
@@ -2184,6 +2188,10 @@ function enforceMiffyCornerCopy() {
     ['button[data-companion-pose="stand"]', "Stand 🐰"],
     ['button[data-companion-pose="sit"]', "Sit 🍓"],
     ['button[data-companion-pose="lay"]', "Lie down ☁️"],
+    ['button[data-companion-pose="walk"]', "Walk 🐾"],
+    ['button[data-companion-pose="hop"]', "Hop ✨"],
+    ['button[data-companion-pose="stretch"]', "Stretch ☁️"],
+    ['button[data-companion-pose="groom"]', "Groom 🎀"],
     ['button[data-companion-action="feed"]', "Give Miffy a chocolate treat 🍫"],
     ['button[data-companion-action="cuddle"]', "Give Miffy a little cuddle 💗"],
     ['button[data-companion-action="play"]', "Play together with Miffy ✨"]
