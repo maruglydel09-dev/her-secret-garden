@@ -11286,6 +11286,81 @@ z-index: 6;
 
 /* Miffy's Cozy Room — furnished, softly lit, and roomy enough for wandering. */
 #dragonsDen .academy-baby-dragon-reveal { max-width: 900px; width: 100%; margin: 20px auto 30px; padding: 0; }
+
+/* Grounded Miffy proportions: smaller round head, upright ears, sturdy little body. */
+#dragonsDen .miffy-room-stage .academy-dragon-portrait {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: min(48%, 300px);
+  margin: 0;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-svg {
+  filter: drop-shadow(0 3px 3px rgba(66,43,75,.13));
+}
+#dragonsDen .academy-dragon-head-face .academy-dragon-head {
+  fill: #fffdfb !important;
+  stroke: #e4d7dc !important;
+  stroke-width: 2.4;
+}
+#dragonsDen .academy-dragon-head-face .academy-dragon-head-shine,
+#dragonsDen .academy-dragon-head-face .academy-dragon-brow,
+#dragonsDen .academy-dragon-head-face .companion-whisker,
+#dragonsDen .academy-dragon-head-face .companion-freckles {
+  display: none !important;
+}
+#dragonsDen .academy-dragon-head-face .academy-dragon-eye-white {
+  fill: #332b36 !important;
+  stroke: none !important;
+}
+#dragonsDen .academy-dragon-head-face .academy-dragon-iris,
+#dragonsDen .academy-dragon-head-face .academy-dragon-pupil,
+#dragonsDen .academy-dragon-head-face .academy-dragon-eye-glint,
+#dragonsDen .academy-dragon-head-face .academy-dragon-eye-glint-small {
+  display: none !important;
+}
+#dragonsDen .academy-dragon-head-face .academy-dragon-closed-eye {
+  stroke: #332b36 !important;
+  stroke-width: 2.5;
+}
+#dragonsDen .academy-dragon-head-face .companion-nose {
+  fill: #382e39 !important;
+}
+#dragonsDen .academy-dragon-head-face .companion-mouth {
+  fill: none !important;
+  stroke: #382e39 !important;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+#dragonsDen .academy-dragon-head-face .academy-dragon-blush {
+  fill: #f4c6d3 !important;
+  opacity: .5;
+}
+#dragonsDen .academy-dragon-character .miffy-bunny-body {
+  fill: #fffdfb !important;
+  stroke: #e4d7dc !important;
+  stroke-width: 2.4;
+}
+#dragonsDen .academy-dragon-character .miffy-bunny-belly {
+  fill: #fff5f1 !important;
+  stroke: #f1dfe1 !important;
+}
+#dragonsDen .academy-dragon-character .miffy-bunny-foot {
+  fill: #fffdfb !important;
+  stroke: #e4d7dc !important;
+  stroke-width: 2.2;
+}
+#dragonsDen .academy-dragon-character .companion-arm,
+#dragonsDen .academy-dragon-character .companion-hand {
+  fill: #fffdfb !important;
+  stroke: #e4d7dc !important;
+  stroke-width: 2.2;
+}
+#dragonsDen .academy-dragon-character .companion-paw-crease {
+  stroke: #d79fb2 !important;
+}
 #dragonsDen .miffy-room-stage {
   position: relative; isolation: isolate; min-height: clamp(340px, 52vw, 490px); width: 100%; overflow: hidden;
   border: 2px solid rgba(222,194,235,.78); border-radius: 28px;
