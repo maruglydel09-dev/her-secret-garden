@@ -11520,3 +11520,52 @@ z-index: 6;
 @media (prefers-reduced-motion: reduce) {
   #dragonsDen .miffy-room-stage .academy-dragon-portrait { transform:translate3d(-50%,0,0); }
 }
+
+
+/* Paw anatomy polish: distinct little mitten hands and grounded, toe-defined feet. */
+#dragonsDen .academy-dragon-character .companion-paw-arms {
+  pointer-events: none;
+}
+#dragonsDen .academy-dragon-character .companion-arm {
+  fill: #fffdfb !important;
+  stroke: #d9c6d5 !important;
+  stroke-width: 2.8 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#dragonsDen .academy-dragon-character .companion-hand {
+  fill: #fffdfb !important;
+  stroke: #d9c6d5 !important;
+  stroke-width: 2.6 !important;
+  stroke-linejoin: round;
+}
+#dragonsDen .academy-dragon-character .companion-paw-crease {
+  fill: none !important;
+  stroke: #d29caf !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round;
+}
+#dragonsDen .academy-dragon-character .miffy-bunny-foot {
+  fill: #fffdfb !important;
+  stroke: #d9c6d5 !important;
+  stroke-width: 2.5 !important;
+  stroke-linejoin: round;
+}
+#dragonsDen .academy-dragon-character .miffy-bunny-paw-pad {
+  fill: #e9a9bf !important;
+  stroke: #d18ba7 !important;
+  stroke-width: 1 !important;
+}
+#dragonsDen .academy-dragon-character .miffy-bunny-toe {
+  fill: #f1c1d0 !important;
+  stroke: #d99bb2 !important;
+  stroke-width: .9 !important;
+}
+#dragonsDen .academy-dragon-portrait[data-expression="happy"] .companion-paw-arms {
+  animation: miffyPawCheer .48s ease-in-out 2;
+  transform-origin: 140px 198px;
+}
+@keyframes miffyPawCheer {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-5px) rotate(-2deg); }
+}
