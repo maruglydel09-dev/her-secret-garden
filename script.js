@@ -2152,11 +2152,10 @@ function enforceMiffyCornerCopy() {
     });
   });
 }
+// Apply the Miffy-only copy cleanup once. Avoid observing the entire room:
+// frequent button/dialogue updates would otherwise trigger repeated full-tree scans
+// on mobile devices.
 enforceMiffyCornerCopy();
-if (dragonsDen && "MutationObserver" in window) {
-  const miffyCopyObserver = new MutationObserver(enforceMiffyCornerCopy);
-  miffyCopyObserver.observe(dragonsDen, { childList: true, subtree: true, characterData: true });
-}
 
 renderAcademyIntroduction();
 window.dispatchEvent(new Event(HER_SECRET_GARDEN_DRAGON_NAME_CHANGED_EVENT));
