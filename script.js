@@ -5618,11 +5618,9 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
     bunnyButton.textContent = "🐰";
   }
 
-  const spots = [
-    {left:false,high:false}, {left:true,high:false},
-    {left:false,high:true}, {left:true,high:true},
-    {left:false,high:false}, {left:true,high:false}
-  ];
+  // Miffy peeks from the middle of each screen edge, not the corners.
+  const spots = ["bottom","top","left","right"];
+
   let spotIndex = dayNumber % spots.length;
   let extraIndex = -1;
   let moveTimer = null;
@@ -5639,8 +5637,8 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
   }
   function placeVisitor(index, animate = true) {
     const spot = spots[index % spots.length];
-    visitor.classList.toggle("is-left",spot.left);
-    visitor.classList.toggle("is-high",spot.high);
+    visitor.classList.remove("is-top","is-bottom","is-left","is-right");
+    visitor.classList.add("is-" + spot);
     visitor.classList.remove("is-arriving","is-leaving");
     if (animate) {
       void visitor.offsetWidth;
