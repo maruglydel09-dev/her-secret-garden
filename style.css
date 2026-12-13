@@ -10818,3 +10818,127 @@ z-index: 6;
 #dragonsDen .academy-dragon-portrait[data-expression="happy"] .companion-ear-pair {
   animation: companionEarBounce .7s ease-in-out;
 }
+
+
+/* Miffy's little paws, expressive poses and playful body language. */
+#dragonsDen .companion-paw-arms { pointer-events: none; }
+#dragonsDen .companion-arm {
+  fill: #fffaff;
+  stroke: #d8c8e9;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#dragonsDen .companion-hand {
+  fill: #fffaff;
+  stroke: #d8c8e9;
+  stroke-width: 2.5;
+}
+#dragonsDen .companion-paw-crease {
+  fill: none;
+  stroke: #d5a8c2;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+#dragonsDen .academy-dragon-claw {
+  opacity: .9;
+  fill: none;
+  stroke: #d5a8c2;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+#dragonsDen .academy-dragon-foot {
+  filter: drop-shadow(0 2px 1px rgba(116, 83, 132, .12));
+}
+#dragonsDen .companion-pose-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin: 8px auto 3px;
+  padding: 12px;
+  border: 1px solid rgba(205, 176, 229, .55);
+  border-radius: 18px;
+  background: rgba(255, 248, 255, .58);
+}
+#dragonsDen .companion-pose-label {
+  flex-basis: 100%;
+  color: #654b78;
+  font-size: .9rem;
+  font-weight: 700;
+  text-align: center;
+}
+#dragonsDen .companion-pose-button {
+  min-width: 92px;
+  border: 1px solid #d7c2e7;
+  background: linear-gradient(145deg, #fffaff, #f1e6fa);
+  color: #533c68;
+}
+#dragonsDen .companion-pose-button[aria-pressed="true"] {
+  border-color: #b88bcf;
+  background: linear-gradient(145deg, #ead8f6, #fff0f7);
+  box-shadow: inset 0 0 0 1px rgba(184, 139, 207, .25), 0 4px 12px rgba(113, 78, 139, .12);
+}
+#dragonsDen .academy-dragon-portrait[data-pose="sit"] .academy-dragon-body-movement {
+  transform: translateY(8px) scaleY(.94);
+  transform-origin: 140px 211px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="sit"] .companion-paw-arms {
+  transform: translateY(5px);
+}
+#dragonsDen .academy-dragon-portrait[data-pose="sit"] .academy-dragon-foot-left-group {
+  transform: translate(-5px, -1px) scaleX(1.12);
+  transform-origin: 108px 242px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="sit"] .academy-dragon-foot-right-group {
+  transform: translate(5px, -1px) scaleX(1.12);
+  transform-origin: 172px 242px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="lay"] .academy-dragon-character {
+  transform: rotate(90deg);
+  transform-origin: 140px 140px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="lay"] .academy-dragon-head-motion {
+  transform-origin: 140px 130px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="lay"] .companion-ear-pair {
+  animation: companionLayEarFlop .8s ease-out both;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="sit"] .companion-hand {
+  fill: #fff3f8;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="stand"] .companion-paw-arms {
+  animation: companionPawSway 3.8s ease-in-out infinite;
+  transform-origin: 140px 204px;
+}
+#dragonsDen .academy-dragon-portrait[data-expression="happy"] .companion-hand {
+  animation: companionHappyPaws .45s ease-in-out 2;
+}
+#dragonsDen .academy-dragon-portrait[data-expression="startled"] .companion-paw-arms {
+  transform: translateY(-8px) scale(1.08);
+  transform-origin: 140px 210px;
+}
+@keyframes companionPawSway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-3deg); }
+}
+@keyframes companionHappyPaws {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes companionLayEarFlop {
+  0% { transform: rotate(0deg); }
+  45% { transform: rotate(8deg); }
+  100% { transform: rotate(3deg); }
+}
+@media (max-width: 520px) {
+  #dragonsDen .companion-pose-controls { gap: 7px; padding: 10px 7px; }
+  #dragonsDen .companion-pose-button { flex: 1 1 28%; min-width: 0; padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #dragonsDen .academy-dragon-portrait[data-pose="stand"] .companion-paw-arms,
+  #dragonsDen .academy-dragon-portrait[data-expression="happy"] .companion-hand,
+  #dragonsDen .academy-dragon-portrait[data-pose="lay"] .companion-ear-pair { animation: none !important; }
+}
