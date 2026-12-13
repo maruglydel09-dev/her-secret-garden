@@ -1782,6 +1782,7 @@ function setAcademyDragonExpression(expression, moveFocus = false) {
   if (academyDragonSleepButton) academyDragonSleepButton.hidden = isSleeping;
   if (academyDragonWakeButton) academyDragonWakeButton.hidden = !isSleeping;
   if (academyDragonWanderButton) academyDragonWanderButton.disabled = isSleeping;
+  academyDragonControls?.querySelectorAll("button[data-companion-action]").forEach((button) => { button.disabled = isSleeping; });
   academyDragonControls?.querySelectorAll("button[data-academy-expression]").forEach((button) => {
     if (button !== academyDragonSleepButton && button !== academyDragonWakeButton) {
       button.disabled = isSleeping;
@@ -1847,6 +1848,57 @@ academyDragonWanderButton?.addEventListener("click", () => {
   if (academyDragonPortrait?.dataset.expression === "sleeping") return;
   if (academyDragonPortrait?.hasAttribute("data-reaction")) return;
   triggerAcademyDragonReaction("wander");
+});
+
+/* Small companion moments: feeding and play are gentle, optional, and saved locally. */
+const DRAGON_COMPANION_MOMENTS_KEY = "herSecretGardenCompanionMoments_v1";
+function loadDragonCompanionMoments() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(DRAGON_COMPANION_MOMENTS_KEY) || "null");
+    return {
+      treats: Number.isInteger(saved?.treats) && saved.treats >= 0 ? saved.treats : 0,
+      playdates: Number.isInteger(saved?.playdates) && saved.playdates >= 0 ? saved.playdates : 0
+    };
+  } catch {
+    return { treats: 0, playdates: 0 };
+  }
+}
+const dragonCompanionMoments = loadDragonCompanionMoments();
+function saveDragonCompanionMoments() {
+  try { localStorage.setItem(DRAGON_COMPANION_MOMENTS_KEY, JSON.stringify(dragonCompanionMoments)); }
+  catch (error) { console.warn("Could not save companion moments:", error); }
+}
+academyDragonControls?.addEventListener("click", (event) => {
+  const button = event.target instanceof Element
+    ? event.target.closest("button[data-companion-action]")
+    : null;
+  if (!button || !academyDragonControls.contains(button)) return;
+  if (academyDragonPortrait?.dataset.expression === "sleeping" || academyDragonPortrait?.hasAttribute("data-reaction")) return;
+
+  const name = getAcademyDragonDisplayName("my little buddy");
+  if (button.dataset.companionAction === "feed") {
+    dragonCompanionMoments.treats += 1;
+    saveDragonCompanionMoments();
+    setAcademyDragonExpression("happy");
+    setAcademyDragonDialogue([
+      `${name} munches the chocolate very politely. The crumbs say otherwise. 🍫`,
+      `A tiny happy wiggle! ${name} says, "Mimi, you understand the important things in life."`,
+      `${name} accepts the treat with both little paws. Snack mission: successful.`
+    ][Math.floor(Math.random() * 3)]);
+    if (academyDragonExpressionStatus) academyDragonExpressionStatus.textContent = `Chocolate treats shared: ${dragonCompanionMoments.treats}. ${name} looks delighted.`;
+    triggerAcademyDragonReaction("talk");
+  } else if (button.dataset.companionAction === "play") {
+    dragonCompanionMoments.playdates += 1;
+    saveDragonCompanionMoments();
+    setAcademyDragonExpression("happy");
+    setAcademyDragonDialogue([
+      `${name} does a tiny hop, then looks around as if that was a very grand performance.`,
+      `${name} zooms in one little circle. "Again? AGAIN?"`,
+      `${name} wiggles with excitement. Mimi has officially been recruited for playtime.`
+    ][Math.floor(Math.random() * 3)]);
+    if (academyDragonExpressionStatus) academyDragonExpressionStatus.textContent = `Little playdates: ${dragonCompanionMoments.playdates}. That was fun!`;
+    triggerAcademyDragonReaction("wander");
+  }
 });
 
 academyDragonNameInput?.addEventListener("input", () => {
