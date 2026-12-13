@@ -1326,6 +1326,13 @@ function scheduleMiffyRoomAction() {
     if (!available.length) available = MIFFY_ROOM_MOMENTS;
     const moment = available[Math.floor(Math.random() * available.length)];
     miffyLastRandomLine = moment.line;
+    const poseChoices = {
+      happy: ["hop", "stretch", "groom", "walk"],
+      startled: ["hop", "walk"],
+      neutral: ["sit", "groom", "stretch", "stand"]
+    };
+    const choices = poseChoices[moment.expression] || ["stand"];
+    academyDragonPortrait.dataset.pose = choices[Math.floor(Math.random() * choices.length)];
     academyDragonPortrait.dataset.expression = moment.expression;
     setAcademyDragonDialogue(moment.line);
     if (miffyRoomReactionTimer !== null) window.clearTimeout(miffyRoomReactionTimer);
@@ -1333,6 +1340,9 @@ function scheduleMiffyRoomAction() {
       miffyRoomReactionTimer = null;
       if (academyDragonPortrait && academyDragonPortrait.dataset.expression !== "sleeping") {
         academyDragonPortrait.dataset.expression = "neutral";
+        if (academyDragonPortrait.dataset.pose !== "lay") {
+          academyDragonPortrait.dataset.pose = "stand";
+        }
       }
       scheduleMiffyRoomAction();
     }, 3200);
@@ -1849,7 +1859,7 @@ if ("MutationObserver" in window) {
 syncAcademyDragonIdleMotionVisibility();
 
 function setMiffyCompanionPose(pose, announce = true) {
-  if (!academyDragonPortrait || !["stand", "sit", "lay"].includes(pose)) return false;
+  if (!academyDragonPortrait || !["stand", "sit", "lay", "walk", "hop", "stretch", "groom"].includes(pose)) return false;
   academyDragonPortrait.dataset.pose = pose;
   academyDragonControls?.querySelectorAll("[data-companion-pose]").forEach((button) => {
     const selected = button.dataset.companionPose === pose;
@@ -1859,7 +1869,11 @@ function setMiffyCompanionPose(pose, announce = true) {
   const poseMessages = {
     stand: "Miffy is standing tall. Tiny bunny. Huge confidence.",
     sit: "Miffy is sitting politely. The ears are listening. The brain is buffering. 🐰",
-    lay: "Miffy is having a dramatic little flop. Absolutely no meetings today. ☁️"
+    lay: "Miffy is having a dramatic little flop. Absolutely no meetings today. ☁️",
+    walk: "Tiny steps, important bunny business. 🐾",
+    hop: "Boing! Miffy has temporarily become a fluffy spring. ✨",
+    stretch: "Big stretch. Small bunny. Very serious wellness routine. ☁️",
+    groom: "Miffy is tidying her ears. Beauty takes dedication. 🎀"
   };
   if (announce && academyDragonExpressionStatus) academyDragonExpressionStatus.textContent = poseMessages[pose];
   return true;
