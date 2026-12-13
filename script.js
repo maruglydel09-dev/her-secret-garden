@@ -578,6 +578,7 @@ function openDestination(destination, trigger = null) {
     renderAcademyIntroduction();
     setAcademyDragonExpression("neutral");
     greetAcademyDragonOnVisit();
+    scheduleMiffyRoomAction();
   }
   else if (destination === "whisperingQuill" && whisperingQuill) {
     whisperingQuill.hidden = false;
