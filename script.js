@@ -1808,7 +1808,9 @@ academyDragonPortrait?.addEventListener("pointerdown", (event) => {
     setAcademyDragonExpression("neutral");
   }
   academyDragonPortrait.classList.remove("companion-being-petted", "companion-being-dragged");
-  academyDragonPortrait.classList.add("companion-being-petted");
+  academyDragonPortrait.classList.remove("companion-tap-bounce");
+  void academyDragonPortrait.offsetWidth;
+  academyDragonPortrait.classList.add("companion-being-petted", "companion-tap-bounce");
   academyDragonPortrait.dataset.touching = "true";
   academyDragonPortrait.setPointerCapture?.(event.pointerId);
   setAcademyDragonExpression("petted");
@@ -1836,6 +1838,11 @@ function releaseMiffyTouch() {
 academyDragonPortrait?.addEventListener("pointerup", releaseMiffyTouch);
 academyDragonPortrait?.addEventListener("pointercancel", releaseMiffyTouch);
 academyDragonPortrait?.addEventListener("lostpointercapture", releaseMiffyTouch);
+academyDragonPortrait?.addEventListener("animationend", (event) => {
+  if (event.animationName === "miffyTapBounce") {
+    academyDragonPortrait.classList.remove("companion-tap-bounce");
+  }
+});
 academyDragonPortrait?.addEventListener("keydown", (event) => {
   if (event.key === "Enter" || event.key === " ") {
     event.preventDefault();
