@@ -10950,8 +10950,9 @@ z-index: 6;
   isolation: isolate;
   overflow: visible;
   cursor: grab;
-  touch-action: manipulation;
+  touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
   user-select: none;
   -webkit-user-select: none;
   filter: drop-shadow(0 12px 16px rgba(96, 66, 125, .14));
@@ -11036,6 +11037,17 @@ z-index: 6;
 #dragonsDen .academy-dragon-portrait.companion-being-petted {
   filter: drop-shadow(0 15px 22px rgba(190, 128, 180, .25));
 }
+#dragonsDen .academy-dragon-portrait.companion-tap-bounce .academy-dragon-character {
+  animation: miffyTapBounce .62s cubic-bezier(.2,.8,.25,1) both;
+  transform-origin: 140px 220px;
+}
+#dragonsDen .academy-dragon-portrait.companion-tap-bounce .academy-dragon-head-motion {
+  animation: miffyHeadNuzzle .42s ease-in-out 2 alternate;
+  transform-origin: 140px 140px;
+}
+#dragonsDen .academy-dragon-portrait.companion-tap-bounce .companion-ear-pair {
+  animation: companionEarWiggle .5s ease-in-out 2 alternate;
+}
 #dragonsDen .academy-dragon-portrait.companion-being-petted .academy-dragon-head-motion {
   animation: miffyHeadNuzzle .55s ease-in-out infinite alternate;
   transform-origin: 140px 140px;
@@ -11089,6 +11101,13 @@ z-index: 6;
   0%, 100% { transform: translateY(0) rotate(0); }
   45% { transform: translateY(-6px) rotate(-2deg); }
 }
+@keyframes miffyTapBounce {
+  0% { transform: translateY(0) scale(1); }
+  28% { transform: translateY(-9px) scale(1.025,.98); }
+  52% { transform: translateY(1px) scale(.99,1.015); }
+  76% { transform: translateY(-3px) scale(1.01,.995); }
+  100% { transform: translateY(0) scale(1); }
+}
 @keyframes miffyTinyHop {
   0%, 100% { transform: translateY(0); }
   45% { transform: translateY(-8px); }
@@ -11112,7 +11131,10 @@ z-index: 6;
   #dragonsDen .academy-dragon-portrait[data-expression="sleeping"] .academy-dragon-character,
   #dragonsDen .academy-dragon-portrait.companion-being-petted .academy-dragon-head-motion,
   #dragonsDen .academy-dragon-portrait.companion-being-petted .companion-ear-pair,
-  #dragonsDen .academy-dragon-portrait.companion-being-petted .companion-paw-arms {
+  #dragonsDen .academy-dragon-portrait.companion-being-petted .companion-paw-arms,
+  #dragonsDen .academy-dragon-portrait.companion-tap-bounce .academy-dragon-character,
+  #dragonsDen .academy-dragon-portrait.companion-tap-bounce .academy-dragon-head-motion,
+  #dragonsDen .academy-dragon-portrait.companion-tap-bounce .companion-ear-pair {
     animation: none !important;
   }
 }
