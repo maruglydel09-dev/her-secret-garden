@@ -1359,10 +1359,23 @@ const MIFFY_TOY_MOMENTS = {
   bell: { pose: "peek", line: "Ding ding! Is that the snack delivery bell? I am READY. 🔔", reaction: "bell" }
 };
 let miffyToyActionTimer = null;
+let miffyToyAdventureTimer = null;
 let miffyLastToy = "";
+function canMiffyUseCozyRoom() {
+  return Boolean(
+    dragonsDen && !dragonsDen.hidden && !document.hidden &&
+    dragonsDen.dataset.academyRoom !== "potion-laboratory" &&
+    academyDragonPortrait && academyBabyDragonReveal && !academyBabyDragonReveal.hidden &&
+    academyDragonPortrait.dataset.expression !== "sleeping"
+  );
+}
 function playWithMiffyToy(toyId, isAutonomous = false) {
   const moment = MIFFY_TOY_MOMENTS[toyId];
-  if (!moment || !academyDragonPortrait || !canAcademyDragonWander()) return false;
+  if (!moment || !academyDragonPortrait || !canMiffyUseCozyRoom()) return false;
+  if (miffyToyAdventureTimer !== null) {
+    window.clearTimeout(miffyToyAdventureTimer);
+    miffyToyAdventureTimer = null;
+  }
   if (miffyToyActionTimer !== null) window.clearTimeout(miffyToyActionTimer);
   cancelAcademyDragonReaction();
   setMiffyCompanionPose(moment.pose, false);
@@ -1398,10 +1411,11 @@ dragonsDen?.addEventListener("click", (event) => {
   playWithMiffyToy(toyButton.dataset.miffyToy);
 });
 function scheduleMiffyToyAdventure() {
-  if (miffyToyActionTimer !== null || !canAcademyDragonWander()) return;
+  if (miffyToyAdventureTimer !== null || miffyToyActionTimer !== null || !canMiffyUseCozyRoom()) return;
   const delay = 14500 + Math.random() * 11000;
-  window.setTimeout(() => {
-    if (!canAcademyDragonWander() || miffyToyActionTimer !== null) return;
+  miffyToyAdventureTimer = window.setTimeout(() => {
+    miffyToyAdventureTimer = null;
+    if (!canMiffyUseCozyRoom() || miffyToyActionTimer !== null) return;
     const toyIds = Object.keys(MIFFY_TOY_MOMENTS).filter(id => id !== miffyLastToy);
     const toyId = toyIds[Math.floor(Math.random() * toyIds.length)] || "carrot";
     miffyLastToy = toyId;
