@@ -12382,9 +12382,15 @@ z-index: 6;
 #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active]:not([data-expression="sleeping"]):not([data-pose="sit"]):not([data-pose="lay"]):not([data-pose="stand"]):not([data-reaction])[data-pose="hop"] {
   animation:none !important;
 }
-#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active]:not([data-expression="sleeping"]):not([data-pose="sit"]):not([data-pose="lay"]):not([data-pose="stand"]):not([data-reaction])[data-pose="walk"] .academy-dragon-foot-left-group,
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active]:not([data-expression="sleeping"]):not([data-pose="sit"]):not([data-pose="lay"]):not([data-pose="stand"]):not([data-reaction])[data-pose="walk"] .academy-dragon-foot-left-group {
+  animation:miffyWalkLeftStep .72s ease-in-out infinite !important;
+  transform-box:view-box;
+  transform-origin:112px 242px;
+}
 #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active]:not([data-expression="sleeping"]):not([data-pose="sit"]):not([data-pose="lay"]):not([data-pose="stand"]):not([data-reaction])[data-pose="walk"] .academy-dragon-foot-right-group {
-  animation-duration:.72s !important;
+  animation:miffyWalkRightStep .72s ease-in-out infinite !important;
+  transform-box:view-box;
+  transform-origin:168px 242px;
 }
 #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active]:not([data-expression="sleeping"]):not([data-pose="sit"]):not([data-pose="lay"]):not([data-pose="stand"]):not([data-reaction])[data-pose="hop"] .academy-dragon-foot-left-group,
 #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active]:not([data-expression="sleeping"]):not([data-pose="sit"]):not([data-pose="lay"]):not([data-pose="stand"]):not([data-reaction])[data-pose="hop"] .academy-dragon-foot-right-group {
