@@ -12821,3 +12821,47 @@ z-index: 6;
   .miffy-garden-visitor.is-note-button .miffy-garden-visitor-note { padding:7px 8px !important; }
   .miffy-garden-visitor.is-note-button .miffy-garden-visitor-note p { font-size:9px !important; }
 }
+
+
+/* Miffy can pop up around every garden scene, with clear safe-edge placement. */
+.miffy-garden-visitor.is-note-button {
+  position:fixed !important;
+  z-index:10020 !important;
+  width:min(236px,88vw) !important;
+  min-height:0 !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:flex-end !important;
+  justify-content:center !important;
+  gap:3px !important;
+  transform:none !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:none !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-bunny {
+  flex:0 0 78px !important; width:78px !important; min-width:78px !important;
+  height:90px !important; min-height:90px !important;
+}
+.miffy-garden-visitor.is-note-button .miffy-garden-visitor-note {
+  flex:1 1 0 !important; width:auto !important; min-width:0 !important;
+  margin:0 0 9px !important; padding:8px 9px !important;
+}
+.miffy-garden-visitor.is-note-button.miffy-spot-top-right,
+.miffy-garden-visitor.is-note-button.miffy-spot-bottom-right { flex-direction:row-reverse !important; }
+.miffy-garden-visitor.is-note-button.miffy-spot-top-right .miffy-garden-visitor-note:after,
+.miffy-garden-visitor.is-note-button.miffy-spot-bottom-right .miffy-garden-visitor-note:after {
+  left:auto !important; right:-6px !important;
+  border-left:0 !important; border-right:1px solid #d9b9ed !important;
+}
+.miffy-garden-visitor.is-note-button.miffy-spot-bottom-left,
+.miffy-garden-visitor.is-note-button.miffy-spot-bottom-right {
+  align-items:flex-end !important;
+}
+@media(max-width:380px) {
+  .miffy-garden-visitor.is-note-button { width:min(220px,92vw) !important; }
+  .miffy-garden-visitor.is-note-button .miffy-garden-visitor-bunny {
+    flex-basis:68px !important; width:68px !important; min-width:68px !important;
+    height:80px !important; min-height:80px !important;
+  }
+}
