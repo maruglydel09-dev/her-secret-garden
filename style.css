@@ -12238,3 +12238,85 @@ z-index: 6;
 @media(prefers-reduced-motion:reduce) {
   #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose] * { animation-duration:.01ms !important; animation-iteration-count:1 !important; }
 }
+
+
+/* Miffy controls: calmer spacing, compact touch targets, and a restrained adventure button. */
+#dragonsDen .academy-dragon-controls {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  gap:8px;
+  width:min(100%,620px);
+  max-width:620px;
+  margin:18px auto 0;
+}
+#dragonsDen .academy-dragon-controls > .academy-dragon-control {
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  padding:9px 10px;
+  font-size:12px;
+  line-height:1.25;
+  white-space:normal;
+}
+#dragonsDen #academyDragonWanderButton {
+  grid-column:1 / -1;
+  justify-self:center;
+  width:min(100%,270px);
+  min-height:44px;
+  padding:9px 16px;
+  font-size:12px;
+  letter-spacing:.01em;
+}
+#dragonsDen .companion-pose-controls {
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  width:100%;
+  margin:5px 0 2px;
+  padding:12px;
+}
+#dragonsDen .companion-pose-label {
+  grid-column:1 / -1;
+  margin-bottom:2px;
+}
+#dragonsDen .companion-pose-button {
+  min-width:0;
+  min-height:42px;
+  padding:8px 7px;
+  font-size:11.5px;
+}
+#dragonsDen .academy-dragon-controls > .companion-extra-control {
+  min-height:44px;
+}
+@media(max-width:600px) {
+  #dragonsDen .academy-dragon-controls {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+    width:100%;
+    padding-inline:2px;
+  }
+  #dragonsDen #academyDragonWanderButton {
+    width:min(100%,250px);
+  }
+  #dragonsDen .companion-pose-controls {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px;
+    padding:10px 8px;
+  }
+  #dragonsDen .companion-pose-button {
+    min-height:42px;
+    padding:8px 5px;
+    font-size:11px;
+  }
+}
+@media(max-width:360px) {
+  #dragonsDen .academy-dragon-controls > .academy-dragon-control {
+    padding-inline:7px;
+    font-size:11px;
+  }
+  #dragonsDen .companion-pose-controls {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
