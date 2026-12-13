@@ -2218,6 +2218,10 @@ function enforceMiffyCornerCopy() {
     ['button[data-companion-pose="hop"]', "Hop ✨"],
     ['button[data-companion-pose="stretch"]', "Stretch ☁️"],
     ['button[data-companion-pose="groom"]', "Groom 🎀"],
+    ['button[data-companion-pose="wave"]', "Wave 👋"],
+    ['button[data-companion-pose="curious"]', "Curious 👀"],
+    ['button[data-companion-pose="peek"]', "Peek 🐰"],
+    ['button[data-companion-pose="play"]', "Play ✨"],
     ['button[data-companion-action="feed"]', "Give Miffy a chocolate treat 🍫"],
     ['button[data-companion-action="cuddle"]', "Give Miffy a little cuddle 💗"],
     ['button[data-companion-action="play"]', "Play together with Miffy ✨"]
