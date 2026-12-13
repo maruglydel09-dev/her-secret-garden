@@ -11569,3 +11569,167 @@ z-index: 6;
   0%,100% { transform: translateY(0) rotate(0); }
   50% { transform: translateY(-5px) rotate(-2deg); }
 }
+
+
+/* MIFFY'S COORDINATED MOTION RIG — each action moves connected body parts together. */
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-expression="sleeping"] {
+  animation: none !important;
+  left: 50% !important;
+  transform: translate3d(-50%,0,0) !important;
+  will-change: auto;
+}
+#dragonsDen .academy-dragon-portrait[data-expression="sleeping"] .academy-dragon-character {
+  animation: none !important;
+  transform: rotate(90deg) translateY(-5px) scale(.84) !important;
+  transform-origin: 140px 140px !important;
+}
+#dragonsDen .academy-dragon-portrait[data-expression="sleeping"] .academy-dragon-body-movement {
+  animation: miffySleepBody 3.8s ease-in-out infinite !important;
+  transform-origin: 140px 220px;
+}
+#dragonsDen .academy-dragon-portrait[data-expression="sleeping"] .companion-ear-pair {
+  animation: none !important;
+  transform: rotate(-66deg) translate(8px,13px) !important;
+  transform-origin: 140px 88px !important;
+}
+#dragonsDen .academy-dragon-portrait[data-expression="sleeping"] .companion-paw-arms {
+  animation: miffySleepPaws 4s ease-in-out infinite;
+  transform-origin: 140px 190px;
+}
+#dragonsDen .academy-dragon-portrait[data-expression="sleeping"] .academy-dragon-foot-left-group,
+#dragonsDen .academy-dragon-portrait[data-expression="sleeping"] .academy-dragon-foot-right-group {
+  animation: none !important;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="walk"]:not([data-expression="sleeping"]) .academy-dragon-body-movement {
+  animation: miffyWalkBody .52s ease-in-out infinite;
+  transform-origin: 140px 220px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="walk"] .academy-dragon-foot-left-group {
+  animation: miffyWalkStep .52s ease-in-out infinite;
+  transform-origin: 116px 239px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="walk"] .academy-dragon-foot-right-group {
+  animation: miffyWalkStep .52s ease-in-out -.26s infinite;
+  transform-origin: 168px 239px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="walk"] .companion-paw-arms {
+  animation: miffyWalkArms .52s ease-in-out infinite;
+  transform-origin: 140px 184px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="walk"] .companion-ear-pair {
+  animation: miffyWalkEars .52s ease-in-out infinite;
+  transform-origin: 140px 88px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="hop"] .academy-dragon-character {
+  animation: miffyFullHop .72s cubic-bezier(.28,.72,.3,1) both;
+  transform-origin: 140px 245px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="hop"] .companion-ear-pair {
+  animation: miffyHopEars .72s ease-out both;
+  transform-origin: 140px 88px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="hop"] .companion-paw-arms {
+  animation: miffyHopPaws .72s ease-out both;
+  transform-origin: 140px 190px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="stretch"] .academy-dragon-body-movement {
+  animation: miffyStretchBody 1.45s ease-in-out both;
+  transform-origin: 140px 220px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="stretch"] .companion-paw-arms {
+  animation: miffyStretchPaws 1.45s ease-in-out both;
+  transform-origin: 140px 190px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="stretch"] .companion-ear-pair {
+  animation: miffyStretchEars 1.45s ease-in-out both;
+  transform-origin: 140px 88px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="groom"] .companion-paw-arms {
+  animation: miffyGroomPaws 1.8s ease-in-out both;
+  transform-origin: 140px 190px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="groom"] .academy-dragon-head-face {
+  animation: miffyGroomHead 1.8s ease-in-out both;
+  transform-box: fill-box;
+  transform-origin: 50% 65%;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="sit"] .academy-dragon-body-movement {
+  transform: translateY(5px) scaleY(.96);
+  transform-origin: 140px 245px;
+}
+#dragonsDen .academy-dragon-portrait[data-pose="sit"] .companion-ear-pair {
+  animation: miffyListeningEars 3.4s ease-in-out infinite;
+  transform-origin: 140px 88px;
+}
+@keyframes miffySleepBody {
+  0%,100% { transform: translateY(1px) scale(1); }
+  50% { transform: translateY(2px) scale(1.018,.985); }
+}
+@keyframes miffySleepPaws {
+  0%,100% { transform: translateY(1px) rotate(0); }
+  50% { transform: translateY(3px) rotate(2deg); }
+}
+@keyframes miffyWalkBody {
+  0%,100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-3px) scaleY(1.012); }
+}
+@keyframes miffyWalkStep {
+  0%,100% { transform: translateY(2px) rotate(5deg); }
+  50% { transform: translateY(-4px) rotate(-7deg); }
+}
+@keyframes miffyWalkArms {
+  0%,100% { transform: rotate(5deg) translateY(0); }
+  50% { transform: rotate(-5deg) translateY(-2px); }
+}
+@keyframes miffyWalkEars {
+  0%,100% { transform: rotate(0); }
+  50% { transform: rotate(5deg) translateY(2px); }
+}
+@keyframes miffyFullHop {
+  0%,100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-19px) scale(.98,1.025); }
+  68% { transform: translateY(1px) scale(1.035,.96); }
+}
+@keyframes miffyHopEars {
+  0%,100% { transform: rotate(0); }
+  35% { transform: rotate(-12deg) translateY(-5px); }
+  68% { transform: rotate(8deg) translateY(2px); }
+}
+@keyframes miffyHopPaws {
+  0%,100% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-8px) rotate(-8deg); }
+  68% { transform: translateY(-2px) rotate(5deg); }
+}
+@keyframes miffyStretchBody {
+  0%,100% { transform: scale(1); }
+  38%,65% { transform: translateY(-5px) scaleX(.96) scaleY(1.06); }
+}
+@keyframes miffyStretchPaws {
+  0%,100% { transform: translateY(0) scale(1); }
+  38%,65% { transform: translateY(-12px) scale(1.06); }
+}
+@keyframes miffyStretchEars {
+  0%,100% { transform: rotate(0); }
+  38%,65% { transform: rotate(-8deg) translateY(-3px); }
+}
+@keyframes miffyGroomPaws {
+  0%,100% { transform: translateY(0) rotate(0); }
+  25%,70% { transform: translateY(-13px) rotate(-7deg); }
+  48% { transform: translateY(-10px) rotate(6deg); }
+}
+@keyframes miffyGroomHead {
+  0%,100% { transform: rotate(0); }
+  35%,65% { transform: rotate(-5deg) translateY(2px); }
+}
+@keyframes miffyListeningEars {
+  0%,100% { transform: rotate(0); }
+  45% { transform: rotate(-5deg); }
+  70% { transform: rotate(3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #dragonsDen .academy-dragon-portrait[data-pose] *,
+  #dragonsDen .academy-dragon-portrait[data-expression="sleeping"] * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
