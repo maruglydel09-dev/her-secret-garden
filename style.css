@@ -12397,3 +12397,12 @@ z-index: 6;
   animation:none !important;
   transform:none !important;
 }
+
+
+/* Any manually selected pose suspends the background room-roaming path. */
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose] {
+  animation:none !important;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-pose="walk"] {
+  animation:miffyWalkAcrossRoom 4.2s cubic-bezier(.42,0,.28,1) 1 both !important;
+}
