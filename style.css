@@ -10740,3 +10740,21 @@ z-index: 6;
 #dragonsDen .academy-dragon-portrait[data-expression="startled"] .academy-dragon-blush { opacity: .35; }
 #dragonsDen .companion-extra-control { min-height: 46px; }
 @keyframes companionBowFlutter { 0%,100% { transform: rotate(0); } 40% { transform: rotate(-9deg); } 75% { transform: rotate(8deg); } }
+
+#dragonsDen .academy-dragon-smile { display: none; }
+#dragonsDen .companion-mouth { opacity: 1; }
+#dragonsDen .companion-heart { opacity: 0; fill: #f2a8ca; stroke: #df8db6; stroke-width: 2; transform-box: fill-box; transform-origin: center; }
+#dragonsDen .academy-dragon-portrait[data-expression="petted"] .companion-heart,
+#dragonsDen .academy-dragon-portrait[data-expression="happy"] .companion-heart { animation: companionHeartPop .85s ease-out both; }
+#dragonsDen .academy-dragon-portrait[data-expression="petted"] .companion-heart-right { animation-delay: .12s; }
+#dragonsDen .academy-dragon-portrait[data-expression="startled"] .companion-mouth { opacity: 0; }
+#dragonsDen .academy-dragon-portrait[data-expression="startled"] .academy-dragon-surprised-mouth { fill: #9b6d91; }
+#dragonsDen .academy-dragon-portrait[data-expression="sleeping"] .companion-mouth { opacity: .35; }
+#dragonsDen .academy-dragon-portrait[data-expression="sleeping"] .companion-freckles { opacity: .25; }
+#dragonsDen .academy-dragon-portrait[data-expression="petted"] .companion-bow,
+#dragonsDen .academy-dragon-portrait[data-expression="happy"] .companion-bow { filter: drop-shadow(0 0 7px #f7c4e8); }
+@keyframes companionHeartPop {
+  0% { opacity: 0; transform: scale(.35) translateY(8px); }
+  30% { opacity: 1; transform: scale(1.12) translateY(-3px); }
+  100% { opacity: 0; transform: scale(.8) translateY(-22px); }
+}
