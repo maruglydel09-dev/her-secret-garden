@@ -843,12 +843,24 @@ function chooseAcademyDragonDialogue(topic) {
 }
 
 function setAcademyDragonDialogue(message) {
-  const dialogue = document.getElementById(
-    academyProgress.dragonName ? "academyDragonNamedMessage" : "academyDragonUnnamedMessage"
+  if (!message) return false;
+  const preferredId = academyProgress.dragonName
+    ? "academyDragonNamedMessage"
+    : "academyDragonUnnamedMessage";
+  const preferred = document.getElementById(preferredId);
+  const alternate = document.getElementById(
+    preferredId === "academyDragonNamedMessage"
+      ? "academyDragonUnnamedMessage"
+      : "academyDragonNamedMessage"
   );
-  if (!dialogue || dialogue.hidden || !message) return false;
-
+  const dialogue = preferred && !preferred.hidden
+    ? preferred
+    : alternate && !alternate.hidden
+      ? alternate
+      : null;
+  if (!dialogue) return false;
   dialogue.textContent = message;
+  dialogue.dataset.updatedAt = String(Date.now());
   return true;
 }
 
@@ -1393,18 +1405,19 @@ const MIFFY_ROOM_MOMENTS = [
   { expression: "happy", line: "If I could mail you a pocket-sized sunshine, I would add a sticker and a tiny bunny signature." }
 ];
 function scheduleMiffyRoomAction() {
-  if (miffyRoomActionTimer !== null) window.clearTimeout(miffyRoomActionTimer);
-  const active = dragonsDen && !dragonsDen.hidden && !document.hidden &&
+  if (miffyRoomActionTimer !== null) return;
+  const roomIsActive = () => Boolean(
+    dragonsDen && !dragonsDen.hidden && !document.hidden &&
     dragonsDen.dataset.academyRoom !== "potion-laboratory" &&
     academyDragonPortrait && academyBabyDragonReveal && !academyBabyDragonReveal.hidden &&
-    academyDragonPortrait.dataset.expression !== "sleeping";
-  if (!active) return;
+    academyDragonPortrait.dataset.expression !== "sleeping"
+  );
+  if (!roomIsActive()) return;
+
   miffyRoomActionTimer = window.setTimeout(() => {
     miffyRoomActionTimer = null;
-    if (document.hidden || dragonsDen.hidden || academyDragonPortrait.dataset.expression === "sleeping") {
-      scheduleMiffyRoomAction();
-      return;
-    }
+    if (!roomIsActive()) return;
+
     let available = MIFFY_ROOM_MOMENTS.filter((moment) => moment.line !== miffyLastRandomLine);
     if (!available.length) available = MIFFY_ROOM_MOMENTS;
     const moment = available[Math.floor(Math.random() * available.length)];
@@ -1418,6 +1431,7 @@ function scheduleMiffyRoomAction() {
     setMiffyCompanionPose(choices[Math.floor(Math.random() * choices.length)], false);
     academyDragonPortrait.dataset.expression = moment.expression;
     setAcademyDragonDialogue(moment.line);
+
     if (miffyRoomReactionTimer !== null) window.clearTimeout(miffyRoomReactionTimer);
     miffyRoomReactionTimer = window.setTimeout(() => {
       miffyRoomReactionTimer = null;
@@ -1428,8 +1442,8 @@ function scheduleMiffyRoomAction() {
         }
       }
       scheduleMiffyRoomAction();
-    }, 3200);
-  }, 6500 + Math.random() * 6500);
+    }, 4200);
+  }, 3800 + Math.random() * 2600);
 }
 function syncAcademyDragonIdleMotionVisibility() {
   if (!academyDragonPortrait) return;
