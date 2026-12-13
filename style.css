@@ -10791,3 +10791,30 @@ z-index: 6;
 #dragonsDen .academy-dragon-svg {
   z-index: 1;
 }
+
+
+/* The ears are now part of the SVG character, so they sit behind the head silhouette. */
+#dragonsDen .academy-dragon-portrait::before,
+#dragonsDen .academy-dragon-portrait::after { content: none !important; display: none !important; }
+#dragonsDen .companion-ear {
+  fill: #fffaff;
+  stroke: #d8c6e5;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 2px rgba(87, 58, 105, .12));
+}
+#dragonsDen .companion-ear-inner {
+  fill: #efb7cb;
+  stroke: #e4a9c1;
+  stroke-width: 1.3;
+  opacity: .92;
+}
+#dragonsDen .companion-ear-pair {
+  transform-origin: 140px 88px;
+}
+#dragonsDen .academy-dragon-portrait[data-expression="petted"] .companion-ear-pair {
+  animation: companionEarWiggle .55s ease-in-out 2;
+}
+#dragonsDen .academy-dragon-portrait[data-expression="happy"] .companion-ear-pair {
+  animation: companionEarBounce .7s ease-in-out;
+}
