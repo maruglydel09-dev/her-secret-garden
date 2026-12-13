@@ -11335,3 +11335,13 @@ z-index: 6;
 @media(prefers-reduced-motion:reduce) {
   #dragonsDen .miffy-room-stage .academy-dragon-portrait { animation:none; left:50%; transform:translateX(-50%); }
 }
+
+#dragonsDen.dragons-den {
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(226,202,242,.28),transparent 54%),
+    linear-gradient(155deg,#352747,#241c35 62%,#342943);
+  border-color:rgba(216,185,229,.62);
+}
+#dragonsDen > .academy-den-backdrop { display:none; }
+#dragonsDen .academy-eyebrow { color:#f1dff7; }
+#dragonsDen .academy-introduction { color:#eee2f4; }
