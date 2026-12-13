@@ -5656,14 +5656,22 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
   let moveTimer = null;
   let revealTimer = null;
 
+  // Keep the cameo directly under <body> so no destination or scrolling
+  // container can clip its fixed positioning on mobile browsers.
+  if (visitor.parentElement !== document.body) document.body.appendChild(visitor);
+
   function gardenIsOpen() {
     const entrance = document.getElementById("entrance");
     const loading = document.getElementById("gardenLoading");
-    const welcome = document.getElementById("welcome");
-    return Boolean(entrance?.hidden && loading?.hidden && (
-      (welcome && !welcome.hidden) ||
-      document.querySelector(".destination-screen:not([hidden])")
-    ));
+    const outro = document.getElementById("gardenOutro");
+    const goodnight = document.getElementById("gardenGoodnight");
+    // The gate and loading screen are the only blockers. Welcome/destination
+    // visibility can vary during transitions, so don't use them as a gate.
+    if (entrance && !entrance.hidden) return false;
+    if (loading && !loading.hidden) return false;
+    if (outro && !outro.hidden) return false;
+    if (goodnight && !goodnight.hidden) return false;
+    return true;
   }
   function placeVisitor(index, animate = true) {
     const spot = spots[index % spots.length];
@@ -5678,10 +5686,12 @@ if (closeLittleCollectionBook && littleCollectionBookPanel) {
   function showVisitor() {
     if (!gardenIsOpen() || document.hidden) {
       visitor.hidden = true;
+      visitor.setAttribute("aria-hidden","true");
       return;
     }
     if (visitor.hidden) {
       visitor.hidden = false;
+      visitor.setAttribute("aria-hidden","false");
       placeVisitor(spotIndex,true);
       if (revealTimer) window.clearTimeout(revealTimer);
       revealTimer = window.setTimeout(() => visitor.classList.remove("is-arriving"),850);
