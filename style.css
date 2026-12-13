@@ -12498,8 +12498,11 @@ z-index: 6;
 #dragonsDen .toy-bell { right:5%; }
 #dragonsDen .miffy-room-toy.is-being-played { animation:miffyToyExcited .55s ease-in-out 4; }
 @keyframes miffyToyExcited { 0%,100%{transform:translateY(0) rotate(0)} 35%{transform:translateY(-8px) rotate(-8deg)} 70%{transform:translateY(-3px) rotate(8deg)} }
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active][data-pose][data-miffy-activity="carrot"],
 #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-miffy-activity="carrot"] { animation:miffyVisitLeftToy 3.2s ease-in-out both !important; }
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active][data-pose][data-miffy-activity="star"],
 #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-miffy-activity="star"] { animation:miffyVisitCenterToy 3.2s ease-in-out both !important; }
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active][data-pose][data-miffy-activity="bell"],
 #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-miffy-activity="bell"] { animation:miffyVisitRightToy 3.2s ease-in-out both !important; }
 #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-miffy-activity] .academy-dragon-foot-left-group { animation:miffyToySteps .42s ease-in-out 6 alternate; }
 #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-miffy-activity] .academy-dragon-foot-right-group { animation:miffyToySteps .42s ease-in-out .2s 6 alternate; }
