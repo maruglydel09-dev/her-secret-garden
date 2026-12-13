@@ -667,6 +667,8 @@ function loadAcademyProgress() {
 }
 
 const academyProgress = loadAcademyProgress();
+// Miffy is her settled name; there is no longer a naming step.
+academyProgress.dragonName = "Miffy";
 
 // Birthday data is populated only after the protected Function authorizes access.
 let birthdayContentData = null;
@@ -956,9 +958,7 @@ function renderAcademyIntroduction() {
   }
 
   if (introduction) {
-    introduction.textContent = chosenName
-      ? `${chosenName} peeks out from behind a jar, blinks at you, and gives a shy little nose wiggle. This fluffy bunny looks very pleased to have a new friend.`
-      : "A round little bunny peeks out from behind a jar, wiggles its nose, and looks very pleased to have a new friend.";
+    introduction.textContent = "Miffy peeks out from her cozy room, gives a tiny nose wiggle, and looks very pleased you're here. 🐰";
   }
 
   if (nameForm) nameForm.hidden = Boolean(chosenName) && !academyDragonNameEditing;
@@ -975,9 +975,7 @@ function renderAcademyIntroduction() {
   if (unnamedMessage) unnamedMessage.hidden = Boolean(chosenName);
   if (namedMessage) {
     namedMessage.hidden = !chosenName;
-    namedMessage.textContent = chosenName
-      ? `“${chosenName}? I love it! Now, can we investigate why the potion shelf smells like chocolate? For science, obviously.”`
-      : "";
+    namedMessage.textContent = "“Miffy? That's me! Now, can we investigate why the potion shelf smells like chocolate? For science, obviously.”";
   }
   updateBirthdayDragonNameReferences();
   updateVisibleAcademyLabDragonComment();
