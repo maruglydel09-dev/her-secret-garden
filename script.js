@@ -2481,22 +2481,32 @@ if (fireflySanctuary && fireflySanctuaryToggle && fireflySanctuaryMessage) {
 
 
 // Back buttons return to the welcome screen without reopening the gate.
-document.querySelectorAll(".back-to-garden").forEach((button) => {
-  button.addEventListener("click", (event) => {
-    event.preventDefault();
-    if (button.closest("#dragonsDen")) {
-      // Cozy Room has no unsaved-work gate: always provide a direct way home.
-      closeAcademyPotionLaboratory(false);
-      if (dragonsDen) dragonsDen.hidden = true;
-      if (gardenLoading) gardenLoading.hidden = true;
-      if (entrance) entrance.hidden = true;
-      if (welcome) welcome.hidden = false;
-      refreshEnchantedMap();
-      window.scrollTo({ top: 0, behavior: "auto" });
-      return;
-    }
-    showWelcome("auto");
+function returnToGardenScreen() {
+  // A navigation button must never be trapped behind a destination's leave guard.
+  window.HerSecretGardenArtStudio?.suspend?.();
+  closeAcademyPotionLaboratory(false);
+  document.querySelectorAll(".destination-screen").forEach((screen) => {
+    screen.hidden = true;
   });
+  if (gardenOutro) gardenOutro.hidden = true;
+  if (gardenGoodnight) gardenGoodnight.hidden = true;
+  if (gardenLoading) gardenLoading.hidden = true;
+  if (entrance) entrance.hidden = true;
+  if (welcome) welcome.hidden = false;
+  refreshEnchantedMap();
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+// Use delegated handling so every Back to Garden button remains wired,
+// including buttons inside destinations mounted or revealed later.
+document.addEventListener("click", (event) => {
+  const button = event.target instanceof Element
+    ? event.target.closest(".back-to-garden")
+    : null;
+  if (!button) return;
+  event.preventDefault();
+  event.stopPropagation();
+  returnToGardenScreen();
 });
 
 /* OPTIONAL INTERACTIVE MAP */
@@ -3544,13 +3554,18 @@ const closeGardenButton = document.getElementById("closeGarden");
 
 // Open the final goodbye scene
 if (leaveGardenButton) {
-  leaveGardenButton.addEventListener("click", () => {
-    if (hideDestinationScreens(() => leaveGardenButton.click()) === false) return;
-
+  leaveGardenButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    // Leaving is always available; close every destination without a stale
+    // editor/room guard swallowing the click.
+    document.querySelectorAll(".destination-screen").forEach((screen) => {
+      screen.hidden = true;
+    });
     if (welcome) welcome.hidden = true;
+    if (gardenLoading) gardenLoading.hidden = true;
+    if (entrance) entrance.hidden = true;
     if (gardenOutro) gardenOutro.hidden = false;
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
     playMagicChime("close");
   });
 }
