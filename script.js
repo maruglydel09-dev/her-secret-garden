@@ -1275,29 +1275,68 @@ if (academyDragonReducedMotionQuery?.addEventListener) {
 }
 
 let miffyRoomActionTimer = null;
+let miffyRoomReactionTimer = null;
+let miffyLastRandomLine = "";
+const MIFFY_ROOM_MOMENTS = [
+  { expression: "happy", line: "Ay hala, may nahulog na imaginary responsibility. Hindi ko na po nakita. 🐰" },
+  { expression: "startled", line: "Sino 'yon?! Akala ko may tao. Sarili ko lang pala ang anino ko. 😭" },
+  { expression: "happy", line: "Breaking news: ang cute ko raw. Source: trust me, Mimi. 📰" },
+  { expression: "neutral", line: "May meeting daw kami ng carrots. Sana may snacks. Importanteng agenda 'yon." },
+  { expression: "happy", line: "Nag-exercise ako kanina. Isang talon. Pagod na. Deserve ko na mag-merienda." },
+  { expression: "startled", line: "Mimi, may nakita akong multo! Joke lang… kurtina pala. Sorry, kurtina." },
+  { expression: "happy", line: "Sabi nila follow your dreams. Kaya sinundan ko 'yung chocolate papunta sa kusina." },
+  { expression: "neutral", line: "Nag-iisip ako nang malalim. Bakit bilog ang mundo pero square ang crackers?" },
+  { expression: "happy", line: "Mimi, may tanong ako. Kung cute ako, cute rin ba ang taxes? …Ay, hindi pala." },
+  { expression: "happy", line: "Naglinis ako ng room. Inilipat ko lang ang kalat sa kabilang side. Organized!" },
+  { expression: "startled", line: "May narinig akong 'psst'. Akala ko secret mission. Tiyan ko lang pala 'yon." },
+  { expression: "happy", line: "Ang life parang carrot: minsan mapait, minsan crunchy, minsan wala kang budget." },
+  { expression: "neutral", line: "Nagpapanggap akong busy para walang mag-utos. Effective kaya?" },
+  { expression: "happy", line: "Reminder lang: uminom ng tubig. Ako rin, puro chocolate na lang iniinom ko. Ay wait." },
+  { expression: "happy", line: "Kung may Olympics sa paghiga, gold medalist na ako. With matching kumot." },
+  { expression: "startled", line: "Aaa! May malaking problema! …Naubos ang imaginary snacks ko." },
+  { expression: "happy", line: "Nag-practice ako maglakad nang elegant. Nadapa ako sa sarili kong paa. Fashionably." },
+  { expression: "neutral", line: "May savings ako. Three chocolate chips. Huwag niyo akong i-pressure." },
+  { expression: "happy", line: "Mimi, ikaw ba 'yung Wi-Fi? Kasi pag nandiyan ka, connected na ako. Hehe." },
+  { expression: "happy", line: "Nag-decide akong maging mysterious. Pero gutom ako kaya hindi natuloy." },
+  { expression: "startled", line: "May nag-move sa gilid! Ako pala. Main character moment." },
+  { expression: "happy", line: "Kung may trabaho ang pagiging cute, overtime na naman ako. Walang bayad. Grabe." },
+  { expression: "neutral", line: "Nagbilang ako ng stars. Naka-three pa lang, nakatulog na ako." },
+  { expression: "happy", line: "Plot twist: hindi ako lost. Nag-explore lang ako nang walang Google Maps." },
+  { expression: "happy", line: "Minsan kailangan mo lang huminga… at maghanap ng tinapay. In that order." },
+  { expression: "startled", line: "May emergency! Nasaan ang aking tiny blanket? This is not a drill!" },
+  { expression: "happy", line: "Sabi ko magda-diet ako. Diet? Akala ko 'die it' kaya kinain ko na." },
+  { expression: "neutral", line: "Nagpapahinga lang ako. Hindi ako tamad. Energy-efficient bunny ako." },
+  { expression: "happy", line: "Mimi, may joke ako: anong tawag sa rabbit na magician? HARE-y Potter! 🪄" },
+  { expression: "happy", line: "Bakit hindi nag-aaway ang carrots? Kasi marunong silang mag-root cause analysis. 🥕" }
+];
 function scheduleMiffyRoomAction() {
   if (miffyRoomActionTimer !== null) window.clearTimeout(miffyRoomActionTimer);
-  const active = dragonsDen && !dragonsDen.hidden && !document.hidden && dragonsDen.dataset.academyRoom !== "potion-laboratory" && academyDragonPortrait && academyBabyDragonReveal && !academyBabyDragonReveal.hidden && academyDragonPortrait.dataset.expression !== "sleeping";
+  const active = dragonsDen && !dragonsDen.hidden && !document.hidden &&
+    dragonsDen.dataset.academyRoom !== "potion-laboratory" &&
+    academyDragonPortrait && academyBabyDragonReveal && !academyBabyDragonReveal.hidden &&
+    academyDragonPortrait.dataset.expression !== "sleeping";
   if (!active) return;
   miffyRoomActionTimer = window.setTimeout(() => {
     miffyRoomActionTimer = null;
-    const moments = [
-      { expression: "happy", line: "Miffy spotted something tiny. She must investigate. 🐾" },
-      { expression: "startled", line: "Boop! Miffy heard a little sound. Her ears went *boing*. 💗" },
-      { expression: "neutral", line: "Miffy is doing her very serious bunny inspection. Nose twitch. Nose twitch. ✨" },
-      { expression: "happy", line: "Miffy does two tiny happy hops. The floor is now officially her stage. 🐰" },
-      { expression: "happy", line: "A little paw wave from Miffy! Hello hello! 👋" },
-      { expression: "neutral", line: "Miffy sits for a moment, wiggles her toes, then carries on exploring. 🌷" },
-      { expression: "happy", line: "Miffy is feeling extra fluffy and pleased with herself today. 💕" }
-    ];
-    const moment = moments[Math.floor(Math.random() * moments.length)];
+    if (document.hidden || dragonsDen.hidden || academyDragonPortrait.dataset.expression === "sleeping") {
+      scheduleMiffyRoomAction();
+      return;
+    }
+    let available = MIFFY_ROOM_MOMENTS.filter((moment) => moment.line !== miffyLastRandomLine);
+    if (!available.length) available = MIFFY_ROOM_MOMENTS;
+    const moment = available[Math.floor(Math.random() * available.length)];
+    miffyLastRandomLine = moment.line;
     academyDragonPortrait.dataset.expression = moment.expression;
     setAcademyDragonDialogue(moment.line);
-    window.setTimeout(() => {
-      if (academyDragonPortrait && academyDragonPortrait.dataset.expression !== "sleeping") academyDragonPortrait.dataset.expression = "neutral";
+    if (miffyRoomReactionTimer !== null) window.clearTimeout(miffyRoomReactionTimer);
+    miffyRoomReactionTimer = window.setTimeout(() => {
+      miffyRoomReactionTimer = null;
+      if (academyDragonPortrait && academyDragonPortrait.dataset.expression !== "sleeping") {
+        academyDragonPortrait.dataset.expression = "neutral";
+      }
       scheduleMiffyRoomAction();
-    }, 2600);
-  }, 8500 + Math.random() * 7500);
+    }, 3200);
+  }, 6500 + Math.random() * 6500);
 }
 function syncAcademyDragonIdleMotionVisibility() {
   if (!academyDragonPortrait) return;
@@ -1844,18 +1883,25 @@ academyDragonControls?.addEventListener("click", (event) => {
 
 academyDragonPortrait?.addEventListener("pointerdown", (event) => {
   if (event.button !== undefined && event.button !== 0) return;
-  if (academyDragonPortrait.dataset.expression === "sleeping") {
-    setAcademyDragonExpression("neutral");
-  }
-  academyDragonPortrait.classList.remove("companion-being-petted", "companion-being-dragged");
-  academyDragonPortrait.classList.remove("companion-tap-bounce");
+  if (academyDragonPortrait.dataset.expression === "sleeping") setAcademyDragonExpression("neutral");
+  academyDragonPortrait.classList.remove("companion-being-petted", "companion-being-dragged", "companion-tap-bounce");
   void academyDragonPortrait.offsetWidth;
   academyDragonPortrait.classList.add("companion-being-petted", "companion-tap-bounce");
   academyDragonPortrait.dataset.touching = "true";
   academyDragonPortrait.setPointerCapture?.(event.pointerId);
-  setAcademyDragonExpression("petted");
+  const bounds = academyDragonPortrait.getBoundingClientRect();
+  const tapY = (event.clientY - bounds.top) / Math.max(bounds.height, 1);
+  if (tapY < .38) {
+    setAcademyDragonExpression("petted");
+    setAcademyDragonDialogue("Ay! Head pat detected. Automatic lambing mode activated. 🐰💗");
+  } else if (tapY > .76) {
+    setAcademyDragonExpression("happy");
+    setAcademyDragonDialogue("Hoy, kiliti sa paa! Hahaha! May sariling buhay ang toes ko. 🦶");
+  } else {
+    setAcademyDragonExpression("happy");
+    setAcademyDragonDialogue("Uy, tummy tap! Dahan-dahan lang, may laman 'yang chocolate inventory ko. 🍫");
+  }
   triggerAcademyDragonReaction("pet");
-  setAcademyDragonDialogue("Miffy: Ehehe! That tickles. More head pats, please. 🐰");
 });
 
 academyDragonPortrait?.addEventListener("pointermove", (event) => {
@@ -1872,7 +1918,7 @@ function releaseMiffyTouch() {
   academyDragonPortrait.classList.remove("companion-being-petted", "companion-being-dragged");
   if (academyDragonPortrait.dataset.expression !== "sleeping") {
     setAcademyDragonExpression("happy");
-    setAcademyDragonDialogue("Miffy: I have received my daily allowance of affection. I shall now be unstoppable. ✨");
+    setAcademyDragonDialogue("Hala, na-charge ako sa lambing! 100% battery, 2% common sense. ✨");
   }
 }
 academyDragonPortrait?.addEventListener("pointerup", releaseMiffyTouch);
@@ -1888,7 +1934,7 @@ academyDragonPortrait?.addEventListener("keydown", (event) => {
     event.preventDefault();
     setAcademyDragonExpression("petted");
     triggerAcademyDragonReaction("pet");
-    setAcademyDragonDialogue("Miffy: Keyboard pats! Very advanced technology. 💗");
+    setAcademyDragonDialogue("Keyboard pat?! Wow, high-tech ang lambing natin today. 💗");
   }
 });
 
