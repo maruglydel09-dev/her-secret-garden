@@ -3415,32 +3415,32 @@ button:hover {
 
 @keyframes academyDragonWander {
   0%, 8%, 100% { translate: 0 0; }
-  18%, 31% { translate: calc(-1 * var(--miffy-wander-distance, 30px)) 0; }
-  45% { translate: calc(-.4 * var(--miffy-wander-distance, 30px)) 0; }
+  18%, 31% { translate: var(--miffy-wander-negative-distance, -30px) 0; }
+  45% { translate: var(--miffy-wander-negative-distance, -30px) 0; }
   61%, 74% { translate: var(--miffy-wander-distance, 30px) 0; }
-  87% { translate: calc(.35 * var(--miffy-wander-distance, 30px)) 0; }
+  87% { translate: var(--miffy-wander-distance, 30px) 0; }
 }
 
 @keyframes miffyWanderRightFirst {
   0%, 8%, 100% { translate: 0 0; }
   18%, 31% { translate: var(--miffy-wander-distance, 30px) 0; }
-  45% { translate: calc(.4 * var(--miffy-wander-distance, 30px)) 0; }
-  61%, 74% { translate: calc(-1 * var(--miffy-wander-distance, 30px)) 0; }
-  87% { translate: calc(-.35 * var(--miffy-wander-distance, 30px)) 0; }
+  45% { translate: var(--miffy-wander-distance, 30px) 0; }
+  61%, 74% { translate: var(--miffy-wander-negative-distance, -30px) 0; }
+  87% { translate: var(--miffy-wander-negative-distance, -30px) 0; }
 }
 
 @keyframes miffyWanderLeftFirst {
   0%, 8%, 100% { translate: 0 0; }
-  18%, 31% { translate: calc(-1 * var(--miffy-wander-distance, 30px)) 0; }
-  45% { translate: calc(-.4 * var(--miffy-wander-distance, 30px)) 0; }
+  18%, 31% { translate: var(--miffy-wander-negative-distance, -30px) 0; }
+  45% { translate: var(--miffy-wander-negative-distance, -30px) 0; }
   61%, 74% { translate: var(--miffy-wander-distance, 30px) 0; }
-  87% { translate: calc(.35 * var(--miffy-wander-distance, 30px)) 0; }
+  87% { translate: var(--miffy-wander-distance, 30px) 0; }
 }
 
 @keyframes miffyWanderLittleLoop {
   0%, 12%, 100% { translate: 0 0; }
-  28%, 40% { translate: calc(-.7 * var(--miffy-wander-distance, 30px)) 0; }
-  58%, 70% { translate: calc(.7 * var(--miffy-wander-distance, 30px)) 0; }
+  28%, 40% { translate: var(--miffy-wander-negative-distance, -30px) 0; }
+  58%, 70% { translate: var(--miffy-wander-distance, 30px) 0; }
   84% { translate: 0 0; }
 }
 
