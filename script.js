@@ -1353,6 +1353,78 @@ if (academyDragonReducedMotionQuery?.addEventListener) {
   academyDragonReducedMotionQuery?.addListener?.(handleAcademyDragonReducedMotionChange);
 }
 
+const MIFFY_WARDROBE_KEY = "miffyCozyRoomWardrobeV1";
+const MIFFY_OUTFIT_NAMES = {
+  classic: "Classic Bow", kuromi: "Little Mischief", witch: "Moon Witch",
+  gryffin: "Brave Scholar", raven: "Midnight Scholar", blush: "Blush Pink",
+  bubblegum: "Bubblegum", lilac: "Soft Lilac", lavender: "Lavender Dream",
+  plum: "Royal Plum", rose: "Rose Garden", starlight: "Starlight Cape"
+};
+const MIFFY_ACCESSORY_NAMES = {
+  none: "no extra accessory", daisy: "a daisy", rose: "a rose", lavender: "a lavender sprig",
+  cherry: "cherry blossoms", crown: "a flower crown", kuromi: "an impish hood",
+  witch: "a wizard hat", ribbon: "a big ribbon", star: "a star clip", halo: "a little halo",
+  bowtie: "a purple neck bow"
+};
+function loadMiffyWardrobe() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(MIFFY_WARDROBE_KEY) || "{}");
+    return {
+      outfit: Object.hasOwn(MIFFY_OUTFIT_NAMES, saved.outfit) ? saved.outfit : "classic",
+      accessory: Object.hasOwn(MIFFY_ACCESSORY_NAMES, saved.accessory) ? saved.accessory : "none"
+    };
+  } catch (_) {
+    return { outfit: "classic", accessory: "none" };
+  }
+}
+function applyMiffyWardrobe(outfit, accessory, announce = false) {
+  if (!Object.hasOwn(MIFFY_OUTFIT_NAMES, outfit) || !Object.hasOwn(MIFFY_ACCESSORY_NAMES, accessory)) return;
+  if (academyDragonPortrait) {
+    academyDragonPortrait.dataset.miffyOutfit = outfit;
+    academyDragonPortrait.dataset.miffyAccessory = accessory;
+  }
+  dragonsDen?.querySelectorAll("[data-miffy-outfit]").forEach(button => {
+    const selected = button.dataset.miffyOutfit === outfit;
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  dragonsDen?.querySelectorAll("[data-miffy-accessory]").forEach(button => {
+    const selected = button.dataset.miffyAccessory === accessory;
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  const status = document.getElementById("miffyWardrobeStatus");
+  if (status && announce) {
+    status.textContent = "Miffy is wearing " + MIFFY_OUTFIT_NAMES[outfit] + " with " + MIFFY_ACCESSORY_NAMES[accessory] + ". Looking adorable! ♡";
+  }
+  try {
+    localStorage.setItem(MIFFY_WARDROBE_KEY, JSON.stringify({ outfit, accessory }));
+  } catch (error) {
+    console.warn("Miffy's outfit could not be saved on this device:", error);
+    if (status) status.textContent = "This look is on for now, but this browser couldn't save it. ♡";
+  }
+}
+const savedMiffyWardrobe = loadMiffyWardrobe();
+applyMiffyWardrobe(savedMiffyWardrobe.outfit, savedMiffyWardrobe.accessory);
+dragonsDen?.addEventListener("click", event => {
+  const outfitButton = event.target instanceof Element ? event.target.closest("button[data-miffy-outfit]") : null;
+  const accessoryButton = event.target instanceof Element ? event.target.closest("button[data-miffy-accessory]") : null;
+  if (!outfitButton && !accessoryButton) return;
+  const current = loadMiffyWardrobe();
+  applyMiffyWardrobe(
+    outfitButton?.dataset.miffyOutfit || current.outfit,
+    accessoryButton?.dataset.miffyAccessory || current.accessory,
+    true
+  );
+  const line = outfitButton
+    ? "Fashion emergency! I look SO cute. Please ignore the tiny runway walk. 💅🐰"
+    : "A little accessory? Excellent choice. I am basically garden royalty now. 🌷";
+  setAcademyDragonDialogue(line);
+  academyDragonPortrait?.classList.remove("miffy-wardrobe-change");
+  if (academyDragonPortrait) {
+    void academyDragonPortrait.offsetWidth;
+    academyDragonPortrait.classList.add("miffy-wardrobe-change");
+  }
+});
+
 const MIFFY_TOY_MOMENTS = {
   carrot: { pose: "play", line: "CARROT!!! My bestie. We have so much to discuss. 🥕", reaction: "carrot" },
   star: { pose: "curious", line: "A star pillow! I shall conduct a very serious softness inspection. ⭐", reaction: "star" },
