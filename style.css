@@ -12320,3 +12320,56 @@ z-index: 6;
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 }
+
+
+/* Corrected travel choreography: selected poses take priority over autonomous roaming. */
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active][data-pose] {
+  animation:none !important;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active][data-pose="walk"] {
+  animation:miffyWalkAcrossRoom 4.2s cubic-bezier(.42,0,.28,1) 1 both !important;
+  will-change:transform;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active][data-pose="walk"] .academy-dragon-foot-left-group,
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active][data-pose="walk"]:not([data-expression="sleeping"]):not([data-reaction]):not([data-pose="sit"]):not([data-pose="lay"]):not([data-pose="stand"]) .academy-dragon-foot-left-group {
+  animation:miffyWalkLeftStep .72s ease-in-out infinite !important;
+  transform-box:view-box;
+  transform-origin:112px 242px;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active][data-pose="walk"] .academy-dragon-foot-right-group {
+  animation:miffyWalkRightStep .72s ease-in-out infinite !important;
+  transform-box:view-box;
+  transform-origin:168px 242px;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active][data-pose="hop"] .academy-dragon-foot-left-group,
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active][data-pose="hop"] .academy-dragon-foot-right-group {
+  animation:none !important;
+  transform:none !important;
+}
+#dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active][data-pose="walk"] .academy-dragon-body-movement {
+  animation:miffyTravelBody .72s ease-in-out infinite !important;
+  transform-origin:140px 224px;
+}
+@keyframes miffyWalkAcrossRoom {
+  0%,100% { transform:translate3d(-50%,0,0); }
+  24% { transform:translate3d(calc(-50% - clamp(58px,18vw,150px)),0,0); }
+  70% { transform:translate3d(calc(-50% + clamp(58px,18vw,150px)),0,0); }
+}
+@keyframes miffyWalkLeftStep {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-7px); }
+}
+@keyframes miffyWalkRightStep {
+  0%,100% { transform:translateY(-7px); }
+  50% { transform:translateY(0); }
+}
+@media(prefers-reduced-motion:reduce) {
+  #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active][data-pose="walk"] {
+    animation:none !important;
+    transform:translate3d(-50%,0,0) !important;
+  }
+  #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active][data-pose="walk"] .academy-dragon-foot-left-group,
+  #dragonsDen .miffy-room-stage .academy-dragon-portrait[data-idle-motion-active][data-pose="walk"] .academy-dragon-foot-right-group {
+    animation:none !important;
+  }
+}
