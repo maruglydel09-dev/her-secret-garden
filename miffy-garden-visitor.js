@@ -55,8 +55,11 @@
       </svg>`;
 
 
-    const visible = el => !!el && !el.hidden && getComputedStyle(el).display !== "none" &&
-      el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0;
+    const visible = el => {
+      if (!el || el.hidden || getComputedStyle(el).display === "none") return false;
+      const rect = el.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0;
+    };
     const destinationScreens = () => [...document.querySelectorAll(".destination-screen")].filter(visible);
     const activeScene = () => {
       const welcome = document.getElementById("welcome");
@@ -85,16 +88,24 @@
       visitor.hidden = false;
       visitor.setAttribute("aria-hidden","false");
     };
-    window.addEventListener("resize",position,{passive:true});
-    window.addEventListener("scroll",position,{passive:true,capture:true});
-    document.addEventListener("visibilitychange",position);
-    const observer = new MutationObserver(position);
+    // Reposition only when the layout can actually change. Avoid constant polling
+    // and scroll-time layout reads, which are costly on mobile browsers.
+    let positionFrame = 0;
+    const schedulePosition = () => {
+      if (positionFrame) return;
+      positionFrame = window.requestAnimationFrame(() => {
+        positionFrame = 0;
+        position();
+      });
+    };
+    window.addEventListener("resize",schedulePosition,{passive:true});
+    document.addEventListener("visibilitychange",schedulePosition);
+    const observer = new MutationObserver(schedulePosition);
     [...document.querySelectorAll(".destination-screen"),document.getElementById("welcome"),
       document.getElementById("entrance"),document.getElementById("gardenLoading"),
       document.getElementById("gardenOutro"),document.getElementById("gardenGoodnight")]
       .filter(Boolean).forEach(el => observer.observe(el,{attributes:true,attributeFilter:["hidden","style","class"]}));
     position();
-    window.setInterval(position,700);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
