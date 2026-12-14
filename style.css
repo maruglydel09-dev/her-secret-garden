@@ -13852,3 +13852,39 @@ button:focus-visible {
     height:80px !important; min-height:80px !important;
   }
 }
+
+
+/* The letter is found through the tiny star in the welcome ornament. */
+.secret-keeper-letter-hidden-trigger {
+  display:inline-grid;
+  place-items:center;
+  width:18px;
+  height:22px;
+  min-height:0;
+  margin:0 1px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:#e6c98a;
+  font:inherit;
+  font-size:.72em;
+  line-height:1;
+  vertical-align:baseline;
+  opacity:.78;
+  cursor:pointer;
+  box-shadow:none;
+  text-shadow:0 0 5px #e6c98a55;
+  transition:color .2s ease, opacity .2s ease, text-shadow .2s ease;
+}
+.secret-keeper-letter-hidden-trigger:hover,
+.secret-keeper-letter-hidden-trigger:focus-visible {
+  color:#fff0c4;
+  opacity:1;
+  text-shadow:0 0 9px #f5d88c;
+  outline:1px dotted #d7b66b;
+  outline-offset:2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .secret-keeper-letter-hidden-trigger { transition:none; }
+}
