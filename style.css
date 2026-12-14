@@ -13854,37 +13854,41 @@ button:focus-visible {
 }
 
 
-/* The letter is found through the tiny star in the welcome ornament. */
+/* A small, understated but discoverable letter button. */
 .secret-keeper-letter-hidden-trigger {
-  display:inline-grid;
-  place-items:center;
-  width:18px;
-  height:22px;
-  min-height:0;
-  margin:0 1px;
-  padding:0;
-  border:0;
-  border-radius:50%;
-  background:transparent;
-  color:#e6c98a;
-  font:inherit;
-  font-size:.72em;
-  line-height:1;
-  vertical-align:baseline;
-  opacity:.78;
-  cursor:pointer;
-  box-shadow:none;
-  text-shadow:0 0 5px #e6c98a55;
-  transition:color .2s ease, opacity .2s ease, text-shadow .2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  margin: 5px auto 12px;
+  padding: 4px 11px;
+  border: 1px solid #bda66e66;
+  border-radius: 999px;
+  background: #382d4310;
+  color: #a88eae;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: .02em;
+  cursor: pointer;
+  box-shadow: none;
+  opacity: .86;
+  transition: color .2s ease, border-color .2s ease, background .2s ease, opacity .2s ease;
+}
+.secret-keeper-letter-hidden-trigger span {
+  color: #c4a96f;
+  font-size: 13px;
 }
 .secret-keeper-letter-hidden-trigger:hover,
 .secret-keeper-letter-hidden-trigger:focus-visible {
-  color:#fff0c4;
-  opacity:1;
-  text-shadow:0 0 9px #f5d88c;
-  outline:1px dotted #d7b66b;
-  outline-offset:2px;
+  color: #73577d;
+  border-color: #bda66eaa;
+  background: #cdbbdf22;
+  opacity: 1;
+  outline: 2px solid #bda66e66;
+  outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .secret-keeper-letter-hidden-trigger { transition:none; }
+  .secret-keeper-letter-hidden-trigger { transition: none; }
 }
