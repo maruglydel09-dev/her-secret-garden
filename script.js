@@ -530,6 +530,7 @@ closeSecretKeeperLetter?.addEventListener("click", () => {
 
 // Native Escape cancellation closes the dialog and also fires this event.
 secretKeeperLetterDialog?.addEventListener("close", () => {
+  // Return focus to the tiny star that concealed the letter.
   secretKeeperLetterButton?.focus({ preventScroll: true });
 });
 
