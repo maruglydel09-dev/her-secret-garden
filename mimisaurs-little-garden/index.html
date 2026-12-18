@@ -84,6 +84,15 @@ button{font:inherit;color:inherit}
 .scenery .cottage-art:after{content:"▥       ▥";position:absolute;left:28px;top:42px;color:#8aa9a0;font-size:38px;letter-spacing:10px}
 .scenery .door{position:absolute;left:735px;top:100px;width:38px;height:75px;background:#9b7157;border:4px solid #fff0d7;border-radius:18px 18px 0 0}
 @media(max-width:650px){.scenery .tree{font-size:78px}.scenery .pond-art{transform:scale(.85) rotate(-12deg);transform-origin:top left}.scenery .cottage-art{transform:scale(.85);transform-origin:top left}.landmark{font-size:44px}}
+
+/* Illustrated garden environment: scenery is the main visual, not emoji decoration */
+.world{background:#b8d3a7!important}
+.scenery{position:absolute;inset:0;pointer-events:none}
+.garden-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zone{pointer-events:none!important}
+.landmark{display:none!important}
+.path{display:none!important}
+@media(max-width:650px){.garden-art{width:100%;height:100%}}
 </style>
 </head>
 <body>
@@ -95,11 +104,58 @@ button{font:inherit;color:inherit}
 <main class="game-frame" id="frame" aria-label="Interactive top-down garden">
  <div class="world" id="world">
   <div class="scenery" aria-hidden="true">
-<div class="cottage-art"></div><div class="door"></div>
-<div class="pond-art"></div><div class="bridge"></div>
-<div class="tree" style="left:70px;top:95px">🌳</div><div class="tree" style="left:250px;top:690px">🌳</div><div class="tree" style="left:420px;top:70px">🌲</div><div class="tree" style="left:970px;top:70px">🌳</div><div class="tree" style="left:1380px;top:690px">🌳</div><div class="tree" style="left:35px;top:770px">🌲</div><div class="tree" style="left:1320px;top:60px">🌲</div><div class="tree" style="left:1010px;top:820px">🌳</div>
-<div class="bush" style="left:420px;top:440px">🌿</div><div class="bush" style="left:930px;top:520px">🌿</div><div class="bush" style="left:300px;top:300px">🌿</div><div class="bush" style="left:1100px;top:700px">🌿</div><div class="bush" style="left:850px;top:210px">🌿</div>
-<div class="flower" style="left:455px;top:570px">🌷</div><div class="flower" style="left:500px;top:620px">🌼</div><div class="flower" style="left:920px;top:660px">🌸</div><div class="flower" style="left:1000px;top:610px">🌻</div><div class="flower" style="left:300px;top:620px">🌺</div><div class="flower" style="left:850px;top:770px">🌷</div><div class="flower" style="left:560px;top:250px">🌼</div><div class="flower" style="left:1060px;top:260px">🌸</div><div class="flower" style="left:1250px;top:610px">🌷</div><div class="flower" style="left:160px;top:250px">🌼</div>
+<svg class="garden-art" viewBox="0 0 1500 1050" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#c9dfb5"/><stop offset="1" stop-color="#a9c991"/></linearGradient>
+ <linearGradient id="pond" x2="1" y2="1"><stop stop-color="#b8e3df"/><stop offset="1" stop-color="#69aaa8"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#c99465"/><stop offset="1" stop-color="#946343"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+ <g id="flowerbed">
+  <ellipse cx="0" cy="0" rx="72" ry="27" fill="#7fa66d" opacity=".38"/>
+  <g stroke="#648b5d" stroke-width="3" fill="none"><path d="M-45 4q-5-25 4-34M-12 5q-4-28 2-39M22 7q-2-24 8-35M48 6q-2-20 8-29"/></g>
+  <g><circle cx="-41" cy="-30" r="10" fill="#f7c5d1"/><circle cx="-41" cy="-30" r="4" fill="#e9ae55"/><circle cx="-9" cy="-36" r="11" fill="#fff0b6"/><circle cx="-9" cy="-36" r="4" fill="#dfad55"/><circle cx="28" cy="-27" r="10" fill="#d8c3ef"/><circle cx="28" cy="-27" r="4" fill="#e8b65b"/><circle cx="58" cy="-22" r="9" fill="#f4b8ae"/><circle cx="58" cy="-22" r="4" fill="#e7b25d"/></g>
+ </g>
+ <g id="tree">
+  <ellipse cx="0" cy="18" rx="76" ry="35" fill="#718e5c" opacity=".28"/>
+  <path d="M-7 14l-8-55 30-3 2 58z" fill="#987454"/>
+  <circle cx="-30" cy="-44" r="48" fill="#729d69"/><circle cx="15" cy="-58" r="53" fill="#82ad72"/><circle cx="48" cy="-29" r="43" fill="#68945f"/><circle cx="-2" cy="-15" r="43" fill="#8bb77a"/>
+  <g fill="#a9c98b" opacity=".7"><circle cx="-46" cy="-58" r="10"/><circle cx="10" cy="-88" r="12"/><circle cx="47" cy="-35" r="9"/><circle cx="-2" cy="-28" r="8"/></g>
+ </g>
+ <g id="butterfly"><path d="M0 0q-25-28-30-7q-2 17 27 12q-22 19-7 26q17 5 16-25q4 30 20 24q15-7-6-26q31 5 27-12q-5-22-33 8z" fill="#f3bfd3" stroke="#fff4e8" stroke-width="3"/><path d="M0-6v28" stroke="#765d70" stroke-width="3" stroke-linecap="round"/></g>
+</defs>
+<rect width="1500" height="1050" fill="url(#grass)"/>
+<g opacity=".18" fill="#f7f0d8"><circle cx="180" cy="180" r="90"/><circle cx="1240" cy="180" r="110"/><circle cx="1280" cy="850" r="130"/><circle cx="250" cy="830" r="110"/></g>
+<!-- winding pale garden walk -->
+<path d="M720 1050C650 900 890 825 825 690S540 590 600 465s315-95 250-250S710 105 760 0" fill="none" stroke="#9c956f" stroke-width="118" opacity=".22" stroke-linecap="round"/>
+<path d="M720 1050C650 900 890 825 825 690S540 590 600 465s315-95 250-250S710 105 760 0" fill="none" stroke="#e9d9b6" stroke-width="105" stroke-linecap="round"/>
+<path d="M720 1050C650 900 890 825 825 690S540 590 600 465s315-95 250-250S710 105 760 0" fill="none" stroke="#f5e9cf" stroke-width="4" stroke-dasharray="2 22" stroke-linecap="round"/>
+<!-- pond and stepping stones -->
+<path d="M1110 340q105-85 235-18t74 170q-36 105-180 92t-171-95q-37-92 42-149z" fill="#668e70" opacity=".25"/>
+<path d="M1100 320q105-82 236-16t77 173q-36 105-181 94t-176-98q-36-93 44-153z" fill="url(#pond)" stroke="#f0e2c5" stroke-width="15"/>
+<path d="M1135 370q82-50 160-5M1195 510q83 27 145-17" fill="none" stroke="#e5ffff" stroke-width="7" opacity=".55" stroke-linecap="round"/>
+<ellipse cx="1190" cy="415" rx="24" ry="12" fill="#f5f0df"/><path d="M1208 413q17-16 27-2l-10 9z" fill="#e9b85f"/>
+<g fill="#5d9b78"><ellipse cx="1310" cy="475" rx="27" ry="12"/><ellipse cx="1080" cy="430" rx="20" ry="9"/></g><circle cx="1310" cy="475" r="8" fill="#f2b8ca"/>
+<!-- tree groves -->
+<use href="#tree" x="130" y="150"/><use href="#tree" x="330" y="790"/><use href="#tree" x="470" y="125"/><use href="#tree" x="1010" y="130"/><use href="#tree" x="1390" y="760"/><use href="#tree" x="90" y="850"/><use href="#tree" x="1350" y="115"/><use href="#tree" x="1050" y="865"/>
+<!-- flower beds -->
+<use href="#flowerbed" x="430" y="575"/><use href="#flowerbed" x="510" y="650"/><use href="#flowerbed" x="930" y="680"/><use href="#flowerbed" x="1000" y="620"/><use href="#flowerbed" x="300" y="600"/><use href="#flowerbed" x="850" y="790"/><use href="#flowerbed" x="565" y="245"/><use href="#flowerbed" x="1060" y="260"/><use href="#flowerbed" x="1280" y="620"/><use href="#flowerbed" x="180" y="280"/>
+<!-- shrubs -->
+<g fill="#729d68"><ellipse cx="395" cy="450" rx="54" ry="28"/><ellipse cx="440" cy="445" rx="43" ry="25"/><ellipse cx="950" cy="535" rx="57" ry="30"/><ellipse cx="1000" cy="540" rx="43" ry="25"/><ellipse cx="300" cy="315" rx="49" ry="25"/><ellipse cx="1110" cy="715" rx="55" ry="28"/></g>
+<g fill="#a8c78b"><circle cx="390" cy="440" r="8"/><circle cx="450" cy="438" r="7"/><circle cx="970" cy="525" r="8"/><circle cx="300" cy="305" r="7"/></g>
+<!-- wooden bench under the shady tree -->
+<ellipse cx="215" cy="530" rx="92" ry="22" fill="#627b55" opacity=".22"/>
+<g transform="translate(150 480)"><path d="M8 10h130v18H8zM8-18h130v18H8z" fill="url(#wood)" stroke="#80593e" stroke-width="4" rx="5"/><path d="M18 28v44m110-44v44" stroke="#80593e" stroke-width="9" stroke-linecap="round"/><path d="M8-18v-42m130 42v-42" stroke="#80593e" stroke-width="8" stroke-linecap="round"/><path d="M8-60h130v42H8z" fill="#c58f61" stroke="#80593e" stroke-width="4" rx="6"/><path d="M20-49h106" stroke="#e5bd8d" stroke-width="4"/></g>
+<!-- small storybook cottage -->
+<ellipse cx="750" cy="210" rx="145" ry="38" fill="#718e5c" opacity=".2"/>
+<path d="M630 120l120-88 120 88v112H630z" fill="#f3dfc6" stroke="#fff5df" stroke-width="9"/>
+<path d="M605 125L750 20l145 105-18 19-127-88-127 88z" fill="#c47e83" stroke="#f4d9d1" stroke-width="8"/>
+<path d="M710 155q0-42 40-42t40 42v77h-80z" fill="#9b765e" stroke="#fff0d7" stroke-width="7"/>
+<rect x="650" y="145" width="38" height="42" rx="8" fill="#b6d7d1" stroke="#fff" stroke-width="6"/><rect x="812" y="145" width="38" height="42" rx="8" fill="#b6d7d1" stroke="#fff" stroke-width="6"/>
+<path d="M620 120q-30-35-3-52q22-14 42 16q22-32 45-12q19 19-7 46M810 120q-30-35-3-52q22-14 42 16q22-32 45-12q19 19-7 46" fill="#79a96f"/>
+<!-- butterflies and little blooms -->
+<use href="#butterfly" x="360" y="230"/><use href="#butterfly" x="1030" y="290"/><use href="#butterfly" x="1180" y="690"/><use href="#butterfly" x="510" y="825"/>
+<g fill="#f6d9a1"><circle cx="250" cy="410" r="5"/><circle cx="270" cy="425" r="4"/><circle cx="900" cy="360" r="5"/><circle cx="920" cy="380" r="4"/><circle cx="1150" cy="790" r="5"/></g>
+</svg>
 </div><div class="path main"></div><div class="path north"></div><div class="path west"></div><div class="path east"></div><div class="path south"></div>
   <button class="zone cottage" data-zone="cottage"><div class="art">🏡🌼</div><strong>Garden Cottage</strong><span>keepsakes · secret drawer</span></button>
   <button class="zone grove" data-zone="grove"><div class="art">🍄✨</div><strong>Hidden Grove</strong><span>fireflies · hollow tree</span></button>
